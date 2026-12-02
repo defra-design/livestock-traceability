@@ -1,0 +1,25 @@
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{{ govukHeader({
+  homepageUrl: '/index.html'
+}) }}
+
+{{ govukServiceNavigation({
+  serviceName: "Report and view livestock information",
+  serviceUrl: "/mvp-front-office/v7-alt/my-holdings/holding-overview",
+navigation: [
+{
+href: "/mvp-front-office/v7-alt/my-holdings/holding-overview",
+text: "Home",
+active: currentPath == "/mvp-front-office/v7-alt/my-holdings/holding-overview"
+},
+{
+href: "/mvp-front-office/v7-alt/my-profile",
+text: "My profile",
+active: activeNavItem == "my-profile"
+}
+],
+  slots: {
+    navigationEnd: '<li class="govuk-service-navigation__item app-service-navigation__item--right"><a class="govuk-service-navigation__link" href="#">Sign out</a></li>'
+  }
+}) }}

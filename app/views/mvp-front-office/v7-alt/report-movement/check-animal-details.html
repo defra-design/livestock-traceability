@@ -1,0 +1,82 @@
+{% extends "layouts/main.html" %}
+
+
+{% block header %}
+
+  {% include "mvp-front-office/v7-alt/partials/header.html" %}
+
+{% endblock %}
+
+{% set pageName="Check animal details" %}
+{% set serviceName = "Report and view livestock information" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{% set months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds-from-desktop">
+
+    <span class="govuk-caption-l">{{ data['movement-type'] | capitalize }} movement</span>
+    <h1 class="govuk-heading-l">Check animal details</h1>
+
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Animal ear tag number</dt>
+        <dd class="govuk-summary-list__value">{{ data['movement-ear-tag-number'] }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/mvp-front-office/v7-alt/report-movement/animal-details?change=true">Change<span class="govuk-visually-hidden"> animal ear tag number</span></a>
+        </dd>
+      </div>
+
+      {# Off movements only - details from the herd record, to confirm it's the right animal #}
+      {% if herdAnimal %}
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Date of birth</dt>
+        <dd class="govuk-summary-list__value">{{ herdAnimal.dateOfBirth | fullDateFormat }}</dd>
+      </div>
+
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Sex</dt>
+        <dd class="govuk-summary-list__value">{{ herdAnimal.sex }}</dd>
+      </div>
+
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Breed</dt>
+        <dd class="govuk-summary-list__value">{{ herdAnimal.breed.name }}</dd>
+      </div>
+      {% endif %}
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">{{ data['movement-type'] | capitalize }} movement date</dt>
+        <dd class="govuk-summary-list__value">{{ data['movement-date-day'] }} {{ months[data['movement-date-month'] | int - 1] }} {{ data['movement-date-year'] }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/mvp-front-office/v7-alt/report-movement/animal-details?change=true">Change<span class="govuk-visually-hidden"> movement date</span></a>
+        </dd>
+      </div>
+
+    </dl>
+
+    <form action="/mvp-front-office/v7-alt/report-movement/check-animal-details" method="post" novalidate>
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Continue" }) }}
+        {% if data['current-movement'] is defined %}
+        <a href="/mvp-front-office/v7-alt/report-movement/remove-animal" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+          Remove animal
+        </a>
+        {% endif %}
+      </div>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

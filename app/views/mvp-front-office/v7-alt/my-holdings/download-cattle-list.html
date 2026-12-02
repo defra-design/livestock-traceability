@@ -1,0 +1,168 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageName="Download cattle history" %}
+{% set serviceName = "Report and view livestock information" %}
+{% set activeNavItem = "my-holdings" %}
+
+{% block header %}
+
+  {% include "mvp-front-office/v7-alt/partials/header.html" %}
+
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/mvp-front-office/v7-alt/my-holdings/holding-overview"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+
+      <div class="govuk-grid-column-full">
+        <div class="govuk-!-margin-bottom-8">
+          <h1 class="govuk-heading-l govuk-!-margin-bottom-3">
+            Download cattle history
+          </h1>
+        </div>
+
+        {% if exported %}
+        {% set html %}
+        <p class="govuk-notification-banner__heading">
+          Your export has been requested. This is a prototype - no file has actually been generated.
+        </p>
+        {% endset %}
+
+        {{ govukNotificationBanner({
+          type: "success",
+          html: html
+        }) }}
+        {% endif %}
+
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            <form action="/mvp-front-office/v7-alt/my-holdings/download-cattle-list" method="post" novalidate>
+
+              {# County Parish Holding number column hidden. To show it again, add this as the second item:
+                 { value: "cph", text: "County Parish Holding number" }, #}
+              {{ govukCheckboxes({
+                name: "columns",
+                classes: "govuk-checkboxes--small",
+                fieldset: {
+                  legend: {
+                    text: "Which columns do you want to include?",
+                    classes: "govuk-fieldset__legend--m"
+                  }
+                },
+                hint: {
+                  text: "Animal ear tag number is always included. Select other columns to include in your download."
+                },
+                items: [
+                  { value: "all", text: "Select all columns", attributes: { "data-select-all": "" } },
+                  { value: "dateOfBirth", text: "Date of birth" },
+                  { value: "dateOfRegistration", text: "Date of registration" },
+                  { value: "onHoldingDate", text: "Date on holding" },
+                  { value: "offHoldingDate", text: "Date off holding" },
+                  { value: "sex", text: "Sex" },
+                  { value: "breedName", text: "Breed name" },
+                  { value: "breedCode", text: "Breed code" },
+                  { value: "status", text: "Status (alive or deceased)" },
+                  { value: "damType", text: "Dam type" },
+                  { value: "geneticDamEarTagNumber", text: "Genetic dam ear tag number" },
+                  { value: "surrogateDamEarTagNumber", text: "Surrogate dam ear tag number" },
+                  { value: "sireEarTagNumber", text: "Sire ear tag number" },
+                  { value: "sireName", text: "Sire name" }
+                ]
+              }) }}
+
+              <div class="govuk-form-group govuk-!-margin-top-8">
+                <fieldset class="govuk-fieldset">
+                  <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                    Date range (optional)
+                  </legend>
+                  <div id="date-range-hint" class="govuk-hint">
+                    Use the date range to view cattle registered alive or deceased on your holding between set dates. Leave blank to include your full cattle history.
+                  </div>
+                  <div class="moj-datepicker govuk-!-margin-bottom-6" data-module="moj-date-picker">
+                    <div class="govuk-form-group">
+                      <label class="govuk-label govuk-label--s" for="date-from">
+                        From
+                      </label>
+                     <!-- <div id="date-from-hint" class="govuk-hint">
+                        Click the calendar icon and select the correct date, or type the date manually for example, 01/02/2026
+                      </div>-->
+                      <input class="govuk-input moj-js-datepicker-input" id="date-from" name="date-from" type="text" aria-describedby="date-from-hint" autocomplete="off" value="{{ data['date-from'] }}">
+                    </div>
+                  </div>
+
+                  <div class="moj-datepicker" data-module="moj-date-picker">
+                    <div class="govuk-form-group">
+                      <label class="govuk-label govuk-label--s" for="date-to">
+                        To
+                      </label>
+                      <!--<div id="date-to-hint" class="govuk-hint">
+                        Click the calendar icon and select the correct date, or type the date manually for example, 01/02/2026
+                      </div>-->
+                      <input class="govuk-input moj-js-datepicker-input" id="date-to" name="date-to" type="text" aria-describedby="date-to-hint" autocomplete="off" value="{{ data['date-to'] }}">
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+
+              {{ govukRadios({
+                name: "file-format",
+                fieldset: {
+                  legend: {
+                    text: "File format",
+                    classes: "govuk-fieldset__legend--m"
+                  }
+                },
+                items: [
+                  { value: "csv", text: "CSV" },
+                  { value: "xlsx", text: "XLSX" },
+                  { value: "pdf", text: "PDF" }
+                ]
+              }) }}
+
+              {{ govukButton({
+                text: "Download",
+                preventDoubleClick: true
+              }) }}
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+{% endblock %}
+
+{% block pageScripts %}
+  <script>
+    // 'Select all columns' ticks or unticks every column, and stays in sync
+    // when columns are changed one at a time
+    const $selectAll = document.querySelector('[data-select-all]')
+    const $columns = Array.from(document.querySelectorAll('input[name="columns"]:not([data-select-all])'))
+
+    if ($selectAll) {
+      const syncSelectAll = () => {
+        $selectAll.checked = $columns.every(($column) => $column.checked)
+      }
+
+      $selectAll.addEventListener('change', () => {
+        $columns.forEach(($column) => { $column.checked = $selectAll.checked })
+      })
+
+      $columns.forEach(($column) => $column.addEventListener('change', syncSelectAll))
+      syncSelectAll()
+    }
+  </script>
+{% endblock %}
