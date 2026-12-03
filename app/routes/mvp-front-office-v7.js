@@ -317,7 +317,7 @@ router.get('/mvp-front-office/v7/register-animal/submission-detail/:reference', 
   const registration = getBirthRegistration(req.params.reference)
 
   if (!registration) {
-    return res.redirect('/mvp-front-office/v7/my-holdings/register-cattle-birth')
+    return res.redirect('/mvp-front-office/v7/my-holdings/holding-overview')
   }
 
   // Link ear tags to existing animals; unknown ones get a dead link

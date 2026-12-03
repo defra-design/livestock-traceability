@@ -83,7 +83,7 @@
               }) }}
 
               <div class="govuk-form-group govuk-!-margin-top-8">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="date-range-hint">
                   <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
                     Date range (optional)
                   </legend>
@@ -98,7 +98,7 @@
                      <!-- <div id="date-from-hint" class="govuk-hint">
                         Click the calendar icon and select the correct date, or type the date manually for example, 01/02/2026
                       </div>-->
-                      <input class="govuk-input moj-js-datepicker-input" id="date-from" name="date-from" type="text" aria-describedby="date-from-hint" autocomplete="off" value="{{ data['date-from'] }}">
+                      <input class="govuk-input moj-js-datepicker-input" id="date-from" name="date-from" type="text" autocomplete="off" value="{{ data['date-from'] }}">
                     </div>
                   </div>
 
@@ -110,7 +110,7 @@
                       <!--<div id="date-to-hint" class="govuk-hint">
                         Click the calendar icon and select the correct date, or type the date manually for example, 01/02/2026
                       </div>-->
-                      <input class="govuk-input moj-js-datepicker-input" id="date-to" name="date-to" type="text" aria-describedby="date-to-hint" autocomplete="off" value="{{ data['date-to'] }}">
+                      <input class="govuk-input moj-js-datepicker-input" id="date-to" name="date-to" type="text" autocomplete="off" value="{{ data['date-to'] }}">
                     </div>
                   </div>
                 </fieldset>

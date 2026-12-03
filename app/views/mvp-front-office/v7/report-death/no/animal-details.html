@@ -466,16 +466,9 @@
 {% endblock %}
 
 {% block pageScripts %}
-  <script src="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.js"></script>
+  {% include "mvp-front-office/v7/partials/enhance-autocomplete.html" %}
   <script>
-    const $picker = document.querySelector('#death-ear-tag-number')
-    accessibleAutocomplete.enhanceSelectElement({
-      selectElement: $picker
-    })
-
-    const $breedPicker = document.querySelector('#death-breed')
-    accessibleAutocomplete.enhanceSelectElement({
-      selectElement: $breedPicker
-    })
+    enhanceWithDescription('death-ear-tag-number')
+    enhanceWithDescription('death-breed')
   </script>
 {% endblock %}

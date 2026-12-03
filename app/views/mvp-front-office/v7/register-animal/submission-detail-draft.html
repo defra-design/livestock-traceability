@@ -75,7 +75,7 @@ href: "javascript:window.history.back()"
 
     <form class="form" action="/mvp-front-office/v7/register-animal/tag-list" method="post">
       <div class="govuk-form-group {% if errors['add-another'] %}govuk-form-group--error{% endif %}">
-        <fieldset class="govuk-fieldset" aria-describedby="add-another-hint{% if errors['add-another'] %} add-another-error{% endif %}">
+        <fieldset class="govuk-fieldset" aria-describedby="{% if errors['add-another'] %}add-another-error{% endif %}">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
             Do you need to add additional animals?
           </legend>

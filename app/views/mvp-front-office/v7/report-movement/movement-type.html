@@ -53,7 +53,7 @@
           {% endif %}
           <div class="govuk-radios" data-module="govuk-radios">
             <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="movement-type" name="movement-type" type="radio" value="on" {% if data['movement-type'] == 'on' %}checked{% endif %}>
+              <input class="govuk-radios__input" id="movement-type" name="movement-type" type="radio" value="on" aria-describedby="movement-type-on-hint" {% if data['movement-type'] == 'on' %}checked{% endif %}>
               <label class="govuk-label govuk-radios__label" for="movement-type">
                 On movement
               </label>
@@ -62,7 +62,7 @@
               </div>
             </div>
             <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="movement-type-2" name="movement-type" type="radio" value="off" {% if data['movement-type'] == 'off' %}checked{% endif %}>
+              <input class="govuk-radios__input" id="movement-type-2" name="movement-type" type="radio" value="off" aria-describedby="movement-type-off-hint" {% if data['movement-type'] == 'off' %}checked{% endif %}>
               <label class="govuk-label govuk-radios__label" for="movement-type-2">
                 Off movement
               </label>

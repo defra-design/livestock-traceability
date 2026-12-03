@@ -1,0 +1,33 @@
+<script src="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.js"></script>
+<script>
+  // accessible-autocomplete doesn't copy the select's aria-describedby to the
+  // text input it creates, and it rewrites the attribute for its own hint.
+  // Copy the hint and error ids across and keep them there.
+  function enhanceWithDescription (selectId, options) {
+    const $select = document.getElementById(selectId)
+    if (!$select) return
+    const ids = ($select.getAttribute('aria-describedby') || '').split(' ').filter(Boolean)
+
+    accessibleAutocomplete.enhanceSelectElement(Object.assign({
+      selectElement: $select
+    }, options || {}))
+
+    // The generated input takes the select's id
+    const $input = document.getElementById(selectId)
+    if (!$input || !ids.length) return
+
+    const applyDescription = () => {
+      const current = ($input.getAttribute('aria-describedby') || '').split(' ').filter(Boolean)
+      const merged = [...new Set([...ids, ...current])]
+      if (merged.join(' ') !== current.join(' ')) {
+        $input.setAttribute('aria-describedby', merged.join(' '))
+      }
+    }
+
+    applyDescription()
+    new MutationObserver(applyDescription).observe($input, {
+      attributes: true,
+      attributeFilter: ['aria-describedby']
+    })
+  }
+</script>

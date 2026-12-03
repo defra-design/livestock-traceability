@@ -1,0 +1,55 @@
+{% extends "layouts/main.html" %}
+
+
+{% block header %}
+
+  {% include "mvp-front-office/v7/partials/header.html" %}
+
+{% endblock %}
+
+{% set pageName="Are you sure you want to change movement type?" %}
+{% set serviceName = "Report and view livestock information" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form action="/mvp-front-office/v7/register-animal/remove-calf" method="post" novalidate>
+
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <h1 class="govuk-fieldset__heading">
+              Are you sure you want to change movement type?
+            </h1>
+          </legend>
+          <p class="govuk-body">
+            Changing movement type will delete the draft entries of any animals you have entered. If you select yes, you cannot undo this action.
+          </p>
+          <div class="govuk-button-group">
+            <button type="submit" class="govuk-button" data-module="govuk-button">
+              Yes
+            </button>
+            <button href="/mvp-front-office/v7/register-animal/check-calf-details" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+              No
+            </button>
+          </div>
+
+        </fieldset>
+      </div>
+
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

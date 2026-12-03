@@ -316,13 +316,13 @@ router.post(`${BASE}/submit`, (req, res) => {
 router.get(`${BASE}/confirmation`, (req, res) => {
   // Nothing has been sent, for example the page was opened directly
   if (req.session.data['reported-count'] === undefined) {
-    return res.redirect('/mvp-front-office/v7/my-holdings/report-cattle-death')
+    return res.redirect('/mvp-front-office/v7/my-holdings/holding-overview')
   }
   res.render('mvp-front-office/v7/report-death/confirmation')
 })
 
 router.post(`${BASE}/confirmation`, (req, res) => {
-  res.redirect('/mvp-front-office/v7/my-holdings/report-cattle-death')
+  res.redirect('/mvp-front-office/v7/my-holdings/holding-overview')
 })
 
 module.exports = router

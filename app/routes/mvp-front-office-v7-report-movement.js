@@ -170,7 +170,7 @@ router.post(`${BASE}/submit`, (req, res) => {
 })
 
 router.post(`${BASE}/confirmation`, (req, res) => {
-  res.redirect('/mvp-front-office/v7/my-holdings/report-cattle-movement')
+  res.redirect('/mvp-front-office/v7/my-holdings/holding-overview')
 })
 
 module.exports = router

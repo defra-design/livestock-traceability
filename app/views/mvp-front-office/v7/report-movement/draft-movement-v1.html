@@ -25,18 +25,18 @@
     <form method="post" novalidate>
 
       <div class="govuk-form-group">
-        <fieldset class="govuk-fieldset">
+        <fieldset class="govuk-fieldset" aria-describedby="draft-movement-hint">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
             <h1 class="govuk-fieldset__heading">
               Start or continue a movement report
             </h1>
           </legend>
-          <div id="signIn-hint" class="govuk-hint">
+          <div id="draft-movement-hint" class="govuk-hint">
             If you start a new movement report, your previous draft will be deleted.
           </div>
           <div class="govuk-radios" data-module="govuk-radios">
             <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="draft-movement" name="draft-movement" type="radio" value="continue" aria-describedby="draft-movement-continue-hint" {% if data['draft-movement'] == 'continue' %}checked{% endif %}>
+              <input class="govuk-radios__input" id="draft-movement" name="draft-movement" type="radio" value="continue" {% if data['draft-movement'] == 'continue' %}checked{% endif %}>
               <label class="govuk-label govuk-radios__label" for="draft-movement">
                 New movement
               </label>
