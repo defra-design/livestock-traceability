@@ -9,7 +9,7 @@
     "@govuk-prototype-kit/common-templates": "3.0.0",
     "@ministryofjustice/frontend": "10.0.1",
     "govuk-frontend": "6.5.1",
-    "govuk-prototype-kit": "^13.20.6"
+    "govuk-prototype-kit": "^13.20.7"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

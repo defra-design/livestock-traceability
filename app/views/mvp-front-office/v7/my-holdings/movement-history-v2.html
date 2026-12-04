@@ -1,7 +1,5 @@
 {% extends "layouts/main.html" %}
 
-{% from "govuk/components/table/macro.njk" import govukTable %}
-{% from "govuk/components/tabs/macro.njk" import govukTabs %}
 
 {% set pageName = animal.earTagNumber | formatReference %}
 {% set serviceName = "Report and view livestock information" %}
@@ -27,68 +25,47 @@
     {% set cattleSubNavActive = "movement-history" %}
     {% include "mvp-front-office/v7/partials/cattle-subnavigation.html" %}
 
-    {% set onRows = [] %}
-    {% for movement in onMovements %}
-      {% set onRows = (onRows.push([
-        { text: movement.date | shortDateFormat },
-        { text: movement.cph },
-        { text: movement.holdingName }
-      ]), onRows) %}
-    {% endfor %}
+    <section aria-labelledby="movement-history-heading">
+      <h2 class="govuk-heading-m" id="movement-history-heading">Movement history</h2>
 
-    {% set offRows = [] %}
-    {% for movement in offMovements %}
-      {% set offRows = (offRows.push([
-        { text: movement.date | shortDateFormat },
-        { text: movement.cph },
-        { text: movement.holdingName }
-      ]), offRows) %}
-    {% endfor %}
+      {% if movements.length %}
+      <ol class="app-history">
+        {% for movement in movements %}
+          {% set dateParts = movement.date.split('-') %}
+          {% if movement.type == "On movement" %}
+            {% set eventHeading = "Moved on to " + (movement.holdingName or movement.cph) %}
+          {% elif movement.type == "Off movement" %}
+            {% set eventHeading = "Moved off " + (movement.holdingName or movement.cph) %}
+          {% else %}
+            {% set eventHeading = "Birth reported" %}
+          {% endif %}
+        <li class="app-history__item">
+          <div class="app-history__content">
+            <time class="app-history__datetime" datetime="{{ dateParts[2] }}-{{ dateParts[1] }}-{{ dateParts[0] }}">
+              {{ movement.date | fullDateFormat }}
+            </time>
 
-    {% set movementsHead = [
-      { text: "Movement date" },
-      { text: "CPH number" },
-      { text: "Holding name" }
-    ] %}
+            <article class="app-event-card">
+              <div class="app-event-card__content">
+                <h3 class="govuk-heading-s app-event-card__heading">{{ eventHeading }}</h3>
 
-    {% set onHtml %}
-      <h2 class="govuk-heading-m">On movements</h2>
-      {% if onRows.length %}
-      <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="On movements">
-      {{ govukTable({
-        caption: "On movements",
-        captionClasses: "govuk-visually-hidden",
-        head: movementsHead,
-        rows: onRows
-      }) }}
-      </div>
+                <ul class="govuk-list app-event-card__details">
+                  <li>
+                    <span class="app-event-card__details-key">{{ "Animal born at holding:" if movement.type == "Born on holding" else "Holding:" }}</span>
+                    {{ movement.cph }}
+                    {{ movement.holdingName }}
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
       {% else %}
-      <p class="govuk-body">There are no on movements recorded.</p>
+      <p class="govuk-body">There are no movements recorded.</p>
       {% endif %}
-    {% endset %}
-
-    {% set offHtml %}
-      <h2 class="govuk-heading-m">Off movements</h2>
-      {% if offRows.length %}
-      <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Off movements">
-      {{ govukTable({
-        caption: "Off movements",
-        captionClasses: "govuk-visually-hidden",
-        head: movementsHead,
-        rows: offRows
-      }) }}
-      </div>
-      {% else %}
-      <p class="govuk-body">There are no off movements recorded.</p>
-      {% endif %}
-    {% endset %}
-
-    {{ govukTabs({
-      items: [
-        { label: "On movements (" + onRows.length + ")", id: "on-movements", panel: { html: onHtml } },
-        { label: "Off movements (" + offRows.length + ")", id: "off-movements", panel: { html: offHtml } }
-      ]
-    }) }}
+    </section>
 
   </div>
 </div>
