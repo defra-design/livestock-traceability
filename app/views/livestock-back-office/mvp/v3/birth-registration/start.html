@@ -1,0 +1,85 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{% set pageName = "Register a cattle birth" %}
+
+{% set activeNav = "animals" %}
+
+{% block header %}
+
+{% block navBar %}{% include "../components/_navigation.html" %}{% endblock %}
+
+{% endblock %}
+
+{% block beforeContent %}
+{% set pathParts = currentPath.split('/') %}
+{% set currentBaseUrl = '/' + pathParts[1] + '/' + pathParts[2] + '/' + pathParts[3] + '/' %}
+{{ govukBreadcrumbs({
+  items: [
+    {
+      text: "Home",
+      href: currentBaseUrl + "home"
+    }
+  ]
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: errors['birth-registration-view'],
+            href: "#birth-registration-view"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">Register a cattle birth</h1>
+
+    <p class="govuk-body">Use this service to register the birth of a calf on behalf of a keeper.</p>
+
+    <form action="/livestock-back-office/mvp/v3/birth-registration/start" method="post" novalidate>
+
+      {{ govukRadios({
+        name: "birth-registration-view",
+        fieldset: {
+          legend: {
+            text: "Which view do you want to use?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        errorMessage: { text: errors['birth-registration-view'] } if errors,
+        items: [
+          {
+            value: "default-keeper-view",
+            text: "Default keeper view",
+            checked: data['birth-registration-view'] === "default-keeper-view"
+          },
+          {
+            value: "enhanced-keeper-view",
+            text: "Enhanced keeper view",
+            checked: data['birth-registration-view'] === "enhanced-keeper-view"
+          },
+          {
+            value: "back-office-view",
+            text: "Back office view",
+            checked: data['birth-registration-view'] === "back-office-view"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Start now",
+        isStartButton: true
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

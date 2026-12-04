@@ -1,0 +1,309 @@
+const govukPrototypeKit = require('govuk-prototype-kit')
+const router = govukPrototypeKit.requests.setupRouter()
+
+// Back office view: find the holding by CPH, choose the keeper or agent being
+// helped, then the calf, dam and sire screens of the default keeper view on
+// one page, check calf details, the list of animals, submit and confirmation.
+// Only the ear tag number is required on the calf details.
+//
+// This file also serves the CPH search and "Who are you helping?" screens for
+// the default and enhanced keeper views (see IDENTIFY_NEXT below).
+const BASE = '/livestock-back-office/mvp/v3/birth-registration/back-office-view'
+const VIEWS = 'livestock-back-office/mvp/v3/birth-registration/back-office-view'
+const START = '/livestock-back-office/mvp/v3/birth-registration/start'
+
+// Holdings and the people registered to them, read-only, from the same data
+// the v3 back office uses. A person is linked to a holding through their
+// holdings list (role: owner, keeper or agent).
+const { holdings } = require('../../../data/table-data/versions/v3/holdings.json')
+const { users } = require('../../../data/table-data/versions/v2/users.json')
+
+// Used when the form is opened directly without choosing a holding and person
+const DEFAULT_HOLDING_ID = 'holding-001'
+
+// CPH numbers compared without slashes, spaces or case
+function normaliseCph(value) {
+  return String(value || '').toLowerCase().replace(/[\s/]/g, '')
+}
+
+function searchHoldings(search) {
+  const query = normaliseCph(search)
+  if (!query) return []
+  return holdings.filter(holding => normaliseCph(holding.cph).includes(query))
+}
+
+function findHolding(id) {
+  return holdings.find(holding => holding.id === id)
+}
+
+// Extra keepers and agents shown on every holding in this view only, so the
+// "Who are you helping?" list has more people to choose from. Hard-coded
+// here rather than added to the shared users data.
+const EXTRA_PEOPLE = [
+  { id: 'bo-extra-001', name: 'Tom Hughes', holdingRole: 'keeper', email: 'tom.hughes@example.com', phone: '07700 900321' },
+  { id: 'bo-extra-002', name: 'Megan Lloyd', holdingRole: 'keeper', email: 'megan.lloyd@example.com', phone: '07700 900322' },
+  { id: 'bo-extra-003', name: 'Farm Admin Services Ltd (Priya Shah)', holdingRole: 'agent', email: 'priya.shah@example.com', phone: '07700 900323' },
+  { id: 'bo-extra-004', name: 'Gareth Pryce', holdingRole: 'agent', email: 'gareth.pryce@example.com', phone: '07700 900324' }
+]
+
+// Owners, keepers and agents registered for a holding
+function peopleForHolding(holding) {
+  if (!holding) return []
+  const registered = users
+    .map(user => {
+      const membership = (user.holdings || []).find(item => item.holdingId === holding.id)
+      return membership ? { ...user, holdingRole: membership.role } : null
+    })
+    .filter(Boolean)
+  return [...registered, ...EXTRA_PEOPLE]
+}
+
+// Details of the calf currently being entered or edited. Saved calves are
+// copied into data['calves'] from these fields on the check page.
+const CALF_FIELDS = [
+  'ear-tag-number', 'dob', 'dob-day', 'dob-month', 'dob-year', 'sex',
+  'breed', 'dam-type', 'genetic-dam-number', 'surrogate-genetic-dam-number',
+  'surrogate-dam-number', 'sire-number', 'sire-name'
+]
+
+function getCalves(data) {
+  return Array.isArray(data['calves']) ? data['calves'] : []
+}
+
+function clearCurrentCalf(data) {
+  CALF_FIELDS.forEach(f => delete data[f])
+  delete data['current-calf']
+}
+
+// Today as d/m/yyyy, the format the date picker uses for data-max-date
+function todayForDatePicker() {
+  const today = new Date()
+  return `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`
+}
+
+// The CPH search and "Who are you helping?" screens come first in all three
+// views on the start page. Each view has its own copy of the two pages in its
+// folder; these routes serve all of them. After choosing a person, each view
+// goes to its own first calf screen.
+const ROOT = '/livestock-back-office/mvp/v3/birth-registration'
+const IDENTIFY_NEXT = {
+  'default-keeper-view': `${ROOT}/default-keeper-view/calf-details`,
+  'enhanced-keeper-view': `${ROOT}/enhanced-keeper-view/calf-details`,
+  'back-office-view': BASE
+}
+
+Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
+  const viewBase = `${ROOT}/${view}`
+  const viewTemplates = `livestock-back-office/mvp/v3/birth-registration/${view}`
+
+  // First screen: search for the holding by CPH and choose one result
+  router.get(`${viewBase}/holding-search`, (req, res) => {
+    const search = (req.query.search || '').trim()
+    req.session.data['bo-search'] = search
+    res.render(`${viewTemplates}/holding-search`, { search, results: searchHoldings(search) })
+  })
+
+  router.post(`${viewBase}/holding-search`, (req, res) => {
+    const data = req.session.data
+    const search = (data['search'] || '').trim()
+    delete data['search']
+
+    if (!findHolding(data['bo-holding-id'])) {
+      return res.render(`${viewTemplates}/holding-search`, {
+        search,
+        results: searchHoldings(search),
+        errors: { 'bo-holding-id': 'Select the holding' }
+      })
+    }
+
+    // A different holding means a different set of people to choose from
+    delete data['bo-person-id']
+    res.redirect(`${viewBase}/identify-confirmation`)
+  })
+
+  // Second screen: choose which registered keeper or agent is being helped
+  router.get(`${viewBase}/identify-confirmation`, (req, res) => {
+    const holding = findHolding(req.session.data['bo-holding-id'])
+    if (!holding) {
+      return res.redirect(`${viewBase}/holding-search`)
+    }
+    res.render(`${viewTemplates}/identify-confirmation`, { holding, people: peopleForHolding(holding) })
+  })
+
+  router.post(`${viewBase}/identify-confirmation`, (req, res) => {
+    const data = req.session.data
+    const holding = findHolding(data['bo-holding-id'])
+    if (!holding) {
+      return res.redirect(`${viewBase}/holding-search`)
+    }
+
+    const people = peopleForHolding(holding)
+    if (!people.some(person => person.id === data['bo-person-id'])) {
+      return res.render(`${viewTemplates}/identify-confirmation`, {
+        holding,
+        people,
+        errors: { 'bo-person-id': 'Select who you are helping' }
+      })
+    }
+
+    // Start a new registration for this keeper
+    data['bo-started'] = new Date().toISOString()
+    delete data['calves']
+    delete data['add-another']
+    delete data['change']
+    clearCurrentCalf(data)
+    res.redirect(next)
+  })
+})
+
+// The holding and person shown in the keeper sidebar (_keeper-sidebar.html)
+function sidebarLocals(data) {
+  const keeperHolding = findHolding(data['bo-holding-id']) || findHolding(DEFAULT_HOLDING_ID)
+  const people = peopleForHolding(keeperHolding)
+  const keeper = people.find(person => person.id === data['bo-person-id']) ||
+    people.find(person => person.holdingRole === 'owner') || people[0]
+  // When the registration was started (choosing who is being helped), for
+  // example 3 December 2026. Today if not started that way.
+  const started = data['bo-started'] ? new Date(data['bo-started']) : new Date()
+  const submissionStarted = started.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  return { keeperHolding, keeper, submissionStarted }
+}
+
+// The enhanced keeper view's pages are served by their own routes file, which
+// loads after this one, so give them the sidebar details here
+router.use(`${ROOT}/enhanced-keeper-view`, (req, res, next) => {
+  Object.assign(res.locals, sidebarLocals(req.session.data))
+  next()
+})
+
+// Everything the single page form needs, including the sidebar's holding and person
+function formLocals(data) {
+  return { maxDob: todayForDatePicker(), ...sidebarLocals(data) }
+}
+
+router.get(BASE, (req, res) => {
+  res.render(`${VIEWS}/index`, formLocals(req.session.data))
+})
+
+router.post(BASE, (req, res) => {
+  const data = req.session.data
+
+  // The ear tag number is the only required answer
+  if (!data['ear-tag-number']) {
+    return res.render(`${VIEWS}/index`, {
+      ...formLocals(data),
+      errors: { 'ear-tag-number': 'Enter all or part of the animal ear tag number you are registering' }
+    })
+  }
+
+  // Date picker gives a single d/m/yyyy value - split it into the
+  // dob-day/month/year fields the check page reads
+  const dobParts = (data['dob'] || '').trim().split('/')
+  if (dobParts.length === 3 && dobParts.every(Boolean)) {
+    [data['dob-day'], data['dob-month'], data['dob-year']] = dobParts
+  } else {
+    delete data['dob-day']
+    delete data['dob-month']
+    delete data['dob-year']
+  }
+
+  // Keep only the dam answers for the option chosen. The surrogate option has
+  // its own genetic dam field on this page; the check page reads genetic-dam-number.
+  if (data['dam-type'] === 'surrogate') {
+    data['genetic-dam-number'] = data['surrogate-genetic-dam-number']
+  } else if (data['dam-type'] === 'genetic') {
+    delete data['surrogate-genetic-dam-number']
+    delete data['surrogate-dam-number']
+  }
+
+  res.redirect(`${BASE}/check-calf-details`)
+})
+
+router.get(`${BASE}/check-calf-details`, (req, res) => {
+  res.render(`${VIEWS}/check-calf-details`)
+})
+
+router.post(`${BASE}/check-calf-details`, (req, res) => {
+  const data = req.session.data
+  const calf = {}
+  CALF_FIELDS.forEach(f => {
+    if (data[f] !== undefined) calf[f] = data[f]
+  })
+  const calves = getCalves(data)
+  if (data['current-calf'] !== undefined && calves[data['current-calf']]) {
+    calves[data['current-calf']] = calf
+  } else {
+    calves.push(calf)
+  }
+  data['calves'] = calves
+  clearCurrentCalf(data)
+  res.redirect(`${BASE}/tag-list`)
+})
+
+// Load a saved calf back into the form fields so it can be checked and changed
+router.get(`${BASE}/calf/:index`, (req, res) => {
+  const data = req.session.data
+  const index = Number(req.params.index)
+  const calf = getCalves(data)[index]
+  if (!calf) {
+    return res.redirect(`${BASE}/tag-list`)
+  }
+  clearCurrentCalf(data)
+  Object.assign(data, calf)
+  data['current-calf'] = index
+  res.redirect(`${BASE}/check-calf-details`)
+})
+
+router.get(`${BASE}/remove-calf`, (req, res) => {
+  res.render(`${VIEWS}/remove-calf`)
+})
+
+router.post(`${BASE}/remove-calf`, (req, res) => {
+  const data = req.session.data
+  if (data['current-calf'] !== undefined) {
+    const calves = getCalves(data)
+    calves.splice(Number(data['current-calf']), 1)
+    data['calves'] = calves
+  }
+  clearCurrentCalf(data)
+  res.redirect(`${BASE}/tag-list`)
+})
+
+router.get(`${BASE}/tag-list`, (req, res) => {
+  res.render(`${VIEWS}/tag-list`)
+})
+
+router.post(`${BASE}/tag-list`, (req, res) => {
+  const data = req.session.data
+  const addAnother = data['add-another']
+  delete data['add-another']
+
+  if (addAnother === 'yes') {
+    clearCurrentCalf(data)
+    return res.redirect(BASE)
+  }
+
+  res.redirect(`${BASE}/submit`)
+})
+
+router.get(`${BASE}/submit`, (req, res) => {
+  res.render(`${VIEWS}/submit`)
+})
+
+router.post(`${BASE}/submit`, (req, res) => {
+  const data = req.session.data
+  data['registered-count'] = getCalves(data).length
+  delete data['calves']
+  clearCurrentCalf(data)
+  res.redirect(`${BASE}/confirmation`)
+})
+
+router.get(`${BASE}/confirmation`, (req, res) => {
+  // Nothing has been sent, for example the page was opened directly
+  if (req.session.data['registered-count'] === undefined) {
+    return res.redirect(START)
+  }
+  res.render(`${VIEWS}/confirmation`)
+})
+
+module.exports = router

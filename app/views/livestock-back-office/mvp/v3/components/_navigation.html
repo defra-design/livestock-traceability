@@ -1,0 +1,10 @@
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{{ govukHeader({
+homepageUrl: "/index.html"
+}) }}
+
+{{ govukServiceNavigation({
+serviceName: "Livestock Registration Service",
+serviceUrl: "/livestock-back-office/back-office"
+}) }}

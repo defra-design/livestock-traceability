@@ -1,0 +1,52 @@
+{# Who the staff member is helping: the holding and person chosen on the
+   "Find the holding" and "Who are you helping?" screens.
+   Needs keeperHolding and keeper (set by the back office view routes).
+   Set showSubmissionDetails to true before including it to head the keeper
+   details "Customer details" and add a "Submission details" section. #}
+<style>
+  .app-keeper-sidebar {
+    border-top: 2px solid #1d70b8;
+    padding-top: 15px;
+  }
+  .app-keeper-sidebar__section {
+    border-top: 1px solid #b1b4b6;
+    padding-top: 15px;
+    margin-top: 30px;
+  }
+</style>
+<aside class="app-keeper-sidebar" role="complementary" aria-labelledby="keeper-sidebar-heading">
+  <h2 class="govuk-heading-s" id="keeper-sidebar-heading">{{ "Customer details" if showSubmissionDetails else "Registering on behalf of" }}</h2>
+
+  <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Name</h3>
+  <p class="govuk-body-s">
+    {{ keeper.name }}<br>
+    {{ keeper.holdingRole | capitalize }}<br>
+    {{ keeperHolding.businessName }}
+  </p>
+
+  <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">CPH</h3>
+  <p class="govuk-body-s">{{ keeperHolding.cph }}</p>
+
+  <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Holding address</h3>
+  <p class="govuk-body-s">
+    {{ keeperHolding.holdingName }}<br>
+    {% if keeperHolding.address.addressLine1 != keeperHolding.holdingName %}{{ keeperHolding.address.addressLine1 }}<br>{% endif %}
+    {% if keeperHolding.address.addressLine2 %}{{ keeperHolding.address.addressLine2 }}<br>{% endif %}
+    {{ keeperHolding.address.town }}<br>
+    {% if keeperHolding.address.county %}{{ keeperHolding.address.county }}<br>{% endif %}
+    {{ keeperHolding.address.postcode }}
+  </p>
+
+  {% if showSubmissionDetails %}
+  <h2 class="govuk-heading-s app-keeper-sidebar__section">Submission details</h2>
+
+  <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Total animals</h3>
+  <p class="govuk-body-s">{{ data['calves'] | length if data['calves'] else 0 }}</p>
+
+  <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Date started</h3>
+  <p class="govuk-body-s">{{ submissionStarted }}</p>
+
+  <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Status</h3>
+  <p class="govuk-body-s"><strong class="govuk-tag govuk-tag--grey">Draft</strong></p>
+  {% endif %}
+</aside>

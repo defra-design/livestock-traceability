@@ -1,0 +1,127 @@
+{% extends "layouts/main.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v3/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName="Find the holding" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/livestock-back-office/mvp/v3/birth-registration/start"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li><a href="#bo-holding-id">{{ errors['bo-holding-id'] }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="govuk-heading-l">
+      Find the holding
+    </h1>
+
+    <form method="GET" action="/livestock-back-office/mvp/v3/birth-registration/enhanced-keeper-view/holding-search">
+      <div class="search-wrapper govuk-form-group">
+        <h2 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--m" for="search-cph">
+            Search by county parish holding (CPH) number
+          </label>
+        </h2>
+
+        <p class="govuk-body">
+          Use all or part of the CPH number, for example 35/244/0001 or the last 4 digits.
+        </p>
+
+        <div class="search-input-wrapper">
+          <input type="search" value="{{ search }}" id="search-cph" name="search" title="Search" class="govuk-input" spellcheck="false" autocomplete="off">
+          <div class="search-input-submit-wrapper">
+            <button type="submit" class="search-submit">Search</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <p class="govuk-body" aria-live="polite">
+      {% if search %}
+      {{ results | length }}
+      {% if (results | length) == 1 %}
+      holding matches
+      {% else %}
+      holdings match
+      {% endif %}
+      <strong>'{{ search }}'</strong>
+      {% endif %}
+    </p>
+
+    {% if search %}
+    <p class="govuk-body">
+      <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/enhanced-keeper-view/holding-search">Clear search</a>
+    </p>
+    {% endif %}
+
+    {% if search %}
+
+      {% if results | length %}
+
+        <form method="post" action="/livestock-back-office/mvp/v3/birth-registration/enhanced-keeper-view/holding-search" novalidate>
+          <input type="hidden" name="search" value="{{ search }}">
+
+          <div class="govuk-form-group {% if errors %}govuk-form-group--error{% endif %}">
+            <fieldset class="govuk-fieldset"{% if errors %} aria-describedby="bo-holding-id-error"{% endif %}>
+              <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                Select the holding
+              </legend>
+              {% if errors %}
+              <p id="bo-holding-id-error" class="govuk-error-message">
+                <span class="govuk-visually-hidden">Error:</span> {{ errors['bo-holding-id'] }}
+              </p>
+              {% endif %}
+              <div class="govuk-radios" data-module="govuk-radios">
+                {% for holding in results %}
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="{{ 'bo-holding-id' if loop.first else 'bo-holding-id-' ~ loop.index }}" name="bo-holding-id" type="radio" value="{{ holding.id }}" aria-describedby="bo-holding-id-{{ loop.index }}-hint" {% if data['bo-holding-id'] == holding.id %}checked{% endif %}>
+                  <label class="govuk-label govuk-radios__label govuk-!-font-weight-bold" for="{{ 'bo-holding-id' if loop.first else 'bo-holding-id-' ~ loop.index }}">
+                    {{ holding.cph }} – {{ holding.holdingName }}
+                  </label>
+                  <div id="bo-holding-id-{{ loop.index }}-hint" class="govuk-hint govuk-radios__hint">
+                    {{ holding.address.addressLine1 }}{% if holding.address.addressLine2 %}, {{ holding.address.addressLine2 }}{% endif %}, {{ holding.address.town }}, {{ holding.address.postcode }}<br>
+                    {{ holding.holdingType }}{% if holding.status %} · {{ holding.status }}{% endif %}
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </fieldset>
+          </div>
+
+          <button type="submit" class="govuk-button" data-module="govuk-button">
+            Continue
+          </button>
+        </form>
+
+      {% endif %}
+
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

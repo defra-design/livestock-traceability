@@ -1,0 +1,87 @@
+{% extends "layouts/main.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v3/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName="Who are you helping?" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/livestock-back-office/mvp/v3/birth-registration/enhanced-keeper-view/holding-search?search=" ~ (data['bo-search'] | urlencode)
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li><a href="#bo-person-id">{{ errors['bo-person-id'] }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <form method="post" action="/livestock-back-office/mvp/v3/birth-registration/enhanced-keeper-view/identify-confirmation" novalidate>
+
+      <div class="govuk-form-group {% if errors %}govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset" aria-describedby="bo-person-id-hint{% if errors %} bo-person-id-error{% endif %}">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <span class="govuk-caption-l">{{ holding.cph }} – {{ holding.holdingName }}</span>
+            <h1 class="govuk-fieldset__heading">Who are you helping?</h1>
+          </legend>
+          <div id="bo-person-id-hint" class="govuk-hint">
+            These are the keepers and agents registered for this holding. Confirm the caller’s identity before you continue.
+          </div>
+          {% if errors %}
+          <p id="bo-person-id-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors['bo-person-id'] }}
+          </p>
+          {% endif %}
+
+          {% if people | length %}
+          <div class="govuk-radios" data-module="govuk-radios">
+            {% for person in people %}
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="{{ 'bo-person-id' if loop.first else 'bo-person-id-' ~ loop.index }}" name="bo-person-id" type="radio" value="{{ person.id }}" aria-describedby="bo-person-id-{{ loop.index }}-hint" {% if data['bo-person-id'] == person.id %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label govuk-!-font-weight-bold" for="{{ 'bo-person-id' if loop.first else 'bo-person-id-' ~ loop.index }}">
+                {{ person.name }}
+              </label>
+              <div id="bo-person-id-{{ loop.index }}-hint" class="govuk-hint govuk-radios__hint">
+                {{ person.holdingRole | capitalize }}<br>
+                {{ person.email }} · {{ person.phone }}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="govuk-inset-text">No keepers or agents are registered for this holding.</div>
+          {% endif %}
+        </fieldset>
+      </div>
+
+      {% if people | length %}
+      <button type="submit" class="govuk-button" data-module="govuk-button">
+        Continue
+      </button>
+      {% endif %}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
