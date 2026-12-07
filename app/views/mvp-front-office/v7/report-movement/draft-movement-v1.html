@@ -28,7 +28,7 @@
         <fieldset class="govuk-fieldset" aria-describedby="draft-movement-hint">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
             <h1 class="govuk-fieldset__heading">
-              Start or continue a movement report
+              Start or continue movement report
             </h1>
           </legend>
           <div id="draft-movement-hint" class="govuk-hint">
@@ -38,11 +38,8 @@
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="draft-movement" name="draft-movement" type="radio" value="continue" {% if data['draft-movement'] == 'continue' %}checked{% endif %}>
               <label class="govuk-label govuk-radios__label" for="draft-movement">
-                New movement
+                Start new movement
               </label>
-              <!--<div id="draft-movement-continue-hint" class="govuk-hint govuk-radios__hint">
-                Pick up where you left off. Animals you have already added will be kept.
-              </div>-->
             </div>
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="draft-movement-2" name="draft-movement" type="radio" value="discard" aria-describedby="draft-movement-discard-hint" {% if data['draft-movement'] == 'discard' %}checked{% endif %}>

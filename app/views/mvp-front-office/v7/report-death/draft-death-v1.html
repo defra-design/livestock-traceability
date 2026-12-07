@@ -38,11 +38,8 @@
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="draft-death" name="draft-death" type="radio" value="continue" {% if data['draft-death'] == 'continue' %}checked{% endif %}>
               <label class="govuk-label govuk-radios__label" for="draft-death">
-                New death report
+                Start new death report
               </label>
-              <!--<div id="draft-death-continue-hint" class="govuk-hint govuk-radios__hint">
-                Pick up where you left off. Animals you have already added will be kept.
-              </div>-->
             </div>
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="draft-death-2" name="draft-death" type="radio" value="discard" aria-describedby="draft-death-discard-hint" {% if data['draft-death'] == 'discard' %}checked{% endif %}>

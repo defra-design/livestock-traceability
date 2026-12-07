@@ -38,11 +38,8 @@
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="draft-registration" name="draft-registration" type="radio" value="continue" {% if data['draft-registration'] == 'continue' %}checked{% endif %}>
               <label class="govuk-label govuk-radios__label" for="draft-registration">
-                New registration
+                Start new registration
               </label>
-              <!--<div id="draft-registration-continue-hint" class="govuk-hint govuk-radios__hint">
-                Pick up where you left off. Animals you have already added will be kept.
-              </div>-->
             </div>
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="draft-registration-2" name="draft-registration" type="radio" value="discard" aria-describedby="draft-registration-discard-hint" {% if data['draft-registration'] == 'discard' %}checked{% endif %}>

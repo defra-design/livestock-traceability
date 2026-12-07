@@ -42,14 +42,21 @@
         classes: "app-table__cell--no-wrap",
         attributes: { "data-sort-value": movement.sortDate }
       },
-      { text: movement.type, classes: "app-table__cell--no-wrap" },
+      { text: movement.type, classes: "app-table__cell--no-wrap" }
+    ] %}
+    {# Hidden for now - holding type, CPH number and holding name columns.
+       Head cells:
+      { text: "Holding type", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } },
+      { text: "CPH number", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } },
+      { text: "Holding name", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } }
+       Row cells:
       {
         html: '<abbr title="' + movement.holdingType + '">' + movement.holdingTypeCode + '</abbr><span class="govuk-visually-hidden">, ' + movement.holdingType + '</span>',
         classes: "app-table__cell--no-wrap"
       },
       { text: movement.cph, classes: "app-table__cell--no-wrap" },
       { text: movement.holdingName, classes: "app-table__cell--no-wrap" }
-    ] %}
+    #}
     {% set rows = (rows.push(row), rows) %}
     {% endfor %}
 
@@ -60,10 +67,7 @@
         captionClasses: "govuk-visually-hidden",
         head: [
           { text: "Movement date", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "descending" } },
-          { text: "Event", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } },
-          { text: "Holding type", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } },
-          { text: "CPH number", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } },
-          { text: "Holding name", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } }
+          { text: "Event", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } }
         ],
         rows: rows
       }) }}
