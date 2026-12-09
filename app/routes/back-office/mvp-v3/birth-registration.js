@@ -14,7 +14,7 @@ const VIEW_STARTS = {
 // Calf details used by the keeper view flows, cleared so each new
 // registration starts empty
 const CALF_FIELDS = [
-  'ear-tag-number', 'dob', 'dob-day', 'dob-month', 'dob-year', 'sex',
+  'date-of-receipt', 'ear-tag-number', 'dob', 'dob-day', 'dob-month', 'dob-year', 'sex',
   'breed', 'dam-type', 'genetic-dam-number', 'surrogate-dam-number',
   'sire-number', 'sire-name', 'surrogate-genetic-dam-number', 'current-calf', 'change', 'calves', 'add-another',
   'bo-search', 'bo-holding-id', 'bo-person-id', 'bo-started'

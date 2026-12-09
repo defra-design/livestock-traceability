@@ -294,6 +294,22 @@
 
     <form action="/livestock-back-office/mvp/v3/birth-registration/back-office-view" method="post" novalidate>
 
+      <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDob }}">
+        <div class="govuk-form-group {% if errors['date-of-receipt'] %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--s" for="date-of-receipt">
+            Date of receipt
+          </label>
+          <div id="date-of-receipt-hint" class="govuk-hint">
+            For example, 27/3/2026
+          </div>
+          {% if errors['date-of-receipt'] %}
+          <p id="date-of-receipt-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors['date-of-receipt'] }}
+          </p>
+          {% endif %}
+          <input class="govuk-input moj-js-datepicker-input {% if errors['date-of-receipt'] %}govuk-input--error{% endif %}" id="date-of-receipt" name="date-of-receipt" type="text" aria-describedby="date-of-receipt-hint{% if errors['date-of-receipt'] %} date-of-receipt-error{% endif %}" autocomplete="off" value="{{ data['date-of-receipt'] }}">
+        </div>
+      </div>
 
       <div class="govuk-form-group {% if errors['ear-tag-number'] %}govuk-form-group--error{% endif %}">
         <label class="govuk-label govuk-label--s" for="ear-tag-number">

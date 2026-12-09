@@ -71,7 +71,7 @@ function peopleForHolding(holding) {
 // Details of the calf currently being entered or edited. Saved calves are
 // copied into data['calves'] from these fields on the check page.
 const CALF_FIELDS = [
-  'ear-tag-number', 'dob', 'dob-day', 'dob-month', 'dob-year', 'sex',
+  'date-of-receipt', 'ear-tag-number', 'dob', 'dob-day', 'dob-month', 'dob-year', 'sex',
   'breed', 'dam-type', 'genetic-dam-number', 'surrogate-genetic-dam-number',
   'surrogate-dam-number', 'sire-number', 'sire-name'
 ]
