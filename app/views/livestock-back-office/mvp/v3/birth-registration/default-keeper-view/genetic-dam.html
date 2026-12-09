@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "layouts/main-backoffice.html" %}
 
 
 {% block header %}
@@ -43,7 +43,7 @@
 {% block content %}
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+  <div class="govuk-grid-column-three-quarters">
 
     {% if errors %}
     <div class="govuk-error-summary" data-module="govuk-error-summary">
@@ -74,15 +74,12 @@
         <label class="govuk-label govuk-label--m" for="genetic-dam-number">
           Animal ear tag number
         </label>
-        <div id="genetic-dam-number-hint" class="govuk-hint">
-          Enter all or part of the dam’s animal ear tag number, for example the last 3 digits or your herd mark
-        </div>
         {% if errors['genetic-dam-number'] %}
         <p id="genetic-dam-number-error" class="govuk-error-message">
           <span class="govuk-visually-hidden">Error:</span> {{ errors['genetic-dam-number'] }}
         </p>
         {% endif %}
-        <select id="genetic-dam-number" name="genetic-dam-number" aria-describedby="genetic-dam-number-hint{% if errors['genetic-dam-number'] %} genetic-dam-number-error{% endif %}">
+        <select id="genetic-dam-number" name="genetic-dam-number" aria-describedby="{% if errors['genetic-dam-number'] %}genetic-dam-number-error{% endif %}">
           <option value=""></option>
           <option value="UK123456501100" {% if data['genetic-dam-number'] == 'UK123456501100' %}selected{% endif %}>UK123456501100</option>
           <option value="UK123456501101" {% if data['genetic-dam-number'] == 'UK123456501101' %}selected{% endif %}>UK123456501101</option>
@@ -101,6 +98,10 @@
 
     </form>
 
+  </div>
+
+  <div class="govuk-grid-column-one-quarter">
+    {% include "livestock-back-office/mvp/v3/birth-registration/_keeper-sidebar.html" %}
   </div>
 </div>
 

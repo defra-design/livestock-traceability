@@ -1,45 +1,60 @@
 {#
-For guidance on how to use layouts see:
-https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
+Internal (back-office) layout – Defra branding.
+
+Defra services not hosted on GOV.UK must not look like GOV.UK:
+https://digital.defra.gov.uk/design/branding
+https://www.gov.uk/service-manual/design/services-for-government-users
+
+No GOV.UK crown, header, footer, favicon or New Transport font.
+Defra header, logo, footer and favicon (see includes/defra-internal.njk).
+Arial and the page background are scoped via .app-caseworker / .app-internal
+so public-facing pages that use layouts/main.html are unaffected.
 #}
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
-{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
-{% set bodyClasses = "app-caseworker" %}
+{% from "includes/defra-internal.njk" import defraHeader, defraFooter %}
+
+{% set htmlClasses = "app-internal" %}
+{# Keep any bodyClasses a page sets (e.g. app-layout--wide) #}
+{% set bodyClasses = ("app-caseworker " + bodyClasses) if bodyClasses else "app-caseworker" %}
+{% set themeColor = "#ffffff" %}
+{% set internalServiceName = "Livestock Traceability" %}
+
+{% block pageTitle %}
+  {% if pageName %}{{ pageName }} - {% endif %}{{ internalServiceName }}
+{% endblock %}
+
+{% block headIcons %}
+  {# ICO for older browsers; SVG (adapts to dark mode) for modern ones #}
+  <link rel="icon" href="/public/images/defra-favicon.ico" sizes="any">
+  <link rel="icon" href="/public/images/defra-favicon.svg" type="image/svg+xml">
+{% endblock %}
+
 {% block header %}
+  {{ defraHeader({
+    serviceName: internalServiceName,
+    serviceHref: "/index.html"
+  }) }}
+{% endblock %}
 
-{{ govukHeader({
-homepageUrl: '/index.html'
-}) }}
-
-<!--<header role="banner" class="defra-internal-header">-->
-
-<!--  <div class="defra-logo">-->
-<!--    <a href="/" class="defra-logo__link">-->
-<!--      <span class="c-defra-logo__title">-->
-<!--        Department for Environment, Food &amp; Rural Affairs-->
-<!--      </span>-->
-<!--    </a>-->
-<!--  </div>-->
-
-<!--  <div class="defra-internal-service-name">-->
-<!--    <a-->
-<!--            href="/{{ baseURL }}/"-->
-<!--            class="defra-internal-service-name__link"-->
-<!--    >-->
-<!--      Livestock Traceability-->
-<!--    </a>-->
-<!--  </div>-->
-
-<!--</header>-->
-
-{{ govukServiceNavigation({
-serviceName: "Livestock Traceability",
-serviceUrl: "#",
-navigation: [
-
-]
-}) }}
+{% block footer %}
+  {{ defraFooter({
+    visuallyHiddenTitle: "About this website",
+    items: [
+      {
+        href: "#",
+        text: "Accessibility statement"
+      },
+      {
+        href: "#",
+        text: "Privacy"
+      },
+      {
+        href: "/manage-prototype/clear-data",
+        text: "Clear data"
+      }
+    ]
+  }) }}
 {% endblock %}
 
 {% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}

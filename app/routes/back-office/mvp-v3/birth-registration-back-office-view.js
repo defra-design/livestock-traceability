@@ -1,7 +1,7 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
-// Back office view: find the holding by CPH, choose the keeper or agent being
+// Back office view: find the holding by CPH or postcode, choose the keeper or agent being
 // helped, then the calf, dam and sire screens of the default keeper view on
 // one page, check calf details, the list of animals, submit and confirmation.
 // Only the ear tag number is required on the calf details.
@@ -10,7 +10,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 // the default and enhanced keeper views (see IDENTIFY_NEXT below).
 const BASE = '/livestock-back-office/mvp/v3/birth-registration/back-office-view'
 const VIEWS = 'livestock-back-office/mvp/v3/birth-registration/back-office-view'
-const START = '/livestock-back-office/mvp/v3/birth-registration/start'
+const START = '/livestock-back-office/mvp/v3/'
 
 // Holdings and the people registered to them, read-only, from the same data
 // the v3 back office uses. A person is linked to a holding through their
@@ -26,10 +26,20 @@ function normaliseCph(value) {
   return String(value || '').toLowerCase().replace(/[\s/]/g, '')
 }
 
-function searchHoldings(search) {
+// Postcodes compared without spaces or case
+function normalisePostcode(value) {
+  return String(value || '').toLowerCase().replace(/\s/g, '')
+}
+
+// Matches all or part of the CPH number. With includePostcode (back office
+// view only), also matches all or part of the holding's postcode.
+function searchHoldings(search, includePostcode = false) {
   const query = normaliseCph(search)
   if (!query) return []
-  return holdings.filter(holding => normaliseCph(holding.cph).includes(query))
+  return holdings.filter(holding =>
+    normaliseCph(holding.cph).includes(query) ||
+    (includePostcode && normalisePostcode(holding.address && holding.address.postcode).includes(query))
+  )
 }
 
 function findHolding(id) {
@@ -95,12 +105,15 @@ const IDENTIFY_NEXT = {
 Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
   const viewBase = `${ROOT}/${view}`
   const viewTemplates = `livestock-back-office/mvp/v3/birth-registration/${view}`
+  // The single-page (back office) and multi-page (default keeper) views
+  // search by postcode as well as CPH
+  const includePostcode = view !== 'enhanced-keeper-view'
 
   // First screen: search for the holding by CPH and choose one result
   router.get(`${viewBase}/holding-search`, (req, res) => {
     const search = (req.query.search || '').trim()
     req.session.data['bo-search'] = search
-    res.render(`${viewTemplates}/holding-search`, { search, results: searchHoldings(search) })
+    res.render(`${viewTemplates}/holding-search`, { search, results: searchHoldings(search, includePostcode) })
   })
 
   router.post(`${viewBase}/holding-search`, (req, res) => {
@@ -111,7 +124,7 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
     if (!findHolding(data['bo-holding-id'])) {
       return res.render(`${viewTemplates}/holding-search`, {
         search,
-        results: searchHoldings(search),
+        results: searchHoldings(search, includePostcode),
         errors: { 'bo-holding-id': 'Select the holding' }
       })
     }
@@ -172,6 +185,13 @@ function sidebarLocals(data) {
 // The enhanced keeper view's pages are served by their own routes file, which
 // loads after this one, so give them the sidebar details here
 router.use(`${ROOT}/enhanced-keeper-view`, (req, res, next) => {
+  Object.assign(res.locals, sidebarLocals(req.session.data))
+  next()
+})
+
+// Same for the multi-page (default keeper) view, whose calf, dam and sire
+// pages show the sidebar like the single page form
+router.use(`${ROOT}/default-keeper-view`, (req, res, next) => {
   Object.assign(res.locals, sidebarLocals(req.session.data))
   next()
 })
@@ -254,8 +274,38 @@ router.get(`${BASE}/calf/:index`, (req, res) => {
   res.redirect(`${BASE}/check-calf-details`)
 })
 
+// Tag list "Change": load a saved calf into the single page form
+router.get(`${BASE}/calf/:index/change`, (req, res) => {
+  const data = req.session.data
+  const index = Number(req.params.index)
+  const calf = getCalves(data)[index]
+  if (!calf) {
+    return res.redirect(`${BASE}/tag-list`)
+  }
+  clearCurrentCalf(data)
+  Object.assign(data, calf)
+  data['current-calf'] = index
+  res.redirect(BASE)
+})
+
+// Tag list "Remove": load a saved calf, then ask to confirm. "No" goes back
+// to the tag list.
+router.get(`${BASE}/calf/:index/remove`, (req, res) => {
+  const data = req.session.data
+  const index = Number(req.params.index)
+  const calf = getCalves(data)[index]
+  if (!calf) {
+    return res.redirect(`${BASE}/tag-list`)
+  }
+  clearCurrentCalf(data)
+  Object.assign(data, calf)
+  data['current-calf'] = index
+  res.redirect(`${BASE}/remove-calf?from=tag-list`)
+})
+
 router.get(`${BASE}/remove-calf`, (req, res) => {
-  res.render(`${VIEWS}/remove-calf`)
+  const returnHref = req.query.from === 'tag-list' ? `${BASE}/tag-list` : undefined
+  res.render(`${VIEWS}/remove-calf`, { returnHref })
 })
 
 router.post(`${BASE}/remove-calf`, (req, res) => {
@@ -290,12 +340,72 @@ router.get(`${BASE}/submit`, (req, res) => {
   res.render(`${VIEWS}/submit`)
 })
 
+// Mock signed-in back office staff member. The prototype has no sign-in,
+// so this stands in for whoever is logged in.
+const SIGNED_IN_STAFF = {
+  name: 'Sarah Thompson',
+  staffId: 'BO-10427',
+  team: 'BCMS Customer Services',
+  email: 'sarah.thompson@example.com'
+}
+
+// For example "9 December 2026 at 10:46am"
+function formatDateTime(date) {
+  const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  const time = date.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '')
+  return `${day} at ${time}`
+}
+
+// Receipt for the confirmation page: what was sent and on whose behalf.
+// Built before the calves are cleared. Used by the single-page and
+// multi-page views.
+function buildReceipt(data, calves) {
+  const { keeperHolding, keeper } = sidebarLocals(data)
+  const now = new Date()
+  const started = data['bo-started'] ? new Date(data['bo-started']) : now
+  return {
+    reference: 'BR-' + now.getTime().toString().slice(-8),
+    birthCount: calves.length,
+    channel: 'Telephone',
+    statement: 'Read to the caller and agreed',
+    startedAt: formatDateTime(started),
+    submittedAt: formatDateTime(now),
+    submittedBy: SIGNED_IN_STAFF,
+    keeper: keeper ? {
+      name: keeper.name,
+      role: keeper.holdingRole,
+      email: keeper.email,
+      phone: keeper.phone
+    } : null,
+    holding: keeperHolding ? {
+      cph: keeperHolding.cph,
+      holdingName: keeperHolding.holdingName,
+      businessName: keeperHolding.businessName,
+      address: keeperHolding.address
+    } : null,
+    calves: calves.map(calf => ({ ...calf }))
+  }
+}
+
 router.post(`${BASE}/submit`, (req, res) => {
   const data = req.session.data
-  data['registered-count'] = getCalves(data).length
+  const calves = getCalves(data)
+  data['registered-count'] = calves.length
+  data['bo-receipt'] = buildReceipt(data, calves)
+
   delete data['calves']
   clearCurrentCalf(data)
   res.redirect(`${BASE}/confirmation`)
+})
+
+// Multi-page (default keeper) view: save the same receipt before its own
+// submit route (in a later routes file) clears the calves
+router.post(`${ROOT}/default-keeper-view/submit`, (req, res, next) => {
+  const calves = getCalves(req.session.data)
+  if (calves.length) {
+    req.session.data['bo-receipt'] = buildReceipt(req.session.data, calves)
+  }
+  next()
 })
 
 router.get(`${BASE}/confirmation`, (req, res) => {

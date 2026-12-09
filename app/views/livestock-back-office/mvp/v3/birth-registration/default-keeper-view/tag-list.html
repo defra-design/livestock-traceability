@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "layouts/main-backoffice.html" %}
 
 
 {% block header %}
@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Register new cattle births" %}
+{% set pageName="Registration summary" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% block beforeContent %}
@@ -19,13 +19,28 @@
 
 {% block content %}
 
+<style>
+  .app-table-actions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+  .app-table-actions__item {
+    display: inline;
+  }
+  .app-table-actions__item:not(:first-child) {
+    margin-left: 15px;
+  }
+</style>
+
 {% set calves = data['calves'] if data['calves'] else [] %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-l">
-      Register new cattle births
+      Registration summary
     </h1>
 
     {% if errors %}
@@ -46,30 +61,74 @@
     </div>
     {% endif %}
 
+    {# Hidden for now – not deleted.
     <p class="govuk-body">
       Select the tag number from the list to update calf, dam and sire details. You can use the status indicator to check which animals are ready to send.
     </p>
+    #}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
 
     {% if calves | length %}
+    {% set months = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] %}
     <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Cattle births to register">
     <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Cattle births to register</caption>
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
-          <th scope="col" class="govuk-table__header">Tag number</th>
-          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Status</th>
+          <th scope="col" class="govuk-table__header">Ear tag</th>
+          <th scope="col" class="govuk-table__header">Date of birth</th>
+          <th scope="col" class="govuk-table__header">Sex</th>
+          <th scope="col" class="govuk-table__header">Breed</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
         </tr>
       </thead>
       <tbody class="govuk-table__body">
         {% for calf in calves %}
         {% set isComplete = calf['ear-tag-number'] and calf['dob-day'] and calf['dob-month'] and calf['dob-year'] and calf['sex'] and calf['breed'] and (calf['genetic-dam-number'] or calf['surrogate-dam-number']) %}
         <tr class="govuk-table__row">
-          <td class="govuk-table__cell"><a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf/{{ loop.index0 }}">{{ calf['ear-tag-number'] }}</a></td>
-          <td class="govuk-table__cell govuk-table__cell--numeric">
+          <td class="govuk-table__cell">{{ calf['ear-tag-number'] }}</td>
+          <td class="govuk-table__cell">
+            {%- if calf['dob-day'] and calf['dob-month'] and calf['dob-year'] -%}
+              {{ calf['dob-day'] }} {{ months[calf['dob-month'] | int] }} {{ calf['dob-year'] }}
+            {%- else -%}
+              Not supplied
+            {%- endif -%}
+          </td>
+          <td class="govuk-table__cell">{{ calf['sex'] | capitalize if calf['sex'] else 'Not supplied' }}</td>
+          <td class="govuk-table__cell">
+            {%- if calf['breed'] -%}
+              {#- Breed is saved as "Name (CODE)": show the code as an abbreviation, as on the animal search table -#}
+              {%- set breedParts = calf['breed'].split(' (') -%}
+              {%- set breedName = breedParts[0] -%}
+              {%- set breedCode = breedParts[1] | replace(')', '') if breedParts[1] else breedName -%}
+              <abbr title="{{ breedName }}">{{ breedCode }}</abbr>
+              <span class="govuk-visually-hidden">, {{ breedName }}</span>
+            {%- else -%}
+              Not supplied
+            {%- endif -%}
+          </td>
+          <td class="govuk-table__cell">
             {% if isComplete %}
               <strong class="govuk-tag govuk-tag--green">Ready to send</strong>
             {% else %}
               <strong class="govuk-tag govuk-tag--blue">Incomplete</strong>
             {% endif %}
+          </td>
+          <td class="govuk-table__cell">
+            <ul class="app-table-actions">
+              <li class="app-table-actions__item">
+                <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf/{{ loop.index0 }}/change">Change<span class="govuk-visually-hidden"> {{ calf['ear-tag-number'] }}</span></a>
+              </li>
+              <li class="app-table-actions__item">
+                <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf/{{ loop.index0 }}/remove">Remove<span class="govuk-visually-hidden"> {{ calf['ear-tag-number'] }}</span></a>
+              </li>
+            </ul>
           </td>
         </tr>
         {% endfor %}
@@ -80,18 +139,25 @@
     <div class="govuk-inset-text">
       No calves have been added.
     </div>
-   <!-- <p class="govuk-body">No calves have been added.</p>-->
     {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
 
     <form class="form" action="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/tag-list" method="post">
       <div class="govuk-form-group {% if errors['add-another'] %}govuk-form-group--error{% endif %}">
-        <fieldset class="govuk-fieldset" aria-describedby="add-another-hint{% if errors['add-another'] %} add-another-error{% endif %}">
+        <fieldset class="govuk-fieldset" aria-describedby="{% if errors['add-another'] %}add-another-error{% endif %}">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
             Add more animals
           </legend>
+          {# Hidden for now – not deleted.
           <div id="add-another-hint" class="govuk-hint">
             You can add calves from different dams or siblings from a multiple birth.
           </div>
+          #}
           {% if errors['add-another'] %}
           <p id="add-another-error" class="govuk-error-message">
             <span class="govuk-visually-hidden">Error:</span> {{ errors['add-another'] }}

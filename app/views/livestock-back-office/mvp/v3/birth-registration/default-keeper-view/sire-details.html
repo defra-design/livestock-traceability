@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "layouts/main-backoffice.html" %}
 
 
 {% block header %}
@@ -20,7 +20,7 @@
 {% block content %}
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+  <div class="govuk-grid-column-three-quarters">
 
     <span class="govuk-caption-l">Official animal ear tag number: {{ data['ear-tag-number'] }}</span>
     <h1 class="govuk-heading-l">Sire details</h1>
@@ -31,10 +31,7 @@
         <label class="govuk-label govuk-label--m" for="sire-number">
           Sire ear tag number (optional)
         </label>
-        <div id="sire-number-hint" class="govuk-hint">
-          Enter the full animal ear tag number. For example, UK123456123456
-        </div>
-        <input class="govuk-input govuk-!-width-two-thirds" id="sire-number" name="sire-number" type="text" value="{{ data['sire-number'] }}" aria-describedby="sire-number-hint">
+        <input class="govuk-input govuk-!-width-two-thirds" id="sire-number" name="sire-number" type="text" value="{{ data['sire-number'] }}">
       </div>
 
       <div class="govuk-form-group">
@@ -50,6 +47,10 @@
 
     </form>
 
+  </div>
+
+  <div class="govuk-grid-column-one-quarter">
+    {% include "livestock-back-office/mvp/v3/birth-registration/_keeper-sidebar.html" %}
   </div>
 </div>
 

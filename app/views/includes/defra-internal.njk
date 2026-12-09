@@ -1,0 +1,62 @@
+{#
+  Defra internal service header and footer.
+
+  Defra branding for services not hosted on GOV.UK:
+  https://digital.defra.gov.uk/design/branding
+  - no GOV.UK crown, header, footer or New Transport font
+  - Defra header, logo and footer; Arial font stack
+  - logo as SVG, ignored by screen readers; link usable by keyboard
+  - Defra green (#00a33b) used sparingly, e.g. header and navigation borders
+
+  Usage:
+  {% from "includes/defra-internal.njk" import defraHeader, defraFooter %}
+
+  defraHeader params (same shape as dwpHeader so pages can switch easily):
+    serviceName, serviceHref, action, actionHref,
+    navigation: { items: [{ href, text }], selectedItem: href }
+#}
+
+{% macro defraHeader(params) %}
+  {%- set selectedHref = params.navigation.selectedItem if params.navigation else "" -%}
+  <header class="app-defra-header" role="banner">
+    <div class="govuk-width-container app-defra-header__container">
+      <a class="app-defra-header__home" href="{{ params.serviceHref | default('/') }}">
+        <img class="app-defra-header__logo" src="/public/images/black-defra-logo-no-border.svg" alt="" width="352" height="55">
+        <span class="govuk-visually-hidden">Department for Environment, Food &amp; Rural Affairs:</span>
+        <span class="app-defra-header__service-name">{{ params.serviceName }}</span>
+      </a>
+      {%- if params.action %}
+        <a class="app-defra-header__action" href="{{ params.actionHref }}">{{ params.action }}</a>
+      {%- endif %}
+    </div>
+    {%- if params.navigation and params.navigation.items | length %}
+      <nav class="app-defra-header__navigation" aria-label="{{ params.navigation.ariaLabel | default('Menu') }}">
+        <div class="govuk-width-container">
+          <ul class="app-defra-header__navigation-list">
+            {%- for item in params.navigation.items %}
+              {%- set current = item.href and item.href == selectedHref %}
+              <li class="app-defra-header__navigation-item{{ ' app-defra-header__navigation-item--current' if current }}">
+                <a class="app-defra-header__navigation-link" href="{{ item.href }}"{% if current %} aria-current="page"{% endif %}>{{ item.text }}</a>
+              </li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </nav>
+    {%- endif %}
+  </header>
+{% endmacro %}
+
+{% macro defraFooter(params) %}
+  <footer class="app-defra-footer" role="contentinfo">
+    <div class="govuk-width-container app-defra-footer__container">
+      {%- if params.items | length %}
+        <h2 class="govuk-visually-hidden">{{ params.visuallyHiddenTitle | default('About this website') }}</h2>
+        <ul class="app-defra-footer__list">
+          {%- for item in params.items %}
+            <li class="app-defra-footer__list-item"><a class="govuk-link app-defra-footer__link" href="{{ item.href }}">{{ item.text }}</a></li>
+          {%- endfor %}
+        </ul>
+      {%- endif %}
+    </div>
+  </footer>
+{% endmacro %}

@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "layouts/main-backoffice.html" %}
 
 
 {% block header %}
@@ -37,7 +37,7 @@
             <button type="submit" class="govuk-button" data-module="govuk-button">
               Yes
             </button>
-            <a href="/livestock-back-office/mvp/v3/birth-registration/back-office-view/check-calf-details" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+            <a href="{{ returnHref or '/livestock-back-office/mvp/v3/birth-registration/back-office-view/check-calf-details' }}" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
               No
             </a>
           </div>

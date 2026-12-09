@@ -5,7 +5,7 @@
    details "Customer details" and add a "Submission details" section. #}
 <style>
   .app-keeper-sidebar {
-    border-top: 2px solid #1d70b8;
+    border-top: 2px solid #0b0c0c;
     padding-top: 15px;
   }
   .app-keeper-sidebar__section {
@@ -14,8 +14,10 @@
     margin-top: 30px;
   }
 </style>
-<aside class="app-keeper-sidebar" role="complementary" aria-labelledby="keeper-sidebar-heading">
-  <h2 class="govuk-heading-s" id="keeper-sidebar-heading">{{ "Customer details" if showSubmissionDetails else "Registering on behalf of" }}</h2>
+<aside class="app-keeper-sidebar" role="complementary" {% if showSubmissionDetails %}aria-labelledby="keeper-sidebar-heading"{% else %}aria-label="Registering on behalf of"{% endif %}>
+  {% if showSubmissionDetails %}
+  <h2 class="govuk-heading-s" id="keeper-sidebar-heading">Customer details</h2>
+  {% endif %}
 
   <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Name</h3>
   <p class="govuk-body-s">

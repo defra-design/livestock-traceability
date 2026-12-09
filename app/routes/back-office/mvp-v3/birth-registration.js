@@ -3,7 +3,8 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 const BASE = '/livestock-back-office/mvp/v3/birth-registration'
 
-// Where each option on the start page goes
+// First screen of each flow. Linked from the v3 homepage:
+// Multi-page = default keeper view, Single-page = back office view.
 const VIEW_STARTS = {
   'default-keeper-view': `${BASE}/default-keeper-view/holding-search`,
   'enhanced-keeper-view': `${BASE}/enhanced-keeper-view/holding-search`,
@@ -19,18 +20,16 @@ const CALF_FIELDS = [
   'bo-search', 'bo-holding-id', 'bo-person-id', 'bo-started'
 ]
 
-router.post(`${BASE}/start`, (req, res) => {
-  const data = req.session.data
-  const view = data['birth-registration-view']
-
-  if (!VIEW_STARTS[view]) {
-    return res.render('livestock-back-office/mvp/v3/birth-registration/start', {
-      errors: { 'birth-registration-view': 'Select which view you want to use' }
-    })
+// Start a new registration: clear any previous one, then go to the
+// flow's first screen
+router.get(`${BASE}/new/:view`, (req, res) => {
+  const start = VIEW_STARTS[req.params.view]
+  if (!start) {
+    return res.redirect('/livestock-back-office/mvp/v3/')
   }
-
+  const data = req.session.data
   CALF_FIELDS.forEach(f => delete data[f])
-  res.redirect(VIEW_STARTS[view])
+  res.redirect(start)
 })
 
 module.exports = router

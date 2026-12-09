@@ -1,10 +1,6 @@
-{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
-
-{{ govukHeader({
-homepageUrl: "/index.html"
-}) }}
-
-{{ govukServiceNavigation({
-serviceName: "Livestock Registration Service",
-serviceUrl: "/livestock-back-office/mvp/v3/"
+{# Defra internal service header – no GOV.UK branding (see includes/defra-internal.njk) #}
+{% from "includes/defra-internal.njk" import defraHeader %}
+{{ defraHeader({
+  serviceName: "Livestock Registration Service",
+  serviceHref: "/livestock-back-office/mvp/v3/"
 }) }}

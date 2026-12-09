@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "layouts/main-backoffice.html" %}
 
 
 {% block header %}
@@ -61,8 +61,8 @@
                 {{ person.name }}
               </label>
               <div id="bo-person-id-{{ loop.index }}-hint" class="govuk-hint govuk-radios__hint">
-                {{ person.holdingRole | capitalize }}<br>
-                {{ person.email }} · {{ person.phone }}
+                {{ person.email }}<br>
+                {{ person.holdingRole | capitalize }}
               </div>
             </div>
             {% endfor %}

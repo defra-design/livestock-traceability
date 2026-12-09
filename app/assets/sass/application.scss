@@ -5,6 +5,7 @@
 @import "components/dashboard";
 @import "components/defra-branding";
 @import "components/defra-branded-header-1";
+@import "components/defra-internal";
 @import "components/event-card";
 @import "components/filter-panel";
 @import "components/filter-accordion";
@@ -72,6 +73,12 @@
 .app-caseworker,
 .app-caseworker * {
   font-family: Arial, sans-serif !important;
+}
+
+// Internal layout: match page background to the internal footer so short
+// pages don't show a seam. Scoped so public-facing pages keep GOV.UK styling.
+.govuk-template.app-internal {
+  background-color: govuk-colour("black", $variant: "tint-95");
 }
 // Define Defra's exact brand colour hex codes
 $defra-green: #008938;

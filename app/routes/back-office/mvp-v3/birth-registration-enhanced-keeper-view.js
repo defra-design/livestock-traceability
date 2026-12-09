@@ -4,7 +4,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 // Copy of the front office v7 birth registration flow, from calf-details onwards.
 const BASE = '/livestock-back-office/mvp/v3/birth-registration/enhanced-keeper-view'
 const VIEWS = 'livestock-back-office/mvp/v3/birth-registration/enhanced-keeper-view'
-const START = '/livestock-back-office/mvp/v3/birth-registration/start'
+const START = '/livestock-back-office/mvp/v3/'
 
 // Details of the calf currently being entered or edited. Saved calves are
 // copied into data['calves'] from these fields on the check page.

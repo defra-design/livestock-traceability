@@ -4,7 +4,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 // Copy of the front office v7 birth registration flow, from calf-details onwards.
 const BASE = '/livestock-back-office/mvp/v3/birth-registration/default-keeper-view'
 const VIEWS = 'livestock-back-office/mvp/v3/birth-registration/default-keeper-view'
-const START = '/livestock-back-office/mvp/v3/birth-registration/start'
+const START = '/livestock-back-office/mvp/v3/'
 
 // Details of the calf currently being entered or edited. Saved calves are
 // copied into data['calves'] from these fields on the check page.
@@ -265,8 +265,39 @@ router.get(`${BASE}/calf/:index`, (req, res) => {
   res.redirect(`${BASE}/check-calf-details`)
 })
 
+// Tag list "Change": load a saved calf and show its check page, where each
+// section links to its own page
+router.get(`${BASE}/calf/:index/change`, (req, res) => {
+  const data = req.session.data
+  const index = Number(req.params.index)
+  const calf = getCalves(data)[index]
+  if (!calf) {
+    return res.redirect(`${BASE}/tag-list`)
+  }
+  clearCurrentCalf(data)
+  Object.assign(data, calf)
+  data['current-calf'] = index
+  res.redirect(`${BASE}/check-calf-details`)
+})
+
+// Tag list "Remove": load a saved calf, then ask to confirm. "No" goes back
+// to the tag list.
+router.get(`${BASE}/calf/:index/remove`, (req, res) => {
+  const data = req.session.data
+  const index = Number(req.params.index)
+  const calf = getCalves(data)[index]
+  if (!calf) {
+    return res.redirect(`${BASE}/tag-list`)
+  }
+  clearCurrentCalf(data)
+  Object.assign(data, calf)
+  data['current-calf'] = index
+  res.redirect(`${BASE}/remove-calf?from=tag-list`)
+})
+
 router.get(`${BASE}/remove-calf`, (req, res) => {
-  res.render(`${VIEWS}/remove-calf`)
+  const returnHref = req.query.from === 'tag-list' ? `${BASE}/tag-list` : undefined
+  res.render(`${VIEWS}/remove-calf`, { returnHref })
 })
 
 router.post(`${BASE}/remove-calf`, (req, res) => {

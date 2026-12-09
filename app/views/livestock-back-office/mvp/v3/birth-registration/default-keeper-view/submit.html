@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "layouts/main-backoffice.html" %}
 
 
 {% block header %}
@@ -22,9 +22,14 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-l">Now submit your cattle registration</h1>
+    <h1 class="govuk-heading-l">Submission statement</h1>
 
-    <p class="govuk-body">By submitting this cattle birth report you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>
+    <p class="govuk-body">Read this statement to the caller and check they agree before you send the registration.</p>
+
+    <div class="govuk-inset-text">
+      <p class="govuk-body">“I’m now going to submit this cattle birth registration on your behalf. By agreeing, you are confirming that, to the best of your knowledge, the details you have given me today are correct.”</p>
+      <p class="govuk-body govuk-!-margin-bottom-0">“Are you happy for me to submit it?”</p>
+    </div>
 
     <form method="post" action="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/submit" novalidate>
       <button type="submit" class="govuk-button" data-module="govuk-button">

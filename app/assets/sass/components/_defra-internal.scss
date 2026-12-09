@@ -1,0 +1,122 @@
+// Defra internal service header and footer
+// See app/views/includes/defra-internal.njk
+// Defra green (#00a33b) is ~3.3:1 on white: use for borders/indicators only, never text.
+
+$app-defra-green: #00a33b;
+
+.app-defra-header {
+  background-color: govuk-colour("white");
+  border-bottom: 1px solid $govuk-border-colour;
+}
+
+.app-defra-header__container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: govuk-spacing(3);
+  padding-top: govuk-spacing(3);
+  padding-bottom: govuk-spacing(3);
+}
+
+.app-defra-header__home {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: govuk-spacing(2) govuk-spacing(4);
+  color: $govuk-text-colour;
+  text-decoration: none;
+
+  &:link,
+  &:visited {
+    color: $govuk-text-colour;
+  }
+
+  &:hover .app-defra-header__service-name {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  &:focus {
+    @include govuk-focused-text;
+  }
+}
+
+.app-defra-header__logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 40px;
+}
+
+.app-defra-header__service-name {
+  @include govuk-font($size: 24, $weight: bold);
+
+  // Divider only when logo and service name sit side by side
+  @include govuk-media-query($from: tablet) {
+    padding-left: govuk-spacing(4);
+    border-left: 2px solid $app-defra-green;
+  }
+}
+
+.app-defra-header__action {
+  @include govuk-font($size: 19, $weight: bold);
+  @include govuk-link-common;
+  @include govuk-link-style-text;
+}
+
+.app-defra-header__navigation {
+  border-top: 1px solid $govuk-border-colour;
+}
+
+.app-defra-header__navigation-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  column-gap: govuk-spacing(6);
+}
+
+.app-defra-header__navigation-item {
+  @include govuk-font($size: 19, $weight: bold);
+  padding: govuk-spacing(3) 0 govuk-spacing(2);
+  border-bottom: 5px solid transparent;
+}
+
+.app-defra-header__navigation-item--current {
+  border-bottom-color: $app-defra-green;
+}
+
+.app-defra-header__navigation-link {
+  @include govuk-link-common;
+  @include govuk-link-style-text;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.app-defra-footer {
+  @include govuk-font($size: 16);
+  padding-top: govuk-spacing(6);
+  padding-bottom: govuk-spacing(6);
+  border-top: 1px solid $govuk-border-colour;
+  background-color: govuk-colour("black", $variant: "tint-95");
+}
+
+.app-defra-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-defra-footer__list-item {
+  display: inline-block;
+  margin-right: govuk-spacing(4);
+}
+
+.app-defra-footer__link {
+  @include govuk-link-style-text;
+}

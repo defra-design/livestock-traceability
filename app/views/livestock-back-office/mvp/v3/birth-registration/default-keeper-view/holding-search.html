@@ -1,4 +1,4 @@
-{% extends "layouts/main.html" %}
+{% extends "layouts/main-backoffice.html" %}
 
 
 {% block header %}
@@ -7,13 +7,13 @@
 
 {% endblock %}
 
-{% set pageName="Find the holding" %}
+{% set pageName="Register a cattle birth" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/livestock-back-office/mvp/v3/birth-registration/start"
+    href: "/livestock-back-office/mvp/v3/"
   }) }}
 {% endblock %}
 
@@ -36,23 +36,19 @@
     {% endif %}
 
     <h1 class="govuk-heading-l">
-      Find the holding
+      Register a cattle birth
     </h1>
 
     <form method="GET" action="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/holding-search">
       <div class="search-wrapper govuk-form-group">
         <h2 class="govuk-label-wrapper">
-          <label class="govuk-label govuk-label--m" for="search-cph">
-            Search by county parish holding (CPH) number
+          <label class="govuk-label govuk-label--m" for="search-holding">
+            Search by CPH number or postcode
           </label>
         </h2>
 
-        <p class="govuk-body">
-          Use all or part of the CPH number, for example 35/244/0001 or the last 4 digits.
-        </p>
-
         <div class="search-input-wrapper">
-          <input type="search" value="{{ search }}" id="search-cph" name="search" title="Search" class="govuk-input" spellcheck="false" autocomplete="off">
+          <input type="search" value="{{ search }}" id="search-holding" name="search" title="Search" class="govuk-input" spellcheck="false" autocomplete="off">
           <div class="search-input-submit-wrapper">
             <button type="submit" class="search-submit">Search</button>
           </div>

@@ -1,17 +1,5 @@
-{{ govukHeader({
-homepageUrl: "/index.html"
-}) }}
-
-<style>
-    .govuk-service-navigation__list {
-      width: 100%;
-      display: flex;
-    }
-
-    .govuk-service-navigation__item:last-child {
-      margin-left: auto;
-    }
-</style>
+{# Defra internal service header – no GOV.UK branding (see includes/defra-internal.njk) #}
+{% from "includes/defra-internal.njk" import defraHeader %}
 {#
     Set the current version base URL.
 
@@ -27,34 +15,21 @@ homepageUrl: "/index.html"
 {% set pathParts = currentPath.split('/') %}
 {% set currentBaseUrl = '/' + pathParts[1] + '/' + pathParts[2] + '/' + pathParts[3] + '/' %}
 
-{{ govukServiceNavigation({
-serviceName: "Livestock Information",
-serviceUrl: "/livestock-back-office/v2/home",
-navigation: [
-{
-href: currentBaseUrl+"holdings",
-text: "Holdings",
-active: activeNav === "holdings"
-},
+{% set navItems = [
+  { href: currentBaseUrl + "holdings", text: "Holdings", active: activeNav === "holdings" },
+  { href: currentBaseUrl + "cattle", text: "Livestock", active: activeNav === "livestock" },
+  { href: currentBaseUrl + "activity-dashboard", text: "Activity", active: activeNav === "activity" },
+  { href: currentBaseUrl + "users", text: "Keepers", active: activeNav === "Keepers" }
+] %}
+{% set selectedNav = navItems | selectattr("active") | first %}
 
-{
-href: currentBaseUrl+"cattle",
-text: "Livestock",
-active: activeNav === "livestock"
-},
-{
-href: currentBaseUrl+"activity-dashboard",
-text: "Activity",
-active: activeNav === "activity"
-},
-{
-href: currentBaseUrl+"users",
-text: "Keepers",
-active: activeNav === "Keepers"
-},
-{
-href: "./sign-out",
-text: "Sign out"
-}
-]
+{{ defraHeader({
+  serviceName: "Livestock Information",
+  serviceHref: "/livestock-back-office/v2/home",
+  action: "Sign out",
+  actionHref: "./sign-out",
+  navigation: {
+    items: navItems,
+    selectedItem: selectedNav.href if selectedNav else ""
+  }
 }) }}
