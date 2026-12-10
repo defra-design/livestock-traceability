@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% set pageName=holding.holdingName %}
-{% set serviceName = "View and report livestock information" %}
+{% set serviceName = "Report and view livestock information" %}
 {% set activeNavItem = "my-holdings" %}
 {% set sideNavActive = "holding-overview" %}
 
@@ -61,7 +61,7 @@
                 </a>
             </div>
             <div class="govuk-grid-column-one-third">
-                <a href="/mvp-front-office/v8/my-holdings/pending-validation" class="app-traffic-card app-traffic-card--amber">
+                <a href="/mvp-front-office/v8/my-holdings/in-progress" class="app-traffic-card app-traffic-card--amber">
                     <span class="app-traffic-card__inner">
                         <span class="app-traffic-card__number">4</span>
                         <span class="app-traffic-card__label">In progress</span>
@@ -71,7 +71,7 @@
             <div class="govuk-grid-column-one-third">
                 <a href="/mvp-front-office/v8/my-holdings/cattle-error-records" class="app-traffic-card app-traffic-card--red">
                     <span class="app-traffic-card__inner">
-                        <span class="app-traffic-card__number">4</span>
+                        <span class="app-traffic-card__number">3</span>
                         <span class="app-traffic-card__label">Cattle with errors</span>
                     </span>
                 </a>
@@ -90,8 +90,13 @@
                         </a>
                     </li>
                     <li>
-                        <a class="govuk-link govuk-link--no-visited-state" href="/mvp-front-office/v8/report-movement/movement-type">
-                            Report a cattle movement
+                        <a class="govuk-link govuk-link--no-visited-state" href="/mvp-front-office/v8/report-off-movement/ear-tag-numbers">
+                            Report a cattle off-movement
+                        </a>
+                    </li>
+                    <li>
+                        <a class="govuk-link govuk-link--no-visited-state" href="/mvp-front-office/v8/report-on-movement/ear-tag-numbers">
+                            Report a cattle on-movement
                         </a>
                     </li>
                     <li>
@@ -100,8 +105,8 @@
                         </a>
                     </li>
                     <li>
-                        <a class="govuk-link govuk-link--no-visited-state" href="/mvp-front-office/v8/my-holdings/export-animals">
-                            Download a list of cattle on your holding
+                        <a class="govuk-link govuk-link--no-visited-state" href="/mvp-front-office/v8/my-holdings/download-cattle-list">
+                            Download cattle history
                         </a>
                     </li>
                 </ul>

@@ -156,7 +156,7 @@ function getMovementSubmissions() {
       errorCount: null,
       status: 'Draft',
       statusClass: 'govuk-tag--blue',
-      movementType: 'On movement',
+      movementType: 'On-movement',
       href: '#'
     },
     {
@@ -166,7 +166,7 @@ function getMovementSubmissions() {
       errorCount: null,
       status: 'Pending validation',
       statusClass: 'govuk-tag--yellow',
-      movementType: 'Off movement',
+      movementType: 'Off-movement',
       href: '#'
     },
     {
@@ -176,7 +176,7 @@ function getMovementSubmissions() {
       errorCount: 1,
       status: 'Approved',
       statusClass: 'govuk-tag--green',
-      movementType: 'On movement',
+      movementType: 'On-movement',
       href: '#'
     }
   ]
@@ -317,7 +317,7 @@ router.get('/mvp-front-office/v8/register-animal/submission-detail/:reference', 
   const registration = getBirthRegistration(req.params.reference)
 
   if (!registration) {
-    return res.redirect('/mvp-front-office/v8/my-holdings/register-cattle-birth')
+    return res.redirect('/mvp-front-office/v8/my-holdings/holding-overview')
   }
 
   // Link ear tags to existing animals; unknown ones get a dead link
@@ -331,6 +331,55 @@ router.get('/mvp-front-office/v8/register-animal/submission-detail/:reference', 
   }))
 
   res.render('mvp-front-office/v8/register-animal/submission-detail', { registration })
+})
+
+// Movement and death report details, linked from the activity history page
+const movementReports = require('../data/table-data/movement-reports.json')
+const deathReports = require('../data/table-data/death-reports.json')
+
+function getReportDetail(req, reports, reference) {
+  const report = reports.find((r) => r.reference === reference)
+
+  if (!report) {
+    return null
+  }
+
+  const isPending = report.status === 'Pending validation'
+  const knownTags = [...req.session.data.livestockSameHerd.animals, ...req.session.data.pendingValidation.animals]
+    .map((a) => a.earTagNumber.toLowerCase())
+
+  return {
+    ...report,
+    total: report.animals.length,
+    errorCount: isPending ? null : report.animals.reduce((total, animal) => total + animal.errors, 0),
+    isPending,
+    animals: report.animals.map((animal) => ({
+      ...animal,
+      href: knownTags.includes(animal.earTagNumber.toLowerCase())
+        ? `/mvp-front-office/v8/my-holdings/cattle/${animal.earTagNumber}`
+        : '#'
+    }))
+  }
+}
+
+router.get('/mvp-front-office/v8/report-movement/submission-detail/:reference', (req, res) => {
+  const report = getReportDetail(req, movementReports, req.params.reference)
+
+  if (!report) {
+    return res.redirect('/mvp-front-office/v8/my-holdings/activity-history')
+  }
+
+  res.render('mvp-front-office/v8/report-movement/submission-detail', { report })
+})
+
+router.get('/mvp-front-office/v8/report-death/submission-detail/:reference', (req, res) => {
+  const report = getReportDetail(req, deathReports, req.params.reference)
+
+  if (!report) {
+    return res.redirect('/mvp-front-office/v8/my-holdings/activity-history')
+  }
+
+  res.render('mvp-front-office/v8/report-death/submission-detail', { report })
 })
 
 // Removing a draft birth, movement or death report returns to its own list
@@ -446,6 +495,12 @@ router.get('/mvp-front-office/v8/my-holdings/holding-details', (req, res) => {
   res.render('mvp-front-office/v8/my-holdings/holding-details', { holding })
 })
 
+router.get('/mvp-front-office/v8/my-holdings/holding-details-v2', (req, res) => {
+  const holding = getSelectedHolding(req)
+
+  res.render('mvp-front-office/v8/my-holdings/holding-details-v2', { holding })
+})
+
 router.get('/mvp-front-office/v8/my-holdings/holding-overview', (req, res) => {
   const holding = getSelectedHolding(req)
   const cattleData = req.session.data.livestockSameHerd
@@ -548,15 +603,15 @@ router.get('/mvp-front-office/v8/my-holdings/cattle-on-holding', (req, res) => {
   })
 })
 
-router.get('/mvp-front-office/v8/my-holdings/export-animals', (req, res) => {
+router.get('/mvp-front-office/v8/my-holdings/download-cattle-list', (req, res) => {
   const holding = getSelectedHolding(req)
   const exported = req.query.exported === 'true'
 
-  res.render('mvp-front-office/v8/my-holdings/export-cattle-data', { holding, exported })
+  res.render('mvp-front-office/v8/my-holdings/download-cattle-list', { holding, exported })
 })
 
-router.post('/mvp-front-office/v8/my-holdings/export-animals', (req, res) => {
-  res.redirect('/mvp-front-office/v8/my-holdings/export-animals?exported=true')
+router.post('/mvp-front-office/v8/my-holdings/download-cattle-list', (req, res) => {
+  res.redirect('/mvp-front-office/v8/my-holdings/download-cattle-list?exported=true')
 })
 
 router.get('/mvp-front-office/v8/my-holdings/cattle-error-records', (req, res) => {
@@ -729,13 +784,241 @@ router.get('/mvp-front-office/v8/my-holdings/cattle/:earTagNumber/calving-histor
   res.render('mvp-front-office/v8/my-holdings/calving-history', { animal, offspring, holding })
 })
 
-// movement-history-v2 is a hidden alternative layout (on and off movements in
-// tabs). Nothing links to it - it's reached by URL only.
+// Dummy movement history. The herd data only holds birth and on holding
+// dates, so the movement history page builds a fuller, made-up history of
+// trips to markets, shows and away grazing between them. It's seeded from the
+// ear tag so each animal always gets the same history.
+const MOVEMENT_MARKETS = [
+  { cph: '12/400/8001', holdingName: 'Marches Livestock Market', holdingType: 'Market place', holdingTypeCode: 'MA' },
+  { cph: '24/510/8017', holdingName: 'Welland Valley Mart', holdingType: 'Market place', holdingTypeCode: 'MA' },
+  { cph: '44/330/8102', holdingName: 'Upland Cattle Auction', holdingType: 'Market place', holdingTypeCode: 'MA' }
+]
+const MOVEMENT_SHOWS = [
+  { cph: '53/900/9004', holdingName: 'Northern Counties Showground', holdingType: 'Showground', holdingTypeCode: 'SG' },
+  { cph: '31/905/9011', holdingName: 'Vale Agricultural Show', holdingType: 'Showground', holdingTypeCode: 'SG' }
+]
+const MOVEMENT_REPORT_LINKS = {
+  'Born on holding': '/mvp-front-office/v8/register-animal/submission-detail/R4XD-9CFN',
+  'On-movement': '/mvp-front-office/v8/report-movement/submission-detail/G3NW-7PXA',
+  'Off-movement': '/mvp-front-office/v8/report-movement/submission-detail/T8BM-5KQR',
+  'Slaughtered': '/mvp-front-office/v8/report-death/submission-detail/W6CJ-4TZE'
+}
+
+function seededRandom(seedText) {
+  let seed = [...seedText].reduce((total, char) => (total * 31 + char.charCodeAt(0)) >>> 0, 7)
+  return () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+}
+
+const ddmmyyyyToDate = (value) => {
+  const [day, month, year] = value.split('-').map(Number)
+  return new Date(Date.UTC(year, month - 1, day))
+}
+const dateToDdmmyyyy = (date) => [
+  String(date.getUTCDate()).padStart(2, '0'),
+  String(date.getUTCMonth() + 1).padStart(2, '0'),
+  date.getUTCFullYear()
+].join('-')
+const addDays = (date, days) => new Date(date.getTime() + days * 24 * 60 * 60 * 1000)
+
+function buildMovementHistory(animal, holding, birthHolding, farms) {
+  const random = seededRandom(animal.earTagNumber)
+  const pick = (list) => list[Math.floor(random() * list.length)]
+  // Holding type codes match the back office holdings data
+  const asFarm = (h) => h.holdingType === 'Temporary CPH'
+    ? { cph: h.cph, holdingName: h.holdingName, holdingType: 'Temporary holding', holdingTypeCode: 'TH' }
+    : { cph: h.cph, holdingName: h.holdingName, holdingType: 'Agricultural Holding', holdingTypeCode: 'AH' }
+  const otherFarms = farms.filter((h) => h.cph !== holding.cph && h.cph !== birthHolding.cph)
+
+  const today = new Date()
+  const todayUtc = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()))
+  const born = ddmmyyyyToDate(animal.dateOfBirth)
+  const arrived = ddmmyyyyToDate(animal.onHoldingDate)
+
+  // Each transfer is an off-movement from one holding and an on-movement to
+  // the next, on the same day
+  const transfers = []
+  const transfer = (date, from, to) => transfers.push({ date, from, to })
+
+  // Born somewhere else - goes via a market or another farm before arriving
+  if (animal.onHoldingDate !== animal.dateOfBirth) {
+    const days = Math.round((arrived - born) / 86400000)
+    if (days > 120) {
+      const stopOver = random() < 0.5 ? pick(MOVEMENT_MARKETS) : asFarm(pick(otherFarms))
+      const stopDate = addDays(born, Math.round(days * (0.3 + random() * 0.3)))
+      transfer(stopDate, asFarm(birthHolding), stopOver)
+      transfer(stopOver.holdingTypeCode === 'MA' ? stopDate : arrived, stopOver, asFarm(holding))
+    } else {
+      transfer(arrived, asFarm(birthHolding), asFarm(holding))
+    }
+  }
+
+  // Trips away from this holding and back again, from about a year old
+  const home = asFarm(holding)
+  let cursor = addDays(arrived > born ? arrived : born, 300 + Math.floor(random() * 120))
+  while (cursor < addDays(todayUtc, -30)) {
+    const roll = random()
+    if (roll < 0.35) {
+      // A show - away for 1 to 3 days
+      const show = pick(MOVEMENT_SHOWS)
+      const back = addDays(cursor, 1 + Math.floor(random() * 3))
+      transfer(cursor, home, show)
+      transfer(back, show, home)
+      cursor = back
+    } else if (roll < 0.7) {
+      // Away grazing on another farm for 2 to 6 months
+      const farm = asFarm(pick(otherFarms))
+      const back = addDays(cursor, 60 + Math.floor(random() * 120))
+      if (back >= todayUtc) break
+      transfer(cursor, home, farm)
+      transfer(back, farm, home)
+      cursor = back
+    } else {
+      // Taken to market but not sold - brought straight back
+      const market = pick(MOVEMENT_MARKETS)
+      transfer(cursor, home, market)
+      transfer(cursor, market, home)
+    }
+    cursor = addDays(cursor, 150 + Math.floor(random() * 250))
+  }
+
+  // Newest first. On the same day the on-movement happened after the off
+  // movement, so it goes above it.
+  return toHistoryRows(transfersToRows(transfers, born, asFarm(birthHolding)))
+}
+
+// Newest first, ready for the movement history table
+function toHistoryRows(rows) {
+  return rows
+    .sort((a, b) => (b.date - a.date) || (b.order - a.order))
+    .map((row) => ({
+      date: dateToDdmmyyyy(row.date),
+      sortDate: dateToDdmmyyyy(row.date).split('-').reverse().join(''),
+      type: row.type,
+      cph: row.cph,
+      holdingName: row.holdingName,
+      holdingType: row.holdingType,
+      holdingTypeCode: row.holdingTypeCode,
+      href: MOVEMENT_REPORT_LINKS[row.type]
+    }))
+}
+
+// Movements to and from each holding in a list of transfers, plus the birth
+function transfersToRows(transfers, born, birthHolding) {
+  const rows = []
+  transfers.forEach((t, order) => {
+    rows.push({ date: t.date, order: order * 2, type: 'Off-movement', ...t.from })
+    rows.push({ date: t.date, order: order * 2 + 1, type: 'On-movement', ...t.to })
+  })
+  rows.push({ date: born, order: -1, type: 'Born on holding', ...birthHolding })
+  return rows
+}
+
+const MOVEMENT_CALF_COLLECTION = [
+  { cph: '27/610/7003', holdingName: 'Severn Calf Collection Centre', holdingType: 'Calf Collection', holdingTypeCode: 'CC' }
+]
+const MOVEMENT_SLAUGHTERHOUSES = [
+  { cph: '18/770/6002', holdingName: 'Border Meats Abattoir', holdingType: 'Slaughterhouse', holdingTypeCode: 'SH' },
+  { cph: '63/120/6015', holdingName: 'Valley Fresh Meats', holdingType: 'Slaughterhouse', holdingTypeCode: 'SH' }
+]
+
+// Dummy whole-life history for movement-history-v3: born on this holding,
+// reared and finished on other farms via markets and shows, then sent to a
+// slaughterhouse at around 2 years old. Seeded from the ear tag like the
+// main history.
+function buildLifetimeHistory(animal, holding, farms) {
+  const random = seededRandom(animal.earTagNumber + '-lifetime')
+  const pick = (list) => list[Math.floor(random() * list.length)]
+  const asFarm = (h) => h.holdingType === 'Temporary CPH'
+    ? { cph: h.cph, holdingName: h.holdingName, holdingType: 'Temporary holding', holdingTypeCode: 'TH' }
+    : { cph: h.cph, holdingName: h.holdingName, holdingType: 'Agricultural Holding', holdingTypeCode: 'AH' }
+  const otherFarms = farms.filter((h) => h.cph !== holding.cph)
+
+  const born = ddmmyyyyToDate(animal.dateOfBirth)
+  const birthHolding = asFarm(holding)
+  const transfers = []
+  const transfer = (date, from, to) => transfers.push({ date, from, to })
+
+  // Sold as a calf at 2 to 4 weeks old through a calf collection centre to a
+  // rearing farm
+  const calfCentre = pick(MOVEMENT_CALF_COLLECTION)
+  const rearingFarm = asFarm(pick(otherFarms))
+  let cursor = addDays(born, 14 + Math.floor(random() * 14))
+  transfer(cursor, birthHolding, calfCentre)
+  cursor = addDays(cursor, 1)
+  transfer(cursor, calfCentre, rearingFarm)
+  let current = rearingFarm
+
+  // Moves while being reared and finished, until about 20 to 30 months old
+  const slaughterAge = 600 + Math.floor(random() * 300)
+  const slaughterDate = addDays(born, slaughterAge)
+  cursor = addDays(cursor, 120 + Math.floor(random() * 90))
+  while (cursor < addDays(slaughterDate, -60)) {
+    const roll = random()
+    if (roll < 0.45) {
+      // Sold at market to another farm, the same day
+      const market = pick(MOVEMENT_MARKETS)
+      const buyer = asFarm(pick(otherFarms.filter((h) => h.cph !== current.cph)))
+      transfer(cursor, current, market)
+      transfer(cursor, market, buyer)
+      current = buyer
+    } else if (roll < 0.7) {
+      // Shown for 1 to 3 days, then home again
+      const show = pick(MOVEMENT_SHOWS)
+      const back = addDays(cursor, 1 + Math.floor(random() * 3))
+      transfer(cursor, current, show)
+      transfer(back, show, current)
+      cursor = back
+    } else {
+      // Sold privately, straight to another farm
+      const buyer = asFarm(pick(otherFarms.filter((h) => h.cph !== current.cph)))
+      transfer(cursor, current, buyer)
+      current = buyer
+    }
+    cursor = addDays(cursor, 90 + Math.floor(random() * 120))
+  }
+
+  // Sent to a slaughterhouse, sometimes through a market first
+  const slaughterhouse = pick(MOVEMENT_SLAUGHTERHOUSES)
+  if (random() < 0.4) {
+    const market = pick(MOVEMENT_MARKETS)
+    transfer(slaughterDate, current, market)
+    transfer(slaughterDate, market, slaughterhouse)
+  } else {
+    transfer(slaughterDate, current, slaughterhouse)
+  }
+
+  const rows = transfersToRows(transfers, born, birthHolding)
+  rows.push({ date: slaughterDate, order: transfers.length * 2, type: 'Slaughtered', ...slaughterhouse })
+
+  // Age at slaughter, for example "2 years 3 months"
+  let months = (slaughterDate.getUTCFullYear() - born.getUTCFullYear()) * 12 + slaughterDate.getUTCMonth() - born.getUTCMonth()
+  if (slaughterDate.getUTCDate() < born.getUTCDate()) months--
+  const years = Math.floor(months / 12)
+  const ageAtSlaughter = [
+    years ? `${years} ${years === 1 ? 'year' : 'years'}` : '',
+    months % 12 ? `${months % 12} ${months % 12 === 1 ? 'month' : 'months'}` : ''
+  ].filter(Boolean).join(' ')
+
+  return {
+    history: toHistoryRows(rows),
+    slaughterDate: dateToDdmmyyyy(slaughterDate),
+    slaughterhouse,
+    ageAtSlaughter
+  }
+}
+
+// movement-history-v2 is a hidden alternative layout (on- and off-movements in
+// tabs) and movement-history-v3 shows a whole life ending at a slaughterhouse.
+// Nothing links to them - they're reached by URL only.
 router.get([
   '/mvp-front-office/v8/my-holdings/cattle/:earTagNumber/movement-history',
-  '/mvp-front-office/v8/my-holdings/cattle/:earTagNumber/movement-history-v2'
+  '/mvp-front-office/v8/my-holdings/cattle/:earTagNumber/movement-history-v2',
+  '/mvp-front-office/v8/my-holdings/cattle/:earTagNumber/movement-history-v3'
 ], (req, res) => {
-  const view = req.path.endsWith('-v2') ? 'movement-history-v2' : 'movement-history'
+  const view = req.path.match(/movement-history(-v\d)?$/)[0]
   const cattleData = req.session.data.livestockSameHerd
   const holding = getSelectedHolding(req)
 
@@ -752,15 +1035,66 @@ router.get([
     (a) => a.dam?.geneticDam?.earTagNumber === animal.earTagNumber
   )
 
-  // The data only holds the date the animal came on to the holding. If that's
-  // later than its date of birth, it moved on from somewhere else.
-  const movements = animal.onHoldingDate !== animal.dateOfBirth
-    ? [{ date: animal.onHoldingDate, type: 'On', cph: holding.cph, holdingName: holding.holdingName }]
-    : []
-  const onMovements = movements.filter((m) => m.type === 'On')
-  const offMovements = movements.filter((m) => m.type === 'Off')
+  // Every animal's history starts with its birth. The data only holds the date
+  // the animal came on to the holding: if that's the same as its date of birth
+  // it was born here, otherwise it was born on its own CPH and moved on later.
+  // Newest event first, so the birth is always the bottom row.
+  const bornOnHolding = animal.onHoldingDate === animal.dateOfBirth
+  const birthHolding = bornOnHolding
+    ? holding
+    : req.session.data.holdings.holdings.find((h) => h.cph === animal.cph) || { cph: animal.cph, holdingName: '' }
+  const movements = [{
+    date: animal.dateOfBirth,
+    type: 'Born on holding',
+    cph: birthHolding.cph,
+    holdingName: birthHolding.holdingName
+  }]
+  // An on-movement here means it moved off its birth holding the same day
+  if (!bornOnHolding) {
+    movements.unshift(
+      { date: animal.onHoldingDate, type: 'On-movement', cph: holding.cph, holdingName: holding.holdingName },
+      { date: animal.onHoldingDate, type: 'Off-movement', cph: birthHolding.cph, holdingName: birthHolding.holdingName }
+    )
+  }
+  const onMovements = movements.filter((m) => m.type === 'On-movement')
+  const offMovements = movements.filter((m) => m.type === 'Off-movement')
 
-  res.render(`mvp-front-office/v8/my-holdings/${view}`, { animal, offspring, movements, onMovements, offMovements, holding })
+  if (view === 'movement-history-v2') {
+    return res.render(`mvp-front-office/v8/my-holdings/${view}`, { animal, offspring, movements, onMovements, offMovements, holding })
+  }
+
+  // The main page shows the fuller dummy history and v3 a whole life, 25 rows a page
+  const farms = req.session.data.holdings.holdings
+  const lifetime = view === 'movement-history-v3' ? buildLifetimeHistory(animal, holding, farms) : null
+  const history = lifetime ? lifetime.history : buildMovementHistory(animal, holding, birthHolding, farms)
+  const basePath = `/mvp-front-office/v8/my-holdings/cattle/${animal.earTagNumber}/${view}`
+  const pageSize = 25
+  const totalPages = Math.max(1, Math.ceil(history.length / pageSize))
+  const page = Math.min(Math.max(parseInt(req.query.page, 10) || 1, 1), totalPages)
+  const pageHref = (pageNumber) => `${basePath}?page=${pageNumber}`
+
+  const pagination = totalPages > 1 ? {
+    previous: page > 1 ? { href: pageHref(page - 1) } : undefined,
+    next: page < totalPages ? { href: pageHref(page + 1) } : undefined,
+    items: Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNumber) => ({
+      number: pageNumber,
+      current: pageNumber === page,
+      href: pageHref(pageNumber)
+    }))
+  } : null
+
+  res.render(`mvp-front-office/v8/my-holdings/${view}`, {
+    animal,
+    offspring,
+    holding,
+    movements: history.slice((page - 1) * pageSize, page * pageSize),
+    pagination,
+    showingFrom: history.length === 0 ? 0 : (page - 1) * pageSize + 1,
+    showingTo: Math.min(page * pageSize, history.length),
+    totalMovements: history.length,
+    holdingCount: new Set(history.map((m) => m.cph)).size,
+    lifetime
+  })
 })
 
 router.get('/mvp-front-office/v8/my-holdings/cattle/:earTagNumber/activity-record', (req, res) => {
@@ -789,7 +1123,7 @@ router.get('/mvp-front-office/v8/my-holdings/cattle/:earTagNumber/activity-recor
   res.render('mvp-front-office/v8/my-holdings/cattle-activity-record', { animal, holding, transactions })
 })
 
-router.get('/mvp-front-office/v8/my-holdings/pending-validation', (req, res) => {
+router.get('/mvp-front-office/v8/my-holdings/in-progress', (req, res) => {
   const search = String(req.query.search || '').trim().toLowerCase()
   const cattleData = req.session.data.pendingValidation
   const holding = getSelectedHolding(req)
@@ -820,7 +1154,7 @@ router.get('/mvp-front-office/v8/my-holdings/pending-validation', (req, res) => 
     const params = new URLSearchParams()
     if (search) params.set('search', search)
     params.set('page', pageNumber)
-    return `/mvp-front-office/v8/my-holdings/pending-validation?${params.toString()}`
+    return `/mvp-front-office/v8/my-holdings/in-progress?${params.toString()}`
   }
 
   const pagination = totalPages > 1 ? {
@@ -836,7 +1170,7 @@ router.get('/mvp-front-office/v8/my-holdings/pending-validation', (req, res) => 
   const showingFrom = cattle.length === 0 ? 0 : (page - 1) * pageSize + 1
   const showingTo = Math.min(page * pageSize, cattle.length)
 
-  res.render('mvp-front-office/v8/my-holdings/pending-validation', {
+  res.render('mvp-front-office/v8/my-holdings/in-progress', {
     cattle: pagedCattle,
     search,
     holding,

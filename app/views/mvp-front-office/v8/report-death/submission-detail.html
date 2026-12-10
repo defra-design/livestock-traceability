@@ -1,0 +1,93 @@
+{% extends "layouts/main.html" %}
+
+
+{% block header %}
+
+  {% include "mvp-front-office/v8/partials/header.html" %}
+
+{% endblock %}
+
+{% set pageName="Report details" %}
+{% set serviceName = "Report and view livestock information" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-l">Report details</h1>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Report date</dt>
+        <dd class="govuk-summary-list__value">{{ report.dateReported | shortDateFormat }}</dd>
+      </div>
+      {#
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Total animals</dt>
+        <dd class="govuk-summary-list__value">{{ report.total }}</dd>
+      </div>
+      #}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Type</dt>
+        <dd class="govuk-summary-list__value">Cattle death report</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Reporter</dt>
+        <dd class="govuk-summary-list__value">{{ report.reporter }}</dd>
+      </div>
+    </dl>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% set animalCount = report.animals | length %}
+    <h2 class="govuk-heading-m">{{ animalCount }} {{ "animal" if animalCount == 1 else "animals" }} reported</h2>
+
+    <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Animals reported">
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Ear tag number</th>
+            <th scope="col" class="govuk-table__header">Date of birth</th>
+            <th scope="col" class="govuk-table__header">Date of death</th>
+            <th scope="col" class="govuk-table__header">Sex</th>
+            <th scope="col" class="govuk-table__header">Breed</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for animal in report.animals %}
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">{{ animal.earTagNumber | formatReference }}</td>
+            <td class="govuk-table__cell">{{ animal.dateOfBirth | shortDateFormat }}</td>
+            <td class="govuk-table__cell">{{ animal.dateOfDeath | shortDateFormat }}</td>
+            <td class="govuk-table__cell">{{ animal.sex }}</td>
+            <td class="govuk-table__cell"><abbr title="{{ animal.breed }}">{{ animal.breedCode }}</abbr><span class="govuk-visually-hidden">, {{ animal.breed }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="govuk-body">
+      Showing 1 to {{ animalCount }} of {{ animalCount }} results
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

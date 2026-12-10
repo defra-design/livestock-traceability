@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% set pageName="Genetic and surrogate dam details" %}
-{% set serviceName = "View and report livestock information" %}
+{% set serviceName = "Report and view livestock information" %}
 
 {% block head %}
   {{ super() }}
@@ -94,7 +94,7 @@
         <label class="govuk-label govuk-label--m" for="surrogate-dam-number">
           Surrogate dam ear tag number
         </label>
-        <div id="account-number-hint" class="govuk-hint">
+        <div id="surrogate-dam-number-hint" class="govuk-hint">
           Enter all or part of the dam’s animal ear tag number, for example the last 3 digits or your herd mark
         </div>
         {% if errors['surrogate-dam-number'] %}
@@ -102,7 +102,7 @@
           <span class="govuk-visually-hidden">Error:</span> {{ errors['surrogate-dam-number'] }}
         </p>
         {% endif %}
-        <select id="surrogate-dam-number" name="surrogate-dam-number" aria-describedby="surrogate-dam-hint{% if errors['surrogate-dam-number'] %} surrogate-dam-number-error{% endif %}">
+        <select id="surrogate-dam-number" name="surrogate-dam-number" aria-describedby="surrogate-dam-number-hint{% if errors['surrogate-dam-number'] %} surrogate-dam-number-error{% endif %}">
           <option value=""></option>
           <option value="UK123456601200" {% if data['surrogate-dam-number'] == 'UK123456601200' %}selected{% endif %}>UK123456601200</option>
           <option value="UK123456601201" {% if data['surrogate-dam-number'] == 'UK123456601201' %}selected{% endif %}>UK123456601201</option>
@@ -127,10 +127,9 @@
 {% endblock %}
 
 {% block pageScripts %}
-  <script src="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.js"></script>
+  {% include "mvp-front-office/v8/partials/enhance-autocomplete.html" %}
   <script>
-    accessibleAutocomplete.enhanceSelectElement({
-      selectElement: document.querySelector('#surrogate-dam-number'),
+    enhanceWithDescription('surrogate-dam-number', {
       showAllValues: false,
       autoselect: true,
       displayMenu: 'overlay'

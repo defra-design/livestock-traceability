@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Who are you helping?" %}
+{% set pageName="Select the user you are helping" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% block beforeContent %}
@@ -41,10 +41,10 @@
         <fieldset class="govuk-fieldset" aria-describedby="bo-person-id-hint{% if errors %} bo-person-id-error{% endif %}">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
             <span class="govuk-caption-l">{{ holding.cph }} – {{ holding.holdingName }}</span>
-            <h1 class="govuk-fieldset__heading">Who are you helping?</h1>
+            <h1 class="govuk-fieldset__heading">Select the user you are helping</h1>
           </legend>
           <div id="bo-person-id-hint" class="govuk-hint">
-            These are the keepers and agents registered for this holding. Confirm the caller’s identity before you continue.
+            Users listed are all registered on this holding. Confirm the caller’s identity before you continue.
           </div>
           {% if errors %}
           <p id="bo-person-id-error" class="govuk-error-message">

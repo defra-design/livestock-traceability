@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% set pageName="Animal details" %}
-{% set serviceName = "View and report livestock information" %}
+{% set serviceName = "Report and view livestock information" %}
 
 {% block head %}
   {{ super() }}
@@ -51,11 +51,11 @@
         <h2 class="govuk-error-summary__title">There is a problem</h2>
         <div class="govuk-error-summary__body">
           <ul class="govuk-list govuk-error-summary__list">
-            {% if errors['death-ear-tag-number'] %}
-            <li><a href="#death-ear-tag-number">{{ errors['death-ear-tag-number'] }}</a></li>
-            {% endif %}
             {% if errors['death-date'] %}
             <li><a href="#death-date">{{ errors['death-date'] }}</a></li>
+            {% endif %}
+            {% if errors['death-ear-tag-number'] %}
+            <li><a href="#death-ear-tag-number">{{ errors['death-ear-tag-number'] }}</a></li>
             {% endif %}
           </ul>
         </div>
@@ -66,30 +66,6 @@
     <h1 class="govuk-heading-l">Animal details</h1>
 
     <form action="/mvp-front-office/v8/report-death/yes/animal-details" method="post" novalidate>
-
-      <div class="govuk-form-group {% if errors['death-ear-tag-number'] %}govuk-form-group--error{% endif %}">
-        <label class="govuk-label govuk-label--m" for="death-ear-tag-number">
-          Animal ear tag number
-        </label>
-        <div id="death-ear-tag-number-hint" class="govuk-hint">
-          Start typing all or part of the animal’s ear tag number, for example the last 3 digits or your herd mark
-        </div>
-        {% if errors['death-ear-tag-number'] %}
-        <p id="death-ear-tag-number-error" class="govuk-error-message">
-          <span class="govuk-visually-hidden">Error:</span> {{ errors['death-ear-tag-number'] }}
-        </p>
-        {% endif %}
-        <div class="govuk-input__wrapper">
-          <select id="death-ear-tag-number" name="death-ear-tag-number" aria-describedby="death-ear-tag-number-hint{% if errors['death-ear-tag-number'] %} death-ear-tag-number-error{% endif %}">
-            <option value=""></option>
-            <option value="UK123456301550" {% if data['death-ear-tag-number'] == 'UK123456301550' %}selected{% endif %}>UK123456301550</option>
-            <option value="UK123456301551" {% if data['death-ear-tag-number'] == 'UK123456301551' %}selected{% endif %}>UK123456301551</option>
-            <option value="UK123456301552" {% if data['death-ear-tag-number'] == 'UK123456301552' %}selected{% endif %}>UK123456301552</option>
-            <option value="UK123456301553" {% if data['death-ear-tag-number'] == 'UK123456301553' %}selected{% endif %}>UK123456301553</option>
-            <option value="UK123456301554" {% if data['death-ear-tag-number'] == 'UK123456301554' %}selected{% endif %}>UK123456301554</option>
-          </select>
-        </div>
-      </div>
 
       {#
       <div class="govuk-form-group {% if errors['death-date'] %}govuk-form-group--error{% endif %}">
@@ -146,6 +122,30 @@
         </div>
       </div>
 
+      <div class="govuk-form-group {% if errors['death-ear-tag-number'] %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="death-ear-tag-number">
+          Animal ear tag number
+        </label>
+        <div id="death-ear-tag-number-hint" class="govuk-hint">
+          Start typing all or part of the animal’s ear tag number, for example the last 3 digits or your herd mark
+        </div>
+        {% if errors['death-ear-tag-number'] %}
+        <p id="death-ear-tag-number-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors['death-ear-tag-number'] }}
+        </p>
+        {% endif %}
+        <div class="govuk-input__wrapper">
+          <select id="death-ear-tag-number" name="death-ear-tag-number" aria-describedby="death-ear-tag-number-hint{% if errors['death-ear-tag-number'] %} death-ear-tag-number-error{% endif %}">
+            <option value=""></option>
+            <option value="UK123456301550" {% if data['death-ear-tag-number'] == 'UK123456301550' %}selected{% endif %}>UK123456301550</option>
+            <option value="UK123456301551" {% if data['death-ear-tag-number'] == 'UK123456301551' %}selected{% endif %}>UK123456301551</option>
+            <option value="UK123456301552" {% if data['death-ear-tag-number'] == 'UK123456301552' %}selected{% endif %}>UK123456301552</option>
+            <option value="UK123456301553" {% if data['death-ear-tag-number'] == 'UK123456301553' %}selected{% endif %}>UK123456301553</option>
+            <option value="UK123456301554" {% if data['death-ear-tag-number'] == 'UK123456301554' %}selected{% endif %}>UK123456301554</option>
+          </select>
+        </div>
+      </div>
+
       {{ govukButton({ text: "Continue" }) }}
 
     </form>
@@ -156,11 +156,8 @@
 {% endblock %}
 
 {% block pageScripts %}
-  <script src="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.js"></script>
+  {% include "mvp-front-office/v8/partials/enhance-autocomplete.html" %}
   <script>
-    const $picker = document.querySelector('#death-ear-tag-number')
-    accessibleAutocomplete.enhanceSelectElement({
-      selectElement: $picker
-    })
+    enhanceWithDescription('death-ear-tag-number')
   </script>
 {% endblock %}

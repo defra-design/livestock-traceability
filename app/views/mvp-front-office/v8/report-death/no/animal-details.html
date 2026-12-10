@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% set pageName="Animal details" %}
-{% set serviceName = "View and report livestock information" %}
+{% set serviceName = "Report and view livestock information" %}
 
 {% set breeds = [
   { description: "Aberdeen Angus", code: "AA" },
@@ -262,14 +262,14 @@
         <h2 class="govuk-error-summary__title">There is a problem</h2>
         <div class="govuk-error-summary__body">
           <ul class="govuk-list govuk-error-summary__list">
+            {% if errors['death-date'] %}
+            <li><a href="#death-date">{{ errors['death-date'] }}</a></li>
+            {% endif %}
             {% if errors['death-ear-tag-number'] %}
             <li><a href="#death-ear-tag-number">{{ errors['death-ear-tag-number'] }}</a></li>
             {% endif %}
             {% if errors['death-dob'] %}
             <li><a href="#death-dob">{{ errors['death-dob'] }}</a></li>
-            {% endif %}
-            {% if errors['death-date'] %}
-            <li><a href="#death-date">{{ errors['death-date'] }}</a></li>
             {% endif %}
             {% if errors['death-sex'] %}
             <li><a href="#death-sex">{{ errors['death-sex'] }}</a></li>
@@ -284,6 +284,57 @@
     {% endif %}
 
     <form action="/mvp-front-office/v8/report-death/no/animal-details" method="post" novalidate>
+
+      {#
+      {{ govukDateInput({
+        id: "death-date",
+        namePrefix: "death-date",
+        fieldset: {
+          legend: {
+            text: "Date of death",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        hint: {
+          text: "For example, 31 3 2026."
+        },
+        errorMessage: errors['death-date'] and { text: errors['death-date'] },
+        items: [
+          {
+            name: "day",
+            classes: "govuk-input--width-2" + (" govuk-input--error" if errors['death-date']),
+            value: data['death-date-day']
+          },
+          {
+            name: "month",
+            classes: "govuk-input--width-2" + (" govuk-input--error" if errors['death-date']),
+            value: data['death-date-month']
+          },
+          {
+            name: "year",
+            classes: "govuk-input--width-4" + (" govuk-input--error" if errors['death-date']),
+            value: data['death-date-year']
+          }
+        ]
+      }) }}
+      #}
+
+      <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
+        <div class="govuk-form-group {% if errors['death-date'] %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="death-date">
+            Date of death
+          </label>
+          <div id="death-date-hint" class="govuk-hint">
+            Select from the calendar or enter manually, for example 27/3/2026
+          </div>
+          {% if errors['death-date'] %}
+          <p id="death-date-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors['death-date'] }}
+          </p>
+          {% endif %}
+          <input class="govuk-input moj-js-datepicker-input {% if errors['death-date'] %}govuk-input--error{% endif %}" id="death-date" name="death-date" type="text" aria-describedby="death-date-hint{% if errors['death-date'] %} death-date-error{% endif %}" autocomplete="off" value="{{ data['death-date'] }}">
+        </div>
+      </div>
 
       <div class="govuk-form-group {% if errors['death-ear-tag-number'] %}govuk-form-group--error{% endif %}">
         <label class="govuk-label govuk-label--m" for="death-ear-tag-number">
@@ -360,57 +411,6 @@
         </div>
       </div>
 
-      {#
-      {{ govukDateInput({
-        id: "death-date",
-        namePrefix: "death-date",
-        fieldset: {
-          legend: {
-            text: "Date of death",
-            classes: "govuk-fieldset__legend--m"
-          }
-        },
-        hint: {
-          text: "For example, 31 3 2026."
-        },
-        errorMessage: errors['death-date'] and { text: errors['death-date'] },
-        items: [
-          {
-            name: "day",
-            classes: "govuk-input--width-2" + (" govuk-input--error" if errors['death-date']),
-            value: data['death-date-day']
-          },
-          {
-            name: "month",
-            classes: "govuk-input--width-2" + (" govuk-input--error" if errors['death-date']),
-            value: data['death-date-month']
-          },
-          {
-            name: "year",
-            classes: "govuk-input--width-4" + (" govuk-input--error" if errors['death-date']),
-            value: data['death-date-year']
-          }
-        ]
-      }) }}
-      #}
-
-      <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
-        <div class="govuk-form-group {% if errors['death-date'] %}govuk-form-group--error{% endif %}">
-          <label class="govuk-label govuk-label--m" for="death-date">
-            Date of death
-          </label>
-          <div id="death-date-hint" class="govuk-hint">
-            Select from the calendar or enter manually, for example 27/3/2026
-          </div>
-          {% if errors['death-date'] %}
-          <p id="death-date-error" class="govuk-error-message">
-            <span class="govuk-visually-hidden">Error:</span> {{ errors['death-date'] }}
-          </p>
-          {% endif %}
-          <input class="govuk-input moj-js-datepicker-input {% if errors['death-date'] %}govuk-input--error{% endif %}" id="death-date" name="death-date" type="text" aria-describedby="death-date-hint{% if errors['death-date'] %} death-date-error{% endif %}" autocomplete="off" value="{{ data['death-date'] }}">
-        </div>
-      </div>
-
       <div class="govuk-form-group {% if errors['death-sex'] %}govuk-form-group--error{% endif %}">
         <fieldset class="govuk-fieldset" aria-describedby="{% if errors['death-sex'] %}death-sex-error{% endif %}">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
@@ -466,16 +466,9 @@
 {% endblock %}
 
 {% block pageScripts %}
-  <script src="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.js"></script>
+  {% include "mvp-front-office/v8/partials/enhance-autocomplete.html" %}
   <script>
-    const $picker = document.querySelector('#death-ear-tag-number')
-    accessibleAutocomplete.enhanceSelectElement({
-      selectElement: $picker
-    })
-
-    const $breedPicker = document.querySelector('#death-breed')
-    accessibleAutocomplete.enhanceSelectElement({
-      selectElement: $breedPicker
-    })
+    enhanceWithDescription('death-ear-tag-number')
+    enhanceWithDescription('death-breed')
   </script>
 {% endblock %}

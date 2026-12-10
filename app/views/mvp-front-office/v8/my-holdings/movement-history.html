@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% set pageName = animal.earTagNumber | formatReference %}
-{% set serviceName = "View and report livestock information" %}
+{% set serviceName = "Report and view livestock information" %}
 {% set activeNavItem = "my-holdings" %}
 
 {% block header %}
@@ -25,29 +25,61 @@
     {% include "mvp-front-office/v8/partials/cattle-subnavigation.html" %}
 
     {% if movements.length %}
-    <div class="app-dashboard-table-wrapper">
-    <table class="govuk-table">
-      <caption class="govuk-table__caption govuk-table__caption--m">Movements history</caption>
-      <thead class="govuk-table__head">
-        <tr class="govuk-table__row">
-          <th scope="col" class="govuk-table__header app-table__cell--no-wrap">Movement date</th>
-          <th scope="col" class="govuk-table__header app-table__cell--no-wrap">Movement type</th>
-          <th scope="col" class="govuk-table__header app-table__cell--no-wrap">CPH number</th>
-          <th scope="col" class="govuk-table__header app-table__cell--no-wrap">Holding name</th>
-        </tr>
-      </thead>
-      <tbody class="govuk-table__body">
-        {% for movement in movements %}
-        <tr class="govuk-table__row">
-          <td class="govuk-table__cell app-table__cell--no-wrap">{{ movement.date | shortDateFormat }}</td>
-          <td class="govuk-table__cell app-table__cell--no-wrap">{{ movement.type }}</td>
-          <td class="govuk-table__cell app-table__cell--no-wrap">{{ movement.cph }}</td>
-          <td class="govuk-table__cell app-table__cell--no-wrap">{{ movement.holdingName }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    {% from "govuk/components/table/macro.njk" import govukTable %}
+    {% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
+    <h2 class="govuk-heading-m">Movements history</h2>
+
+    <p class="govuk-body">
+      {{ totalMovements }} {{ "event" if totalMovements == 1 else "events" }} across {{ holdingCount }} {{ "holding" if holdingCount == 1 else "holdings" }}.
+    </p>
+
+    {% set rows = [] %}
+    {% for movement in movements %}
+    {% set row = [
+      {
+        html: '<a class="govuk-link" href="' + movement.href + '">' + (movement.date | shortDateFormat) + '<span class="govuk-visually-hidden"> ' + (movement.type | lower) + ', ' + movement.holdingName + '</span></a>',
+        classes: "app-table__cell--no-wrap",
+        attributes: { "data-sort-value": movement.sortDate }
+      },
+      { text: movement.type, classes: "app-table__cell--no-wrap" }
+    ] %}
+    {# Hidden for now - holding type, CPH number and holding name columns.
+       Head cells:
+      { text: "Holding type", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } },
+      { text: "CPH number", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } },
+      { text: "Holding name", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } }
+       Row cells:
+      {
+        html: '<abbr title="' + movement.holdingType + '">' + movement.holdingTypeCode + '</abbr><span class="govuk-visually-hidden">, ' + movement.holdingType + '</span>',
+        classes: "app-table__cell--no-wrap"
+      },
+      { text: movement.cph, classes: "app-table__cell--no-wrap" },
+      { text: movement.holdingName, classes: "app-table__cell--no-wrap" }
+    #}
+    {% set rows = (rows.push(row), rows) %}
+    {% endfor %}
+
+    <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Movements history">
+      {{ govukTable({
+        attributes: { "data-module": "moj-sortable-table" },
+        caption: "Movements history",
+        captionClasses: "govuk-visually-hidden",
+        head: [
+          { text: "Movement date", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "descending" } },
+          { text: "Event", classes: "app-table__cell--no-wrap", attributes: { "aria-sort": "none" } }
+        ],
+        rows: rows
+      }) }}
     </div>
+
+    <p class="govuk-body">
+      Showing {{ showingFrom }} to {{ showingTo }} of {{ totalMovements }} results
+    </p>
+
+    {% if pagination %}
+    {{ govukPagination(pagination) }}
+    {% endif %}
     {% else %}
     <h2 class="govuk-heading-m">Movements history</h2>
     <p class="govuk-body">No movement history recorded.</p>

@@ -28,7 +28,7 @@
 
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Animal ear tag number</dt>
-        <dd class="govuk-summary-list__value">{{ data['ear-tag-number'] }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['ear-tag-number'] if data['ear-tag-number'] else 'Not provided' }}</dd>
           <dd class="govuk-summary-list__actions">
               <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf-details?change=true">Change<span class="govuk-visually-hidden"> ear tag number</span></a>
           </dd>
@@ -36,7 +36,7 @@
 
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Date of birth</dt>
-        <dd class="govuk-summary-list__value">{{ data['dob-day'] }} {{ ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][data['dob-month'] | int] }} {{ data['dob-year'] }}</dd>
+        <dd class="govuk-summary-list__value">{% if data['dob-day'] and data['dob-month'] and data['dob-year'] %}{{ data['dob-day'] }} {{ ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][data['dob-month'] | int] }} {{ data['dob-year'] }}{% else %}Not provided{% endif %}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf-details?change=true">Change<span class="govuk-visually-hidden"> date of birth</span></a>
         </dd>
@@ -44,7 +44,7 @@
 
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Sex</dt>
-        <dd class="govuk-summary-list__value">{{ data['sex'] | capitalize }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['sex'] | capitalize if data['sex'] else 'Not provided' }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf-details?change=true">Change<span class="govuk-visually-hidden"> sex</span></a>
         </dd>
@@ -52,7 +52,7 @@
 
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Breed</dt>
-        <dd class="govuk-summary-list__value">{{ data['breed'] }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['breed'] if data['breed'] else 'Not provided' }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf-details?change=true">Change<span class="govuk-visually-hidden"> breed</span></a>
         </dd>
@@ -60,7 +60,7 @@
 
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Dam type</dt>
-        <dd class="govuk-summary-list__value">{{ data['dam-type'] | capitalize }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['dam-type'] | capitalize if data['dam-type'] else 'Not provided' }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/dam-details?change=true">Change<span class="govuk-visually-hidden"> dam type</span></a>
         </dd>
@@ -69,14 +69,14 @@
       {% if data['dam-type'] == 'surrogate' %}
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Genetic dam ear tag number</dt>
-        <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] if data['genetic-dam-number'] else 'Not provided' }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/surrogate-dam?change=true">Change<span class="govuk-visually-hidden"> genetic dam ear tag number</span></a>
         </dd>
       </div>
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Surrogate dam ear tag number</dt>
-        <dd class="govuk-summary-list__value">{{ data['surrogate-dam-number'] }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['surrogate-dam-number'] if data['surrogate-dam-number'] else 'Not provided' }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/surrogate-dam?change=true">Change<span class="govuk-visually-hidden"> surrogate dam ear tag number</span></a>
         </dd>
@@ -84,7 +84,7 @@
       {% else %}
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Genetic dam ear tag number</dt>
-        <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] if data['genetic-dam-number'] else 'Not provided' }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/genetic-dam?change=true">Change<span class="govuk-visually-hidden"> genetic dam ear tag number</span></a>
         </dd>
@@ -115,9 +115,6 @@
           Continue
         </button>
       </form>
-      <a href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/remove-calf" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
-        Cancel birth registration
-      </a>
     </div>
 
   </div>

@@ -7,8 +7,8 @@
 
 {% endblock %}
 
-{% set pageName="Report cattle deaths" %}
-{% set serviceName = "View and report livestock information" %}
+{% set pageName="Cattle death summary" %}
+{% set serviceName = "Report and view livestock information" %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -25,7 +25,7 @@
   <div class="govuk-grid-column-two-thirds">
 
     <h1 class="govuk-heading-l">
-      Report cattle deaths
+      Cattle death summary
     </h1>
 
     {% if errors %}
@@ -46,39 +46,59 @@
     </div>
     {% endif %}
 
-    <p class="govuk-body">
-      Select the animal ear tag number from the list to update the details. The status indicator shows which animals are ready to send.
-    </p>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
 
     {% if deaths | length %}
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Cattle deaths to report">
     <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Cattle deaths to report</caption>
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
-          <th scope="col" class="govuk-table__header">Tag number</th>
-          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Status</th>
+          <th scope="col" class="govuk-table__header">Ear tag</th>
+          <th scope="col" class="govuk-table__header">Date of death</th>
+          <th scope="col" class="govuk-table__header">Date of birth</th>
+          <th scope="col" class="govuk-table__header">Sex</th>
+          <th scope="col" class="govuk-table__header">Breed</th>
+          <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
         </tr>
       </thead>
       <tbody class="govuk-table__body">
         {% for death in deaths %}
+        {% set row = rows[loop.index0] if rows else {} %}
         <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a class="govuk-link" href="/mvp-front-office/v8/report-death/death/{{ loop.index0 }}">{{ death['death-ear-tag-number'] }}</a></td>
+          <td class="govuk-table__cell">{{ row.dateOfDeath or 'Not supplied' }}</td>
+          <td class="govuk-table__cell">{{ row.dateOfBirth or 'Not supplied' }}</td>
+          <td class="govuk-table__cell">{{ row.sex or 'Not supplied' }}</td>
           <td class="govuk-table__cell">
-            <a class="govuk-link" href="/mvp-front-office/v8/report-death/death/{{ loop.index0 }}">{{ death['death-ear-tag-number'] }}</a>
+            {%- if row.breedName -%}
+              <abbr title="{{ row.breedName }}">{{ row.breedCode }}</abbr>
+              <span class="govuk-visually-hidden">, {{ row.breedName }}</span>
+            {%- else -%}
+              Not supplied
+            {%- endif -%}
           </td>
-          <td class="govuk-table__cell govuk-table__cell--numeric">
-            {% set isComplete = death['death-ear-tag-number'] and death['death-date-day'] and death['death-date-month'] and death['death-date-year'] and (death['death-is-registered'] == 'yes' or (death['death-dob-day'] and death['death-dob-month'] and death['death-dob-year'] and death['death-sex'] and death['death-breed'])) %}
-            {% if isComplete %}
-              <strong class="govuk-tag govuk-tag--green">Ready to send</strong>
-            {% else %}
-              <strong class="govuk-tag govuk-tag--blue">Incomplete</strong>
-            {% endif %}
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/mvp-front-office/v8/report-death/death/{{ loop.index0 }}/remove">Remove<span class="govuk-visually-hidden"> {{ death['death-ear-tag-number'] }}</span></a>
           </td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
+    </div>
     {% else %}
     <p class="govuk-body">No deaths have been recorded.</p>
     {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
 
     <form class="form" action="/mvp-front-office/v8/report-death/add-more-deaths" method="post">
       <div class="govuk-form-group {% if errors['add-more-deaths'] %}govuk-form-group--error{% endif %}">

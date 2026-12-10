@@ -7,8 +7,8 @@
 
 {% endblock %}
 
-{% set pageName="Is this an on or off movement?" %}
-{% set serviceName = "View and report livestock information" %}
+{% set pageName="Is this an on- or off-movement?" %}
+{% set serviceName = "Report and view livestock information" %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -53,18 +53,18 @@
           {% endif %}
           <div class="govuk-radios" data-module="govuk-radios">
             <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="movement-type" name="movement-type" type="radio" value="on" {% if data['movement-type'] == 'on' %}checked{% endif %}>
+              <input class="govuk-radios__input" id="movement-type" name="movement-type" type="radio" value="on" aria-describedby="movement-type-on-hint" {% if data['movement-type'] == 'on' %}checked{% endif %}>
               <label class="govuk-label govuk-radios__label" for="movement-type">
-                On movement
+                On-movement
               </label>
               <div id="movement-type-on-hint" class="govuk-hint govuk-radios__hint">
                 Animals moving onto your holding
               </div>
             </div>
             <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="movement-type-2" name="movement-type" type="radio" value="off" {% if data['movement-type'] == 'off' %}checked{% endif %}>
+              <input class="govuk-radios__input" id="movement-type-2" name="movement-type" type="radio" value="off" aria-describedby="movement-type-off-hint" {% if data['movement-type'] == 'off' %}checked{% endif %}>
               <label class="govuk-label govuk-radios__label" for="movement-type-2">
-                Off movement
+                Off-movement
               </label>
               <div id="movement-type-off-hint" class="govuk-hint govuk-radios__hint">
                 Animals moving off your holding

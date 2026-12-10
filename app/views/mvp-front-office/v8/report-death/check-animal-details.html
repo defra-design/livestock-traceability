@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% set pageName="Check animal details" %}
-{% set serviceName = "View and report livestock information" %}
+{% set serviceName = "Report and view livestock information" %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -29,10 +29,21 @@
     <dl class="govuk-summary-list govuk-!-margin-bottom-9">
 
       <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">Animal registered</dt>
+        <dt class="govuk-summary-list__key">Animal registered on holding</dt>
         <dd class="govuk-summary-list__value">{{ data['death-is-registered'] | capitalize }}</dd>
         <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="/mvp-front-office/v8/report-death/is-registered?change=true">Change<span class="govuk-visually-hidden"> whether the animal is registered</span></a>
+          <a class="govuk-link" href="/mvp-front-office/v8/report-death/is-registered?change=true">Change<span class="govuk-visually-hidden"> whether the animal is registered on holding</span></a>
+        </dd>
+      </div>
+
+      {% set detailsHref = "/mvp-front-office/v8/report-death/" ~ ('yes' if data['death-is-registered'] == 'yes' else 'no') ~ "/animal-details?change=true" %}
+      {% set isRegistered = data['death-is-registered'] == 'yes' %}
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date of death</dt>
+        <dd class="govuk-summary-list__value">{{ animal.dateOfDeath }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ detailsHref }}">Change<span class="govuk-visually-hidden"> date of death</span></a>
         </dd>
       </div>
 
@@ -44,44 +55,41 @@
         </dd>
       </div>
 
-      {% if data['death-is-registered'] == 'no' %}
-
-      <div class="govuk-summary-list__row">
+      {# For animals registered to the holding these come from the herd record, so cannot be changed here #}
+      {% if animal.dateOfBirth %}
+      <div class="govuk-summary-list__row {% if isRegistered %}govuk-summary-list__row--no-actions{% endif %}">
         <dt class="govuk-summary-list__key">Date of birth</dt>
-        <dd class="govuk-summary-list__value">{{ data['death-dob-day'] }} {{ months[data['death-dob-month'] | int - 1] }} {{ data['death-dob-year'] }}</dd>
+        <dd class="govuk-summary-list__value">{{ animal.dateOfBirth }}</dd>
+        {% if not isRegistered %}
         <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="/mvp-front-office/v8/report-death/no/animal-details?change=true">Change<span class="govuk-visually-hidden"> date of birth</span></a>
+          <a class="govuk-link" href="{{ detailsHref }}">Change<span class="govuk-visually-hidden"> date of birth</span></a>
         </dd>
+        {% endif %}
       </div>
-
       {% endif %}
 
-      <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">Date of death</dt>
-        <dd class="govuk-summary-list__value">{{ data['death-date-day'] }} {{ months[data['death-date-month'] | int - 1] }} {{ data['death-date-year'] }}</dd>
-        <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="/mvp-front-office/v8/report-death/{{ 'yes' if data['death-is-registered'] == 'yes' else 'no' }}/animal-details?change=true">Change<span class="govuk-visually-hidden"> date of death</span></a>
-        </dd>
-      </div>
-
-      {% if data['death-is-registered'] == 'no' %}
-
-      <div class="govuk-summary-list__row">
+      {% if animal.sex %}
+      <div class="govuk-summary-list__row {% if isRegistered %}govuk-summary-list__row--no-actions{% endif %}">
         <dt class="govuk-summary-list__key">Sex</dt>
-        <dd class="govuk-summary-list__value">{{ data['death-sex'] | capitalize }}</dd>
+        <dd class="govuk-summary-list__value">{{ animal.sex }}</dd>
+        {% if not isRegistered %}
         <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="/mvp-front-office/v8/report-death/no/animal-details?change=true">Change<span class="govuk-visually-hidden"> sex</span></a>
+          <a class="govuk-link" href="{{ detailsHref }}">Change<span class="govuk-visually-hidden"> sex</span></a>
         </dd>
+        {% endif %}
       </div>
+      {% endif %}
 
-      <div class="govuk-summary-list__row">
+      {% if animal.breedName %}
+      <div class="govuk-summary-list__row {% if isRegistered %}govuk-summary-list__row--no-actions{% endif %}">
         <dt class="govuk-summary-list__key">Breed</dt>
-        <dd class="govuk-summary-list__value">{{ data['death-breed'] }}</dd>
+        <dd class="govuk-summary-list__value">{{ animal.breedName }}{% if animal.breedCode != animal.breedName %} ({{ animal.breedCode }}){% endif %}</dd>
+        {% if not isRegistered %}
         <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="/mvp-front-office/v8/report-death/no/animal-details?change=true">Change<span class="govuk-visually-hidden"> breed</span></a>
+          <a class="govuk-link" href="{{ detailsHref }}">Change<span class="govuk-visually-hidden"> breed</span></a>
         </dd>
+        {% endif %}
       </div>
-
       {% endif %}
 
     </dl>

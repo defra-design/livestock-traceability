@@ -19,21 +19,6 @@
 
 {% block content %}
 
-<style>
-  .app-table-actions {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    white-space: nowrap;
-  }
-  .app-table-actions__item {
-    display: inline;
-  }
-  .app-table-actions__item:not(:first-child) {
-    margin-left: 15px;
-  }
-</style>
-
 {% set calves = data['calves'] if data['calves'] else [] %}
 
 <div class="govuk-grid-row">
@@ -92,7 +77,7 @@
         {% for calf in calves %}
         {% set isComplete = calf['ear-tag-number'] and calf['dob-day'] and calf['dob-month'] and calf['dob-year'] and calf['sex'] and calf['breed'] and (calf['genetic-dam-number'] or calf['surrogate-dam-number']) %}
         <tr class="govuk-table__row">
-          <td class="govuk-table__cell">{{ calf['ear-tag-number'] }}</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf/{{ loop.index0 }}/change">{{ calf['ear-tag-number'] }}</a></td>
           <td class="govuk-table__cell">
             {%- if calf['dob-day'] and calf['dob-month'] and calf['dob-year'] -%}
               {{ calf['dob-day'] }} {{ months[calf['dob-month'] | int] }} {{ calf['dob-year'] }}
@@ -121,14 +106,7 @@
             {% endif %}
           </td>
           <td class="govuk-table__cell">
-            <ul class="app-table-actions">
-              <li class="app-table-actions__item">
-                <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf/{{ loop.index0 }}/change">Change<span class="govuk-visually-hidden"> {{ calf['ear-tag-number'] }}</span></a>
-              </li>
-              <li class="app-table-actions__item">
-                <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf/{{ loop.index0 }}/remove">Remove<span class="govuk-visually-hidden"> {{ calf['ear-tag-number'] }}</span></a>
-              </li>
-            </ul>
+            <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/default-keeper-view/calf/{{ loop.index0 }}/remove">Remove<span class="govuk-visually-hidden"> {{ calf['ear-tag-number'] }}</span></a>
           </td>
         </tr>
         {% endfor %}

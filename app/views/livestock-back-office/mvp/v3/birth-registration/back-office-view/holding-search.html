@@ -99,8 +99,7 @@
                     {{ holding.cph }} – {{ holding.holdingName }}
                   </label>
                   <div id="bo-holding-id-{{ loop.index }}-hint" class="govuk-hint govuk-radios__hint">
-                    {{ holding.address.addressLine1 }}{% if holding.address.addressLine2 %}, {{ holding.address.addressLine2 }}{% endif %}, {{ holding.address.town }}, {{ holding.address.postcode }}<br>
-                    {{ holding.holdingType }}{% if holding.status %} · {{ holding.status }}{% endif %}
+                    {{ holding.address.addressLine1 }}{% if holding.address.addressLine2 %}, {{ holding.address.addressLine2 }}{% endif %}, {{ holding.address.town }}, {{ holding.address.postcode }}
                   </div>
                 </div>
                 {% endfor %}

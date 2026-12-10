@@ -56,7 +56,15 @@ const EXTRA_PEOPLE = [
   { id: 'bo-extra-004', name: 'Gareth Pryce', holdingRole: 'agent', email: 'gareth.pryce@example.com', phone: '07700 900324' }
 ]
 
-// Owners, keepers and agents registered for a holding
+// Most senior role first
+const ROLE_ORDER = ['owner', 'keeper', 'agent']
+
+function roleRank(person) {
+  const rank = ROLE_ORDER.indexOf(String(person.holdingRole || '').toLowerCase())
+  return rank === -1 ? ROLE_ORDER.length : rank
+}
+
+// Owners, keepers and agents registered for a holding, in that order
 function peopleForHolding(holding) {
   if (!holding) return []
   const registered = users
@@ -65,7 +73,7 @@ function peopleForHolding(holding) {
       return membership ? { ...user, holdingRole: membership.role } : null
     })
     .filter(Boolean)
-  return [...registered, ...EXTRA_PEOPLE]
+  return [...registered, ...EXTRA_PEOPLE].sort((a, b) => roleRank(a) - roleRank(b))
 }
 
 // Details of the calf currently being entered or edited. Saved calves are

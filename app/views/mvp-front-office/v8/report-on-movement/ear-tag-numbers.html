@@ -1,0 +1,103 @@
+{% extends "layouts/main.html" %}
+
+
+{% block header %}
+
+  {% include "mvp-front-office/v8/partials/header.html" %}
+
+{% endblock %}
+
+{% set pageName="Movement details" %}
+{% set serviceName = "Report and view livestock information" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{% set tagError = errors['on-movement-ear-tag'] if errors %}
+{% set dateError = errors['on-movement-date'] if errors %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% if dateError %}
+            <li><a href="#on-movement-date">{{ dateError }}</a></li>
+            {% endif %}
+            {% if tagError %}
+            <li><a href="#on-movement-ear-tag">{{ tagError }}</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="govuk-heading-l">Movement details</h1>
+
+    <form action="/mvp-front-office/v8/report-on-movement/ear-tag-numbers" method="post" novalidate>
+
+      <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
+        <div class="govuk-form-group {% if dateError %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="on-movement-date">
+            On-movement date
+          </label>
+          <div id="on-movement-date-hint" class="govuk-hint">
+            Select from the calendar or enter manually, for example 27/3/2026
+          </div>
+          {% if dateError %}
+          <p id="on-movement-date-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ dateError }}
+          </p>
+          {% endif %}
+          <input class="govuk-input moj-js-datepicker-input {% if dateError %}govuk-input--error{% endif %}"
+            id="on-movement-date"
+            name="on-movement-date"
+            type="text"
+            autocomplete="off"
+            aria-describedby="on-movement-date-hint{% if dateError %} on-movement-date-error{% endif %}"
+            value="{{ data['on-movement-date'] }}">
+        </div>
+      </div>
+
+      <div class="govuk-form-group {% if tagError %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="on-movement-ear-tag">
+          Ear tag number
+        </label>
+        <div id="on-movement-ear-tag-hint" class="govuk-hint">
+          Enter the full animal ear tag number. For example, UK123456123456
+        </div>
+        {% if tagError %}
+        <p id="on-movement-ear-tag-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ tagError }}
+        </p>
+        {% endif %}
+        <input class="govuk-input govuk-input--width-20 {% if tagError %}govuk-input--error{% endif %}"
+          id="on-movement-ear-tag"
+          name="on-movement-ear-tag"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          aria-describedby="on-movement-ear-tag-hint{% if tagError %} on-movement-ear-tag-error{% endif %}"
+          value="{{ data['on-movement-ear-tag'] }}">
+      </div>
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

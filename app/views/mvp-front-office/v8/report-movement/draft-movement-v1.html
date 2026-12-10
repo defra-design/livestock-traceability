@@ -1,0 +1,64 @@
+{% extends "layouts/main.html" %}
+
+
+{% block header %}
+
+  {% include "mvp-front-office/v8/partials/header.html" %}
+
+{% endblock %}
+
+{% set pageName="You have a draft movement report" %}
+{% set serviceName = "Report and view livestock information" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="post" novalidate>
+
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset" aria-describedby="draft-movement-hint">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <h1 class="govuk-fieldset__heading">
+              Start or continue movement report
+            </h1>
+          </legend>
+          <div id="draft-movement-hint" class="govuk-hint">
+            If you start a new movement report, your previous draft will be deleted.
+          </div>
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="draft-movement" name="draft-movement" type="radio" value="continue" {% if data['draft-movement'] == 'continue' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="draft-movement">
+                Start new movement
+              </label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="draft-movement-2" name="draft-movement" type="radio" value="discard" aria-describedby="draft-movement-discard-hint" {% if data['draft-movement'] == 'discard' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="draft-movement-2">
+                Continue draft movement
+              </label>
+              <div id="draft-movement-discard-hint" class="govuk-hint govuk-radios__hint">
+                Date started: 13 Nov 2026
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

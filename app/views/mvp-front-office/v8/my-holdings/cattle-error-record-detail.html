@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% set pageName = "Animal error record - " + (record.earTagNumber | formatReference) %}
-{% set serviceName = "View and report livestock information" %}
+{% set serviceName = "Report and view livestock information" %}
 
 {% block header %}
   {% include "mvp-front-office/v8/partials/header.html" %}
@@ -95,12 +95,8 @@
    <div>
 
   <h2 class="govuk-heading-m">
-    Cattle with errors
+    How to fix errors
   </h2>
-
-   <h3 class="govuk-heading-s">
-     How to fix errors
-   </h3>
 
   <p class="govuk-body">
     Contact the British Cattle Movement Service (BCMS) to fix errors related to your cattle.
@@ -117,7 +113,7 @@
     <a href="https://www.gov.uk/call-charges" target="_blank">Find out about call charges</a>
   </p>
      <p class="govuk-body">
-       You can also return passports and notices of registration by post to
+       Return passports and notices of registration by post to:
      </p>
 
      <ul class="govuk-list">

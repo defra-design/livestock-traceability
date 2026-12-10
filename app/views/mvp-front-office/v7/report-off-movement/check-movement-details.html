@@ -1,0 +1,74 @@
+{% extends "layouts/main.html" %}
+
+
+{% block header %}
+
+  {% include "mvp-front-office/v7/partials/header.html" %}
+
+{% endblock %}
+
+{% set pageName="Check details" %}
+{% set serviceName = "Report and view livestock information" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{% set changeHref = "/mvp-front-office/v7/report-off-movement/ear-tag-numbers" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds-from-desktop">
+
+    <h1 class="govuk-heading-l">Check details</h1>
+
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Off movement date</dt>
+        <dd class="govuk-summary-list__value">{{ movementDate }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}">Change<span class="govuk-visually-hidden"> off movement date</span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Ear tag number</dt>
+        <dd class="govuk-summary-list__value">{{ data['off-movement-ear-tag'] }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}">Change<span class="govuk-visually-hidden"> ear tag number</span></a>
+        </dd>
+      </div>
+
+      {# Details from the herd record, to confirm it's the right animal #}
+      {% if herdAnimal %}
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Date of birth</dt>
+        <dd class="govuk-summary-list__value">{{ herdAnimal.dateOfBirth | fullDateFormat }}</dd>
+      </div>
+
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Sex</dt>
+        <dd class="govuk-summary-list__value">{{ herdAnimal.sex }}</dd>
+      </div>
+
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Breed</dt>
+        <dd class="govuk-summary-list__value">{{ herdAnimal.breed.name }}</dd>
+      </div>
+      {% endif %}
+
+    </dl>
+
+    <form action="/mvp-front-office/v7/report-off-movement/check-movement-details" method="post" novalidate>
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends "layouts/main.html" %}
+
+
+{% block header %}
+
+  {% include "mvp-front-office/v8/partials/header.html" %}
+
+{% endblock %}
+
+{% set pageName="Movement details" %}
+{% set serviceName = "Report and view livestock information" %}
+
+{% block head %}
+  {{ super() }}
+  <link href="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.css" rel="stylesheet" media="all" />
+  <style>
+    .autocomplete__wrapper {
+      max-width: 20.5em;
+    }
+    .autocomplete__hint,
+    .autocomplete__input,
+    .autocomplete__option {
+      font-family: "Transport", arial, sans-serif;
+      font-size: 1.1875rem;
+      font-weight: normal!important;
+    }
+    .govuk-form-group--error .autocomplete__input {
+      border-color: #d4351c;
+    }
+    .autocomplete__option strong {
+      font-weight: normal;
+    }
+  </style>
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{% set tagError = errors['off-movement-ear-tag'] if errors %}
+{% set dateError = errors['off-movement-date'] if errors %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% if dateError %}
+            <li><a href="#off-movement-date">{{ dateError }}</a></li>
+            {% endif %}
+            {% if tagError %}
+            <li><a href="#off-movement-ear-tag">{{ tagError }}</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="govuk-heading-l">Movement details</h1>
+
+    <form action="/mvp-front-office/v8/report-off-movement/ear-tag-numbers" method="post" novalidate>
+
+      <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
+        <div class="govuk-form-group {% if dateError %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="off-movement-date">
+            Off-movement date
+          </label>
+          <div id="off-movement-date-hint" class="govuk-hint">
+            Select from the calendar or enter manually, for example 27/3/2026
+          </div>
+          {% if dateError %}
+          <p id="off-movement-date-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ dateError }}
+          </p>
+          {% endif %}
+          <input class="govuk-input moj-js-datepicker-input {% if dateError %}govuk-input--error{% endif %}"
+            id="off-movement-date"
+            name="off-movement-date"
+            type="text"
+            autocomplete="off"
+            aria-describedby="off-movement-date-hint{% if dateError %} off-movement-date-error{% endif %}"
+            value="{{ data['off-movement-date'] }}">
+        </div>
+      </div>
+
+      <div class="govuk-form-group {% if tagError %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="off-movement-ear-tag">
+          Ear tag number
+        </label>
+        <div id="off-movement-ear-tag-hint" class="govuk-hint">
+          Enter all or part of the animal ear tag number, for example the last 3 digits or your herd mark
+        </div>
+        {% if tagError %}
+        <p id="off-movement-ear-tag-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ tagError }}
+        </p>
+        {% endif %}
+        <select class="app-ear-tag-autocomplete"
+          id="off-movement-ear-tag"
+          name="off-movement-ear-tag"
+          aria-describedby="off-movement-ear-tag-hint{% if tagError %} off-movement-ear-tag-error{% endif %}">
+          <option value=""></option>
+          {% for animal in data.livestockSameHerd.animals %}
+          {% if animal.status == 'Alive' %}
+          <option value="{{ animal.earTagNumber }}" {% if data['off-movement-ear-tag'] == animal.earTagNumber %}selected{% endif %}>{{ animal.earTagNumber }}</option>
+          {% endif %}
+          {% endfor %}
+        </select>
+      </div>
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+  <script src="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.js"></script>
+  <script>
+    // Enhance the ear tag <select> with an autocomplete
+    (function () {
+      var select = document.querySelector('select.app-ear-tag-autocomplete')
+      if (!select) return
+      accessibleAutocomplete.enhanceSelectElement({
+        selectElement: select,
+        showAllValues: false,
+        autoselect: true,
+        displayMenu: 'overlay',
+        // On blur this is called with no value, so fall back to what is in
+        // the text box. Only keep a value that matches an ear tag we hold.
+        onConfirm: function (value) {
+          var input = select.parentNode.querySelector('.autocomplete__input')
+          var text = value !== undefined ? value : (input ? input.value.trim() : '')
+          var match = [].some.call(select.options, function (option) {
+            return option.value && option.value === text
+          })
+          select.value = match ? text : ''
+        }
+      })
+    })()
+  </script>
+{% endblock %}

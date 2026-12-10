@@ -1,0 +1,137 @@
+{% extends "layouts/main.html" %}
+
+
+{% block header %}
+
+  {% include "mvp-front-office/v8/partials/header.html" %}
+
+{% endblock %}
+
+{% set pageName="On-movement summary" %}
+{% set serviceName = "Report and view livestock information" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{% set addAnotherError = errors['on-movement-add-another'] if errors %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li><a href="#on-movement-add-another">{{ addAnotherError }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="govuk-heading-l">
+      On-movement summary
+    </h1>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% if animals | length %}
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Animals moving onto your holding">
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Animals moving onto your holding</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Ear tag</th>
+          <th scope="col" class="govuk-table__header">Sex</th>
+          <th scope="col" class="govuk-table__header">Breed</th>
+          <th scope="col" class="govuk-table__header">Movement date</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for animal in animals %}
+        {% set herdAnimal = animal.herdAnimal %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a class="govuk-link" href="/mvp-front-office/v8/report-on-movement/animal/{{ loop.index0 }}/change">{{ animal.earTag }}</a></td>
+          <td class="govuk-table__cell">{{ herdAnimal.sex if herdAnimal else 'Not supplied' }}</td>
+          <td class="govuk-table__cell">
+            {%- if herdAnimal -%}
+              <abbr title="{{ herdAnimal.breed.name }}">{{ herdAnimal.breed.code }}</abbr>
+              <span class="govuk-visually-hidden">, {{ herdAnimal.breed.name }}</span>
+            {%- else -%}
+              Not supplied
+            {%- endif -%}
+          </td>
+          <td class="govuk-table__cell">{{ animal.date }}</td>
+          <td class="govuk-table__cell">
+            {% if animal.earTag and animal.date %}
+              <strong class="govuk-tag govuk-tag--green">Ready to send</strong>
+            {% else %}
+              <strong class="govuk-tag govuk-tag--blue">Incomplete</strong>
+            {% endif %}
+          </td>
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/mvp-front-office/v8/report-on-movement/animal/{{ loop.index0 }}/remove">Remove<span class="govuk-visually-hidden"> {{ animal.earTag }}</span></a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="govuk-body">No animals have been added.</p>
+    {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form class="form" action="/mvp-front-office/v8/report-on-movement/movement-summary" method="post" novalidate>
+      <div class="govuk-form-group {% if addAnotherError %}govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset" {% if addAnotherError %}aria-describedby="on-movement-add-another-error"{% endif %}>
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+            Add more animals
+          </legend>
+          {% if addAnotherError %}
+          <p id="on-movement-add-another-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ addAnotherError }}
+          </p>
+          {% endif %}
+          <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="on-movement-add-another" name="on-movement-add-another" type="radio" value="yes" {% if data['on-movement-add-another'] == 'yes' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="on-movement-add-another">Yes</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="on-movement-add-another-2" name="on-movement-add-another" type="radio" value="no" {% if data['on-movement-add-another'] == 'no' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="on-movement-add-another-2">No</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

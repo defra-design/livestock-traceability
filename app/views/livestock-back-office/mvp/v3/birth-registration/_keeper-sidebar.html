@@ -1,8 +1,8 @@
 {# Who the staff member is helping: the holding and person chosen on the
    "Find the holding" and "Who are you helping?" screens.
    Needs keeperHolding and keeper (set by the back office view routes).
-   Set showSubmissionDetails to true before including it to head the keeper
-   details "Customer details" and add a "Submission details" section. #}
+   Set showSubmissionDetails to true before including it to add a
+   "Submission details" section. #}
 <style>
   .app-keeper-sidebar {
     border-top: 2px solid #0b0c0c;
@@ -14,10 +14,8 @@
     margin-top: 30px;
   }
 </style>
-<aside class="app-keeper-sidebar" role="complementary" {% if showSubmissionDetails %}aria-labelledby="keeper-sidebar-heading"{% else %}aria-label="Registering on behalf of"{% endif %}>
-  {% if showSubmissionDetails %}
-  <h2 class="govuk-heading-s" id="keeper-sidebar-heading">Customer details</h2>
-  {% endif %}
+<aside class="app-keeper-sidebar" role="complementary" aria-labelledby="keeper-sidebar-heading">
+  <h2 class="govuk-heading-s" id="keeper-sidebar-heading">User and holding details</h2>
 
   <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Name</h3>
   <p class="govuk-body-s">

@@ -12,7 +12,6 @@
 {% set outcome = count ~ (" birth registered" if count == 1 else " births registered") %}
 {% set pageName = "Registration receipt" %}
 {% set serviceName = "Livestock Registration Service" %}
-{% set months = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] %}
 
 {% block content %}
 
@@ -32,6 +31,7 @@
         {% if receipt and receipt.keeper %}
         <p class="govuk-body">A confirmation email has been sent to {{ receipt.keeper.email }}.</p>
         {% endif %}
+        <p class="govuk-body">New registrations may take up to 24 hours to appear on the holding's cattle list. The keeper will be notified if the registrations are successful or if we need further information.</p>
       </div>
     </div>
 
@@ -92,62 +92,8 @@
   </div>
 </div>
 
-{% if receipt and receipt.calves | length %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Births submitted">
-    <table class="govuk-table">
-      <caption class="govuk-table__caption govuk-table__caption--m">Births submitted</caption>
-      <thead class="govuk-table__head">
-        <tr class="govuk-table__row">
-          <th scope="col" class="govuk-table__header">Ear tag</th>
-          <th scope="col" class="govuk-table__header">Date of birth</th>
-          <th scope="col" class="govuk-table__header">Sex</th>
-          <th scope="col" class="govuk-table__header">Breed</th>
-        </tr>
-      </thead>
-      <tbody class="govuk-table__body">
-        {% for calf in receipt.calves %}
-        <tr class="govuk-table__row">
-          <td class="govuk-table__cell">{{ calf['ear-tag-number'] }}</td>
-          <td class="govuk-table__cell">
-            {%- if calf['dob-day'] and calf['dob-month'] and calf['dob-year'] -%}
-              {{ calf['dob-day'] }} {{ months[calf['dob-month'] | int] }} {{ calf['dob-year'] }}
-            {%- else -%}
-              Not supplied
-            {%- endif -%}
-          </td>
-          <td class="govuk-table__cell">{{ calf['sex'] | capitalize if calf['sex'] else 'Not supplied' }}</td>
-          <td class="govuk-table__cell">
-            {%- if calf['breed'] -%}
-              {%- set breedParts = calf['breed'].split(' (') -%}
-              {%- set breedName = breedParts[0] -%}
-              {%- set breedCode = breedParts[1] | replace(')', '') if breedParts[1] else breedName -%}
-              <abbr title="{{ breedName }}">{{ breedCode }}</abbr>
-              <span class="govuk-visually-hidden">, {{ breedName }}</span>
-            {%- else -%}
-              Not supplied
-            {%- endif -%}
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-    </div>
-  </div>
-</div>
-{% endif %}
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-
-    <h2 class="govuk-heading-m">
-      What happens next
-    </h2>
-
-    <p class="govuk-body">
-      New registrations may take up to 24 hours to appear on the holding's cattle list. The keeper will be notified if the registrations are successful or if we need further information.
-    </p>
 
     <p class="govuk-body">
       <a href="/livestock-back-office/mvp/v3/" class="govuk-button" role="button" draggable="false" data-module="govuk-button">

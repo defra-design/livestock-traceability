@@ -18,6 +18,51 @@ const UNREGISTERED_FIELDS = [
   'death-sex', 'death-breed'
 ]
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+// Dummy herd records for the ear tags offered when the animal is registered
+// to the holding, so their date of birth, sex and breed can be played back
+const REGISTERED_ANIMALS = {
+  UK123456301550: { dob: '14/2/2022', sex: 'female', breed: 'Holstein Friesian (HO)' },
+  UK123456301551: { dob: '3/6/2021', sex: 'female', breed: 'Aberdeen Angus (AA)' },
+  UK123456301552: { dob: '22/9/2023', sex: 'male', breed: 'Limousin (LIM)' },
+  UK123456301553: { dob: '8/4/2020', sex: 'female', breed: 'Hereford (HER)' },
+  UK123456301554: { dob: '30/11/2024', sex: 'male', breed: 'Charolais (CHA)' }
+}
+
+function formatDate(day, month, year) {
+  return day && month && year ? `${Number(day)} ${MONTHS[Number(month) - 1]} ${year}` : ''
+}
+
+// Date of birth, sex and breed for a death - from the herd record if the
+// animal is registered to the holding, otherwise as entered
+function animalInfo(death) {
+  let dob, sex, breed
+  if (death['death-is-registered'] === 'yes') {
+    const record = REGISTERED_ANIMALS[death['death-ear-tag-number']]
+    if (record) {
+      const [day, month, year] = record.dob.split('/')
+      dob = formatDate(day, month, year)
+      sex = record.sex
+      breed = record.breed
+    }
+  } else {
+    dob = formatDate(death['death-dob-day'], death['death-dob-month'], death['death-dob-year'])
+    sex = death['death-sex']
+    breed = death['death-breed']
+  }
+
+  // Breed is saved as "Name (CODE)"
+  const [breedName, breedCode] = String(breed || '').split(' (')
+  return {
+    dateOfDeath: formatDate(death['death-date-day'], death['death-date-month'], death['death-date-year']),
+    dateOfBirth: dob,
+    sex: sex ? sex.charAt(0).toUpperCase() + sex.slice(1) : '',
+    breedName: breed ? breedName : '',
+    breedCode: breed ? (breedCode ? breedCode.replace(')', '') : breedName) : ''
+  }
+}
+
 function getDeaths(data) {
   return Array.isArray(data['deaths']) ? data['deaths'] : []
 }
@@ -226,7 +271,7 @@ router.get(`${BASE}/check-animal-details`, (req, res) => {
   if (!req.session.data['death-ear-tag-number']) {
     return res.redirect(`${BASE}/add-more-deaths`)
   }
-  res.render('mvp-front-office/v8/report-death/check-animal-details')
+  res.render('mvp-front-office/v8/report-death/check-animal-details', { animal: animalInfo(req.session.data) })
 })
 
 router.post(`${BASE}/check-animal-details`, (req, res) => {
@@ -262,6 +307,48 @@ router.get(`${BASE}/death/:index`, (req, res) => {
   res.redirect(`${BASE}/check-animal-details`)
 })
 
+// Summary table "Remove": load a saved death, then ask to confirm
+router.get(`${BASE}/death/:index/remove`, (req, res) => {
+  const data = req.session.data
+  const index = Number(req.params.index)
+  const death = getDeaths(data)[index]
+  if (!death) {
+    return res.redirect(`${BASE}/add-more-deaths`)
+  }
+  clearCurrentDeath(data)
+  Object.assign(data, death)
+  data['current-death'] = index
+  res.redirect(`${BASE}/remove-death`)
+})
+
+router.get(`${BASE}/remove-death`, (req, res) => {
+  if (req.session.data['current-death'] === undefined) {
+    return res.redirect(`${BASE}/add-more-deaths`)
+  }
+  res.render('mvp-front-office/v8/report-death/remove-death')
+})
+
+router.post(`${BASE}/remove-death`, (req, res) => {
+  const data = req.session.data
+  if (data['current-death'] !== undefined) {
+    const deaths = getDeaths(data)
+    deaths.splice(Number(data['current-death']), 1)
+    data['deaths'] = deaths
+  }
+  clearCurrentDeath(data)
+  res.redirect(`${BASE}/add-more-deaths`)
+})
+
+// "No" on the remove page - leave the death in the report
+router.get(`${BASE}/cancel-remove`, (req, res) => {
+  clearCurrentDeath(req.session.data)
+  res.redirect(`${BASE}/add-more-deaths`)
+})
+
+router.get(`${BASE}/add-more-deaths`, (req, res) => {
+  res.render('mvp-front-office/v8/report-death/add-more-deaths', { rows: getDeaths(req.session.data).map(animalInfo) })
+})
+
 router.post(`${BASE}/add-more-deaths`, (req, res) => {
   const data = req.session.data
   const answer = data['add-more-deaths']
@@ -281,7 +368,7 @@ router.post(`${BASE}/add-more-deaths`, (req, res) => {
   }
 
   if (Object.keys(errors).length > 0) {
-    return res.render('mvp-front-office/v8/report-death/add-more-deaths', { errors, incompleteHref })
+    return res.render('mvp-front-office/v8/report-death/add-more-deaths', { errors, incompleteHref, rows: getDeaths(data).map(animalInfo) })
   }
 
   delete data['add-more-deaths']
@@ -316,13 +403,13 @@ router.post(`${BASE}/submit`, (req, res) => {
 router.get(`${BASE}/confirmation`, (req, res) => {
   // Nothing has been sent, for example the page was opened directly
   if (req.session.data['reported-count'] === undefined) {
-    return res.redirect('/mvp-front-office/v8/my-holdings/report-cattle-death')
+    return res.redirect('/mvp-front-office/v8/my-holdings/holding-overview')
   }
   res.render('mvp-front-office/v8/report-death/confirmation')
 })
 
 router.post(`${BASE}/confirmation`, (req, res) => {
-  res.redirect('/mvp-front-office/v8/my-holdings/report-cattle-death')
+  res.redirect('/mvp-front-office/v8/my-holdings/holding-overview')
 })
 
 module.exports = router
