@@ -24,66 +24,93 @@
 
     <h1 class="govuk-heading-l">Check calf details</h1>
 
-    <div class="govuk-summary-card govuk-!-margin-bottom-9">
-      <div class="govuk-summary-card__title-wrapper">
-        <h2 class="govuk-summary-card__title">{{ data['ear-tag-number'] if data['ear-tag-number'] else 'Ear tag number not provided' }}</h2>
-        <ul class="govuk-summary-card__actions">
-          <li class="govuk-summary-card__action">
-            <a class="govuk-link" href="/livestock-back-office/mvp/v3/birth-registration/back-office-view">Change<span class="govuk-visually-hidden"> calf details</span></a>
-          </li>        </ul>
+    {# Every Change link goes back to the single page form, at the field #}
+    {% set changeHref = "/livestock-back-office/mvp/v3/birth-registration/back-office-view" %}
+
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Animal ear tag number</dt>
+        <dd class="govuk-summary-list__value">{{ data['ear-tag-number'] if data['ear-tag-number'] else 'Not provided' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#ear-tag-number">Change<span class="govuk-visually-hidden"> ear tag number</span></a>
+        </dd>
       </div>
-      <div class="govuk-summary-card__content">
-        <dl class="govuk-summary-list">
 
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Date of birth</dt>
-            <dd class="govuk-summary-list__value">{% if data['dob-day'] and data['dob-month'] and data['dob-year'] %}{{ data['dob-day'] }} {{ ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][data['dob-month'] | int] }} {{ data['dob-year'] }}{% else %}Not provided{% endif %}</dd>
-          </div>
-
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Sex</dt>
-            <dd class="govuk-summary-list__value">{{ data['sex'] | capitalize if data['sex'] else 'Not provided' }}</dd>
-          </div>
-
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Breed</dt>
-            <dd class="govuk-summary-list__value">{{ data['breed'] if data['breed'] else 'Not provided' }}</dd>
-          </div>
-
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Dam type</dt>
-            <dd class="govuk-summary-list__value">{{ data['dam-type'] | capitalize if data['dam-type'] else 'Not provided' }}</dd>
-          </div>
-
-          {% if data['dam-type'] == 'surrogate' %}
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Genetic dam ear tag number</dt>
-            <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] if data['genetic-dam-number'] else 'Not provided' }}</dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Surrogate dam ear tag number</dt>
-            <dd class="govuk-summary-list__value">{{ data['surrogate-dam-number'] if data['surrogate-dam-number'] else 'Not provided' }}</dd>
-          </div>
-          {% else %}
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Genetic dam ear tag number</dt>
-            <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] if data['genetic-dam-number'] else 'Not provided' }}</dd>
-          </div>
-          {% endif %}
-
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Sire ear tag number</dt>
-            <dd class="govuk-summary-list__value">{{ data['sire-number'] if data['sire-number'] else 'Not provided' }}</dd>
-          </div>
-
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Sire name</dt>
-            <dd class="govuk-summary-list__value">{{ data['sire-name'] if data['sire-name'] else 'Not provided' }}</dd>
-          </div>
-
-        </dl>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date of birth</dt>
+        <dd class="govuk-summary-list__value">{% if data['dob-day'] and data['dob-month'] and data['dob-year'] %}{{ data['dob-day'] }} {{ ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][data['dob-month'] | int] }} {{ data['dob-year'] }}{% else %}Not provided{% endif %}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#dob">Change<span class="govuk-visually-hidden"> date of birth</span></a>
+        </dd>
       </div>
-    </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Sex</dt>
+        <dd class="govuk-summary-list__value">{{ data['sex'] | capitalize if data['sex'] else 'Not provided' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#sex">Change<span class="govuk-visually-hidden"> sex</span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Breed</dt>
+        <dd class="govuk-summary-list__value">{{ data['breed'] if data['breed'] else 'Not provided' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#breed">Change<span class="govuk-visually-hidden"> breed</span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Dam type</dt>
+        <dd class="govuk-summary-list__value">{{ data['dam-type'] | capitalize if data['dam-type'] else 'Not provided' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#dam-type">Change<span class="govuk-visually-hidden"> dam type</span></a>
+        </dd>
+      </div>
+
+      {% if data['dam-type'] == 'surrogate' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Genetic dam ear tag number</dt>
+        <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] if data['genetic-dam-number'] else 'Not provided' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#surrogate-genetic-dam-number">Change<span class="govuk-visually-hidden"> genetic dam ear tag number</span></a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Surrogate dam ear tag number</dt>
+        <dd class="govuk-summary-list__value">{{ data['surrogate-dam-number'] if data['surrogate-dam-number'] else 'Not provided' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#surrogate-dam-number">Change<span class="govuk-visually-hidden"> surrogate dam ear tag number</span></a>
+        </dd>
+      </div>
+      {% else %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Genetic dam ear tag number</dt>
+        <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] if data['genetic-dam-number'] else 'Not provided' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#genetic-dam-number">Change<span class="govuk-visually-hidden"> genetic dam ear tag number</span></a>
+        </dd>
+      </div>
+      {% endif %}
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Sire ear tag number</dt>
+        <dd class="govuk-summary-list__value">{{ data['sire-number'] if data['sire-number'] else 'Not provided' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#sire-number">Change<span class="govuk-visually-hidden"> sire ear tag number</span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Sire name</dt>
+        <dd class="govuk-summary-list__value">{{ data['sire-name'] if data['sire-name'] else 'Not provided' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#sire-name">Change<span class="govuk-visually-hidden"> sire name</span></a>
+        </dd>
+      </div>
+
+    </dl>
 
     <div>
       <form action="/livestock-back-office/mvp/v3/birth-registration/back-office-view/check-calf-details" method="post" novalidate>

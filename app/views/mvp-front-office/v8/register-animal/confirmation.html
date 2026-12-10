@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% set count = data['registered-count'] | int %}
-{% set pageName = count ~ (" cattle birth registered" if count == 1 else " cattle births registered") %}
+{% set pageName = count ~ (" birth registered" if count == 1 else " births registered") %}
 {% set serviceName = "Report and view livestock information" %}
 
 {% block content %}
