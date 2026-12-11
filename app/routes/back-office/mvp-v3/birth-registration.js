@@ -8,7 +8,8 @@ const BASE = '/livestock-back-office/mvp/v3/birth-registration'
 const VIEW_STARTS = {
   'default-keeper-view': `${BASE}/default-keeper-view/holding-search`,
   'enhanced-keeper-view': `${BASE}/enhanced-keeper-view/holding-search`,
-  'back-office-view': `${BASE}/back-office-view/holding-search`
+  'back-office-view': `${BASE}/back-office-view/holding-search`,
+  'amend-application': `${BASE}/amend-application/holding-search`
 }
 
 // Calf details used by the keeper view flows, cleared so each new
@@ -17,7 +18,8 @@ const CALF_FIELDS = [
   'date-of-receipt', 'ear-tag-number', 'dob', 'dob-day', 'dob-month', 'dob-year', 'sex',
   'breed', 'dam-type', 'genetic-dam-number', 'surrogate-dam-number',
   'sire-number', 'sire-name', 'surrogate-genetic-dam-number', 'current-calf', 'change', 'calves', 'add-another',
-  'bo-search', 'bo-holding-id', 'bo-person-id', 'bo-started'
+  'bo-search', 'bo-holding-id', 'bo-person-id', 'bo-other-name', 'bo-other-email', 'bo-started',
+  'am-search-path', 'search-type', 'am-ear-tag', 'am-amend-ear-tag'
 ]
 
 // Start a new registration: clear any previous one, then go to the

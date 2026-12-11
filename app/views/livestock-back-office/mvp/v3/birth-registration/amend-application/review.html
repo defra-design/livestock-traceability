@@ -1,0 +1,156 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v3/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName="Review the record" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% set base = "/livestock-back-office/mvp/v3/birth-registration/amend-application" %}
+
+{% macro row(key, value) %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">{{ key }}</dt>
+    <dd class="govuk-summary-list__value">{{ value if value else "Not recorded" }}</dd>
+  </div>
+{% endmacro %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: searchHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Amend an existing application</span>
+    <h1 class="govuk-heading-l">Review the record</h1>
+    <p class="govuk-body">Check the holding, its users and its birth registrations with the caller before you amend a registration.</p>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% if searchedAnimal %}
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Animal searched for: {{ searchedAnimal.earTag }}</h2>
+        <ul class="govuk-summary-card__actions">
+          <li class="govuk-summary-card__action">
+            <a class="govuk-link" href="{{ base }}/amend/{{ searchedAnimal.earTag }}">Amend<span class="govuk-visually-hidden"> registration for {{ searchedAnimal.earTag }}</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list">
+          {{ row("Ear tag number", searchedAnimal.earTag) }}
+          {{ row("Date of birth", searchedAnimal.dateOfBirth) }}
+          {{ row("Sex", searchedAnimal.sex) }}
+          {{ row("Breed", searchedAnimal.breed) }}
+          {{ row("Dam type", searchedAnimal.damType) }}
+          {{ row("Genetic dam", searchedAnimal.geneticDam) }}
+          {% if searchedAnimal.damType == 'Surrogate' %}{{ row("Surrogate dam", searchedAnimal.surrogateDam) }}{% endif %}
+          {{ row("Sire", searchedAnimal.sire) }}
+          {{ row("Status", searchedAnimal.status) }}
+          {{ row("Date registered", searchedAnimal.registeredDate) }}
+          {% if searchedAnimal.reference %}{{ row("Registration reference", searchedAnimal.reference) }}{% endif %}
+        </dl>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Holding</h2>
+      </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list">
+          {{ row("CPH number", holding.cph) }}
+          {{ row("Holding name", holding.holdingName) }}
+          {{ row("Business name", holding.businessName) }}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Address</dt>
+            <dd class="govuk-summary-list__value">
+              {{ holding.address.addressLine1 }}<br>
+              {% if holding.address.addressLine2 %}{{ holding.address.addressLine2 }}<br>{% endif %}
+              {{ holding.address.town }}<br>
+              {% if holding.address.county %}{{ holding.address.county }}<br>{% endif %}
+              {{ holding.address.postcode }}
+            </dd>
+          </div>
+          {{ row("Holding type", holding.holdingType) }}
+          {{ row("Status", holding.status) }}
+        </dl>
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Registered users</h2>
+    {% if people | length %}
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Name</th>
+          <th scope="col" class="govuk-table__header">Role</th>
+          <th scope="col" class="govuk-table__header">Email</th>
+          <th scope="col" class="govuk-table__header">Phone</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for person in people %}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">{{ person.name }}</th>
+          <td class="govuk-table__cell">{{ person.holdingRole | capitalize }}</td>
+          <td class="govuk-table__cell">{{ person.email }}</td>
+          <td class="govuk-table__cell">{{ person.phone or person.mobile }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="govuk-body">No users are registered on this holding.</p>
+    {% endif %}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Birth registrations ({{ records | length }})</h2>
+    {% if records | length %}
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Ear tag number</th>
+          <th scope="col" class="govuk-table__header">Date of birth</th>
+          <th scope="col" class="govuk-table__header">Sex</th>
+          <th scope="col" class="govuk-table__header">Breed</th>
+          <th scope="col" class="govuk-table__header">Date registered</th>
+          <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Action</span></th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for record in records %}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">{{ record.earTag }}</th>
+          <td class="govuk-table__cell">{{ record.dateOfBirth }}</td>
+          <td class="govuk-table__cell">{{ record.sex or "Not recorded" }}</td>
+          <td class="govuk-table__cell">{{ record.breed or "Not recorded" }}</td>
+          <td class="govuk-table__cell">{{ record.registeredDate }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">
+            <a class="govuk-link" href="{{ base }}/amend/{{ record.earTag }}">Amend<span class="govuk-visually-hidden"> registration for {{ record.earTag }}</span></a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="govuk-body">No birth registrations are recorded for this holding.</p>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

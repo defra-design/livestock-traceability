@@ -1,0 +1,106 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v3/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set count = data['registered-count'] | int %}
+{% set receipt = data['bo-receipt'] %}
+{% set outcome = count ~ (" birth registered" if count == 1 else " births registered") %}
+{% set pageName = "Registration receipt" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Success
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          {{ outcome }}
+        </h3>
+        {% if receipt and receipt.keeper %}
+        <p class="govuk-body">A confirmation email has been sent to {{ receipt.keeper.email }}.</p>
+        {% endif %}
+        <p class="govuk-body">New registrations may take up to 24 hours to appear on the holding's cattle list. The keeper will be notified if the registrations are successful or if we need further information.</p>
+      </div>
+    </div>
+
+    <h1 class="govuk-heading-l">Registration receipt</h1>
+
+    {% if receipt %}
+    {% macro row(key, value) %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">{{ key }}</dt>
+        <dd class="govuk-summary-list__value">{{ value | safe }}</dd>
+      </div>
+    {% endmacro %}
+
+    <h2 class="govuk-heading-m">Submission</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Reference", receipt.reference) }}
+      {{ row("Type", "Cattle birth registration") }}
+      {{ row("Number of births", receipt.birthCount) }}
+      {{ row("Started", receipt.startedAt) }}
+      {{ row("Submitted", receipt.submittedAt) }}
+      {{ row("Submission statement", receipt.statement) }}
+    </dl>
+
+    {% if receipt.keeper %}
+    <h2 class="govuk-heading-m">Submitted on behalf of</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Name", receipt.keeper.name) }}
+      {{ row("Role on holding", receipt.keeper.role | capitalize) }}
+      {{ row("Email", receipt.keeper.email) }}
+      {% if receipt.keeper.phone %}{{ row("Phone", receipt.keeper.phone) }}{% endif %}
+    </dl>
+    {% endif %}
+
+    {% if receipt.holding %}
+    {% set addr = receipt.holding.address or {} %}
+    <h2 class="govuk-heading-m">Holding</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("CPH", receipt.holding.cph) }}
+      {{ row("Holding name", receipt.holding.holdingName) }}
+      {% if receipt.holding.businessName %}{{ row("Business name", receipt.holding.businessName) }}{% endif %}
+      {% set addressHtml %}{% if addr.addressLine1 and addr.addressLine1 != receipt.holding.holdingName %}{{ addr.addressLine1 }}<br>{% endif %}{% if addr.addressLine2 %}{{ addr.addressLine2 }}<br>{% endif %}{% if addr.town %}{{ addr.town }}<br>{% endif %}{% if addr.county %}{{ addr.county }}<br>{% endif %}{{ addr.postcode }}{% endset %}
+      {{ row("Address", addressHtml) }}
+    </dl>
+    {% endif %}
+
+    {% if receipt.submittedBy %}
+    <h2 class="govuk-heading-m">Submitted by</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Name", receipt.submittedBy.name) }}
+      {{ row("Staff ID", receipt.submittedBy.staffId) }}
+      {{ row("Team", receipt.submittedBy.team) }}
+      {{ row("Email", receipt.submittedBy.email) }}
+    </dl>
+    {% endif %}
+    {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <p class="govuk-body">
+      <a href="/livestock-back-office/mvp/v3/" class="govuk-button" role="button" draggable="false" data-module="govuk-button">
+        Return to the homepage
+      </a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

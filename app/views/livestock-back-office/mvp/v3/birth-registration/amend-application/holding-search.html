@@ -1,0 +1,84 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v3/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName="Amend an existing application" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% set base = "/livestock-back-office/mvp/v3/birth-registration/amend-application" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/livestock-back-office/mvp/v3/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li><a href="#search-type">{{ errors['search-type'] }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="govuk-heading-l">
+      Amend an existing application
+    </h1>
+
+    <form method="post" action="{{ base }}/holding-search" novalidate>
+      <div class="govuk-form-group {% if errors %}govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset"{% if errors %} aria-describedby="search-type-error"{% endif %}>
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+            <h2 class="govuk-fieldset__heading">How do you want to find the record?</h2>
+          </legend>
+          {% if errors %}
+          <p id="search-type-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors['search-type'] }}
+          </p>
+          {% endif %}
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="search-type" name="search-type" type="radio" value="ear-tag" {% if data['search-type'] == 'ear-tag' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="search-type">Animal ear tag number</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="search-type-2" name="search-type" type="radio" value="herd-mark" {% if data['search-type'] == 'herd-mark' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="search-type-2">Herd mark</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="search-type-3" name="search-type" type="radio" value="cph" {% if data['search-type'] == 'cph' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="search-type-3">CPH number</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="search-type-4" name="search-type" type="radio" value="postcode" {% if data['search-type'] == 'postcode' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="search-type-4">Postcode</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <button type="submit" class="govuk-button" data-module="govuk-button">
+        Continue
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -61,11 +61,31 @@
                 {{ person.name }}
               </label>
               <div id="bo-person-id-{{ loop.index }}-hint" class="govuk-hint govuk-radios__hint">
-                {{ person.email }}<br>
-                {{ person.holdingRole | capitalize }}
+                {{ person.email }}
               </div>
             </div>
             {% endfor %}
+            <div class="govuk-radios__divider">or</div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="bo-person-id-other" name="bo-person-id" type="radio" value="other" data-aria-controls="conditional-bo-person-id-other" {% if data['bo-person-id'] == 'other' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label govuk-!-font-weight-bold" for="bo-person-id-other">
+                Someone else
+              </label>
+            </div>
+            <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-bo-person-id-other">
+              <div class="govuk-form-group">
+                <label class="govuk-label" for="bo-other-name">
+                  Their name (optional)
+                </label>
+                <input class="govuk-input govuk-!-width-two-thirds" id="bo-other-name" name="bo-other-name" type="text" value="{{ data['bo-other-name'] }}" spellcheck="false" autocomplete="off">
+              </div>
+              <div class="govuk-form-group">
+                <label class="govuk-label" for="bo-other-email">
+                  Their email address (optional)
+                </label>
+                <input class="govuk-input govuk-!-width-two-thirds" id="bo-other-email" name="bo-other-email" type="email" value="{{ data['bo-other-email'] }}" spellcheck="false" autocomplete="off">
+              </div>
+            </div>
           </div>
           {% else %}
           <div class="govuk-inset-text">No keepers or agents are registered for this holding.</div>

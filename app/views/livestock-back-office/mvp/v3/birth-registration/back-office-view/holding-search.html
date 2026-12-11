@@ -96,7 +96,7 @@
                 <div class="govuk-radios__item">
                   <input class="govuk-radios__input" id="{{ 'bo-holding-id' if loop.first else 'bo-holding-id-' ~ loop.index }}" name="bo-holding-id" type="radio" value="{{ holding.id }}" aria-describedby="bo-holding-id-{{ loop.index }}-hint" {% if data['bo-holding-id'] == holding.id %}checked{% endif %}>
                   <label class="govuk-label govuk-radios__label govuk-!-font-weight-bold" for="{{ 'bo-holding-id' if loop.first else 'bo-holding-id-' ~ loop.index }}">
-                    {{ holding.cph }} – {{ holding.holdingName }}
+                    {{ holding.cph }}
                   </label>
                   <div id="bo-holding-id-{{ loop.index }}-hint" class="govuk-hint govuk-radios__hint">
                     {{ holding.address.addressLine1 }}{% if holding.address.addressLine2 %}, {{ holding.address.addressLine2 }}{% endif %}, {{ holding.address.town }}, {{ holding.address.postcode }}

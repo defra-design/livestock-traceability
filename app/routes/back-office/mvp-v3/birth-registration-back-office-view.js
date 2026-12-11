@@ -139,6 +139,8 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
 
     // A different holding means a different set of people to choose from
     delete data['bo-person-id']
+    delete data['bo-other-name']
+    delete data['bo-other-email']
     res.redirect(`${viewBase}/identify-confirmation`)
   })
 
@@ -159,7 +161,7 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
     }
 
     const people = peopleForHolding(holding)
-    if (!people.some(person => person.id === data['bo-person-id'])) {
+    if (data['bo-person-id'] !== 'other' && !people.some(person => person.id === data['bo-person-id'])) {
       return res.render(`${viewTemplates}/identify-confirmation`, {
         holding,
         people,
@@ -181,7 +183,16 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
 function sidebarLocals(data) {
   const keeperHolding = findHolding(data['bo-holding-id']) || findHolding(DEFAULT_HOLDING_ID)
   const people = peopleForHolding(keeperHolding)
-  const keeper = people.find(person => person.id === data['bo-person-id']) ||
+  // 'Someone else' is someone not registered on the holding, with an
+  // optional name and email
+  const otherPerson = data['bo-person-id'] === 'other'
+    ? {
+        name: (data['bo-other-name'] || '').trim() || 'Name not provided',
+        holdingRole: 'not registered on holding',
+        email: (data['bo-other-email'] || '').trim()
+      }
+    : null
+  const keeper = otherPerson || people.find(person => person.id === data['bo-person-id']) ||
     people.find(person => person.holdingRole === 'owner') || people[0]
   // When the registration was started (choosing who is being helped), for
   // example 3 December 2026. Today if not started that way.
