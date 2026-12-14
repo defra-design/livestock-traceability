@@ -76,6 +76,24 @@ function peopleForHolding(holding) {
   return [...registered, ...EXTRA_PEOPLE].sort((a, b) => roleRank(a) - roleRank(b))
 }
 
+// The default keeper and back office views offer a fixed, shorter list on
+// every holding: Oliver Grant, Tom Hughes and Megan Lloyd (plus 'Someone
+// else' in the page)
+const SHORT_LIST_VIEWS = ['default-keeper-view', 'back-office-view']
+const SHORT_LIST_PEOPLE = ['user-006', 'bo-extra-001', 'bo-extra-002']
+
+function peopleForView(view, holding) {
+  if (!SHORT_LIST_VIEWS.includes(view)) return peopleForHolding(holding)
+  if (!holding) return []
+  return SHORT_LIST_PEOPLE.map(id => {
+    const extra = EXTRA_PEOPLE.find(person => person.id === id)
+    if (extra) return extra
+    const user = users.find(item => item.id === id)
+    const membership = (user.holdings || []).find(item => item.holdingId === holding.id)
+    return { ...user, holdingRole: membership ? membership.role : 'owner' }
+  })
+}
+
 // Details of the calf currently being entered or edited. Saved calves are
 // copied into data['calves'] from these fields on the check page.
 const CALF_FIELDS = [
@@ -150,7 +168,7 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
     if (!holding) {
       return res.redirect(`${viewBase}/holding-search`)
     }
-    res.render(`${viewTemplates}/identify-confirmation`, { holding, people: peopleForHolding(holding) })
+    res.render(`${viewTemplates}/identify-confirmation`, { holding, people: peopleForView(view, holding) })
   })
 
   router.post(`${viewBase}/identify-confirmation`, (req, res) => {
@@ -160,7 +178,7 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
       return res.redirect(`${viewBase}/holding-search`)
     }
 
-    const people = peopleForHolding(holding)
+    const people = peopleForView(view, holding)
     if (data['bo-person-id'] !== 'other' && !people.some(person => person.id === data['bo-person-id'])) {
       return res.render(`${viewTemplates}/identify-confirmation`, {
         holding,
@@ -180,9 +198,9 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
 })
 
 // The holding and person shown in the keeper sidebar (_keeper-sidebar.html)
-function sidebarLocals(data) {
+function sidebarLocals(data, view) {
   const keeperHolding = findHolding(data['bo-holding-id']) || findHolding(DEFAULT_HOLDING_ID)
-  const people = peopleForHolding(keeperHolding)
+  const people = peopleForView(view, keeperHolding)
   // 'Someone else' is someone not registered on the holding, with an
   // optional name and email
   const otherPerson = data['bo-person-id'] === 'other'
@@ -211,13 +229,13 @@ router.use(`${ROOT}/enhanced-keeper-view`, (req, res, next) => {
 // Same for the multi-page (default keeper) view, whose calf, dam and sire
 // pages show the sidebar like the single page form
 router.use(`${ROOT}/default-keeper-view`, (req, res, next) => {
-  Object.assign(res.locals, sidebarLocals(req.session.data))
+  Object.assign(res.locals, sidebarLocals(req.session.data, 'default-keeper-view'))
   next()
 })
 
 // Everything the single page form needs, including the sidebar's holding and person
 function formLocals(data) {
-  return { maxDob: todayForDatePicker(), ...sidebarLocals(data) }
+  return { maxDob: todayForDatePicker(), ...sidebarLocals(data, 'back-office-view') }
 }
 
 router.get(BASE, (req, res) => {
@@ -378,8 +396,8 @@ function formatDateTime(date) {
 // Receipt for the confirmation page: what was sent and on whose behalf.
 // Built before the calves are cleared. Used by the single-page and
 // multi-page views.
-function buildReceipt(data, calves) {
-  const { keeperHolding, keeper } = sidebarLocals(data)
+function buildReceipt(data, calves, view) {
+  const { keeperHolding, keeper } = sidebarLocals(data, view)
   const now = new Date()
   const started = data['bo-started'] ? new Date(data['bo-started']) : now
   return {
@@ -410,7 +428,7 @@ router.post(`${BASE}/submit`, (req, res) => {
   const data = req.session.data
   const calves = getCalves(data)
   data['registered-count'] = calves.length
-  data['bo-receipt'] = buildReceipt(data, calves)
+  data['bo-receipt'] = buildReceipt(data, calves, 'back-office-view')
 
   delete data['calves']
   clearCurrentCalf(data)
@@ -422,7 +440,7 @@ router.post(`${BASE}/submit`, (req, res) => {
 router.post(`${ROOT}/default-keeper-view/submit`, (req, res, next) => {
   const calves = getCalves(req.session.data)
   if (calves.length) {
-    req.session.data['bo-receipt'] = buildReceipt(req.session.data, calves)
+    req.session.data['bo-receipt'] = buildReceipt(req.session.data, calves, 'default-keeper-view')
   }
   next()
 })

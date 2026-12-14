@@ -39,11 +39,11 @@
 
       <div class="govuk-form-group {% if errors %}govuk-form-group--error{% endif %}">
         <fieldset class="govuk-fieldset" aria-describedby="bo-person-id-hint{% if errors %} bo-person-id-error{% endif %}">
-          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l govuk-!-margin-0">
             <span class="govuk-caption-l">{{ holding.cph }} – {{ holding.holdingName }}</span>
             <h1 class="govuk-fieldset__heading">Select the user you are helping</h1>
           </legend>
-          <div id="bo-person-id-hint" class="govuk-hint">
+          <div id="bo-person-id-hint" class="govuk-inset-text">
             Users listed are all registered on this holding. Confirm the caller’s identity before you continue.
           </div>
           {% if errors %}

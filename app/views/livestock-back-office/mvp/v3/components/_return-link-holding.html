@@ -5,6 +5,7 @@
 {% if query.fromSearch %}
   <a
           class="govuk-back-link"
+          data-app-back-link
           href="/{{baseURL}}/holdings?search={{ query.fromSearch | urlencode }}"
   >
     Back
@@ -12,6 +13,7 @@
 {% elseif query.fromHolding %}
   <a
           class="govuk-back-link"
+          data-app-back-link
           href="/{{baseURL}}/holdings/{{ query.fromHolding }}{% if query.fromSearch %}?fromSearch={{ query.fromSearch | urlencode }}{% endif %}"
   >
     Back
@@ -19,6 +21,7 @@
 {% else %}
   <a
           class="govuk-back-link"
+          data-app-back-link
           href="/{{baseURL}}/holdings"
   >
     Back

@@ -1,0 +1,89 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v3/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName = "Activity history" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% set base = "/livestock-back-office/mvp/v3/birth-registration/amend-application" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: searchHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div>
+
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">
+         <span class="govuk-caption-l">
+             {{ holding.cph }}
+         </span>
+        {{ holding.holdingName }}
+    </h1>
+
+    <nav class="moj-sub-navigation govuk-!-margin-bottom-5" aria-label="Sub navigation">
+        <ul class="moj-sub-navigation__list">
+            <li class="moj-sub-navigation__item">
+                <a class="moj-sub-navigation__link" href="{{ base }}/holding-overview">
+                    Overview
+                </a>
+            </li>
+            <li class="moj-sub-navigation__item">
+                <a class="moj-sub-navigation__link" href="{{ base }}/holding-details">
+                    Holding details
+                </a>
+            </li>
+            <li class="moj-sub-navigation__item">
+                <a class="moj-sub-navigation__link" aria-current="page" href="{{ base }}/activity-history">
+                    Activity history
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Activity history">
+    <table class="govuk-table">
+        <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Date</th>
+            <th scope="col" class="govuk-table__header">Activity</th>
+            <th scope="col" class="govuk-table__header">Reporter</th>
+        </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+            <td class="govuk-table__cell">22 Sep 2026</td>
+            <td class="govuk-table__cell">Cattle birth registration</td>
+            <td class="govuk-table__cell">James Williams</td>
+        </tr>
+        <tr class="govuk-table__row">
+            <td class="govuk-table__cell">17 Sep 2026</td>
+            <td class="govuk-table__cell">Cattle death report</td>
+            <td class="govuk-table__cell">James Williams</td>
+        </tr>
+        <tr class="govuk-table__row">
+            <td class="govuk-table__cell">11 Sep 2026</td>
+            <td class="govuk-table__cell">Cattle off-movement</td>
+            <td class="govuk-table__cell">Tilly Bennett</td>
+        </tr>
+        <tr class="govuk-table__row">
+            <td class="govuk-table__cell">20 Aug 2026</td>
+            <td class="govuk-table__cell">Cattle on-movement</td>
+            <td class="govuk-table__cell">Tilly Bennett</td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+
+</div>
+
+{% endblock %}

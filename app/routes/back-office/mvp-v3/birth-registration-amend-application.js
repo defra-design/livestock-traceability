@@ -69,9 +69,11 @@ function recordFromEvent(event) {
     earTag: event.animal_id,
     holdingCph: details.holding_cph,
     dateOfBirth: formatDate(event.event_date),
+    dateOfBirthRaw: event.event_date,
     dateOfBirthSort: dateSortValue(event.event_date),
     sex: animal.sex,
     breed: animal.breed && animal.breed.name,
+    breedCode: animal.breed && animal.breed.code,
     damType: details.surrogate_dam_id ? 'Surrogate' : 'Genetic',
     geneticDam: details.dam_id,
     surrogateDam: details.surrogate_dam_id,
@@ -88,9 +90,11 @@ function recordFromOakfield(animal) {
     earTag: animal.earTagNumber,
     holdingCph: OAKFIELD_CPH,
     dateOfBirth: formatDate(animal.dateOfBirth),
+    dateOfBirthRaw: animal.dateOfBirth,
     dateOfBirthSort: dateSortValue(animal.dateOfBirth),
     sex: animal.sex,
     breed: animal.breed && animal.breed.name,
+    breedCode: animal.breed && animal.breed.code,
     damType: dam.type,
     geneticDam: dam.geneticDam && dam.geneticDam.earTagNumber,
     surrogateDam: dam.surrogateDam && dam.surrogateDam.earTagNumber,
@@ -289,7 +293,7 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
     res.render(`${viewTemplates}/search`, searchLocals(searchType, req.query))
   })
 
-  // CPH numbers in the search results link here: review the holding
+  // CPH numbers in the search results link here: show the holding overview
   // without an animal highlighted
   router.get(`${viewBase}/select-holding/:holdingId`, (req, res) => {
     const data = req.session.data
@@ -299,7 +303,25 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
     }
     data['bo-holding-id'] = holding.id
     delete data['am-ear-tag']
-    res.redirect(`${viewBase}/review`)
+    res.redirect(`${viewBase}/holding-overview`)
+  })
+
+  // Holding overview, holding details and activity history, laid out as the
+  // front office v8 pages of the same names
+  ;['holding-overview', 'holding-details', 'activity-history'].forEach(page => {
+    router.get(`${viewBase}/${page}`, (req, res) => {
+      const data = req.session.data
+      const holding = findHolding(data['bo-holding-id'])
+      if (!holding) {
+        return res.redirect(`${viewBase}/holding-search`)
+      }
+      res.render(`${viewTemplates}/${page}`, {
+        holding,
+        herdMarks: (holding.herdAndFlockMarks || []).filter(item => item.species === 'Cattle').map(item => item.mark),
+        registeredUsers: peopleForHolding(holding).length,
+        searchHref: data['am-search-path'] || `${viewBase}/holding-search`
+      })
+    })
   })
 
   // Ear tag results link here: review the animal and the holding it belongs to
@@ -328,7 +350,10 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
       people: peopleForHolding(holding),
       records,
       searchedAnimal,
-      searchHref: data['am-search-path'] || `${viewBase}/holding-search`
+      // Reached from the holding overview when no animal was searched for
+      searchHref: data['am-ear-tag']
+        ? (data['am-search-path'] || `${viewBase}/holding-search`)
+        : `${viewBase}/holding-overview`
     })
   })
 

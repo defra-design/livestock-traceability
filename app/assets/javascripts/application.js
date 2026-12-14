@@ -37,4 +37,22 @@ window.GOVUKPrototypeKit.documentReady(() => {
 
     tagTable.addEventListener('change', updateSelectedCount)
   }
+
+  // Back links marked data-app-back-link go to the previous page when the
+  // user came from another page on this site. Otherwise (opened directly,
+  // from a bookmark or another site) the link's own href is used.
+  document.querySelectorAll('[data-app-back-link]').forEach(link => {
+    link.addEventListener('click', event => {
+      let cameFromThisSite = false
+      try {
+        cameFromThisSite = new URL(document.referrer).origin === window.location.origin
+      } catch (error) {
+        cameFromThisSite = false
+      }
+      if (cameFromThisSite && window.history.length > 1) {
+        event.preventDefault()
+        window.history.back()
+      }
+    })
+  })
 })

@@ -1746,6 +1746,28 @@ function getHoldingRegisterPagination(req, totalResults, pageSize) {
   };
 }
 
+/**
+ * Holding overview
+ */
+router.get('/' + baseURL + '/holdings/:id/overview', (req, res) => {
+  const holdingsData = getHoldingsData(req);
+
+  const holding = holdingsData.holdings.find((holding) => {
+    return holding.id === req.params.id;
+  });
+
+  if (!holding) {
+    return res.status(404).render(baseURL + '/404', {
+      pageName: 'Holding not found'
+    });
+  }
+
+  return res.render(baseURL + '/holding-overview', {
+    holding,
+    baseURL
+  });
+});
+
 router.get('/' + baseURL + '/holdings/:id/cattle-register', (req, res) => {
   const holdingsData = getHoldingsData(req);
 

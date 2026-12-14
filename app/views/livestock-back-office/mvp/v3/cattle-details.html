@@ -18,9 +18,7 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    <span class="govuk-caption-l">Registered animal</span>
-
-    <h1 class="govuk-heading-l govuk-!-margin-bottom-0">
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-6">
       <span class="app-ear-tag">
   <span class="govuk-visually-hidden app-ear-tag__accessible">
     {{ animal.earTagNumber | formatReference }}
@@ -32,54 +30,6 @@
 </span>
     </h1>
 
-<!--<p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-{% if animalIssues and animalIssues.length %}2{% else %}6{% endif %}">-->
-<p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-6">
-  {# Animal status #}
-  <span class="animal-status-item">
-    <strong>Animal status:</strong>
-
-    {% if animal.administrativeStatus.passportStatus == "Refused" %}
-      {{ govukTag({
-        text: "Restricted",
-        classes: "govuk-tag--red"
-      }) }}
-    {% else %}
-      {{ animal.status }}
-    {% endif %}
-  </span>
-
-  <span class="animal-status-divider" aria-hidden="true">|</span>
-
-
-
-  {# Passport status #}
-  <span class="animal-status-item">
-    <strong>Passport status:</strong>
-
-    {% if animal.administrativeStatus.passportStatus == "Refused" %}
-      {{ govukTag({
-        text: "Refused",
-        classes: "govuk-tag--red"
-      }) }}
-
-    {% elseif animal.administrativeStatus.passportStatus == "Incomplete" %}
-      {{ govukTag({
-        text: "Incomplete",
-        classes: "govuk-tag--yellow"
-      }) }}
-
-    {% elseif animal.administrativeStatus.passportStatus == "Awaiting return" %}
-      {{ govukTag({
-        text: "Awaiting return",
-        classes: "govuk-tag--yellow"
-      }) }}
-
-    {% else %}
-      {{ animal.administrativeStatus.passportStatus }}
-    {% endif %}
-  </span>
-
-</p>
     <nav class="moj-sub-navigation" aria-label="Sub navigation">
       <ul class="moj-sub-navigation__list">
         <li class="moj-sub-navigation__item">
