@@ -29,6 +29,16 @@
 
     <dl class="govuk-summary-list govuk-!-margin-bottom-9">
 
+      {# The date picker gives a single d/m/yyyy value #}
+      {% set receiptParts = (data['date-of-receipt'] or '').trim().split('/') %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date of receipt</dt>
+        <dd class="govuk-summary-list__value">{% if receiptParts | length == 3 and receiptParts[0] and receiptParts[1] and receiptParts[2] %}{{ receiptParts[0] }} {{ ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][receiptParts[1] | int] }} {{ receiptParts[2] }}{% else %}Not supplied{% endif %}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#date-of-receipt">Change<span class="govuk-visually-hidden"> date of receipt</span></a>
+        </dd>
+      </div>
+
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Animal ear tag number</dt>
         <dd class="govuk-summary-list__value">{{ data['ear-tag-number'] if data['ear-tag-number'] else 'Not supplied' }}</dd>
