@@ -1,0 +1,79 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{% set pageName = holding.holdingName %}
+{% set activeNav = "holdings" %}
+
+{% block header %}
+
+{% block navBar %}{% include "./components/_navigation.html" %}{% endblock %}
+
+{% endblock %}
+
+{% block beforeContent %}
+{% set currentBaseUrl = '/' + baseURL + '/' %}
+{% block returnLink %}{% include "./components/_return-link-holding.html" %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">
+            <span class="govuk-caption-l">
+                {{ holding.cph }}
+            </span>
+            {{ holding.holdingName }}
+        </h1>
+
+        <!-- Import sub navigation and set which tab is active-->
+        {% set currentTab = 'overview' %}
+        {% block subnav %}{% include "./components/_subnav-holding.html" %}{% endblock %}
+
+        <div class="govuk-inset-text govuk-!-margin-top-0">
+            Changes such as registrations, movements and deaths may take up to 24 hours to move from ‘In progress’.
+        </div>
+
+        <ul class="govuk-grid-row card-group">
+            <li class="govuk-grid-column-one-third card-group__item">
+                <div class="card card--clickable">
+                    <h2 class="govuk-heading-m card__heading">
+                        <a class="govuk-link card__link govuk-link--no-visited-state" href="/{{ baseURL }}/holdings/{{ holding.id }}/cattle-register{{ contextQuery }}">
+                            Cattle
+                        </a>
+                    </h2>
+                    <p class="govuk-body card__description">
+                        View the cattle on this holding.
+                    </p>
+                </div>
+            </li>
+            <li class="govuk-grid-column-one-third card-group__item">
+                <div class="card card--clickable">
+                    <h2 class="govuk-heading-m card__heading">
+                        <a class="govuk-link card__link govuk-link--no-visited-state" href="#">
+                            Sheep
+                        </a>
+                    </h2>
+                    <p class="govuk-body card__description">
+                        View the sheep on this holding.
+                    </p>
+                </div>
+            </li>
+            <li class="govuk-grid-column-one-third card-group__item">
+                <div class="card card--clickable">
+                    <h2 class="govuk-heading-m card__heading">
+                        <a class="govuk-link card__link govuk-link--no-visited-state" href="#">
+                            Users
+                        </a>
+                    </h2>
+                    <p class="govuk-body card__description">
+                        View the people registered on this holding.
+                    </p>
+                </div>
+            </li>
+        </ul>
+
+    </div>
+</div>
+
+{% endblock %}

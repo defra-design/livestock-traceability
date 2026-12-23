@@ -69,6 +69,11 @@ $app-defra-green: #00a33b;
   border-top: 1px solid $govuk-border-colour;
 }
 
+// Same grey as the footer
+.app-defra-header__navigation--grey {
+  background-color: govuk-colour("black", $variant: "tint-95");
+}
+
 .app-defra-header__navigation-list {
   display: flex;
   flex-wrap: wrap;
@@ -88,6 +93,11 @@ $app-defra-green: #00a33b;
   border-bottom-color: $app-defra-green;
 }
 
+// Pushes the item to the right-hand end of the navigation
+.app-defra-header__navigation-item--right {
+  margin-left: auto;
+}
+
 .app-defra-header__navigation-link {
   @include govuk-link-common;
   @include govuk-link-style-text;
@@ -95,6 +105,21 @@ $app-defra-green: #00a33b;
 
   &:hover {
     text-decoration: underline;
+  }
+}
+
+// Items sized as the GOV.UK service navigation in the keeper service: regular
+// weight, 60px high. Links stay black, with the Defra green current border.
+.app-defra-header__navigation--service {
+  .app-defra-header__navigation-item {
+    @include govuk-typography-weight-regular;
+    padding: govuk-spacing(3) 0 govuk-spacing(2);
+    line-height: calc(29 / 19);
+  }
+
+  .app-defra-header__navigation-link {
+    @include govuk-link-style-no-underline;
+    @include govuk-link-style-text;
   }
 }
 

@@ -1,0 +1,44 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Delete a draft only when the caller asks you to, for example if it was started by mistake or the calf has been registered another way.</p>
+
+{% call example("Warning text") %}
+<div class="govuk-warning-text">
+  <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+  <strong class="govuk-warning-text__text">
+    <span class="govuk-visually-hidden">Warning</span>
+    Deleting cannot be undone. The keeper will need to start the registration again.
+  </strong>
+</div>
+{% endcall %}
+
+<h2 class="govuk-heading-m">How to delete</h2>
+<ol class="govuk-list govuk-list--number">
+  <li>Confirm with the caller which ear tags to delete.</li>
+  <li>Select those animals.</li>
+  <li>Choose Delete from the action dropdown.</li>
+  <li>Select Continue.</li>
+</ol>
+
+{{ say("Just to confirm, you'd like me to delete the draft for UK654322200314. Once it's deleted it can't be recovered. Shall I go ahead?") }}
+
+{% call example("Deleted") %}
+<div class="govuk-notification-banner govuk-notification-banner--success" role="region" aria-labelledby="example-deleted-title">
+  <div class="govuk-notification-banner__header">
+    <h2 class="govuk-notification-banner__title" id="example-deleted-title">Success</h2>
+  </div>
+  <div class="govuk-notification-banner__content">
+    <p class="govuk-notification-banner__heading">UK654322200314 deleted</p>
+  </div>
+</div>
+{% endcall %}
+
+<h2 class="govuk-heading-m">Who can ask for a delete</h2>
+<p class="govuk-body">Owners and keepers can ask you to delete a registration. If an agent asks, check they have the keeper's permission first. See <a class="govuk-link" href="{{ docsBase }}/confirming-identity">confirming who is calling</a>.</p>
+
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+{% from "livestock-back-office/mvp/v4/documentation/_keeper-data.html" import surrogateDams %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/register-a-cattle-birth" %}
+
+{% block docsContent %}
+
+{% call example("Genetic and surrogate dam details") %}
+<span class="govuk-caption-l">Official animal ear tag number: UK312545670001</span>
+<p class="govuk-heading-l">Genetic and surrogate dam details</p>
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--m" for="example-sg-genetic">Genetic dam ear tag number</label>
+  <div id="example-sg-genetic-hint" class="govuk-hint">Enter the full animal ear tag number. For example, UK123456123456</div>
+  <input class="govuk-input govuk-input--width-20" id="example-sg-genetic" type="text" aria-describedby="example-sg-genetic-hint" spellcheck="false" autocomplete="off">
+</div>
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--m" for="example-sg-surrogate">Surrogate dam ear tag number</label>
+  <div id="example-sg-surrogate-hint" class="govuk-hint">Enter all or part of the dam’s animal ear tag number, for example the last 3 digits or your herd mark</div>
+  <select id="example-sg-surrogate" aria-describedby="example-sg-surrogate-hint">
+    <option value=""></option>
+    {% for tag in surrogateDams %}
+    <option value="{{ tag }}">{{ tag }}</option>
+    {% endfor %}
+  </select>
+</div>
+<button type="button" class="govuk-button" data-module="govuk-button">Continue</button>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What the keeper gives on this screen</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Genetic dam ear tag number</dt>
+          <dd class="govuk-summary-list__value">Required. The full number typed in, because the genetic dam may be on another holding or abroad.</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Surrogate dam ear tag number</dt>
+          <dd class="govuk-summary-list__value">Required. The keeper types part of the number and chooses the surrogate from the cattle on their holding.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Errors the keeper may see</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Message</th>
+            <th scope="col" class="govuk-table__header">What it means</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Enter the full animal ear tag number of the genetic dam</td>
+            <td class="govuk-table__cell">The genetic dam's ear tag is missing</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Enter all or part of the surrogate dam ear tag number and select from the list</td>
+            <td class="govuk-table__cell">Nothing was entered, or the keeper typed a number without choosing it from the list</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">The surrogate dam ear tag number is not registered on your holding</td>
+            <td class="govuk-table__cell">The dam is not recorded on this holding. Check the number, or whether the dam has moved</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">The surrogate dam appears to have given birth in the past 240 days</td>
+            <td class="govuk-table__cell">Our records show this dam calved recently. Check the ear tag is right</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">The surrogate dam appears to be under 15 months old</td>
+            <td class="govuk-table__cell">The dam is too young to have calved. Check the ear tag is right</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">The surrogate dam appears to be over 20 years old</td>
+            <td class="govuk-table__cell">The dam is older than expected. Check the ear tag is right</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="govuk-inset-text">The surrogate dam must be on the keeper's holding. The genetic dam does not.</div>
+    </div>
+  </div>
+{# What to say hidden for now – not deleted
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      {{ say("I need both ear tags: the genetic dam, which is the calf's biological mother, and the surrogate that carried the calf. Let's start with the genetic dam's full number.") }}
+    </div>
+  </div>
+  #}
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-4">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-4" class="govuk-accordion__section-content">
+      <p class="govuk-body">Selecting Continue takes the keeper to <a class="govuk-link" href="{{ journey }}/sire-details">sire details</a>, or back to check calf details if they were changing an answer.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block docsScripts %}
+  <script>
+    // As on the keeper screen: no full list, the first match is chosen
+    enhanceWithDescription('example-sg-surrogate', {
+      showAllValues: false,
+      autoselect: true,
+      displayMenu: 'overlay'
+    })
+  </script>
+{% endblock %}

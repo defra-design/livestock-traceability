@@ -1,0 +1,29 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Use this guide to help keepers and agents who call about registering a cattle birth. Each page shows what the keeper sees on screen and what it means.</p>
+
+<h2 class="govuk-heading-m">What this guide covers</h2>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Getting started</dt>
+    <dd class="govuk-summary-list__value">Taking a call, confirming who is calling, and how keepers create a GOV.UK One Login, register for a Defra account and sign in.</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="{{ docsBase }}/taking-a-call">View<span class="govuk-visually-hidden"> getting started</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Register a cattle birth</dt>
+    <dd class="govuk-summary-list__value">Every screen the keeper sees, in order, from their holding overview to the confirmation page.</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="{{ docsBase }}/register-a-cattle-birth">View<span class="govuk-visually-hidden"> register a cattle birth</span></a></dd>
+  </div>
+</dl>
+
+{# What to say hidden for now – not deleted
+{% call example("What to say box") %}
+{{ say("This is how suggested words for the caller appear in this guide.") }}
+{% endcall %}
+
+<p class="govuk-body">Suggested words are a guide, not a script. Use your own words if they suit the caller better.</p>
+#}
+
+{% endblock %}

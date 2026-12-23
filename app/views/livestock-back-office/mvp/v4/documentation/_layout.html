@@ -1,0 +1,391 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{#
+Documentation and guidance layout: a fixed left-hand sidebar that scrolls on
+its own, and a central column for the page. Pages extend this template and
+fill the docsContent block. The sidebar, previous and next links come from
+app/routes/back-office/mvp-v4/documentation.js.
+#}
+
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
+{# Header and main run the full width of the window #}
+{% set bodyClasses = "app-docs-layout" %}
+{% set containerClasses = "app-docs-full-width" %}
+{% set pageName = page.title ~ " – Documentation and guidance" %}
+
+{% block header %}
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <link href="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.css" rel="stylesheet" media="all" />
+  <style>
+    /* Autocompletes in examples, styled as in the keeper service */
+    .app-docs-example .autocomplete__wrapper {
+      max-width: 20.5em;
+    }
+    .app-docs-example .autocomplete__hint,
+    .app-docs-example .autocomplete__input,
+    .app-docs-example .autocomplete__option {
+      font-size: 1.1875rem;
+      font-weight: normal !important;
+    }
+    .app-docs-example .autocomplete__option strong {
+      font-weight: normal;
+    }
+
+    /* Full width header, main and footer, with the usual GOV.UK gutters */
+    .app-docs-layout .app-defra-header .govuk-width-container,
+    .app-docs-layout .app-defra-footer__container,
+    .app-docs-layout .app-docs-full-width {
+      max-width: none;
+      margin-right: 15px;
+      margin-left: 15px;
+    }
+    @media (min-width: 40.0625em) {
+      .app-docs-layout .app-defra-header .govuk-width-container,
+      .app-docs-layout .app-defra-footer__container,
+      .app-docs-layout .app-docs-full-width {
+        margin-right: 30px;
+        margin-left: 30px;
+      }
+    }
+
+    .app-docs {
+      display: flex;
+      align-items: flex-start;
+      gap: 50px;
+    }
+
+    /* Sidebar: stays in view and scrolls on its own when the list is longer than the window */
+    .app-docs__sidebar {
+      flex: 0 0 250px;
+      position: sticky;
+      top: 0;
+      max-height: 100vh;
+      overflow-y: auto;
+      box-sizing: border-box;
+      padding: 0 15px 30px 0;
+      overscroll-behavior: contain;
+    }
+    .app-docs__filter {
+      margin-bottom: 25px;
+    }
+    .app-docs__filter .govuk-label {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .app-docs__filter .govuk-input {
+      font-size: 1rem;
+    }
+    .app-docs__no-results {
+      font-size: 1rem;
+    }
+    .app-docs__section {
+      margin-bottom: 15px;
+    }
+    .app-docs__section-title {
+      margin: 0 0 5px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    /* Section and sub-page toggles: plain text buttons with a chevron */
+    .app-docs__toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin: 0;
+      padding: 5px 0;
+      border: 0;
+      background: none;
+      color: #0b0c0c;
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .app-docs__toggle:hover {
+      text-decoration: underline;
+    }
+    .app-docs__toggle:focus {
+      outline: 3px solid transparent;
+      background-color: #ffdd00;
+      box-shadow: 0 -2px #ffdd00, 0 4px #0b0c0c;
+      text-decoration: none;
+    }
+    .app-docs__chevron {
+      flex: 0 0 auto;
+      width: 7px;
+      height: 7px;
+      margin: 0 5px 0 10px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg) translate(-2px, -2px);
+    }
+    [aria-expanded="false"] > .app-docs__chevron {
+      transform: rotate(-45deg);
+    }
+    .app-docs__list {
+      margin: 0 0 10px;
+      padding: 0;
+      list-style: none;
+      border-left: 1px solid #b1b4b6;
+    }
+    .app-docs__link {
+      display: block;
+      margin-left: -1px;
+      padding: 5px 0 5px 15px;
+      border-left: 3px solid transparent;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: #484949;
+      text-decoration: none;
+    }
+    .app-docs__link:hover {
+      color: #0b0c0c;
+      border-left-color: #505a5f;
+      text-decoration: underline;
+    }
+    .app-docs__link:focus {
+      outline: 3px solid transparent;
+      color: #0b0c0c;
+      background-color: #ffdd00;
+      box-shadow: 0 -2px #ffdd00, 0 4px #0b0c0c;
+      text-decoration: none;
+    }
+    .app-docs__link[aria-current="page"] {
+      color: #1d70b8;
+      font-weight: 700;
+      border-left-color: #1d70b8;
+    }
+    .app-docs__link {
+      display: flex;
+      gap: 8px;
+    }
+    .app-docs__step {
+      flex: 0 0 auto;
+      min-width: 1.4em;
+      color: #505a5f;
+      font-variant-numeric: tabular-nums;
+    }
+    .app-docs__link[aria-current="page"] .app-docs__step {
+      color: inherit;
+    }
+
+    /* Centred in the space to the right of the fixed-width sidebar */
+    .app-docs__content {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 960px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    /* Example frame around each component */
+    .app-docs-example {
+      margin-bottom: 20px;
+      border: 1px solid #b1b4b6;
+      background-color: #ffffff;
+    }
+    .app-docs-example__label {
+      margin: 0;
+      padding: 8px 20px;
+      border-bottom: 1px solid #b1b4b6;
+      background-color: #f3f2f1;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .app-docs-example__body {
+      padding: 30px 20px 10px;
+      overflow-x: auto;
+    }
+
+    /* What to say to the caller */
+    .app-docs-say {
+      margin: 0 0 30px;
+      padding: 15px 20px;
+      border-left: 5px solid #00703c;
+      background-color: #f3f2f1;
+    }
+    .app-docs-say__title {
+      margin: 0 0 5px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .app-docs-say__text {
+      margin: 0;
+      font-size: 1.1875rem;
+    }
+
+    /* Accordion section headings are h3s under the Guidance for this screen
+       h2, so they're sized as h3s (govuk-heading-s) */
+    .app-docs-accordion .govuk-accordion__section-button {
+      font-size: 1.1875rem;
+      line-height: 1.3157894737;
+    }
+
+    /* Accordions open one section at a time: no Show all sections control */
+    .app-docs-accordion .govuk-accordion__controls {
+      display: none;
+    }
+
+    .app-docs__pagination {
+      margin-top: 50px;
+      padding-top: 20px;
+    }
+
+    /* Small screens: the sidebar sits above the page */
+    @media (max-width: 48.0525em) {
+      .app-docs {
+        display: block;
+      }
+      .app-docs__sidebar {
+        position: static;
+        max-height: none;
+        margin-bottom: 30px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #b1b4b6;
+      }
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="app-docs">
+
+  <nav class="app-docs__sidebar" id="app-docs-sidebar" aria-label="Documentation and guidance">
+
+    {# Filter: needs JavaScript, so it's shown by the script below #}
+    <div class="govuk-form-group app-docs__filter" id="app-docs-filter" hidden>
+      <label class="govuk-label" for="app-docs-filter-input">Search the guide</label>
+      <input class="govuk-input" id="app-docs-filter-input" type="search" autocomplete="off" spellcheck="false" aria-controls="app-docs-menu">
+      <p class="govuk-body app-docs__no-results govuk-!-margin-top-2 govuk-!-margin-bottom-0" id="app-docs-no-results" role="status" hidden>No pages match your search</p>
+    </div>
+
+    <div id="app-docs-menu">
+    {% for section in sections %}
+    {# A section starts open if it holds the current page #}
+    {% set sectionOpen = section.title == page.section %}
+    <div class="app-docs__section" data-docs-section data-docs-open="{{ 'true' if sectionOpen else 'false' }}">
+      <h2 class="app-docs__section-title">
+        <button type="button" class="app-docs__toggle" aria-expanded="true" aria-controls="app-docs-section-{{ loop.index }}" data-docs-toggle>
+          {{ section.title }}<span class="app-docs__chevron" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <ul class="app-docs__list" id="app-docs-section-{{ loop.index }}">
+        {% for item in section.pages %}
+        <li data-docs-item>
+          <a class="app-docs__link" href="{{ docsBase }}/{{ item.path }}" {% if item.path == page.path %}aria-current="page"{% endif %}>
+            {%- if item.step %}<span class="app-docs__step" aria-hidden="true">{{ item.step }}.</span>{% endif -%}
+            <span>{{ item.navTitle or item.title }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+    </div>
+  </nav>
+
+  <div class="app-docs__content">
+    {% if page.section != page.title %}
+    <span class="govuk-caption-l">{{ page.section }}</span>
+    {% endif %}
+    <h1 class="govuk-heading-xl">{{ page.title }}</h1>
+
+    {% block docsContent %}{% endblock %}
+
+    {% if previous or next %}
+    <div class="app-docs__pagination">
+      {{ govukPagination({
+        previous: { href: docsBase ~ "/" ~ previous.path, labelText: previous.title } if previous,
+        next: { href: docsBase ~ "/" ~ next.path, labelText: next.title } if next,
+        landmarkLabel: "Documentation pages"
+      }) }}
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
+
+{% block pageScripts %}
+  {# Autocomplete set-up from the keeper service. Pages enhance their example
+     selects in the docsScripts block. #}
+  {% include "mvp-front-office/v8/partials/enhance-autocomplete.html" %}
+  {% block docsScripts %}{% endblock %}
+  <script>
+    ;(function () {
+      var sidebar = document.getElementById('app-docs-sidebar')
+      if (!sidebar) return
+
+      function setOpen (toggle, open) {
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false')
+        var target = document.getElementById(toggle.getAttribute('aria-controls'))
+        if (target) target.hidden = !open
+      }
+
+      // Without JavaScript everything is open. Close the sections and
+      // sub-pages that don't hold the current page.
+      var toggles = Array.prototype.slice.call(sidebar.querySelectorAll('[data-docs-toggle]'))
+      toggles.forEach(function (toggle) {
+        var holder = toggle.closest('[data-docs-open]')
+        var open = (toggle.getAttribute('data-docs-open') || (holder && holder.getAttribute('data-docs-open'))) === 'true'
+        setOpen(toggle, open)
+        toggle.addEventListener('click', function () {
+          setOpen(toggle, toggle.getAttribute('aria-expanded') !== 'true')
+        })
+      })
+
+      // Filter the menu by page title
+      var filter = document.getElementById('app-docs-filter')
+      var input = document.getElementById('app-docs-filter-input')
+      var noResults = document.getElementById('app-docs-no-results')
+      var saved = null
+      filter.hidden = false
+
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLowerCase()
+
+        // Remember which sections were open, to put them back when cleared
+        if (query && !saved) {
+          saved = toggles.map(function (toggle) { return toggle.getAttribute('aria-expanded') === 'true' })
+        }
+
+        var matches = 0
+        sidebar.querySelectorAll('[data-docs-section]').forEach(function (section) {
+          // A matching section title shows all of its pages
+          var titleMatch = section.querySelector('[data-docs-toggle]').textContent.toLowerCase().indexOf(query) !== -1
+          var sectionMatches = 0
+          section.querySelectorAll('[data-docs-item]').forEach(function (item) {
+            var show = !query || titleMatch || item.textContent.toLowerCase().indexOf(query) !== -1
+            item.hidden = !show
+            if (show) sectionMatches++
+          })
+          section.hidden = sectionMatches === 0
+          matches += sectionMatches
+        })
+
+        if (query) {
+          toggles.forEach(function (toggle) { setOpen(toggle, true) })
+        } else if (saved) {
+          toggles.forEach(function (toggle, i) { setOpen(toggle, saved[i]) })
+          saved = null
+        }
+        noResults.hidden = matches > 0
+      })
+
+      // Scroll the sidebar so the current page's link is in view
+      var current = sidebar.querySelector('[aria-current="page"]')
+      if (current) {
+        var top = current.getBoundingClientRect().top - sidebar.getBoundingClientRect().top
+        if (top > sidebar.clientHeight - 60) {
+          sidebar.scrollTop = top - sidebar.clientHeight / 2
+        }
+      }
+    })()
+  </script>
+{% endblock %}

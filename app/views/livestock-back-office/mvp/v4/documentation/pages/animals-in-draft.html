@@ -1,0 +1,82 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Opening a holding shows the animals saved as drafts. From here you can open an animal to check its details, or select animals to submit or delete them.</p>
+
+{% call example("Animals in draft table") %}
+<table class="govuk-table">
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select</span></th>
+      <th scope="col" class="govuk-table__header">Ear tag</th>
+      <th scope="col" class="govuk-table__header">Date of birth</th>
+      <th scope="col" class="govuk-table__header">Date started</th>
+      <th scope="col" class="govuk-table__header">Expires in</th>
+      <th scope="col" class="govuk-table__header">Status</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">
+        <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+          <input class="govuk-checkboxes__input" id="example-row-1" type="checkbox">
+          <label class="govuk-label govuk-checkboxes__label moj-multi-select__toggle-label" for="example-row-1"><span class="govuk-visually-hidden">Select UK654322100301</span></label>
+        </div>
+      </td>
+      <td class="govuk-table__cell"><a class="govuk-link" href="#">UK654322100301</a></td>
+      <td class="govuk-table__cell">1 Sep 2026</td>
+      <td class="govuk-table__cell">28 Nov 2026</td>
+      <td class="govuk-table__cell">3 days</td>
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Ready to send</strong></td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">
+        <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+          <input class="govuk-checkboxes__input" id="example-row-2" type="checkbox">
+          <label class="govuk-label govuk-checkboxes__label moj-multi-select__toggle-label" for="example-row-2"><span class="govuk-visually-hidden">Select UK654322200314</span></label>
+        </div>
+      </td>
+      <td class="govuk-table__cell"><a class="govuk-link" href="#">UK654322200314</a></td>
+      <td class="govuk-table__cell"><span aria-hidden="true">—</span><span class="govuk-visually-hidden">Not supplied</span></td>
+      <td class="govuk-table__cell">15 Dec 2026</td>
+      <td class="govuk-table__cell">20 days</td>
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Incomplete</strong></td>
+    </tr>
+  </tbody>
+</table>
+{% endcall %}
+
+<h2 class="govuk-heading-m">What each column means</h2>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Ear tag</dt>
+    <dd class="govuk-summary-list__value">The calf's ear tag number. Select it to check and change the calf's details.</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Date of birth</dt>
+    <dd class="govuk-summary-list__value">The calf's date of birth. A dash (—) means it has not been given yet.</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Date started</dt>
+    <dd class="govuk-summary-list__value">When the keeper started the application.</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Expires in</dt>
+    <dd class="govuk-summary-list__value">Days left before the draft is removed. See <a class="govuk-link" href="{{ docsBase }}/draft-expiry">draft expiry</a>.</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Status</dt>
+    <dd class="govuk-summary-list__value">Whether the registration can be sent. See <a class="govuk-link" href="{{ docsBase }}/statuses">statuses</a>.</dd>
+  </div>
+</dl>
+
+{{ say("I can see 6 calves saved as drafts on this holding. Which ear tag are you calling about?") }}
+
+<h2 class="govuk-heading-m">Finding an animal quickly</h2>
+<p class="govuk-body">Select a column heading to sort the table. Sorting by Expires in puts the drafts closest to being removed at the top, which helps if the caller wants to deal with the most urgent first.</p>
+
+{% endblock %}

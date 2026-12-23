@@ -1,0 +1,98 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set reg = "/user-registration" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Most sign in problems are about security codes, passwords or using a different email address. Use this page to work out where the problem is.</p>
+
+<h2 class="govuk-heading-m">Which account is the problem with?</h2>
+<p class="govuk-body">GOV.UK One Login problems happen before the keeper reaches any Defra screens. Defra account problems happen after they have signed in.</p>
+
+{% call example("Error message") %}
+<div class="govuk-error-summary" data-module="govuk-error-summary">
+  <div role="alert">
+    <h2 class="govuk-error-summary__title">There is a problem</h2>
+    <div class="govuk-error-summary__body">
+      <ul class="govuk-list govuk-error-summary__list">
+        <li><a href="#">The code you entered is not correct, or may have expired, try entering it again or request a new code</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">The email code has not arrived</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <ul class="govuk-list govuk-list--bullet">
+        <li>It can take a few minutes to arrive.</li>
+        <li>Ask the keeper to check their spam or junk folder.</li>
+        <li>Check they entered the right email address. If not, they can go back and change it.</li>
+        <li>The code expires after one hour. They can ask for a new one.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">The keeper has lost their phone or changed number</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      <p class="govuk-body">Security codes for GOV.UK One Login are managed by GOV.UK One Login, not Defra. The keeper needs to use the help link on the GOV.UK One Login sign in screen to change how they get codes.</p>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">The keeper has forgotten their password</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">On the GOV.UK One Login password screen, they select the link to reset their password. They will be sent a code by email. You cannot reset it for them.</p>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-4">The keeper has forgotten their memorable word</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-4" class="govuk-accordion__section-content">
+      <p class="govuk-body">The memorable word belongs to their Defra account. If they cannot remember it, use the hint question they set. If they still cannot confirm who they are, follow the steps in <a class="govuk-link" href="{{ docsBase }}/confirming-identity">confirming who is calling</a> and do not make changes.</p>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-5">The keeper cannot see their holding</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-5" class="govuk-accordion__section-content">
+      <ul class="govuk-list govuk-list--bullet">
+        <li>Check they signed in with the same email address they used to register.</li>
+        <li>Check they have linked their holding using its CPH number.</li>
+        <li>Check they are registered as a keeper with the RPA and APHA.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-6">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-6" class="govuk-accordion__section-content">
+      {{ say("Let's work out where it's going wrong. Can you tell me what the screen says at the top?") }}
+      {{ say("GOV.UK One Login is run by another part of government, so I can't reset that for you. The help link on the sign in screen will take you through it.", "For GOV.UK One Login problems") }}
+    </div>
+  </div>
+</div>
+{% endblock %}

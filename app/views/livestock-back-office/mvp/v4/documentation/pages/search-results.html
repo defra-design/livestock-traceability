@@ -1,0 +1,67 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Search results list every holding that matches, with the number of animals that need attention on each.</p>
+
+{% call example("Search results") %}
+<p class="govuk-body">2 holdings match <strong>'35/244'</strong></p>
+<table class="govuk-table">
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">CPH number</th>
+      <th scope="col" class="govuk-table__header">Holding name</th>
+      <th scope="col" class="govuk-table__header">Postcode</th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric">Animals in draft</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell"><a class="govuk-link" href="#">35/244/0001</a></td>
+      <td class="govuk-table__cell">Oakfield Farm</td>
+      <td class="govuk-table__cell">SY4 1AB</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell"><a class="govuk-link" href="#">35/244/0176</a></td>
+      <td class="govuk-table__cell">Low Wood Hill Farm</td>
+      <td class="govuk-table__cell">SY4 6HP</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+    </tr>
+  </tbody>
+</table>
+<p class="govuk-body">Showing 1 to 2 of 2 results</p>
+{% endcall %}
+
+<h2 class="govuk-heading-m">Choosing the right holding</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>Select the CPH number to open the holding.</li>
+  <li>Check the holding name and postcode with the caller before you go on.</li>
+  <li>The last column shows how many animals are in draft or in suspense. A holding showing 0 has nothing to amend.</li>
+  <li>Select a column heading to sort the table by that column.</li>
+</ul>
+
+{{ say("I've found Oakfield Farm in Shrewsbury, postcode SY4 1AB. Is that the right holding?") }}
+
+<h2 class="govuk-heading-m">Lots of results</h2>
+<p class="govuk-body">Results are shown 25 a page. Use the page links under the table, or ask the caller for more of the CPH number to narrow the search.</p>
+
+{% call example("Pagination") %}
+<nav class="govuk-pagination" aria-label="Example results pages">
+  <ul class="govuk-pagination__list">
+    <li class="govuk-pagination__item govuk-pagination__item--current"><a class="govuk-link govuk-pagination__link" href="#" aria-current="page">1</a></li>
+    <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">2</a></li>
+  </ul>
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="#" rel="next">
+      <span class="govuk-pagination__link-title">Next<span class="govuk-visually-hidden"> page</span></span>
+      <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13"><path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path></svg>
+    </a>
+  </div>
+</nav>
+{% endcall %}
+
+{% endblock %}

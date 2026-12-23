@@ -1,0 +1,36 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Most calls follow the same steps. Knowing them helps you keep the call short and make sure nothing is missed.</p>
+
+<h2 class="govuk-heading-m">Steps in a call</h2>
+<ol class="govuk-list govuk-list--number govuk-list--spaced">
+  <li>Confirm who is calling and their link to the holding.</li>
+  <li>Ask for the CPH number and find the holding.</li>
+  <li>Open the list of animals and find the one the caller is asking about.</li>
+  <li>Check the calf details with the caller and change anything that is wrong or missing.</li>
+  <li>Submit the registration, or delete it if the caller asks you to.</li>
+  <li>Tell the caller what happens next.</li>
+</ol>
+
+{{ say("Thanks for calling the Livestock Registration Service. Can I take your name and the CPH number for the holding you're calling about?", "Opening the call") }}
+
+<h2 class="govuk-heading-m">Before you start</h2>
+<p class="govuk-body">Have the caller's ear tag numbers to hand if they have them. Asking for ear tags early makes it quicker to find the right animal in a long list.</p>
+
+{% call example("Inset text") %}
+<div class="govuk-inset-text">Ask the caller to have their herd records or ear tag numbers ready before you start.</div>
+{% endcall %}
+
+{{ say("Before we start, do you have the ear tag numbers for the calves you're calling about?") }}
+
+<h2 class="govuk-heading-m">Ending the call</h2>
+<p class="govuk-body">Repeat back what you changed and whether the registration was submitted. If it was not submitted, tell the caller what is still needed.</p>
+
+{{ say("I've updated the date of birth and sent the registration for UK123456100301. Is there anything else I can help with today?", "Closing the call") }}
+
+{% endblock %}

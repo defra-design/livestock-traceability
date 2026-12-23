@@ -1,0 +1,124 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/register-a-cattle-birth" %}
+
+{% block docsContent %}
+
+{% call example("Check calf details") %}
+<p class="govuk-heading-l">Check calf details</p>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Animal ear tag number</dt>
+    <dd class="govuk-summary-list__value">UK312545670001</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> ear tag number</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Date of birth</dt>
+    <dd class="govuk-summary-list__value">12 April 2026</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> date of birth</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Sex</dt>
+    <dd class="govuk-summary-list__value">Female</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> sex</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Breed</dt>
+    <dd class="govuk-summary-list__value">Aberdeen Angus (AA)</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> breed</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Dam type</dt>
+    <dd class="govuk-summary-list__value">Genetic</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> dam type</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Genetic dam ear tag number</dt>
+    <dd class="govuk-summary-list__value">UK123456501100</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> genetic dam ear tag number</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Sire ear tag number</dt>
+    <dd class="govuk-summary-list__value">Not provided</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> sire ear tag number</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Sire name</dt>
+    <dd class="govuk-summary-list__value">Not provided</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> sire name</span></a></dd>
+  </div>
+</dl>
+<button type="button" class="govuk-button" data-module="govuk-button">Continue</button>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">Where each Change link goes</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Answer</th>
+            <th scope="col" class="govuk-table__header">Screen it opens</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Ear tag, date of birth, sex or breed</td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="{{ journey }}/calf-details">Calf details</a></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Dam type</td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="{{ journey }}/dam-details">Dam details</a>, then the matching dam screen</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Genetic dam ear tag number</td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="{{ journey }}/genetic-dam">Genetic dam details</a>, or <a class="govuk-link" href="{{ journey }}/surrogate-dam">genetic and surrogate dam details</a> for a surrogate birth</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Surrogate dam ear tag number</td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="{{ journey }}/surrogate-dam">Genetic and surrogate dam details</a></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Sire ear tag number or sire name</td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="{{ journey }}/sire-details">Sire details</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="govuk-body">After changing an answer, the keeper comes straight back to this screen.</p>
+
+      <p class="govuk-body">The surrogate dam row only appears for a calf born to a surrogate.</p>
+    </div>
+  </div>
+{# What to say hidden for now – not deleted
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      {{ say("Before you continue, read down the list and check each answer. If anything's wrong, select Change next to it.") }}
+    </div>
+  </div>
+  #}
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">Selecting Continue adds the calf to the <a class="govuk-link" href="{{ journey }}/registration-summary">registration summary</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/register-a-cattle-birth" %}
+
+{% block docsContent %}
+
+{% call example("Dam details") %}
+<div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+      <span class="govuk-caption-l">Official animal ear tag number: UK312545670001</span>
+      <span class="govuk-fieldset__heading">Dam details</span>
+    </legend>
+    <div class="govuk-radios" data-module="govuk-radios">
+      <div class="govuk-radios__item">
+        <input class="govuk-radios__input" id="example-dam-type" name="example-dam-type" type="radio" value="genetic">
+        <label class="govuk-label govuk-radios__label" for="example-dam-type">calf born via genetic dam</label>
+      </div>
+      <div class="govuk-radios__item">
+        <input class="govuk-radios__input" id="example-dam-type-2" name="example-dam-type" type="radio" value="surrogate">
+        <label class="govuk-label govuk-radios__label" for="example-dam-type-2">calf born via surrogate dam</label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+<button type="button" class="govuk-button" data-module="govuk-button">Continue</button>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">About this screen</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <p class="govuk-body">The caption shows the ear tag of the calf being registered, so the keeper can check they are on the right calf.</p>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What each answer means</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Calf born via genetic dam</dt>
+          <dd class="govuk-summary-list__value">The calf was born to its biological mother</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Calf born via surrogate dam</dt>
+          <dd class="govuk-summary-list__value">The calf was carried by a different cow, for example after embryo transfer</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Errors the keeper may see</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Message</th>
+            <th scope="col" class="govuk-table__header">What it means</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Select if the calf was born via a genetic or surrogate dam</td>
+            <td class="govuk-table__cell">Neither answer was chosen</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+{# What to say hidden for now – not deleted
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-4">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-4" class="govuk-accordion__section-content">
+      {{ say("Was the calf born to its own mother, or to a surrogate cow?") }}
+    </div>
+  </div>
+  #}
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-5">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-5" class="govuk-accordion__section-content">
+      <p class="govuk-body">Genetic dam takes the keeper to <a class="govuk-link" href="{{ journey }}/genetic-dam">genetic dam details</a>. Surrogate dam takes them to <a class="govuk-link" href="{{ journey }}/surrogate-dam">genetic and surrogate dam details</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

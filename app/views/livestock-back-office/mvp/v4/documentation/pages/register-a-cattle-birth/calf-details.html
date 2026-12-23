@@ -1,0 +1,175 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+{% from "livestock-back-office/mvp/v4/documentation/_keeper-data.html" import breeds, earTags %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/register-a-cattle-birth" %}
+
+{% block docsContent %}
+
+{# Working copy of the keeper's screen. It uses the same autocompletes and
+   date picker, choosing from test data. Nothing is saved or sent. #}
+{% call example("Calf details") %}
+<p class="govuk-heading-l">Calf details</p>
+
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--m" for="example-ear-tag">Animal ear tag number</label>
+  <div id="example-ear-tag-hint" class="govuk-hint">Enter all or part of the calf’s animal ear tag number, for example the last 3 digits or your herd mark</div>
+  <div class="govuk-input__wrapper">
+    <select id="example-ear-tag" aria-describedby="example-ear-tag-hint">
+      <option value=""></option>
+      {% for tag in earTags %}
+      <option value="{{ tag }}">{{ tag }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</div>
+
+<div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDob }}">
+  <div class="govuk-form-group">
+    <label class="govuk-label govuk-label--m" for="example-dob">Date of birth</label>
+    <div id="example-dob-hint" class="govuk-hint">Select from the calendar or enter manually, for example 27/3/2026</div>
+    <input class="govuk-input moj-js-datepicker-input" id="example-dob" type="text" aria-describedby="example-dob-hint" autocomplete="off">
+  </div>
+</div>
+
+<div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">Sex of the calf</legend>
+    <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+      <div class="govuk-radios__item">
+        <input class="govuk-radios__input" id="example-sex" name="example-sex" type="radio" value="male">
+        <label class="govuk-label govuk-radios__label" for="example-sex">Male</label>
+      </div>
+      <div class="govuk-radios__item">
+        <input class="govuk-radios__input" id="example-sex-2" name="example-sex" type="radio" value="female">
+        <label class="govuk-label govuk-radios__label" for="example-sex-2">Female</label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--m" for="example-breed">Breed</label>
+  <div id="example-breed-hint" class="govuk-hint">Start typing the breed or enter the breed code and select from the list</div>
+  <select id="example-breed" aria-describedby="example-breed-hint">
+    <option value=""></option>
+    {% for breed in breeds %}
+    {% set breedValue = breed.description ~ " (" ~ breed.code ~ ")" %}
+    <option value="{{ breedValue }}">{{ breedValue }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+<button type="button" class="govuk-button" data-module="govuk-button">Continue</button>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What the keeper gives on this screen</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Animal ear tag number</dt>
+          <dd class="govuk-summary-list__value">Required. The keeper types part of the number, for example the last 3 digits or their herd mark, and chooses it from the list of their unused tags.</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Date of birth</dt>
+          <dd class="govuk-summary-list__value">Required. Chosen from the calendar or typed as day/month/year, for example 27/3/2026.</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Sex of the calf</dt>
+          <dd class="govuk-summary-list__value">Required. Male or female.</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Breed</dt>
+          <dd class="govuk-summary-list__value">Required. The keeper types the breed name or code, for example AA, and chooses it from the list.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Errors the keeper may see</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Message</th>
+            <th scope="col" class="govuk-table__header">What it means</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Enter all or part of the animal ear tag number you are registering</td>
+            <td class="govuk-table__cell">No ear tag was chosen</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">This animal ear tag number has already been added to this registration</td>
+            <td class="govuk-table__cell">The keeper has already added a calf with this ear tag in this registration</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Enter the date the animal was born</td>
+            <td class="govuk-table__cell">The date of birth is missing or only partly entered</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Date of birth must be a real date, for example 01/05/2026</td>
+            <td class="govuk-table__cell">The date does not exist, for example 31/2/2026</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Date of birth must be today or in the past</td>
+            <td class="govuk-table__cell">The date is in the future</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Select if the animal is male or female</td>
+            <td class="govuk-table__cell">Sex was not chosen</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Enter the animal breed or breed code into the text box and select the correct one from the suggested options</td>
+            <td class="govuk-table__cell">No breed was chosen from the list</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+{# What to say hidden for now – not deleted
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      {{ say("Start typing the last 3 digits of the calf's ear tag and you'll see it in the list. Choose it from there.", "If the keeper can't find the ear tag") }}
+      {{ say("For the breed, you can type the code, for example AA for Aberdeen Angus, then pick it from the list.", "If the keeper can't find the breed") }}
+    </div>
+  </div>
+  #}
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-4">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-4" class="govuk-accordion__section-content">
+      <p class="govuk-body">Selecting Continue takes the keeper to <a class="govuk-link" href="{{ journey }}/dam-details">dam details</a>. If they came here using a Change link, they go back to <a class="govuk-link" href="{{ journey }}/check-calf-details">check calf details</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block docsScripts %}
+  <script>
+    enhanceWithDescription('example-ear-tag')
+    enhanceWithDescription('example-breed')
+  </script>
+{% endblock %}

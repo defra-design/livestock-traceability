@@ -1,0 +1,73 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">To submit or delete animals, select them in the table using the checkboxes, then choose an action.</p>
+
+{% call example("Selecting rows") %}
+<table class="govuk-table govuk-!-margin-bottom-0">
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">
+        <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+          <input class="govuk-checkboxes__input" id="example-select-all" type="checkbox">
+          <label class="govuk-label govuk-checkboxes__label moj-multi-select__toggle-label" for="example-select-all"><span class="govuk-visually-hidden">Select all animals</span></label>
+        </div>
+      </th>
+      <th scope="col" class="govuk-table__header">Ear tag</th>
+      <th scope="col" class="govuk-table__header">Status</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">
+        <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+          <input class="govuk-checkboxes__input" id="example-select-1" type="checkbox" checked>
+          <label class="govuk-label govuk-checkboxes__label moj-multi-select__toggle-label" for="example-select-1"><span class="govuk-visually-hidden">Select UK654322100301</span></label>
+        </div>
+      </td>
+      <td class="govuk-table__cell"><a class="govuk-link" href="#">UK654322100301</a></td>
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Ready to send</strong></td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">
+        <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+          <input class="govuk-checkboxes__input" id="example-select-2" type="checkbox">
+          <label class="govuk-label govuk-checkboxes__label moj-multi-select__toggle-label" for="example-select-2"><span class="govuk-visually-hidden">Select UK654322400340</span></label>
+        </div>
+      </td>
+      <td class="govuk-table__cell"><a class="govuk-link" href="#">UK654322400340</a></td>
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Ready to send</strong></td>
+    </tr>
+  </tbody>
+</table>
+{% endcall %}
+
+<h2 class="govuk-heading-m">How to select</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>Select the checkbox at the start of a row, or anywhere in the row except the ear tag link.</li>
+  <li>Select the checkbox in the table heading to select or clear every animal on the page.</li>
+  <li>Selecting the ear tag link opens the animal's details instead of selecting it.</li>
+</ul>
+
+<h2 class="govuk-heading-m">Choosing an action</h2>
+<p class="govuk-body">Under the table, choose Submit or Delete and select Continue.</p>
+
+{% call example("Action dropdown") %}
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-visually-hidden" for="example-action">Action for selected animals</label>
+  <select class="govuk-select" id="example-action">
+    <option value="" selected disabled>Select an action</option>
+    <option>Submit</option>
+    <option>Delete</option>
+  </select>
+</div>
+<button type="button" class="govuk-button" data-module="govuk-button">Continue</button>
+{% endcall %}
+
+{{ say("I'll submit UK654322100301 and UK654322400340 together. Is that right?") }}
+
+{% endblock %}

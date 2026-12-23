@@ -1,0 +1,119 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName="Search by CPH number" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/livestock-back-office/mvp/v4/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li><a href="#search-input">{{ errors['search'] }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <form method="GET" action="{{ base }}/search" novalidate>
+      <div class="search-wrapper govuk-form-group {% if errors['search'] %}govuk-form-group--error{% endif %}">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="search-input">
+            <span class="govuk-caption-l">Amend a draft application</span>
+            Search by CPH number
+          </label>
+        </h1>
+        <div id="search-input-hint" class="govuk-hint">Enter all or part of the number, for example 35/244/0001</div>
+        {% if errors['search'] %}
+        <p id="search-input-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors['search'] }}
+        </p>
+        {% endif %}
+
+        <div class="search-input-wrapper">
+          <input type="search" value="{{ search }}" id="search-input" name="search" title="Search" class="govuk-input {% if errors['search'] %}govuk-input--error{% endif %}" aria-describedby="search-input-hint{% if errors['search'] %} search-input-error{% endif %}" spellcheck="false" autocomplete="off">
+          <div class="search-input-submit-wrapper">
+            <button type="submit" class="search-submit">Search</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% if search and not errors['search'] %}
+
+      {% set count = results | length %}
+
+      <p class="govuk-body" aria-live="polite">
+        {{ count }} {{ 'holding matches' if count == 1 else 'holdings match' }} <strong>'{{ search }}'</strong>
+      </p>
+
+      <p class="govuk-body">
+        <a class="govuk-link" href="{{ base }}/search">Clear search</a>
+      </p>
+
+      {% if count %}
+      <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Holdings matching your search">
+      <table class="govuk-table" data-module="moj-sortable-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="ascending">CPH number</th>
+            <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Holding name</th>
+            <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Address</th>
+            <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Postcode</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric app-table__cell--no-wrap" aria-sort="none">Animals in draft</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for holding in results %}
+          {% set address = holding.address %}
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ base }}/holding/{{ holding.id }}">{{ holding.cph }}</a></td>
+            <td class="govuk-table__cell app-table__cell--no-wrap">{{ holding.holdingName }}</td>
+            <td class="govuk-table__cell app-table__cell--no-wrap">{{ address.addressLine1 }}, {{ address.town }}</td>
+            <td class="govuk-table__cell app-table__cell--no-wrap">{{ address.postcode }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric" data-sort-value="{{ holding.suspenseCount }}">{{ holding.suspenseCount }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      <p class="govuk-body">
+        {{ 'Showing 1 result' if count == 1 else 'Showing ' ~ count ~ ' results' }}
+      </p>
+      {% endif %}
+
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">A green banner at the top of the list of animals confirms that a change has been made.</p>
+
+{% call example("Success banner") %}
+<div class="govuk-notification-banner govuk-notification-banner--success" role="region" aria-labelledby="example-success-title">
+  <div class="govuk-notification-banner__header">
+    <h2 class="govuk-notification-banner__title" id="example-success-title">Success</h2>
+  </div>
+  <div class="govuk-notification-banner__content">
+    <p class="govuk-notification-banner__heading">Details for UK654322100301 updated</p>
+  </div>
+</div>
+{% endcall %}
+
+<table class="govuk-table">
+  <caption class="govuk-table__caption govuk-table__caption--m">Messages you may see</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Message</th>
+      <th scope="col" class="govuk-table__header">When you see it</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Details for [ear tag] updated</td>
+      <td class="govuk-table__cell">After changing an animal's details and selecting Continue</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">[ear tag] submitted</td>
+      <td class="govuk-table__cell">After submitting one animal</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">[number] animals submitted</td>
+      <td class="govuk-table__cell">After submitting more than one animal</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">[ear tag] deleted</td>
+      <td class="govuk-table__cell">After deleting one animal</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">[number] animals deleted</td>
+      <td class="govuk-table__cell">After deleting more than one animal</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="govuk-body">The banner shows once. If you refresh the page or come back later, it will not appear again.</p>
+
+{{ say("That's all done. I've updated the details and sent the registration. Is there anything else I can help with?") }}
+
+{% endblock %}

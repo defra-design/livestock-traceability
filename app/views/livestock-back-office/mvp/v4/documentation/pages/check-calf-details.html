@@ -1,0 +1,57 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Selecting an ear tag opens the calf's details. Go through them with the caller and change anything that is wrong or missing.</p>
+
+{% call example("Check calf details") %}
+<dl class="govuk-summary-list govuk-!-margin-bottom-0">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Date of receipt</dt>
+    <dd class="govuk-summary-list__value">5 September 2026</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> date of receipt</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Animal ear tag number</dt>
+    <dd class="govuk-summary-list__value">UK654322100301</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> animal ear tag number</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Date of birth</dt>
+    <dd class="govuk-summary-list__value"><strong class="govuk-tag govuk-tag--red">Not supplied</strong></dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> date of birth</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Sex</dt>
+    <dd class="govuk-summary-list__value">Male</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> sex</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Sire name</dt>
+    <dd class="govuk-summary-list__value">Not supplied</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> sire name</span></a></dd>
+  </div>
+</dl>
+{% endcall %}
+
+<h2 class="govuk-heading-m">The details you will see</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>date of receipt</li>
+  <li>animal ear tag number</li>
+  <li>date of birth</li>
+  <li>sex</li>
+  <li>breed</li>
+  <li>dam type, and the genetic dam's ear tag number</li>
+  <li>surrogate dam's ear tag number, for calves born to a surrogate</li>
+  <li>sire ear tag number and sire name (optional)</li>
+</ul>
+
+<h2 class="govuk-heading-m">Going through the details</h2>
+<p class="govuk-body">Read each detail back to the caller. Select Change next to any that need updating. When you have finished, select Continue to go back to the list of animals.</p>
+
+{{ say("I'll read back what we have for this calf. Stop me if anything is wrong. The date of receipt is 5 September 2026…") }}
+
+{% endblock %}

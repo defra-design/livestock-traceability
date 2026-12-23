@@ -1,0 +1,152 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/register-a-cattle-birth" %}
+
+{% block docsContent %}
+
+{% call example("Registration summary") %}
+<p class="govuk-heading-l">Registration summary</p>
+<p class="govuk-body">Select the tag number from the list to update calf, dam and sire details. You can use the status indicator to check which animals are ready to send.</p>
+<table class="govuk-table">
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Ear tag</th>
+      <th scope="col" class="govuk-table__header">Date of birth</th>
+      <th scope="col" class="govuk-table__header">Sex</th>
+      <th scope="col" class="govuk-table__header">Breed</th>
+      <th scope="col" class="govuk-table__header">Status</th>
+      <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell"><a class="govuk-link" href="#">UK312545670001</a></td>
+      <td class="govuk-table__cell">12 April 2026</td>
+      <td class="govuk-table__cell">Female</td>
+      <td class="govuk-table__cell"><abbr title="Aberdeen Angus">AA</abbr></td>
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Ready to send</strong></td>
+      <td class="govuk-table__cell"><a class="govuk-link" href="#">Remove<span class="govuk-visually-hidden"> UK312545670001</span></a></td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell"><a class="govuk-link" href="#">UK312545670002</a></td>
+      <td class="govuk-table__cell">12 April 2026</td>
+      <td class="govuk-table__cell">Male</td>
+      <td class="govuk-table__cell"><abbr title="Aberdeen Angus">AA</abbr></td>
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Incomplete</strong></td>
+      <td class="govuk-table__cell"><a class="govuk-link" href="#">Remove<span class="govuk-visually-hidden"> UK312545670002</span></a></td>
+    </tr>
+  </tbody>
+</table>
+<div class="govuk-form-group">
+  <fieldset class="govuk-fieldset" aria-describedby="example-add-another-hint">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">Add more animals</legend>
+    <div id="example-add-another-hint" class="govuk-hint">You can add calves from different dams or siblings from a multiple birth.</div>
+    <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+      <div class="govuk-radios__item">
+        <input class="govuk-radios__input" id="example-add-another" name="example-add-another" type="radio" value="yes">
+        <label class="govuk-label govuk-radios__label" for="example-add-another">Yes</label>
+      </div>
+      <div class="govuk-radios__item">
+        <input class="govuk-radios__input" id="example-add-another-2" name="example-add-another" type="radio" value="no">
+        <label class="govuk-label govuk-radios__label" for="example-add-another-2">No</label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+<button type="button" class="govuk-button" data-module="govuk-button">Continue</button>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">Statuses</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key"><strong class="govuk-tag govuk-tag--green">Ready to send</strong></dt>
+          <dd class="govuk-summary-list__value">Ear tag, date of birth, sex, breed and dam have all been given</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key"><strong class="govuk-tag govuk-tag--blue">Incomplete</strong></dt>
+          <dd class="govuk-summary-list__value">Something required is missing. The keeper selects the ear tag to finish it.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What the keeper can do</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      <ul class="govuk-list govuk-list--bullet">
+        <li>select an ear tag to open that calf's check calf details</li>
+        <li>select Remove to take a calf out of the registration – see <a class="govuk-link" href="{{ journey }}/remove-a-calf">remove a calf</a></li>
+        <li>answer Yes to add another calf, which starts again at calf details</li>
+        <li>answer No to continue and send the registration</li>
+      </ul>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Errors the keeper may see</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Message</th>
+            <th scope="col" class="govuk-table__header">What it means</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Select yes to add additional animals or no to continue</td>
+            <td class="govuk-table__cell">Neither Yes nor No was chosen</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Add at least one animal before continuing</td>
+            <td class="govuk-table__cell">The keeper chose No but has not added any calves</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Complete all required animal details before continuing</td>
+            <td class="govuk-table__cell">At least one calf is incomplete. The message links to the first incomplete calf.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+{# What to say hidden for now – not deleted
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-4">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-4" class="govuk-accordion__section-content">
+      {{ say("Each calf in the list has a status. Any marked Incomplete need finishing before you can send them. Select the ear tag to open it.") }}
+    </div>
+  </div>
+  #}
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-5">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-5" class="govuk-accordion__section-content">
+      <p class="govuk-body">Answering No and selecting Continue takes the keeper to <a class="govuk-link" href="{{ journey }}/submit">submit the registration</a>. Answering Yes takes them back to <a class="govuk-link" href="{{ journey }}/calf-details">calf details</a> for the next calf.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

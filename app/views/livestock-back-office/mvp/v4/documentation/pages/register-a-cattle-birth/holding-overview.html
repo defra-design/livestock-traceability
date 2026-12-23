@@ -1,0 +1,109 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/register-a-cattle-birth" %}
+
+{% block docsContent %}
+
+{% call example("Holding overview") %}
+<p class="govuk-heading-xl govuk-!-margin-bottom-4"><span class="govuk-caption-l">12/345/0001</span>Oakfield Farm</p>
+<nav class="moj-sub-navigation govuk-!-margin-bottom-5" aria-label="Example sub navigation">
+  <ul class="moj-sub-navigation__list">
+    <li class="moj-sub-navigation__item"><a class="moj-sub-navigation__link" aria-current="page" href="#">Overview</a></li>
+    <li class="moj-sub-navigation__item"><a class="moj-sub-navigation__link" href="#">Holding details</a></li>
+    <li class="moj-sub-navigation__item"><a class="moj-sub-navigation__link" href="#">Activity history</a></li>
+  </ul>
+</nav>
+<div class="govuk-inset-text govuk-!-margin-top-0">Changes such as registrations, movements and deaths may take up to 24 hours to move from ‘In progress’.</div>
+<div class="card">
+  <p class="govuk-heading-l govuk-!-margin-bottom-4">Cattle</p>
+  <div class="govuk-grid-row govuk-!-margin-bottom-4">
+    <div class="govuk-grid-column-one-third">
+      <a href="#" class="app-traffic-card app-traffic-card--green"><span class="app-traffic-card__inner"><span class="app-traffic-card__number">18</span><span class="app-traffic-card__label">Cattle on holding</span></span></a>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <a href="#" class="app-traffic-card app-traffic-card--amber"><span class="app-traffic-card__inner"><span class="app-traffic-card__number">4</span><span class="app-traffic-card__label">In progress</span></span></a>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <a href="#" class="app-traffic-card app-traffic-card--red"><span class="app-traffic-card__inner"><span class="app-traffic-card__number">3</span><span class="app-traffic-card__label">Cattle with errors</span></span></a>
+    </div>
+  </div>
+  <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half app-services-column">
+      <p class="govuk-heading-m">Your services</p>
+      <ul class="govuk-list govuk-!-margin-bottom-0">
+        <li><a class="govuk-link govuk-link--no-visited-state" href="#">Register a cattle birth</a></li>
+        <li><a class="govuk-link govuk-link--no-visited-state" href="#">Report a cattle off-movement</a></li>
+        <li><a class="govuk-link govuk-link--no-visited-state" href="#">Report a cattle on-movement</a></li>
+        <li><a class="govuk-link govuk-link--no-visited-state" href="#">Report a cattle death</a></li>
+        <li><a class="govuk-link govuk-link--no-visited-state" href="#">Download cattle history</a></li>
+      </ul>
+    </div>
+    <div class="govuk-grid-column-one-half card-body">
+      <p class="govuk-heading-m">Help and support</p>
+      <ul class="govuk-list">
+        <li><a class="govuk-link govuk-link--no-visited-state" href="#">GOV.UK guidance for cattle</a></li>
+        <li><a class="govuk-link govuk-link--no-visited-state" href="#">Contact BCMS</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What the keeper sees</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Cattle on holding</dt>
+          <dd class="govuk-summary-list__value">Animals registered and currently on the holding</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">In progress</dt>
+          <dd class="govuk-summary-list__value">Registrations, movements and deaths sent but not yet processed. These can take up to 24 hours.</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Cattle with errors</dt>
+          <dd class="govuk-summary-list__value">Records that need correcting before they can be accepted</dd>
+        </div>
+      </dl>
+
+      {% call example("Inset text") %}
+      <div class="govuk-inset-text govuk-!-margin-top-0 govuk-!-margin-bottom-0">Changes such as registrations, movements and deaths may take up to 24 hours to move from ‘In progress’.</div>
+      {% endcall %}
+
+      <p class="govuk-body">If a keeper calls because a calf they registered is not on their list yet, check how long ago they sent it. It can take up to 24 hours.</p>
+    </div>
+  </div>
+{# What to say hidden for now – not deleted
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      {{ say("From your holding overview, select Register a cattle birth. It's the first link under Your services.") }}
+    </div>
+  </div>
+  #}
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">Selecting Register a cattle birth takes the keeper to <a class="govuk-link" href="{{ journey }}/calf-details">calf details</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

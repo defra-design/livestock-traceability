@@ -1,0 +1,145 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set reg = "/user-registration" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">GOV.UK One Login is how keepers sign in. Creating one takes 5 screens and needs an email address and a way to get security codes.</p>
+
+<h2 class="govuk-heading-m">1. How do you want to sign in?</h2>
+{% call example("Sign in choice") %}
+{{ govukRadios({
+  name: "example-login-type",
+  idPrefix: "example-login-type",
+  fieldset: { legend: { text: "How do you want to sign in?", classes: "govuk-fieldset__legend--l" } },
+  items: [
+    { value: "government-gateway", text: "Sign in with Government Gateway", hint: { text: "You’ll have a user ID if you’ve registered for Self Assessment or filed a tax return online before" } },
+    { value: "govuk-one-login", text: "Sign in with GOV.UK One Login", hint: { text: "If you don’t have a GOV.UK One Login, you can create one" } }
+  ]
+}) }}
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">New keepers choose <strong>Sign in with GOV.UK One Login</strong>.</p>
+
+<h2 class="govuk-heading-m">2. Create your GOV.UK One Login or sign in</h2>
+{% call example("Create or sign in") %}
+<p class="govuk-heading-l">Create your GOV.UK One Login or sign in</p>
+<p class="govuk-body">You'll need:</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>an email address</li>
+  <li>a way to get security codes - this can be a UK mobile phone number or an authenticator app</li>
+</ul>
+<div class="govuk-button-group">
+  {{ govukButton({ text: "Create your GOV.UK One Login", attributes: { type: "button" } }) }}
+  {{ govukButton({ text: "Sign in", classes: "govuk-button--secondary", attributes: { type: "button" } }) }}
+</div>
+{% endcall %}
+<p class="govuk-body">New keepers select <strong>Create your GOV.UK One Login</strong>. Keepers who already have one select Sign in.</p>
+
+<h2 class="govuk-heading-m">3. Enter your email address</h2>
+{% call example("Email address") %}
+{{ govukInput({
+  label: { text: "Enter your email address", classes: "govuk-label--l" },
+  hint: { text: "We'll send a confirmation code to this address" },
+  id: "example-email", name: "example-email", type: "email", spellcheck: false
+}) }}
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">Continuing means the keeper agrees to the GOV.UK One Login terms and conditions. Encourage them to use the email address linked to their CPH number.</p>
+
+<h2 class="govuk-heading-m">4. Check your email</h2>
+{% call example("Email security code") %}
+<p class="govuk-heading-l">Check your email</p>
+<p class="govuk-body">The email contains a 6 digit security code.</p>
+{{ govukInput({
+  label: { text: "Enter the 6 digit code" },
+  id: "example-email-code", name: "example-email-code", inputmode: "numeric", classes: "govuk-input--width-10", spellcheck: false
+}) }}
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">The email can take a few minutes to arrive and the code expires after one hour.</p>
+
+<h2 class="govuk-heading-m">5. Create your password</h2>
+{% call example("Password") %}
+{{ govukPasswordInput({
+  label: { text: "Enter a password" },
+  hint: { text: "It must be at least 8 characters and must include letters and numbers. Do not use a very common password, such as 'password' or a sequence of numbers." },
+  id: "example-password", name: "example-password"
+}) }}
+{{ govukPasswordInput({
+  label: { text: "Re-type password" },
+  id: "example-confirm-password", name: "example-confirm-password"
+}) }}
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">The Show button lets the keeper check what they've typed.</p>
+
+<h2 class="govuk-heading-m">6. Choose how to get security codes</h2>
+{% call example("Security codes") %}
+{{ govukRadios({
+  name: "example-code-method",
+  idPrefix: "example-code-method",
+  fieldset: { legend: { text: "Choose how to get security codes", classes: "govuk-fieldset__legend--l" } },
+  hint: { text: "You'll need to enter a security code when you sign in to GOV.UK One Login." },
+  items: [
+    { value: "text-message", text: "Text message to a UK mobile phone number" },
+    { value: "authenticator-app", text: "Authenticator app", hint: { text: "You can use any authenticator app to create security codes when you sign in" } }
+  ]
+}) }}
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">Text message is usually simplest. An authenticator app is an app on a phone, tablet or computer that shows a new 6 digit code every few seconds.</p>
+
+<h2 class="govuk-heading-m">7. Set up an authenticator app</h2>
+{% call example("Authenticator app") %}
+<p class="govuk-heading-l">Set up an authenticator app</p>
+<ol class="govuk-list govuk-list--number">
+  <li>Open your authenticator app on your smartphone, tablet or computer.</li>
+  <li>Use your authenticator app to scan the QR code.</li>
+  <li>The authenticator app will show a security code.</li>
+</ol>
+{{ govukInput({
+  label: { text: "Enter the code" },
+  hint: { text: "This is the 6-digit number shown in your authenticator app" },
+  id: "example-app-code", name: "example-app-code", inputmode: "numeric", classes: "govuk-input--width-10", spellcheck: false
+}) }}
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">Only keepers who chose an authenticator app see this screen. They can choose another way to get codes from here.</p>
+
+<h2 class="govuk-heading-m">8. You've created your GOV.UK One Login</h2>
+{% call example("Confirmation") %}
+<div class="govuk-panel govuk-panel--confirmation govuk-!-margin-bottom-4">
+  <p class="govuk-panel__title">You've created your GOV.UK One Login</p>
+</div>
+<p class="govuk-body">Now continue to use the service.</p>
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">Continuing takes a new keeper to register for a Defra account.</p>
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      {{ say("Select Sign in with GOV.UK One Login, then Create your GOV.UK One Login. It'll ask for your email address first.") }}
+      {{ say("You should have an email with a 6 digit code. It can take a few minutes, so check your spam folder too.", "Waiting for the email code") }}
+      {{ say("Please don't tell me your password or any security codes. I'll never ask for them.", "If the keeper starts to read out a code") }}
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      <p class="govuk-body">The first time, they go on to <a class="govuk-link" href="{{ docsBase }}/register-for-a-defra-account">register for a Defra account</a>. After that, they <a class="govuk-link" href="{{ docsBase }}/signing-in">sign in</a> straight to the service.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

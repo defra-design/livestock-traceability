@@ -1,0 +1,51 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Each animal has a status tag. It tells you whether the registration can be sent or what needs to happen first.</p>
+
+{% call example("Status tags") %}
+<ul class="govuk-list govuk-list--spaced">
+  <li><strong class="govuk-tag govuk-tag--green">Ready to send</strong></li>
+  <li><strong class="govuk-tag govuk-tag--blue">Incomplete</strong></li>
+  <li><strong class="govuk-tag govuk-tag--orange">In suspense</strong></li>
+</ul>
+{% endcall %}
+
+<table class="govuk-table">
+  <caption class="govuk-table__caption govuk-table__caption--m">What each status means</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Status</th>
+      <th scope="col" class="govuk-table__header">Meaning</th>
+      <th scope="col" class="govuk-table__header">What you can do</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Ready to send</strong></td>
+      <td class="govuk-table__cell">Every required detail has been given</td>
+      <td class="govuk-table__cell">Submit it</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Incomplete</strong></td>
+      <td class="govuk-table__cell">One or more required details are missing</td>
+      <td class="govuk-table__cell">Open it and add what is missing</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">In suspense</strong></td>
+      <td class="govuk-table__cell">The registration was sent but could not be accepted</td>
+      <td class="govuk-table__cell">Open it, correct the details, then submit it</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="govuk-body">Ready to send and Incomplete are used for drafts. In suspense is used in the amend an application (suspense) journey.</p>
+
+{{ say("This one's ready to send. Would you like me to submit it for you now?", "When an animal is ready to send") }}
+{{ say("This one is missing the date of birth. Do you have it to hand?", "When an animal is incomplete") }}
+
+{% endblock %}

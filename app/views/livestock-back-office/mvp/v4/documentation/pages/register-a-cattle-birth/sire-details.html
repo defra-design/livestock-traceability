@@ -1,0 +1,70 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/register-a-cattle-birth" %}
+
+{% block docsContent %}
+
+{% call example("Sire details") %}
+<span class="govuk-caption-l">Official animal ear tag number: UK312545670001</span>
+<p class="govuk-heading-l">Sire details</p>
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--m" for="example-sire-number">Sire ear tag number (optional)</label>
+  <div id="example-sire-number-hint" class="govuk-hint">Enter the full animal ear tag number. For example, UK123456123456</div>
+  <input class="govuk-input govuk-!-width-two-thirds" id="example-sire-number" type="text" aria-describedby="example-sire-number-hint">
+</div>
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--m" for="example-sire-name">Sire name (optional)</label>
+  <input class="govuk-input govuk-!-width-two-thirds" id="example-sire-name" type="text">
+</div>
+<button type="button" class="govuk-button" data-module="govuk-button">Continue</button>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What the keeper gives on this screen</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Sire ear tag number</dt>
+          <dd class="govuk-summary-list__value">Optional. The full ear tag number of the calf's father, if the keeper knows it.</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Sire name</dt>
+          <dd class="govuk-summary-list__value">Optional. For example a pedigree or AI bull name.</dd>
+        </div>
+      </dl>
+
+      <p class="govuk-body">There are no error messages on this screen. If the keeper leaves both blank, their check calf details screen shows Not provided.</p>
+    </div>
+  </div>
+{# What to say hidden for now – not deleted
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      {{ say("You don't have to give the sire's details. If you don't have them, just select Continue.") }}
+    </div>
+  </div>
+  #}
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">Selecting Continue takes the keeper to <a class="govuk-link" href="{{ journey }}/check-calf-details">check calf details</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

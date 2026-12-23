@@ -1,0 +1,59 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/register-a-cattle-birth" %}
+
+{% block docsContent %}
+
+{% call example("Confirmation") %}
+<div class="govuk-panel govuk-panel--confirmation">
+  <p class="govuk-panel__title">2 births registered</p>
+</div>
+<p class="govuk-body govuk-!-margin-top-6">You will receive a confirmation email.</p>
+<p class="govuk-heading-m">What happens next</p>
+<p class="govuk-body">New registrations may take up to 24 hours to appear in your cattle on holding list. You will receive a notification if your registrations are successful or we need further information.</p>
+<a href="#" class="govuk-button">Return to the homepage</a>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What happens next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the keeper gets a confirmation email</li>
+        <li>the calves show as In progress on the holding overview</li>
+        <li>they can take up to 24 hours to appear in the cattle on holding list</li>
+        <li>the keeper is told if a registration is accepted or if more information is needed</li>
+      </ul>
+    </div>
+  </div>
+{# What to say hidden for now – not deleted
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      {{ say("That's all sent. You'll get an email to confirm, and the calves should appear on your holding within 24 hours.") }}
+    </div>
+  </div>
+  #}
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">Return to the homepage takes the keeper back to their <a class="govuk-link" href="{{ journey }}/holding-overview">holding overview</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
