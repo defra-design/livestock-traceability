@@ -13,7 +13,7 @@
 
   defraHeader params (same shape as dwpHeader so pages can switch easily):
     serviceName, serviceHref, action, actionHref,
-    navigation: { items: [{ href, text }], selectedItem: href }
+    navigation: { items: [{ href, text, classes }], selectedItem: href, classes }
 #}
 
 {% macro defraHeader(params) %}
@@ -30,12 +30,12 @@
       {%- endif %}
     </div>
     {%- if params.navigation and params.navigation.items | length %}
-      <nav class="app-defra-header__navigation" aria-label="{{ params.navigation.ariaLabel | default('Menu') }}">
+      <nav class="app-defra-header__navigation{{ ' ' ~ params.navigation.classes if params.navigation.classes }}" aria-label="{{ params.navigation.ariaLabel | default('Menu') }}">
         <div class="govuk-width-container">
           <ul class="app-defra-header__navigation-list">
             {%- for item in params.navigation.items %}
               {%- set current = item.href and item.href == selectedHref %}
-              <li class="app-defra-header__navigation-item{{ ' app-defra-header__navigation-item--current' if current }}">
+              <li class="app-defra-header__navigation-item{{ ' app-defra-header__navigation-item--current' if current }}{{ ' ' ~ item.classes if item.classes }}">
                 <a class="app-defra-header__navigation-link" href="{{ item.href }}"{% if current %} aria-current="page"{% endif %}>{{ item.text }}</a>
               </li>
             {%- endfor %}

@@ -1,0 +1,274 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName="Animals in suspense" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block head %}
+  {{ super() }}
+  <style>
+    /* Selectable rows, as the MoJ multi-select table: a small checkbox in its
+       own narrow column, and the whole row can be clicked. The 40px checkbox
+       target sits in the cell with 2px top and bottom padding, so rows stay
+       the same height as a row of text (25px line + 10px padding top and bottom). */
+    .app-selectable-table .app-selectable-table__checkbox-cell {
+      width: 1%;
+      padding-top: 2px;
+      padding-bottom: 2px;
+      /* The small checkbox's 40px target starts 10px left of the box, so
+         this keeps its hover outline inside the scrollable pane */
+      padding-left: 10px;
+      padding-right: 15px;
+      vertical-align: middle;
+    }
+    .app-selectable-table .govuk-table__cell {
+      vertical-align: middle;
+    }
+    .app-selectable-table .app-selectable-row {
+      cursor: pointer;
+    }
+    .app-selectable-table .app-selectable-row:hover {
+      background-color: #f3f2f1;
+    }
+    /* Action dropdown: the browser's own arrow sits flush to the border, so
+       draw the arrow instead, 10px in from the right edge */
+    .app-action-select {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 40px;
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath fill='%230b0c0c' d='M0 0h14L7 9z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 14px 9px;
+    }
+  </style>
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: searchHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% if errors['as-selected-animals'] %}
+            <li><a href="#as-selected-animals">{{ errors['as-selected-animals'] }}</a></li>
+            {% endif %}
+            {% if errors['as-action'] %}
+            <li><a href="#as-action">{{ errors['as-action'] }}</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if banner %}
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">Success</h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <p class="govuk-notification-banner__heading">{{ banner }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
+      Animals in suspense
+    </h1>
+
+    <p class="govuk-body">
+      {{ animals | length }} {{ 'animal is' if animals | length == 1 else 'animals are' }} in suspense on this holding. Select an ear tag number to check and change the animal's details. To submit or delete animals, select them and choose an action.
+    </p>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% if animals | length %}
+    <form action="{{ base }}/holding/{{ holding.id }}" method="post" novalidate>
+    <div class="govuk-form-group govuk-!-margin-bottom-4 {% if errors['as-selected-animals'] %}govuk-form-group--error{% endif %}">
+    <fieldset class="govuk-fieldset" {% if errors['as-selected-animals'] %}aria-describedby="as-selected-animals-error"{% endif %}>
+      <legend class="govuk-fieldset__legend govuk-visually-hidden">Select animals</legend>
+      {% if errors['as-selected-animals'] %}
+      <p id="as-selected-animals-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span> {{ errors['as-selected-animals'] }}
+      </p>
+      {% endif %}
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Animals in suspense">
+    <table class="govuk-table govuk-!-margin-bottom-0 app-selectable-table" data-module="moj-sortable-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Animals in suspense</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header app-selectable-table__checkbox-cell">
+            {# Select all: needs JavaScript, so it's shown by the script below #}
+            <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox" id="as-select-all-item" hidden>
+              <input class="govuk-checkboxes__input" id="as-select-all" type="checkbox">
+              <label class="govuk-label govuk-checkboxes__label moj-multi-select__toggle-label" for="as-select-all">
+                <span class="govuk-visually-hidden">Select all animals</span>
+              </label>
+            </div>
+            <span class="govuk-visually-hidden" id="as-select-all-fallback">Select</span>
+          </th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="ascending">Ear tag</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Date of birth</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Sex</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Breed</th>
+          {# Reason for suspense hidden for now – not deleted
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Reason for suspense</th>
+          #}
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Status</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for animal in animals %}
+        {% set checkboxId = 'as-selected-animals' if loop.first else 'as-selected-animals-' ~ loop.index %}
+        <tr class="govuk-table__row app-selectable-row">
+          <td class="govuk-table__cell app-selectable-table__checkbox-cell">
+            <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+              <input class="govuk-checkboxes__input" id="{{ checkboxId }}" name="as-selected-animals" type="checkbox" value="{{ animal.id }}" {% if selected and animal.id in selected %}checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label moj-multi-select__toggle-label" for="{{ checkboxId }}">
+                <span class="govuk-visually-hidden">Select {{ animal['ear-tag-number'] }}</span>
+              </label>
+            </div>
+          </td>
+          <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ base }}/holding/{{ holding.id }}/animal/{{ animal.id }}">{{ animal['ear-tag-number'] }}</a></td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ animal.dobSort }}">{% if animal.dobRaw %}{{ animal.dobRaw | shortDateFormat }}{% else %}<strong class="govuk-tag govuk-tag--red">Not supplied</strong>{% endif %}</td>
+          <td class="govuk-table__cell">{% if animal.sex %}{{ animal.sex | capitalize }}{% else %}<strong class="govuk-tag govuk-tag--red">Not supplied</strong>{% endif %}</td>
+          <td class="govuk-table__cell">
+            {%- if animal.breed -%}
+              {#- Breed is saved as "Name (CODE)": show the code as an abbreviation, as on the registration summary -#}
+              {%- set breedParts = animal.breed.split(' (') -%}
+              {%- set breedName = breedParts[0] -%}
+              {%- set breedCode = breedParts[1] | replace(')', '') if breedParts[1] else breedName -%}
+              <abbr title="{{ breedName }}">{{ breedCode }}</abbr>
+              <span class="govuk-visually-hidden">, {{ breedName }}</span>
+            {%- else -%}
+              <strong class="govuk-tag govuk-tag--red">Not supplied</strong>
+            {%- endif -%}
+          </td>
+          {# Reason for suspense hidden for now – not deleted
+          <td class="govuk-table__cell">{{ animal.suspenseReason }}</td>
+          #}
+          <td class="govuk-table__cell">
+            {% if animal.ready %}
+              <strong class="govuk-tag govuk-tag--green">Ready to send</strong>
+            {% else %}
+              <strong class="govuk-tag govuk-tag--orange">In suspense</strong>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    </fieldset>
+    </div>
+
+    {# Placeholder, shown until an action is chosen; it can't be picked #}
+    {% set actionItems = [{ value: '', text: 'Select an action', disabled: true, selected: not action }] %}
+    {% for item in actions %}
+      {% set actionItems = (actionItems.push({ value: item.value, text: item.text, selected: item.value == action }), actionItems) %}
+    {% endfor %}
+    {{ govukSelect({
+      id: "as-action",
+      name: "as-action",
+      label: {
+        text: "Action for selected animals",
+        classes: "govuk-visually-hidden"
+      },
+      classes: "app-action-select",
+      items: actionItems,
+      errorMessage: { text: errors['as-action'] } if errors and errors['as-action']
+    }) }}
+
+    {{ govukButton({
+      text: "Continue"
+    }) }}
+    </form>
+    {% else %}
+    <div class="govuk-inset-text">
+      There are no animals in suspense on this holding.
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+  <script>
+    // Clicking anywhere in a row ticks or unticks its checkbox, and the
+    // header checkbox selects or clears every row
+    ;(function () {
+      var table = document.querySelector('.app-selectable-table')
+      if (!table) return
+
+      var selectAll = document.getElementById('as-select-all')
+      var rowCheckboxes = function () {
+        return Array.prototype.slice.call(table.querySelectorAll('tbody .govuk-checkboxes__input'))
+      }
+
+      // Ticked when every row is ticked, part-ticked when only some are
+      function updateSelectAll () {
+        if (!selectAll) return
+        var boxes = rowCheckboxes()
+        var ticked = boxes.filter(function (box) { return box.checked }).length
+        selectAll.checked = boxes.length > 0 && ticked === boxes.length
+        selectAll.indeterminate = ticked > 0 && ticked < boxes.length
+      }
+
+      if (selectAll) {
+        document.getElementById('as-select-all-item').hidden = false
+        document.getElementById('as-select-all-fallback').remove()
+        selectAll.addEventListener('change', function () {
+          rowCheckboxes().forEach(function (box) { box.checked = selectAll.checked })
+          updateSelectAll()
+        })
+      }
+
+      table.addEventListener('click', function (event) {
+        var row = event.target.closest('.app-selectable-row')
+        if (!row || event.target.closest('a, input, label')) return
+        var checkbox = row.querySelector('.govuk-checkboxes__input')
+        if (checkbox) {
+          checkbox.checked = !checkbox.checked
+          checkbox.focus()
+          updateSelectAll()
+        }
+      })
+
+      table.addEventListener('change', function (event) {
+        if (event.target !== selectAll) updateSelectAll()
+      })
+
+      // Rows kept ticked after an error
+      updateSelectAll()
+    })()
+  </script>
+{% endblock %}

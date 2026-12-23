@@ -1,0 +1,64 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set reg = "/user-registration" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Once a keeper has both accounts and has linked their holding, they sign in with GOV.UK One Login each time they use the service.</p>
+
+<h2 class="govuk-heading-m">Steps to sign in</h2>
+<ol class="govuk-list govuk-list--number govuk-list--spaced">
+  <li>From the Livestock Information Service start page, select <strong>Sign in</strong>.</li>
+  <li>Choose <strong>Sign in with GOV.UK One Login</strong>.</li>
+  <li>Select <strong>Sign in</strong> (not Create your GOV.UK One Login).</li>
+  <li>Enter their email address and password.</li>
+  <li>Enter the security code sent by text message, or shown in their authenticator app.</li>
+  <li>They arrive at their holding overview.</li>
+</ol>
+
+{% call example("Security code") %}
+<p class="govuk-heading-l">Check your phone</p>
+<p class="govuk-body">We have sent a code to your phone number ending in 4321.</p>
+{{ govukInput({
+  label: { text: "Enter the 6 digit security code" },
+  id: "example-sign-in-code", name: "example-sign-in-code", inputmode: "numeric", classes: "govuk-input--width-10", spellcheck: false
+}) }}
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+
+<div class="govuk-inset-text">The prototype stops at the Sign in button. The email, password and security code screens above are provided by GOV.UK One Login.</div>
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">If the keeper has more than one holding</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <p class="govuk-body">Keepers linked to more than one holding choose which one to view after signing in. Each holding has its own overview.</p>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      {{ say("Select Sign in, then Sign in with GOV.UK One Login. Use the same email address you used when you set up your account.") }}
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">After signing in, the keeper sees their <a class="govuk-link" href="{{ docsBase }}/register-a-cattle-birth/holding-overview">holding overview</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

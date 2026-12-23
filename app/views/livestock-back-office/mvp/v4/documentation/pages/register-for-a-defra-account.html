@@ -1,0 +1,158 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set reg = "/user-registration" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">After creating a GOV.UK One Login, a new keeper registers for a Defra account. This connects them to Defra services and, if they farm as a business, to that business.</p>
+
+<h2 class="govuk-heading-m">1. You need to register for a Defra account</h2>
+{% call example("Register for a Defra account") %}
+<p class="govuk-heading-l">You need to register for a Defra account</p>
+<p class="govuk-body">To access Defra services you need to have a Defra account.</p>
+<p class="govuk-body">Once you have registered you can access and manage Defra services:</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>for yourself as a business or individual</li>
+  <li>on behalf of businesses that you represent</li>
+</ul>
+{{ govukButton({ text: "Continue registering for a Defra account", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">The keeper then reads and accepts the Defra account terms and conditions.</p>
+
+<h2 class="govuk-heading-m">2. What we need from you</h2>
+{% call example("What we need") %}
+<span class="govuk-caption-l">Register Defra account</span>
+<p class="govuk-heading-l">What we need from you</p>
+<p class="govuk-body">You must tell us your:</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>full name</li>
+  <li>telephone number</li>
+  <li>email address</li>
+</ul>
+<p class="govuk-body">If you are registering as a business you may also need to tell us your:</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>company registration number</li>
+  <li>registered business address</li>
+  <li>business contact details</li>
+</ul>
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">Ask the keeper to have their business details to hand if they farm as a business.</p>
+
+<h2 class="govuk-heading-m">3. Business or individual</h2>
+{% call example("Business or individual") %}
+{{ govukRadios({
+  name: "example-account-type",
+  idPrefix: "example-account-type",
+  fieldset: { legend: { text: "Are you registering as a business or organisation?", classes: "govuk-fieldset__legend--l" } },
+  hint: { text: "This includes if you are a sole trader or registered charity." },
+  items: [
+    { value: "business", text: "Yes, and I have permission to create an account" },
+    { value: "individual", text: "No, as an individual for personal use" }
+  ]
+}) }}
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">Most keepers register as a business, including sole traders. Only someone with permission to act for the business should choose Yes.</p>
+
+<h2 class="govuk-heading-m">4. Business details</h2>
+<p class="govuk-body">Keepers registering a business answer one question a page:</p>
+<ol class="govuk-list govuk-list--number">
+  <li>Is the business registered to trade in the UK?</li>
+  <li>Do you have a company registration number?</li>
+  <li>What kind of business or organisation are you?</li>
+  <li>What is the name of your business?</li>
+  <li>What's the postcode for your business?</li>
+  <li>What's your business's telephone number and email address?</li>
+</ol>
+{% call example("Business postcode") %}
+{{ govukInput({
+  label: { text: "What's the postcode for your business?", classes: "govuk-label--l" },
+  hint: { text: "This might be your home postcode if you do not have commercial premises." },
+  id: "example-business-postcode", name: "example-business-postcode", classes: "govuk-input--width-10", autocomplete: "postal-code"
+}) }}
+{{ govukButton({ text: "Find address", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">A company registration number is only needed for limited companies. Companies House sends it when the company is registered.</p>
+
+<h2 class="govuk-heading-m">5. What's your name?</h2>
+{% call example("Your name") %}
+<span class="govuk-caption-l">Register Defra account</span>
+<p class="govuk-heading-l">What's your name?</p>
+{{ govukInput({ label: { text: "First name" }, id: "example-first-name", name: "example-first-name", classes: "govuk-!-width-one-half", autocomplete: "given-name", spellcheck: false }) }}
+{{ govukInput({ label: { text: "Last name" }, id: "example-last-name", name: "example-last-name", classes: "govuk-!-width-one-half", autocomplete: "family-name", spellcheck: false }) }}
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">This is the name of the person creating the account, not the business.</p>
+
+<h2 class="govuk-heading-m">6. Create a memorable word</h2>
+{% call example("Memorable word") %}
+<span class="govuk-caption-l">Register Defra account</span>
+<p class="govuk-heading-l">Create a memorable word</p>
+<p class="govuk-body">For security purposes, you are required to create a memorable word. This helps us to verify your identity if you need to contact us.</p>
+{{ govukInput({ label: { text: "Memorable word" }, id: "example-memorable-word", name: "example-memorable-word", classes: "govuk-!-width-one-half", spellcheck: false }) }}
+{{ govukCharacterCount({
+  label: { text: "Hint question" },
+  hint: { text: "Write a question that will help you remember your memorable word. For example, 'What is the name of my first school?'." },
+  id: "example-hint-question", name: "example-hint-question", maxlength: 100, rows: 3
+}) }}
+{{ govukButton({ text: "Continue", attributes: { type: "button" } }) }}
+{% endcall %}
+<p class="govuk-body">We use the memorable word to check who is calling. See <a class="govuk-link" href="{{ docsBase }}/confirming-identity">confirming who is calling</a>.</p>
+
+<h2 class="govuk-heading-m">7. Check your answers and finish</h2>
+{% call example("Registration complete") %}
+<div class="govuk-panel govuk-panel--confirmation govuk-!-margin-bottom-4">
+  <p class="govuk-panel__title">Registration complete</p>
+  <div class="govuk-panel__body">Your Defra account has been created</div>
+</div>
+<p class="govuk-heading-m">What happens next</p>
+<p class="govuk-body">You can now use your Defra account to access Defra services.</p>
+{% endcall %}
+<p class="govuk-body">The keeper checks their answers, can change any of them, then submits. They get a confirmation email.</p>
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">Memorable word rules</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <p class="govuk-body">The memorable word must:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>be between 8 and 32 characters long (it is not case sensitive)</li>
+        <li>only contain letters (A to Z) and numbers (0 to 9)</li>
+      </ul>
+      <p class="govuk-body">It must not contain:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>spaces</li>
+        <li>special characters, such as @ or -</li>
+        <li>more than 2 repeating characters, such as 111 or AAA</li>
+      </ul>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      {{ say("Choose a memorable word you'll remember. We'll ask you for it if you call us, so we know it's you. Don't tell me what it is now.") }}
+      {{ say("If you farm as a sole trader or a company, choose Yes. You'll need your business name, postcode and phone number.", "Business or individual") }}
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">Once their Defra account is created, the keeper links their holding using its CPH number. After that, they <a class="govuk-link" href="{{ docsBase }}/signing-in">sign in</a> to see their holding and use services such as <a class="govuk-link" href="{{ docsBase }}/register-a-cattle-birth">register a cattle birth</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

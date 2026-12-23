@@ -1,0 +1,97 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set reg = "/user-registration" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Before a keeper can see their holding or register a birth, they need two accounts: a GOV.UK One Login and a Defra account. They then link their holding to their Defra account.</p>
+
+<h2 class="govuk-heading-m">The accounts a keeper needs</h2>
+<table class="govuk-table">
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Account</th>
+      <th scope="col" class="govuk-table__header">What it's for</th>
+      <th scope="col" class="govuk-table__header">Run by</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">GOV.UK One Login</td>
+      <td class="govuk-table__cell">Proves who the keeper is and lets them sign in. They use an email address, a password and a security code.</td>
+      <td class="govuk-table__cell">Government Digital Service (GDS)</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Defra account (Defra Customer Identity)</td>
+      <td class="govuk-table__cell">Connects the keeper to Defra services, and to the business or holdings they act for. Includes a memorable word we use to check who is calling.</td>
+      <td class="govuk-table__cell">Defra</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 class="govuk-heading-m">The order things happen</h2>
+<ol class="govuk-list govuk-list--number govuk-list--spaced">
+  <li><a class="govuk-link" href="{{ docsBase }}/create-a-gov-uk-one-login">Create a GOV.UK One Login</a>, or sign in with an existing one.</li>
+  <li><a class="govuk-link" href="{{ docsBase }}/register-for-a-defra-account">Register for a Defra account</a>. This only happens the first time.</li>
+  <li>Link their holding using its CPH number.</li>
+  <li>From then on, <a class="govuk-link" href="{{ docsBase }}/signing-in">sign in</a> with GOV.UK One Login to see their holding.</li>
+</ol>
+
+{% call example("Livestock Information Service start page") %}
+<p class="govuk-heading-l">Livestock Information Service (LIS) for cattle</p>
+<p class="govuk-body">To create an account, you'll need:</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>Your County Parish Holding (CPH) number</li>
+  <li>Your email address associated with the CPH number</li>
+  <li>To be registered as a cattle keeper with the Rural Payments Agency (RPA) and the Animal and Plant Health Agency (APHA)</li>
+</ul>
+<a href="#" role="button" draggable="false" class="govuk-button govuk-button--start" data-module="govuk-button">
+  Sign in
+  <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" /></svg>
+</a>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">Before the keeper starts</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <p class="govuk-body">The keeper will need:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>an email address they can open during the call</li>
+        <li>a UK mobile phone or an authenticator app, for security codes</li>
+        <li>their CPH number</li>
+        <li>to be registered as a cattle keeper with the RPA and APHA</li>
+      </ul>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What you can and cannot do</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      <ul class="govuk-list govuk-list--bullet">
+        <li>You can talk the keeper through each screen.</li>
+        <li>You cannot create either account for them, or see or reset their password.</li>
+        <li>Never ask for a password or security code. Only ask for their memorable word when confirming who is calling.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">What to say</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      {{ say("To use the service you'll need two accounts: a GOV.UK One Login, which you use to sign in, and a Defra account. It takes about 10 minutes. Do you have your email and mobile phone with you?") }}
+    </div>
+  </div>
+</div>
+{% endblock %}

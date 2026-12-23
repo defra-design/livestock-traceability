@@ -1,0 +1,59 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Details that are needed but have not been given are highlighted so you can spot them quickly.</p>
+
+<h2 class="govuk-heading-m">In the list of animals</h2>
+<p class="govuk-body">A dash means the detail has not been given.</p>
+
+{% call example("Missing detail in a table") %}
+<table class="govuk-table govuk-!-margin-bottom-0">
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Ear tag</th>
+      <th scope="col" class="govuk-table__header">Date of birth</th>
+      <th scope="col" class="govuk-table__header">Status</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">UK654322200314</td>
+      <td class="govuk-table__cell"><span aria-hidden="true">—</span><span class="govuk-visually-hidden">Not supplied</span></td>
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Incomplete</strong></td>
+    </tr>
+  </tbody>
+</table>
+{% endcall %}
+
+<h2 class="govuk-heading-m">In the calf's details</h2>
+<p class="govuk-body">A red Not supplied tag means a required detail is missing. The registration cannot be sent until it is added.</p>
+
+{% call example("Missing required detail") %}
+<dl class="govuk-summary-list govuk-!-margin-bottom-0">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Date of birth</dt>
+    <dd class="govuk-summary-list__value"><strong class="govuk-tag govuk-tag--red">Not supplied</strong></dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> date of birth</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Sire name</dt>
+    <dd class="govuk-summary-list__value">Not supplied</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> sire name</span></a></dd>
+  </div>
+</dl>
+{% endcall %}
+
+<p class="govuk-body">Sire ear tag number and sire name are optional. They show plain Not supplied text, without a red tag, and do not stop the registration being sent.</p>
+
+{{ say("We're missing the calf's date of birth. Do you have it? I can't send the registration without it.") }}
+
+<h2 class="govuk-heading-m">If the caller does not have the detail</h2>
+<p class="govuk-body">Leave the draft as it is. Tell the caller how many days are left before it expires so they can call back in time.</p>
+
+{{ say("No problem. The draft is saved for another 20 days. Call us back with the date of birth before then and we'll finish it off.") }}
+
+{% endblock %}

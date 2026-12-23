@@ -1,0 +1,59 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Only make changes for someone who is registered to the holding, or who has the keeper's permission to act for them.</p>
+
+<h2 class="govuk-heading-m">Who you can help</h2>
+<table class="govuk-table">
+  <caption class="govuk-table__caption govuk-table__caption--s">Roles on a holding</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Role</th>
+      <th scope="col" class="govuk-table__header">What they can do</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Owner</td>
+      <td class="govuk-table__cell">Everything, including deleting registrations</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Keeper</td>
+      <td class="govuk-table__cell">Change, submit and delete registrations for the holding</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Agent</td>
+      <td class="govuk-table__cell">Change and submit registrations on the keeper's behalf</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 class="govuk-heading-m">Checks to make</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>the caller's full name</li>
+  <li>the CPH number of the holding</li>
+  <li>the holding's postcode</li>
+  <li>their role on the holding</li>
+</ul>
+
+{{ say("For security, can you confirm the postcode of the holding and your role there, for example owner, keeper or agent?") }}
+
+{% call example("Warning text") %}
+<div class="govuk-warning-text">
+  <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+  <strong class="govuk-warning-text__text">
+    <span class="govuk-visually-hidden">Warning</span>
+    Do not make changes if the caller cannot confirm the holding's details.
+  </strong>
+</div>
+{% endcall %}
+
+<p class="govuk-body">If the caller cannot pass the checks, explain that you cannot make changes and ask them to contact the keeper registered to the holding.</p>
+
+{{ say("I'm sorry, I can't make changes without confirming those details. Could the registered keeper call us, or give you the details we need?", "If the checks fail") }}
+
+{% endblock %}

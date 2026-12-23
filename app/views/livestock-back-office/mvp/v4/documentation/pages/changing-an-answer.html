@@ -1,0 +1,66 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Each Change link opens a page with one question. Enter the new answer and select Continue to go back to the calf's details.</p>
+
+<h2 class="govuk-heading-m">Dates</h2>
+<p class="govuk-body">Enter dates as day, month and year with slashes, for example 27/3/2026. You can also pick a date from the calendar.</p>
+
+{% call example("Date question") %}
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--s" for="example-dob">Date of birth</label>
+  <div id="example-dob-hint" class="govuk-hint">For example, 27/3/2026</div>
+  <input class="govuk-input govuk-input--width-10" id="example-dob" type="text" aria-describedby="example-dob-hint" autocomplete="off">
+</div>
+{% endcall %}
+
+{{ say("What date was the calf born? Day, month and year, please.") }}
+
+<h2 class="govuk-heading-m">Choices</h2>
+<p class="govuk-body">Sex and dam type are asked as a choice of options.</p>
+
+{% call example("Radios") %}
+<div class="govuk-form-group">
+  <fieldset class="govuk-fieldset">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">How was the calf born?</legend>
+    <div class="govuk-radios" data-module="govuk-radios">
+      <div class="govuk-radios__item">
+        <input class="govuk-radios__input" id="example-dam" name="example-dam" type="radio" value="genetic">
+        <label class="govuk-label govuk-radios__label" for="example-dam">Calf born via genetic dam</label>
+      </div>
+      <div class="govuk-radios__item">
+        <input class="govuk-radios__input" id="example-dam-2" name="example-dam" type="radio" value="surrogate">
+        <label class="govuk-label govuk-radios__label" for="example-dam-2">Calf born via surrogate dam</label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+{% endcall %}
+
+{{ say("Was the calf born to its genetic mother, or to a surrogate?") }}
+
+<h2 class="govuk-heading-m">Breed</h2>
+<p class="govuk-body">Start typing the breed name or code and choose it from the list, for example Aberdeen Angus (AA). Cross breeds end in X, for example Limousin Cross (LIMX).</p>
+
+{% call example("Breed") %}
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--s" for="example-breed">Breed</label>
+  <select class="govuk-select" id="example-breed">
+    <option value="">Start typing a breed</option>
+    <option>Aberdeen Angus (AA)</option>
+    <option>Holstein Friesian (HF)</option>
+    <option>Limousin Cross (LIMX)</option>
+  </select>
+</div>
+{% endcall %}
+
+<h2 class="govuk-heading-m">Ear tag numbers</h2>
+<p class="govuk-body">Ear tags start with UK followed by 12 digits. Read the number back to the caller in groups to avoid mistakes.</p>
+
+{{ say("That's U K, 6 5 4, 3 2 2, 1 0 0, 3 0 1. Is that right?") }}
+
+{% endblock %}

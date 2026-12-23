@@ -1,0 +1,65 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set what = "this draft application" if animals | length == 1 else "these " ~ (animals | length) ~ " draft applications" %}
+{% set question = "Are you sure you want to " ~ action ~ " " ~ what ~ "?" %}
+{% set pageName = question %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: summaryHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form action="{{ base }}/holding/{{ holding.id }}/confirm" method="post" novalidate>
+
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <h1 class="govuk-fieldset__heading">
+              {{ question }}
+            </h1>
+          </legend>
+          {% if animals | length == 1 %}
+          <p class="govuk-body">{{ animals[0]['ear-tag-number'] }}</p>
+          {% else %}
+          <ul class="govuk-list">
+            {% for animal in animals %}
+            <li>{{ animal['ear-tag-number'] }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+
+          <div class="govuk-button-group">
+            <button type="submit" class="govuk-button" data-module="govuk-button">
+              Yes
+            </button>
+            <a href="{{ summaryHref }}" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+              No
+            </a>
+          </div>
+
+        </fieldset>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/register-a-cattle-birth" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Keepers register a calf's birth online from their holding overview. This section takes you through every screen they see, in order, so you can follow along on a call.</p>
+
+<h2 class="govuk-heading-m">The screens in this journey</h2>
+<ol class="govuk-list govuk-list--number govuk-list--spaced">
+  {% for step in currentSection.pages %}{% if step.step %}
+  <li><a class="govuk-link" href="{{ docsBase }}/{{ step.path }}">{{ step.title }}</a></li>
+  {% endif %}{% endfor %}
+</ol>
+
+<h2 class="govuk-heading-m">How the journey branches</h2>
+<p class="govuk-body">On the dam details screen the keeper says how the calf was born:</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li><strong>genetic dam</strong> – they go to genetic dam details</li>
+  <li><strong>surrogate dam</strong> – they go to genetic and surrogate dam details, where they give both ear tags</li>
+</ul>
+<p class="govuk-body">Both routes then go to sire details.</p>
+
+<h2 class="govuk-heading-m">Registering more than one calf</h2>
+<p class="govuk-body">After checking a calf's details, the keeper sees the registration summary. They can add more calves, for example siblings from a multiple birth, before sending them all together.</p>
+
+<h2 class="govuk-heading-m">Rules the service checks</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>the date of birth must be a real date, today or in the past</li>
+  <li>each ear tag can only be added once to a registration</li>
+  <li>the dam must be registered on the keeper's holding</li>
+  <li>the dam must not have calved in the past 240 days</li>
+  <li>the dam must be between 15 months and 20 years old</li>
+  <li>sire details are optional</li>
+</ul>
+
+{# What to say hidden for now – not deleted
+{{ say("I can see the same screens you can. Which page are you on at the moment?", "Starting a call about this journey") }}
+#}
+
+{% endblock %}

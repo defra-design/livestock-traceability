@@ -1,0 +1,36 @@
+{# Defra internal service header – no GOV.UK branding (see includes/defra-internal.njk) #}
+{% from "includes/defra-internal.njk" import defraHeader %}
+
+{% set v4Href = "/livestock-back-office/mvp/v4" %}
+
+{# Primary navigation. Account and Sign out are placeholders until those
+   pages exist. #}
+{% set primaryNavItems = [
+  { href: v4Href ~ "/", text: "Home" },
+  { href: v4Href ~ "/services", text: "Services" },
+  { href: v4Href ~ "/documentation", text: "Documentation" },
+  { href: "#", text: "Account" },
+  { href: "#", text: "Sign out", classes: "app-defra-header__navigation-item--right" }
+] %}
+
+{# Highlight Home and Services on their own pages, and Documentation on all of its pages #}
+{% set primaryNavSelected = "" %}
+{% set primaryNavPath = currentPath | default("", true) %}
+{% if primaryNavPath == v4Href or primaryNavPath == v4Href ~ "/" %}
+  {% set primaryNavSelected = v4Href ~ "/" %}
+{% elif primaryNavPath == v4Href ~ "/services" or primaryNavPath == v4Href ~ "/services/" %}
+  {% set primaryNavSelected = v4Href ~ "/services" %}
+{% elif primaryNavPath.indexOf(v4Href ~ "/documentation") == 0 %}
+  {% set primaryNavSelected = v4Href ~ "/documentation" %}
+{% endif %}
+
+{{ defraHeader({
+  serviceName: "Livestock Registration Service",
+  serviceHref: v4Href ~ "/",
+  navigation: {
+    items: primaryNavItems,
+    selectedItem: primaryNavSelected,
+    ariaLabel: "Primary navigation",
+    classes: "app-defra-header__navigation--grey app-defra-header__navigation--service"
+  }
+}) }}

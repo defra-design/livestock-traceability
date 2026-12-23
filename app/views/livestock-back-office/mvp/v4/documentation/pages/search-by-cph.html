@@ -1,0 +1,48 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Every journey starts by finding the holding using its County Parish Holding (CPH) number.</p>
+
+{% call example("Search by CPH number") %}
+<div class="search-wrapper govuk-form-group">
+  <h2 class="govuk-label-wrapper">
+    <label class="govuk-label govuk-label--l" for="example-search">
+      <span class="govuk-caption-l">Amend a draft application</span>
+      Search by CPH number
+    </label>
+  </h2>
+  <div id="example-search-hint" class="govuk-hint">Enter all or part of the number, for example 35/244/0001</div>
+  <div class="search-input-wrapper">
+    <input type="search" id="example-search" class="govuk-input" aria-describedby="example-search-hint" spellcheck="false" autocomplete="off">
+    <div class="search-input-submit-wrapper">
+      <button type="button" class="search-submit">Search</button>
+    </div>
+  </div>
+</div>
+{% endcall %}
+
+<h2 class="govuk-heading-m">How to search</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>Enter all or part of the CPH number. You do not need the slashes: 352440001 finds 35/244/0001.</li>
+  <li>If the caller only knows the start of the number, for example the county and parish, enter that and choose from the results.</li>
+  <li>Spaces and slashes are ignored.</li>
+</ul>
+
+{{ say("Can you read me the CPH number? It's 9 digits, usually written like 35/244/0001.") }}
+
+<h2 class="govuk-heading-m">If you search without entering anything</h2>
+<p class="govuk-body">The search box shows an error. Enter all or part of the number and search again.</p>
+
+{% call example("Search with an error") %}
+<div class="govuk-form-group govuk-form-group--error">
+  <label class="govuk-label govuk-label--s" for="example-search-error">Search by CPH number</label>
+  <p id="example-search-error-message" class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> Enter all or part of the CPH number</p>
+  <input type="search" id="example-search-error" class="govuk-input govuk-input--error govuk-!-width-two-thirds" aria-describedby="example-search-error-message">
+</div>
+{% endcall %}
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">If something needs fixing, a box at the top of the page lists the problems. Each one links to the part of the page that needs attention.</p>
+
+{% call example("Error summary") %}
+<div class="govuk-error-summary" data-module="govuk-error-summary">
+  <div role="alert">
+    <h2 class="govuk-error-summary__title">There is a problem</h2>
+    <div class="govuk-error-summary__body">
+      <ul class="govuk-list govuk-error-summary__list">
+        <li><a href="#">Select at least one animal</a></li>
+        <li><a href="#">Select an action</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endcall %}
+
+<table class="govuk-table">
+  <caption class="govuk-table__caption govuk-table__caption--m">Messages you may see</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Message</th>
+      <th scope="col" class="govuk-table__header">What to do</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Enter all or part of the CPH number</td>
+      <td class="govuk-table__cell">Enter the CPH number before searching</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Select at least one animal</td>
+      <td class="govuk-table__cell">Select the checkbox for one or more animals</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Select an action</td>
+      <td class="govuk-table__cell">Choose Submit or Delete from the dropdown</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">[ear tag] cannot be submitted until its details are complete</td>
+      <td class="govuk-table__cell">Open the animal and add the missing details</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Enter the date of birth</td>
+      <td class="govuk-table__cell">Enter a date, or select Cancel to go back without changing it</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Select the sex of the calf</td>
+      <td class="govuk-table__cell">Choose Male or Female</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 class="govuk-heading-m">Errors next to a question</h2>
+<p class="govuk-body">The question with the problem is marked with a red line and the message is repeated above the answer.</p>
+
+{% call example("Question with an error") %}
+<div class="govuk-form-group govuk-form-group--error">
+  <fieldset class="govuk-fieldset" aria-describedby="example-sex-error">
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Sex of the calf</legend>
+    <p id="example-sex-error" class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> Select the sex of the calf</p>
+    <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+      <div class="govuk-radios__item">
+        <input class="govuk-radios__input" id="example-sex" name="example-sex" type="radio" value="male">
+        <label class="govuk-label govuk-radios__label" for="example-sex">Male</label>
+      </div>
+      <div class="govuk-radios__item">
+        <input class="govuk-radios__input" id="example-sex-2" name="example-sex" type="radio" value="female">
+        <label class="govuk-label govuk-radios__label" for="example-sex-2">Female</label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+{% endcall %}
+
+{{ say("Sorry, I just need a moment. The system needs one more detail before I can go on.", "If an error slows the call down") }}
+
+{% endblock %}

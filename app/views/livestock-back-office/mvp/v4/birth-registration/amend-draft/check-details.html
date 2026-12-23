@@ -1,0 +1,96 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName="Check calf details" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set animalHref = base ~ "/holding/" ~ holding.id ~ "/animal/" ~ animal.id %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: base ~ "/holding/" ~ holding.id
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{# d/m/yyyy as 3 October 2026 #}
+{% macro longDate(value) -%}
+  {%- set months = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] -%}
+  {%- set parts = value.split('/') if value else [] -%}
+  {%- if parts | length == 3 -%}{{ parts[0] }} {{ months[parts[1] | int] }} {{ parts[2] }}{%- endif -%}
+{%- endmacro %}
+
+{# One row per answer, each with its own Change page. Missing required
+   answers are highlighted; the optional sire answers are not. #}
+{% set rows = [
+  { field: 'date-of-receipt', key: 'Date of receipt', value: longDate(animal['date-of-receipt']), missing: not animal['date-of-receipt'] },
+  { field: 'ear-tag-number', key: 'Animal ear tag number', value: animal['ear-tag-number'], missing: not animal['ear-tag-number'] },
+  { field: 'dob', key: 'Date of birth', value: longDate(animal.dob), missing: not animal.dob },
+  { field: 'sex', key: 'Sex', value: animal.sex | capitalize, missing: not animal.sex },
+  { field: 'breed', key: 'Breed', value: animal.breed, missing: not animal.breed },
+  { field: 'dam-type', key: 'Dam type', value: animal['dam-type'] | capitalize, missing: not animal['dam-type'] },
+  { field: 'genetic-dam-number', key: 'Genetic dam ear tag number', value: animal['genetic-dam-number'], missing: not animal['genetic-dam-number'] },
+  { field: 'surrogate-dam-number', key: 'Surrogate dam ear tag number', value: animal['surrogate-dam-number'], missing: not animal['surrogate-dam-number'] },
+  { field: 'sire-number', key: 'Sire ear tag number', value: animal['sire-number'] or 'Not supplied' },
+  { field: 'sire-name', key: 'Sire name', value: animal['sire-name'] or 'Not supplied' }
+] %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds-from-desktop">
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
+      {{ animal['ear-tag-number'] }}
+    </h1>
+
+    <nav class="moj-sub-navigation" aria-label="Sub navigation">
+      <ul class="moj-sub-navigation__list">
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link" aria-current="page" href="{{ animalHref }}">Animal details</a>
+        </li>
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link" href="{{ animalHref }}/activity-history">Activity history</a>
+        </li>
+      </ul>
+    </nav>
+
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      {% for row in rows %}
+      {# Surrogate dam only for a surrogate dam birth #}
+      {% if row.field != 'surrogate-dam-number' or animal['dam-type'] == 'surrogate' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">{{ row.key }}</dt>
+        <dd class="govuk-summary-list__value">
+          {%- if row.missing -%}
+            <strong class="govuk-tag govuk-tag--red">Not supplied</strong>
+          {%- else -%}
+            {{ row.value or 'Not supplied' }}
+          {%- endif -%}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ animalHref }}/change/{{ row.field }}">Change<span class="govuk-visually-hidden"> {{ row.key | lower }}</span></a>
+        </dd>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </dl>
+
+    <form action="{{ animalHref }}" method="post" novalidate>
+      <button type="submit" class="govuk-button" data-module="govuk-button">
+        Continue
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

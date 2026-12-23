@@ -1,0 +1,57 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set draft = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
+{% set suspense = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Drafts are kept for 27 days from the date they were started. After that they are removed and the keeper will need to start again.</p>
+
+{% call example("Expires in column") %}
+<table class="govuk-table govuk-!-margin-bottom-0">
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Ear tag</th>
+      <th scope="col" class="govuk-table__header">Date started</th>
+      <th scope="col" class="govuk-table__header">Expires in</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">UK789012100346</td>
+      <td class="govuk-table__cell">28 Nov 2026</td>
+      <td class="govuk-table__cell">3 days<span class="govuk-visually-hidden">, on 25 Dec 2026</span></td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">UK789012200359</td>
+      <td class="govuk-table__cell">21 Dec 2026</td>
+      <td class="govuk-table__cell">26 days<span class="govuk-visually-hidden">, on 17 Jan 2027</span></td>
+    </tr>
+  </tbody>
+</table>
+{% endcall %}
+
+<h2 class="govuk-heading-m">How expiry works</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>The expiry date is the date started plus 27 days.</li>
+  <li>Expires in counts the days from today to the expiry date.</li>
+  <li>A draft is removed from the table on its expiry date. The lowest you will see is 1 day.</li>
+  <li>Removed drafts are no longer counted in the search results.</li>
+</ul>
+
+{% call example("Warning text") %}
+<div class="govuk-warning-text">
+  <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+  <strong class="govuk-warning-text__text">
+    <span class="govuk-visually-hidden">Warning</span>
+    You cannot recover a draft once it has expired.
+  </strong>
+</div>
+{% endcall %}
+
+{{ say("This draft will be removed in 3 days. If we can complete it now, I can submit it for you so you don't have to start again.") }}
+
+<h2 class="govuk-heading-m">If a draft has already expired</h2>
+<p class="govuk-body">The animal will not appear in the table. Tell the caller the draft has been removed and help them register the birth again.</p>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{#
+Building blocks for documentation pages.
+
+  {% call example("Search box") %} ...component markup... {% endcall %}
+  {{ say("Can you tell me the CPH number for the holding?") }}
+#}
+
+{# A component shown in a labelled frame. Examples are for reference only:
+   nothing in them is sent anywhere. #}
+{% macro example(label) %}
+<div class="app-docs-example">
+  <p class="app-docs-example__label">Example<span class="govuk-visually-hidden">:</span> {{ label }}</p>
+  <div class="app-docs-example__body">
+    {{ caller() }}
+  </div>
+</div>
+{% endmacro %}
+
+{# Suggested words to use with the caller #}
+{% macro say(text, title) %}
+<div class="app-docs-say">
+  <p class="app-docs-say__title">{{ title or "What to say" }}</p>
+  <p class="app-docs-say__text">“{{ text }}”</p>
+</div>
+{% endmacro %}
+
