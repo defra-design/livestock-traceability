@@ -1,0 +1,151 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Home" %}
+
+{% block beforeContent %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+
+{{ govukPhaseBanner({
+tag: {
+text: "Alpha"
+},
+text: "This is a new service. We're still working on ways to improve it."
+}) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">
+      Livestock Service Prototypes
+    </h1>
+
+    <nav class="moj-sub-navigation" aria-label="Sub navigation">
+      <ul class="moj-sub-navigation__list">
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link" href="/">Front office</a>
+        </li>
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link" aria-current="page" href="/livestock-back-office">Back office</a>
+        </li>
+        <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"  href="/evolution">Evolution team</a>
+        </li>
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link" href="/archive">Archive</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="app-dashboard-table-wrapper">
+    <table class="govuk-table govuk-table--small-text-until-tablet">
+      <caption class="govuk-table__caption govuk-table__caption--m">Back office</caption>
+      <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Date</th>
+        <th scope="col" class="govuk-table__header">Description</th>
+        <th scope="col" class="govuk-table__header">Version</th>
+        <th scope="col" class="govuk-table__header">Tags</th>
+        <th scope="col" class="govuk-table__header">Author</th>
+        <th scope="col" class="govuk-table__header">About</th>
+      </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/mvp/v4/" class="govuk-link">December 2026</a></td>
+       <td class="govuk-table__cell">MVP</td>
+       <td class="govuk-table__cell">4.0</td>
+       <td class="govuk-table__cell"></td>
+       <td class="govuk-table__cell">Jamie Hylands</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/mvp/v4/about" class="govuk-link">About<span class="govuk-visually-hidden"> MVP version 4</span></a></td>
+     </tr>
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/mvp/v3/" class="govuk-link">December 2026</a></td>
+       <td class="govuk-table__cell">MVP</td>
+       <td class="govuk-table__cell">3.0</td>
+       <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">UR Round 2</strong></td>
+       <td class="govuk-table__cell">Jamie Hylands</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/mvp/v3/about" class="govuk-link">About<span class="govuk-visually-hidden"> MVP version 3</span></a></td>
+     </tr>
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/mvp/v2/" class="govuk-link">October 2026</a></td>
+       <td class="govuk-table__cell">MVP</td>
+       <td class="govuk-table__cell">2.0</td>
+       <td class="govuk-table__cell"></td>
+       <td class="govuk-table__cell">Richard Hatton</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/mvp/v2/about" class="govuk-link">About<span class="govuk-visually-hidden"> MVP version 2</span></a></td>
+     </tr>
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/mvp/v1/" class="govuk-link">September 2026</a></td>
+       <td class="govuk-table__cell">MVP</td>
+       <td class="govuk-table__cell">1.0</td>
+       <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">UR Round 1</strong></td>
+       <td class="govuk-table__cell">Richard Hatton</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/mvp/v1/about" class="govuk-link">About<span class="govuk-visually-hidden"> MVP version 1</span></a></td>
+     </tr>
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/steel-thread/v3/" class="govuk-link">August 2026</a></td>
+       <td class="govuk-table__cell">Steel Thread</td>
+       <td class="govuk-table__cell">3.0</td>
+       <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Release candidate</strong></td>
+       <td class="govuk-table__cell">Richard Hatton</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/steel-thread/v3/about" class="govuk-link">About<span class="govuk-visually-hidden"> Steel Thread version 3</span></a></td>
+     </tr>
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/steel-thread/v2/" class="govuk-link">September 2026</a></td>
+       <td class="govuk-table__cell">Steel Thread</td>
+       <td class="govuk-table__cell">2.0</td>
+       <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Reviewed by BCMS</strong></td>
+       <td class="govuk-table__cell">Richard Hatton</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/steel-thread/v2/about" class="govuk-link">About<span class="govuk-visually-hidden"> Steel Thread version 2</span></a></td>
+     </tr>
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/steel-thread/v1/" class="govuk-link">July 2026</a></td>
+       <td class="govuk-table__cell">Steel Thread</td>
+       <td class="govuk-table__cell">1.0</td>
+       <td class="govuk-table__cell"></td>
+       <td class="govuk-table__cell">Richard Hatton</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/steel-thread/v1/about" class="govuk-link">About<span class="govuk-visually-hidden"> Steel Thread version 1</span></a></td>
+     </tr>
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/exploratory/v3/global-search-options" class="govuk-link">September 2026</a></td>
+       <td class="govuk-table__cell">Global search designs</td>
+       <td class="govuk-table__cell"></td>
+       <td class="govuk-table__cell"></td>
+       <td class="govuk-table__cell">Richard Hatton</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/exploratory/v3/global-search-options/about" class="govuk-link">About<span class="govuk-visually-hidden"> Global search designs</span></a></td>
+     </tr>
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/exploratory/v3/" class="govuk-link">September 2026</a></td>
+       <td class="govuk-table__cell">Exploratory</td>
+       <td class="govuk-table__cell">3.0</td>
+       <td class="govuk-table__cell"></td>
+       <td class="govuk-table__cell">Richard Hatton</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/exploratory/v3/about" class="govuk-link">About<span class="govuk-visually-hidden"> Exploratory version 3</span></a></td>
+     </tr>
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/exploratory/v3/" class="govuk-link">September 2026</a></td>
+       <td class="govuk-table__cell">Exploratory</td>
+       <td class="govuk-table__cell">2.0</td>
+       <td class="govuk-table__cell"></td>
+       <td class="govuk-table__cell">Richard Hatton</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/exploratory/v2/about" class="govuk-link">About<span class="govuk-visually-hidden"> Exploratory version 2</span></a></td>
+     </tr>
+     <tr class="govuk-table__row">
+       <td class="govuk-table__cell"><a href="/livestock-back-office/exploratory/v1/" class="govuk-link">June 2026</a></td>
+       <td class="govuk-table__cell">Exploratory</td>
+       <td class="govuk-table__cell">1.0</td>
+       <td class="govuk-table__cell"></td>
+       <td class="govuk-table__cell">Richard Hatton</td>
+       <td class="govuk-table__cell"><a href="/livestock-back-office/exploratory/v1/about" class="govuk-link">About<span class="govuk-visually-hidden"> Exploratory version 1</span></a></td>
+     </tr>
+      </tbody>
+    </table>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
