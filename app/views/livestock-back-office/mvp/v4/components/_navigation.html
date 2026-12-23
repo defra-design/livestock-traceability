@@ -8,18 +8,21 @@
 {% set primaryNavItems = [
   { href: v4Href ~ "/", text: "Home" },
   { href: v4Href ~ "/services", text: "Services" },
+  { href: v4Href ~ "/search", text: "Search" },
   { href: v4Href ~ "/documentation", text: "Documentation" },
   { href: "#", text: "Account" },
   { href: "#", text: "Sign out", classes: "app-defra-header__navigation-item--right" }
 ] %}
 
-{# Highlight Home and Services on their own pages, and Documentation on all of its pages #}
+{# Highlight Home, Services and Search on their own pages, and Documentation on all of its pages #}
 {% set primaryNavSelected = "" %}
 {% set primaryNavPath = currentPath | default("", true) %}
 {% if primaryNavPath == v4Href or primaryNavPath == v4Href ~ "/" %}
   {% set primaryNavSelected = v4Href ~ "/" %}
 {% elif primaryNavPath == v4Href ~ "/services" or primaryNavPath == v4Href ~ "/services/" %}
   {% set primaryNavSelected = v4Href ~ "/services" %}
+{% elif primaryNavPath == v4Href ~ "/search" or primaryNavPath == v4Href ~ "/search/" %}
+  {% set primaryNavSelected = v4Href ~ "/search" %}
 {% elif primaryNavPath.indexOf(v4Href ~ "/documentation") == 0 %}
   {% set primaryNavSelected = v4Href ~ "/documentation" %}
 {% endif %}

@@ -7,6 +7,80 @@
 {% endblock %}
 
 {% block content %}
+
+{# Services by group. Add a service here and it is listed and searchable.
+   Services with "#" are placeholders until their journeys are built.
+
+   Not listed for now – not deleted. Add these lines to a group to show them:
+   { name: "Register a cattle birth (Version A)", href: "/livestock-back-office/mvp/v4/birth-registration/new/default-keeper-view" }
+   { name: "Amend an existing application", href: "/livestock-back-office/mvp/v4/birth-registration/new/amend-application" }
+#}
+{% set serviceGroups = [
+  {
+    title: "Keeper support",
+    services: [
+      { name: "Register a cattle birth", href: "/livestock-back-office/mvp/v4/birth-registration/new/back-office-view" },
+      { name: "Report a cattle on movement", href: "#" },
+      { name: "Report a cattle off movement", href: "#" },
+      { name: "Report a cattle death", href: "#" },
+      { name: "Create a notice of registration (NoR)", href: "#" }
+    ],
+    matches: []
+  },
+  {
+    title: "Draft records",
+    services: [
+      { name: "Amend a draft animal record", href: "/livestock-back-office/mvp/v4/birth-registration/amend-draft/start" }
+    ],
+    matches: []
+  },
+  {
+    title: "Suspended records",
+    services: [
+      { name: "Amend a suspended animal record", href: "/livestock-back-office/mvp/v4/birth-registration/amend-suspense/start" }
+    ],
+    matches: []
+  },
+  {
+    title: "Issue and exception resolution",
+    services: [
+      { name: "Resolve a movement anomaly", href: "#" },
+      { name: "Resolve a failed transaction", href: "#" }
+    ],
+    matches: []
+  },
+  {
+    title: "Passport management",
+    services: [
+      { name: "Issue a cattle passport", href: "#" },
+      { name: "Amend an existing passport", href: "#" },
+      { name: "Reissue a cattle passport", href: "#" },
+      { name: "Replace a cattle passport", href: "#" },
+      { name: "Cancel a cattle passport", href: "#" },
+      { name: "Cancel an existing application", href: "#" }
+    ],
+    matches: []
+  }
+] %}
+
+{# A service matches when its name has every word searched for, in any order
+   and any case. With no search, every service matches. #}
+{% set search = query["service-search"] | default("", true) | string | trim %}
+{% set searchWords = (search | lower).split(" ") %}
+{% set matches = [] %}
+{% for group in serviceGroups %}
+  {% for service in group.services %}
+    {% set missing = [] %}
+    {% for word in searchWords %}
+      {% if (service.name | lower).indexOf(word) == -1 %}{% set _ = missing.push(word) %}{% endif %}
+    {% endfor %}
+    {% if not missing | length %}
+      {% set _ = group.matches.push(service) %}
+      {% set _ = matches.push(service) %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
@@ -27,47 +101,48 @@
     </ul>
     #}
 
-    <h2 class="govuk-heading-m">
-      Birth registration
-    </h2>
-    <ul class="govuk-list govuk-list--spaced">
-      <li>
-        <a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/new/default-keeper-view">
-          Register a cattle birth (Version A)
-        </a>
-      </li>
-      <li>
-        <a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/new/back-office-view">
-          Register a cattle birth (Version B)
-        </a>
-      </li>
-      <li>
-        <a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/new/amend-application">
-          Amend an existing application
-        </a>
-      </li>
-      <li>
-        <a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/amend-suspense/start">
-          Amend an application (suspense)
-        </a>
-      </li>
-      <li>
-        <a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/amend-draft/start">
-          Amend a draft application
-        </a>
-      </li>
-    </ul>
+    <form method="GET" action="/livestock-back-office/mvp/v4/services" novalidate>
+      <div class="search-wrapper govuk-form-group govuk-!-margin-bottom-8">
+        <label class="govuk-label govuk-label--s" for="service-search">
+          Search for a service
+        </label>
+        <div class="search-input-wrapper">
+          <input type="search" value="{{ search }}" id="service-search" name="service-search" class="govuk-input" spellcheck="false" autocomplete="off">
+          <div class="search-input-submit-wrapper">
+            <button type="submit" class="search-submit">Search</button>
+          </div>
+        </div>
+      </div>
+    </form>
 
+    {% if search %}
+    <p class="govuk-body" role="status">
+      {{ matches | length }} {{ 'service matches' if matches | length == 1 else 'services match' }} <strong>'{{ search }}'</strong>
+    </p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/livestock-back-office/mvp/v4/services">Clear search</a>
+    </p>
+    {% endif %}
+
+    {% for group in serviceGroups %}
+    {% if group.matches | length %}
     <h2 class="govuk-heading-m">
-      Documentation and guidance
+      {{ group.title }}
     </h2>
-    <ul class="govuk-list govuk-list--spaced">
-      <li>
-        <a class="govuk-link" href="/livestock-back-office/mvp/v4/documentation">
-          Documentation and guidance
-        </a>
+    <ul class="govuk-list govuk-!-margin-bottom-7">
+      {% for service in group.matches %}
+      <li class="service-link govuk-!-margin-bottom-0">
+        <div class="service-link__name">
+          <a href="{{ service.href }}" class="service-link__overlay-link govuk-link govuk-link--no-visited-state govuk-body govuk-!-font-weight-bold govuk-!-margin-0">
+            {{ service.name }}
+          </a>
+        </div>
+        <div class="chevron"></div>
       </li>
+      {% endfor %}
     </ul>
+    {% endif %}
+    {% endfor %}
 
     {# Hidden for now – not deleted. Remove this comment wrapper to show these links again.
     <h2 class="govuk-heading-m">

@@ -1,0 +1,17 @@
+{% extends "layouts/prototype-about.html" %}
+
+{% set prototypeName = "MVP version 3" %}
+{% set prototypeHref = "/livestock-back-office/mvp/v3/" %}
+{% set prototypeDate = "December 2026" %}
+{% set prototypeAuthor = "Jamie Hylands" %}
+{% set prototypeStatus = "Tested December 2026" %}
+
+{% block aboutContent %}
+    <p class="govuk-body">
+      This version covers registering a cattle birth on behalf of a keeper. Staff find the holding by CPH number or postcode, choose who they are helping, then enter the calf details in one of two variations:
+    </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>multi-page, with the calf, dam and sire details on separate pages</li>
+      <li>single-page, with the calf, dam and sire details on one page</li>
+    </ul>
+{% endblock %}

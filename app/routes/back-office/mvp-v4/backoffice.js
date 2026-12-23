@@ -1580,6 +1580,25 @@ registerHoldingsRoute('holding-search', 'holding-search');
 registerUsersRoute('users', 'users');
 registerGlobalSearchRoute('search','global-search');
 
+// Search asks what to search for first. Each answer goes to its own search page.
+const SEARCH_FOR_PAGES = {
+  animal: 'cattle',
+  holding: 'holdings',
+  keeper: 'users'
+};
+
+router.post('/' + baseURL + '/search', (req, res) => {
+  const page = SEARCH_FOR_PAGES[req.body['v4-search-for']];
+
+  if (!page) {
+    return res.render(baseURL + '/global-search', {
+      errors: { 'v4-search-for': 'Select what you want to search for' }
+    });
+  }
+
+  return res.redirect('/' + baseURL + '/' + page);
+});
+
 
 /**
  * Event details
