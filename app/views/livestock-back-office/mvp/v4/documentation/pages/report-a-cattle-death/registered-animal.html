@@ -1,0 +1,118 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+{% from "livestock-back-office/mvp/v4/documentation/_keeper-data.html" import herdEarTags %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/report-a-cattle-death" %}
+
+{% block docsContent %}
+
+{# Working copy of the keeper's screen. It uses the same autocompletes and
+   date picker, choosing from test data. Nothing is saved or sent. #}
+{% call example("Animal details") %}
+<p class="govuk-heading-l">Animal details</p>
+
+<div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDob }}">
+  <div class="govuk-form-group">
+    <label class="govuk-label govuk-label--m" for="example-death-date">Date of death</label>
+    <div id="example-death-date-hint" class="govuk-hint">Select from the calendar or enter manually, for example 27/3/2026</div>
+    <input class="govuk-input moj-js-datepicker-input" id="example-death-date" type="text" aria-describedby="example-death-date-hint" autocomplete="off">
+  </div>
+</div>
+
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--m" for="example-ear-tag">Animal ear tag number</label>
+  <div id="example-ear-tag-hint" class="govuk-hint">Start typing all or part of the animal’s ear tag number, for example the last 3 digits or your herd mark</div>
+  <div class="govuk-input__wrapper">
+    <select id="example-ear-tag" aria-describedby="example-ear-tag-hint">
+      <option value=""></option>
+      {% for tag in herdEarTags %}
+      <option value="{{ tag }}">{{ tag }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</div>
+
+<button type="button" class="govuk-button" data-module="govuk-button">Continue</button>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What the keeper gives on this screen</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Date of death</dt>
+          <dd class="govuk-summary-list__value">Required. Chosen from the calendar or typed as day/month/year, for example 27/3/2026.</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Animal ear tag number</dt>
+          <dd class="govuk-summary-list__value">Required. The keeper types part of the number, for example the last 3 digits or their herd mark, and chooses it from the list.</dd>
+        </div>
+      </dl>
+
+      <p class="govuk-body">The keeper is not asked for the date of birth, sex or breed. These come from the animal's record and show on the next screen.</p>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Errors the keeper may see</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Message</th>
+            <th scope="col" class="govuk-table__header">What it means</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Enter the date the animal died</td>
+            <td class="govuk-table__cell">The date of death is missing or only partly entered</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Date of death must be a real date, for example 01/05/2026</td>
+            <td class="govuk-table__cell">The date does not exist, for example 31/2/2026</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Date of death needs to be in the past</td>
+            <td class="govuk-table__cell">The date is in the future. Today's date is accepted.</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Enter all or part of the animal ear tag number you are reporting</td>
+            <td class="govuk-table__cell">No ear tag was chosen</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">This animal ear tag number has already been added to this report</td>
+            <td class="govuk-table__cell">The keeper has already added a death with this ear tag in this report</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">Selecting Continue takes the keeper to <a class="govuk-link" href="{{ journey }}/check-animal-details">check animal details</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block docsScripts %}
+  <script>
+    enhanceWithDescription('example-ear-tag')
+  </script>
+{% endblock %}

@@ -1,10 +1,11 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
-// Back office view: find the holding by CPH or postcode, choose the keeper or agent being
-// helped, then the calf, dam and sire screens of the default keeper view on
+// Back office view: find the holding by CPH or postcode, then the calf, dam and sire screens of the default keeper view on
 // one page, check calf details, the list of animals, submit and confirmation.
-// Only the ear tag number is required on the calf details.
+// Only the ear tag number is required on the calf details. The "Select the user
+// you are helping" screen still exists at /identify-confirmation but is hidden
+// from this flow.
 //
 // This file also serves the CPH search and "Who are you helping?" screens for
 // the default and enhanced keeper views (see IDENTIFY_NEXT below).
@@ -139,7 +140,12 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
   router.get(`${viewBase}/holding-search`, (req, res) => {
     const search = (req.query.search || '').trim()
     req.session.data['bo-search'] = search
-    res.render(`${viewTemplates}/holding-search`, { search, results: searchHoldings(search, includePostcode) })
+    const results = searchHoldings(search, includePostcode)
+    // The back office view shows results in a table that starts sorted by CPH
+    if (view === 'back-office-view') {
+      results.sort((a, b) => String(a.cph).localeCompare(String(b.cph), 'en', { numeric: true }))
+    }
+    res.render(`${viewTemplates}/holding-search`, { search, results })
   })
 
   router.post(`${viewBase}/holding-search`, (req, res) => {
@@ -195,6 +201,29 @@ Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
     clearCurrentCalf(data)
     res.redirect(next)
   })
+})
+
+// Holding chosen from the search results table. Goes straight to the form,
+// skipping the "Select the user you are helping" screen.
+router.get(`${BASE}/select-holding/:holdingId`, (req, res) => {
+  const data = req.session.data
+  const holding = findHolding(req.params.holdingId)
+  if (!holding) {
+    return res.redirect(`${BASE}/holding-search`)
+  }
+  data['bo-holding-id'] = holding.id
+  delete data['bo-person-id']
+  delete data['bo-other-name']
+  delete data['bo-other-email']
+
+  // Start a new registration for this holding
+  data['bo-started'] = new Date().toISOString()
+  delete data['calves']
+  delete data['add-another']
+  delete data['change']
+  clearCurrentCalf(data)
+  // Save first, so the form never loads before the new holding is stored
+  req.session.save(() => res.redirect(BASE))
 })
 
 // The holding and person shown in the keeper sidebar (_keeper-sidebar.html)

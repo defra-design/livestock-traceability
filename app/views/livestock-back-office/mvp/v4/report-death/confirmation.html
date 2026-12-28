@@ -1,0 +1,46 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set count = data['reported-count'] | int %}
+{% set pageName = count ~ (" death reported" if count == 1 else " deaths reported") %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-panel govuk-panel--confirmation">
+      <h1 class="govuk-panel__title">
+        {{ pageName }}
+      </h1>
+    </div>
+
+    <p class="govuk-body">
+      The death report has been sent for holding {{ keeperHolding.cph }}, {{ keeperHolding.holdingName }}.
+    </p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">
+      Updates may take up to 24 hours to appear on the holding's cattle list.
+    </p>
+    <p class="govuk-body">
+      The keeper will be notified if the report is successful or if we need further information.
+    </p>
+
+    <p class="govuk-body">
+      <a href="/livestock-back-office/mvp/v4/" class="govuk-button" role="button" draggable="false" data-module="govuk-button">
+        Return to the homepage
+      </a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -239,13 +239,22 @@
     .autocomplete__option strong {
       font-weight: normal;
     }
+    .app-staff-context {
+      background-color: #f3f2f1;
+      border-left: 5px solid #505a5f;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    .app-staff-context .govuk-form-group {
+      margin-bottom: 0;
+    }
   </style>
 {% endblock %}
 
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/livestock-back-office/mvp/v4/birth-registration/back-office-view/identify-confirmation"
+    href: "/livestock-back-office/mvp/v4/birth-registration/back-office-view/holding-search?search=" ~ (data['bo-search'] | urlencode)
   }) }}
 {% endblock %}
 
@@ -294,20 +303,23 @@
 
     <form action="/livestock-back-office/mvp/v4/birth-registration/back-office-view" method="post" novalidate>
 
-      <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDob }}">
-        <div class="govuk-form-group {% if errors['date-of-receipt'] %}govuk-form-group--error{% endif %}">
-          <label class="govuk-label govuk-label--s" for="date-of-receipt">
-            Date of receipt
-          </label>
-          <div id="date-of-receipt-hint" class="govuk-hint">
-            For example, 27/3/2026
+      {# Grey box: staff only field #}
+      <div class="app-staff-context">
+        <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDob }}">
+          <div class="govuk-form-group {% if errors['date-of-receipt'] %}govuk-form-group--error{% endif %}">
+            <label class="govuk-label govuk-label--s" for="date-of-receipt">
+              Date of receipt
+            </label>
+            <div id="date-of-receipt-hint" class="govuk-hint">
+              For example, 27/3/2026
+            </div>
+            {% if errors['date-of-receipt'] %}
+            <p id="date-of-receipt-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ errors['date-of-receipt'] }}
+            </p>
+            {% endif %}
+            <input class="govuk-input moj-js-datepicker-input {% if errors['date-of-receipt'] %}govuk-input--error{% endif %}" id="date-of-receipt" name="date-of-receipt" type="text" aria-describedby="date-of-receipt-hint{% if errors['date-of-receipt'] %} date-of-receipt-error{% endif %}" autocomplete="off" value="{{ data['date-of-receipt'] }}">
           </div>
-          {% if errors['date-of-receipt'] %}
-          <p id="date-of-receipt-error" class="govuk-error-message">
-            <span class="govuk-visually-hidden">Error:</span> {{ errors['date-of-receipt'] }}
-          </p>
-          {% endif %}
-          <input class="govuk-input moj-js-datepicker-input {% if errors['date-of-receipt'] %}govuk-input--error{% endif %}" id="date-of-receipt" name="date-of-receipt" type="text" aria-describedby="date-of-receipt-hint{% if errors['date-of-receipt'] %} date-of-receipt-error{% endif %}" autocomplete="off" value="{{ data['date-of-receipt'] }}">
         </div>
       </div>
 
@@ -439,10 +451,6 @@
         </select>
       </div>
 
-      <div class="govuk-inset-text">
-        User selects continue and moves to dam details screen
-      </div>
-
       <div class="govuk-form-group {% if errors['dam-type'] %}govuk-form-group--error{% endif %}">
         <fieldset class="govuk-fieldset" aria-describedby="{% if errors['dam-type'] %}dam-type-error{% endif %}">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
@@ -534,18 +542,6 @@
         </fieldset>
       </div>
 
-      <div class="govuk-inset-text">
-        User selects continue and moves to sire details screen
-      </div>
-
-      {# Toggle is shown by JavaScript; without JavaScript the sire fields stay visible #}
-      <div>
-        <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" id="sire-details-toggle" aria-controls="sire-details" aria-expanded="true" hidden>
-          Hide sire details
-        </button>
-      </div>
-
-      <div id="sire-details">
       <div class="govuk-form-group">
         <label class="govuk-label govuk-label--s" for="sire-number">
           Sire ear tag number (optional)
@@ -559,8 +555,6 @@
         </label>
         <input class="govuk-input govuk-!-width-two-thirds" id="sire-name" name="sire-name" type="text" value="{{ data['sire-name'] }}">
       </div>
-      </div>
-
 
       <button type="submit" class="govuk-button" data-module="govuk-button">
         Continue
@@ -571,6 +565,10 @@
   </div>
 
   <div class="govuk-grid-column-one-quarter">
+    {# No user is selected in this flow. Comment out the next line to show the user again #}
+    {% set hideKeeper = true %}
+    {% set guidanceHref = "/livestock-back-office/mvp/v4/documentation/register-a-cattle-birth" %}
+    {% set guidanceText = "Register a cattle birth" %}
     {% include "livestock-back-office/mvp/v4/birth-registration/_keeper-sidebar.html" %}
   </div>
 </div>
@@ -588,31 +586,5 @@
       autoselect: true,
       displayMenu: 'overlay'
     })
-
-    // Sire details: hidden behind a toggle unless already filled in
-    ;(function () {
-      var toggle = document.getElementById('sire-details-toggle')
-      var panel = document.getElementById('sire-details')
-      if (!toggle || !panel) return
-
-      function setOpen (open) {
-        panel.hidden = !open
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false')
-        toggle.textContent = open ? 'Hide sire details' : 'Add sire details'
-      }
-
-      var hasValues = Array.prototype.some.call(panel.querySelectorAll('input'), function (input) {
-        return input.value.trim() !== ''
-      })
-
-      toggle.hidden = false
-      setOpen(hasValues)
-
-      toggle.addEventListener('click', function () {
-        var open = panel.hidden
-        setOpen(open)
-        if (open) document.getElementById('sire-number').focus()
-      })
-    })()
   </script>
 {% endblock %}

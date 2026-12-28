@@ -2,7 +2,9 @@
    "Find the holding" and "Who are you helping?" screens.
    Needs keeperHolding and keeper (set by the back office view routes).
    Set showSubmissionDetails to true before including it to add a
-   "Submission details" section. #}
+   "Submission details" section. Set hideKeeper to true to leave out the
+   person and show the holding only. Set guidanceHref and guidanceText to
+   add a link to the documentation, opening in a new tab. #}
 <style>
   .app-keeper-sidebar {
     border-top: 2px solid #0b0c0c;
@@ -15,14 +17,16 @@
   }
 </style>
 <aside class="app-keeper-sidebar" role="complementary" aria-labelledby="keeper-sidebar-heading">
-  <h2 class="govuk-heading-s" id="keeper-sidebar-heading">User and holding details</h2>
+  <h2 class="govuk-heading-s" id="keeper-sidebar-heading">{{ "Holding details" if hideKeeper else "User and holding details" }}</h2>
 
+  {% if not hideKeeper %}
   <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Name</h3>
   <p class="govuk-body-s">
     {{ keeper.name }}<br>
     {{ keeper.holdingRole | capitalize }}<br>
     {{ keeperHolding.businessName }}
   </p>
+  {% endif %}
 
   <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">CPH</h3>
   <p class="govuk-body-s">{{ keeperHolding.cph }}</p>
@@ -48,5 +52,12 @@
 
   <h3 class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Status</h3>
   <p class="govuk-body-s"><strong class="govuk-tag govuk-tag--grey">Draft</strong></p>
+  {% endif %}
+
+  {% if guidanceHref %}
+  <h2 class="govuk-heading-s app-keeper-sidebar__section">Guidance</h2>
+  <p class="govuk-body-s">
+    <a class="govuk-link" href="{{ guidanceHref }}" target="_blank" rel="noopener noreferrer">{{ guidanceText }} (new tab)</a>
+  </p>
   {% endif %}
 </aside>

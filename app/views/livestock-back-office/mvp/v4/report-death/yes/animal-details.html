@@ -1,0 +1,155 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName="Animal details" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% block head %}
+  {{ super() }}
+  <link href="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.css" rel="stylesheet" media="all" />
+  <style>
+    .autocomplete__wrapper {
+      max-width: 20.5em;
+    }
+    .autocomplete__hint,
+    .autocomplete__input,
+    .autocomplete__option {
+      font-family: "Transport", arial, sans-serif;
+      font-size: 1.1875rem;
+      font-weight: normal!important;
+    }
+    .govuk-form-group--error .autocomplete__input {
+      border-color: #d4351c;
+    }
+    .autocomplete__option strong {
+      font-weight: normal;
+    }
+    .app-staff-context {
+      background-color: #f3f2f1;
+      border-left: 5px solid #505a5f;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    .app-staff-context .govuk-form-group {
+      margin-bottom: 0;
+    }
+  </style>
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% if errors['death-date'] %}
+            <li><a href="#death-date">{{ errors['death-date'] }}</a></li>
+            {% endif %}
+            {% if errors['death-ear-tag-number'] %}
+            <li><a href="#death-ear-tag-number">{{ errors['death-ear-tag-number'] }}</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <span class="govuk-caption-l">Report a cattle death</span>
+    <h1 class="govuk-heading-l">Animal details</h1>
+
+    <form action="/livestock-back-office/mvp/v4/report-death/yes/animal-details" method="post" novalidate>
+
+      {# Grey box: staff only field #}
+      <div class="app-staff-context">
+        <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
+          <div class="govuk-form-group">
+            <label class="govuk-label govuk-label--m" for="death-date-of-receipt">
+              Date of receipt
+            </label>
+            <div id="death-date-of-receipt-hint" class="govuk-hint">
+              For example, 27/3/2026
+            </div>
+            <input class="govuk-input moj-js-datepicker-input" id="death-date-of-receipt" name="death-date-of-receipt" type="text" aria-describedby="death-date-of-receipt-hint" autocomplete="off" value="{{ data['death-date-of-receipt'] }}">
+          </div>
+        </div>
+      </div>
+
+      <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
+        <div class="govuk-form-group {% if errors['death-date'] %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="death-date">
+            Date of death
+          </label>
+          <div id="death-date-hint" class="govuk-hint">
+            Select from the calendar or enter manually, for example 27/3/2026
+          </div>
+          {% if errors['death-date'] %}
+          <p id="death-date-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors['death-date'] }}
+          </p>
+          {% endif %}
+          <input class="govuk-input moj-js-datepicker-input {% if errors['death-date'] %}govuk-input--error{% endif %}" id="death-date" name="death-date" type="text" aria-describedby="death-date-hint{% if errors['death-date'] %} death-date-error{% endif %}" autocomplete="off" value="{{ data['death-date'] }}">
+        </div>
+      </div>
+
+      <div class="govuk-form-group {% if errors['death-ear-tag-number'] %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="death-ear-tag-number">
+          Animal ear tag number
+        </label>
+        {% if errors['death-ear-tag-number'] %}
+        <p id="death-ear-tag-number-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors['death-ear-tag-number'] }}
+        </p>
+        {% endif %}
+        <div class="govuk-input__wrapper">
+          <select id="death-ear-tag-number" name="death-ear-tag-number" {% if errors['death-ear-tag-number'] %}aria-describedby="death-ear-tag-number-error"{% endif %}>
+            <option value=""></option>
+            <option value="UK123456301550" {% if data['death-ear-tag-number'] == 'UK123456301550' %}selected{% endif %}>UK123456301550</option>
+            <option value="UK123456301551" {% if data['death-ear-tag-number'] == 'UK123456301551' %}selected{% endif %}>UK123456301551</option>
+            <option value="UK123456301552" {% if data['death-ear-tag-number'] == 'UK123456301552' %}selected{% endif %}>UK123456301552</option>
+            <option value="UK123456301553" {% if data['death-ear-tag-number'] == 'UK123456301553' %}selected{% endif %}>UK123456301553</option>
+            <option value="UK123456301554" {% if data['death-ear-tag-number'] == 'UK123456301554' %}selected{% endif %}>UK123456301554</option>
+          </select>
+        </div>
+      </div>
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+
+  <div class="govuk-grid-column-one-quarter">
+    {# No user is selected in this flow, so the sidebar shows the holding only #}
+    {% set hideKeeper = true %}
+    {% set guidanceHref = "/livestock-back-office/mvp/v4/documentation/report-a-cattle-death" %}
+    {% set guidanceText = "Report a cattle death" %}
+    {% include "livestock-back-office/mvp/v4/birth-registration/_keeper-sidebar.html" %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+  {% include "mvp-front-office/v8/partials/enhance-autocomplete.html" %}
+  <script>
+    enhanceWithDescription('death-ear-tag-number')
+  </script>
+{% endblock %}

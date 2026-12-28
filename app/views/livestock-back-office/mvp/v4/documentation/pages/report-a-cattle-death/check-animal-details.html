@@ -1,0 +1,100 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set keeper = "/mvp-front-office/v8" %}
+{% set journey = docsBase ~ "/report-a-cattle-death" %}
+
+{% block docsContent %}
+
+{% call example("Check animal details for a registered animal") %}
+<p class="govuk-heading-l">Check animal details</p>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Animal registered on holding</dt>
+    <dd class="govuk-summary-list__value">Yes</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> whether the animal is registered on holding</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Date of death</dt>
+    <dd class="govuk-summary-list__value">12 April 2026</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> date of death</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Animal ear tag number</dt>
+    <dd class="govuk-summary-list__value">UK123456301550</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> animal ear tag number</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+    <dt class="govuk-summary-list__key">Date of birth</dt>
+    <dd class="govuk-summary-list__value">14 February 2022</dd>
+  </div>
+  <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+    <dt class="govuk-summary-list__key">Sex</dt>
+    <dd class="govuk-summary-list__value">Female</dd>
+  </div>
+  <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+    <dt class="govuk-summary-list__key">Breed</dt>
+    <dd class="govuk-summary-list__value">Holstein Friesian (HO)</dd>
+  </div>
+</dl>
+<button type="button" class="govuk-button" data-module="govuk-button">Continue</button>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">Where each Change link goes</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Answer</th>
+            <th scope="col" class="govuk-table__header">Screen it opens</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Animal registered on holding</td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="{{ journey }}/is-registered">Is the animal registered?</a></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Date of death or animal ear tag number</td>
+            <td class="govuk-table__cell">Animal details, for a <a class="govuk-link" href="{{ journey }}/registered-animal">registered animal</a> or an <a class="govuk-link" href="{{ journey }}/unregistered-animal">animal that is not registered</a></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Date of birth, sex or breed</td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="{{ journey }}/unregistered-animal">Animal details</a>, only if the animal is not registered</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="govuk-body">After changing an answer, the keeper comes straight back to this screen. If they change from registered to not registered, they are asked for the date of birth, sex and breed first.</p>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Registered animals</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      <p class="govuk-body">For a registered animal, the date of birth, sex and breed come from its record. They have no Change link because the keeper cannot change them here.</p>
+      <p class="govuk-body">If one of them looks wrong, ask the keeper to check they chose the right ear tag.</p>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">Selecting Continue adds the animal to the <a class="govuk-link" href="{{ journey }}/death-summary">cattle death summary</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -48,6 +48,24 @@ const SECTIONS = [
       { slug: 'confirmation', title: 'Confirmation' }
     ]
   },
+  {
+    title: 'Report a cattle death',
+    path: 'report-a-cattle-death',
+    // The keeper-facing screens, in the order the keeper sees them, from
+    // mvp-front-office/v8/report-death
+    pages: [
+      { slug: '', title: 'Report a cattle death', navTitle: 'Overview' },
+      { slug: 'holding-overview', title: 'Holding overview' },
+      { slug: 'is-registered', title: 'Is the animal registered?' },
+      { slug: 'registered-animal', title: 'Animal details: registered' },
+      { slug: 'unregistered-animal', title: 'Animal details: not registered' },
+      { slug: 'check-animal-details', title: 'Check animal details' },
+      { slug: 'death-summary', title: 'Cattle death summary' },
+      { slug: 'remove-an-animal', title: 'Remove an animal' },
+      { slug: 'submit', title: 'Send the report' },
+      { slug: 'confirmation', title: 'Confirmation' }
+    ]
+  },
   // Hidden for now – not deleted. Their templates are still in
   // documentation/pages. Move a section out of this comment to show it again.
   /*
