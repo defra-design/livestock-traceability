@@ -1,0 +1,46 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName = "Now submit your movement report" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: base ~ "/movement-preview"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ serviceCaption }}</span>
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+
+    <p class="govuk-body">By submitting this movement report you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>
+
+    <h2 class="govuk-heading-m">You are reporting {{ animals | length }} {{ direction }} {{ "movement" if animals | length == 1 else "movements" }}</h2>
+    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-7">
+      {% for animal in animals %}
+      <li>{{ animal.earTag }}</li>
+      {% endfor %}
+    </ul>
+
+    <form method="post" action="{{ base }}/submit" novalidate>
+      <button type="submit" class="govuk-button" data-module="govuk-button">
+        Accept and send
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -12,6 +12,33 @@ const VIEWS = 'livestock-back-office/mvp/v4/documentation/pages'
 // template at documentation/pages/<path>.html. A section with a path is a
 // journey: its pages live under that path, its first page (no slug) is the
 // journey overview and the rest are numbered steps.
+//
+// The on and off movement journeys have the same screens, so they share the
+// templates in documentation/pages/report-a-cattle-movement (templatePath).
+// Their direction, 'on' or 'off', is passed to the page for the wording.
+const MOVEMENT_PAGES = [
+  { slug: 'find-the-holding', title: 'Find the holding' },
+  { slug: 'movement-details', title: 'Movement details' },
+  { slug: 'check-movement-details', title: 'Check movement details' },
+  { slug: 'movement-preview', title: 'Movement report preview' },
+  { slug: 'remove-an-animal', title: 'Remove an animal' },
+  { slug: 'submit', title: 'Submit the report' },
+  { slug: 'confirmation', title: 'Confirmation' }
+]
+
+// The back office screens, in the order staff see them, from
+// livestock-back-office/mvp/v4/report-movement
+function movementSection(direction) {
+  const title = `Report a cattle ${direction} movement`
+  return {
+    title,
+    path: `report-a-cattle-${direction}-movement`,
+    templatePath: 'report-a-cattle-movement',
+    direction,
+    pages: [{ slug: '', title, navTitle: 'Overview' }, ...MOVEMENT_PAGES.map(page => ({ ...page }))]
+  }
+}
+
 const SECTIONS = [
   {
     title: 'Getting started',
@@ -48,6 +75,8 @@ const SECTIONS = [
       { slug: 'confirmation', title: 'Confirmation' }
     ]
   },
+  movementSection('on'),
+  movementSection('off'),
   {
     title: 'Report a cattle death',
     path: 'report-a-cattle-death',
@@ -110,12 +139,13 @@ const SECTIONS = [
   */
 ]
 
-// Give every page its path (used in its URL and template name), and number
+// Give every page its path (used in its URL) and template name, and number
 // a journey's steps
 SECTIONS.forEach(section => {
   const steps = section.path ? section.pages.filter(page => page.slug) : []
   section.pages.forEach(page => {
     page.path = section.path ? [section.path, page.slug].filter(Boolean).join('/') : page.slug
+    page.template = section.templatePath ? [section.templatePath, page.slug].filter(Boolean).join('/') : page.path
     if (section.path && page.slug) {
       page.step = steps.indexOf(page) + 1
       page.stepCount = steps.length
@@ -146,11 +176,13 @@ router.get(`${BASE}/:slug/:child?`, (req, res, next) => {
     return next()
   }
   const page = PAGES[index]
-  res.render(`${VIEWS}/${page.path}`, {
+  const currentSection = SECTIONS.find(section => section.title === page.section)
+  res.render(`${VIEWS}/${page.template}`, {
     docsBase: BASE,
     sections: SECTIONS,
     page,
-    currentSection: SECTIONS.find(section => section.title === page.section),
+    currentSection,
+    direction: currentSection.direction,
     // Today as d/m/yyyy, the latest date the example date pickers allow, as
     // in the keeper service
     maxDob: todayForDatePicker(),

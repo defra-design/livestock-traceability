@@ -52,6 +52,8 @@
       {{ animal['ear-tag-number'] }}
     </h1>
 
+    {# Hidden for now – not deleted. Remove this comment wrapper to show the sub
+       navigation and its activity history link again.
     <nav class="moj-sub-navigation" aria-label="Sub navigation">
       <ul class="moj-sub-navigation__list">
         <li class="moj-sub-navigation__item">
@@ -62,6 +64,18 @@
         </li>
       </ul>
     </nav>
+    #}
+
+    {# The same warning as the register a birth check page, until every required answer is given #}
+    {% if not animal.ready %}
+    <div class="govuk-warning-text">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-visually-hidden">Warning</span>
+        Some details have not been supplied. This animal will be saved as a draft and will not be sent for registration.
+      </strong>
+    </div>
+    {% endif %}
 
     <dl class="govuk-summary-list govuk-!-margin-bottom-9">
       {% for row in rows %}

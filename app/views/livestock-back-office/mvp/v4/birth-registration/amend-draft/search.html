@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Search by CPH number" %}
+{% set pageName="Search by CPH number or postcode" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
@@ -24,36 +24,17 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {% if errors %}
-    <div class="govuk-error-summary" data-module="govuk-error-summary">
-      <div role="alert">
-        <h2 class="govuk-error-summary__title">There is a problem</h2>
-        <div class="govuk-error-summary__body">
-          <ul class="govuk-list govuk-error-summary__list">
-            <li><a href="#search-input">{{ errors['search'] }}</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    {% endif %}
-
     <form method="GET" action="{{ base }}/search" novalidate>
-      <div class="search-wrapper govuk-form-group {% if errors['search'] %}govuk-form-group--error{% endif %}">
+      <div class="search-wrapper govuk-form-group">
         <h1 class="govuk-label-wrapper">
           <label class="govuk-label govuk-label--l" for="search-input">
             <span class="govuk-caption-l">Amend a draft animal record</span>
-            Search by CPH number
+            Search by CPH number or postcode
           </label>
         </h1>
-        <div id="search-input-hint" class="govuk-hint">Enter all or part of the number, for example 35/244/0001</div>
-        {% if errors['search'] %}
-        <p id="search-input-error" class="govuk-error-message">
-          <span class="govuk-visually-hidden">Error:</span> {{ errors['search'] }}
-        </p>
-        {% endif %}
 
         <div class="search-input-wrapper">
-          <input type="search" value="{{ search }}" id="search-input" name="search" title="Search" class="govuk-input {% if errors['search'] %}govuk-input--error{% endif %}" aria-describedby="search-input-hint{% if errors['search'] %} search-input-error{% endif %}" spellcheck="false" autocomplete="off">
+          <input type="search" value="{{ search }}" id="search-input" name="search" title="Search" class="govuk-input" spellcheck="false" autocomplete="off">
           <div class="search-input-submit-wrapper">
             <button type="submit" class="search-submit">Search</button>
           </div>
@@ -67,7 +48,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-    {% if search and not errors['search'] %}
+    {% if search %}
 
       {% set count = results | length %}
 

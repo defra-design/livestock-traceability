@@ -3,7 +3,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Amend an application (draft): a copy of the amend an application
 // (suspense) journey with its own routes and session data, so it can change
-// without affecting that journey. Search holdings by CPH number, open a
+// without affecting that journey. Search holdings by CPH number or postcode, open a
 // holding's list of animals, then check an animal's details and change any
 // of them. Changes are kept in the session only.
 const BASE = '/livestock-back-office/mvp/v4/birth-registration/amend-draft'
@@ -14,6 +14,11 @@ const { holdings } = require('../../../data/table-data/versions/v4/holdings.json
 // CPH numbers compared without slashes, spaces or case
 function normaliseCph(value) {
   return String(value || '').toLowerCase().replace(/[\s/]/g, '')
+}
+
+// Postcodes compared without spaces or case
+function normalisePostcode(value) {
+  return String(value || '').toLowerCase().replace(/\s/g, '')
 }
 
 function findHolding(id) {
@@ -183,16 +188,23 @@ function findAnimal(data, holding, id) {
   return suspenseAnimals(data, holding).find(animal => animal.id === id)
 }
 
-// Search: CPH number results, each with its count of animals in suspense
+// Save before redirecting, so the next page never loads with old answers
+router.use(BASE, (req, res, next) => {
+  const redirect = res.redirect.bind(res)
+  res.redirect = (...args) => req.session.save(() => redirect(...args))
+  next()
+})
+
+// Search: CPH number or postcode, as in the register a birth search, each with its count of animals in suspense
 router.get(`${BASE}/search`, (req, res) => {
   const search = (req.query.search || '').trim()
   const locals = { search }
-  if ('search' in req.query && !search) {
-    locals.errors = { search: 'Enter all or part of the CPH number' }
-  } else if (search) {
+  if (search) {
     const query = normaliseCph(search)
-    locals.results = holdings
-      .filter(holding => normaliseCph(holding.cph).includes(query))
+    locals.results = !query ? [] : holdings
+      .filter(holding =>
+        normaliseCph(holding.cph).includes(query) ||
+        normalisePostcode(holding.address && holding.address.postcode).includes(query))
       .sort((a, b) => String(a.cph).localeCompare(String(b.cph), 'en', { numeric: true }))
       .map(holding => ({ ...holding, suspenseCount: suspenseAnimals(req.session.data, holding).length }))
   }
@@ -208,7 +220,7 @@ router.get(`${BASE}/holding/:holdingId`, (req, res) => {
   if (!holding) {
     return res.redirect(`${BASE}/search`)
   }
-  // Show the success banner once, after an animal is changed, submitted or deleted
+  // Show the success banner once, after an animal is changed or deleted
   const banner = data['v4-ad-banner']
   delete data['v4-ad-banner']
   res.render(`${VIEWS}/summary`, summaryLocals(data, holding, { banner }, req.query.page))
@@ -326,7 +338,23 @@ router.get(`${BASE}/holding/:holdingId/confirm`, (req, res) => {
   })
 })
 
-// Yes: do the action, then back to the summary with a success banner
+// Mock signed-in back office staff member, as in the birth flow
+const SIGNED_IN_STAFF = {
+  name: 'Sarah Thompson',
+  staffId: 'BO-10427',
+  team: 'Livestock support team',
+  email: 'sarah.thompson@example.com'
+}
+
+// For example "9 December 2026 at 10:46am"
+function formatDateTime(date) {
+  const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  const hour = date.getHours()
+  return `${day} at ${hour % 12 || 12}:${pad(date.getMinutes(), 2)}${hour < 12 ? 'am' : 'pm'}`
+}
+
+// Do the action. Submitting goes to a confirmation page; deleting goes back
+// to the summary with a success banner.
 router.post(`${BASE}/holding/:holdingId/confirm`, (req, res) => {
   const data = req.session.data
   const holding = findHolding(req.params.holdingId)
@@ -339,9 +367,33 @@ router.post(`${BASE}/holding/:holdingId/confirm`, (req, res) => {
 
   const removed = getRemoved(data)
   removed[holding.id] = [...(removed[holding.id] || []), ...animals.map(animal => animal.id)]
+
+  if (action === 'submit') {
+    const now = new Date()
+    data['v4-ad-receipt'] = {
+      holdingId: holding.id,
+      reference: 'BR-' + now.getTime().toString().slice(-8),
+      birthCount: animals.length,
+      submittedAt: formatDateTime(now),
+      submittedBy: SIGNED_IN_STAFF
+    }
+    return res.redirect(`${BASE}/holding/${holding.id}/confirmation`)
+  }
+
   const what = animals.length === 1 ? animals[0]['ear-tag-number'] : `${animals.length} animals`
-  data['v4-ad-banner'] = `${what} ${action === 'submit' ? 'submitted' : 'deleted'}`
+  data['v4-ad-banner'] = `${what} deleted`
   res.redirect(`${BASE}/holding/${holding.id}`)
+})
+
+// Confirmation: the receipt for the drafts just submitted
+router.get(`${BASE}/holding/:holdingId/confirmation`, (req, res) => {
+  const holding = findHolding(req.params.holdingId)
+  const receipt = req.session.data['v4-ad-receipt']
+  // Nothing has been sent for this holding, for example the page was opened directly
+  if (!holding || !receipt || receipt.holdingId !== holding.id) {
+    return res.redirect(holding ? `${BASE}/holding/${holding.id}` : `${BASE}/search`)
+  }
+  res.render(`${VIEWS}/confirmation`, { holding, receipt })
 })
 
 // Check details: every answer for one animal, each with a Change link
@@ -437,7 +489,7 @@ router.post(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, (req, res
 // Start: clear any changes from an earlier visit
 router.get(`${BASE}/start`, (req, res) => {
   const data = req.session.data
-  ;['v4-ad-amendments', 'v4-ad-removed', 'v4-ad-search-path', 'v4-ad-banner', 'ad-value', 'v4-ad-confirm'].forEach(key => delete data[key])
+  ;['v4-ad-amendments', 'v4-ad-removed', 'v4-ad-search-path', 'v4-ad-banner', 'ad-value', 'v4-ad-confirm', 'v4-ad-receipt'].forEach(key => delete data[key])
   res.redirect(`${BASE}/search`)
 })
 

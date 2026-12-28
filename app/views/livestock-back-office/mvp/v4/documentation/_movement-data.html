@@ -1,0 +1,12 @@
+{# Example animals for the movement documentation, taken from the records the journeys use (app/data/table-data): livestock.json for on movements, livestock-same-herd.json for off movements. #}
+
+{% set movementAnimals = {
+  on: [
+    { earTag: "UK132588101360", dob: "4 April 2026", sex: "Male", breedName: "Belgian Blue", breedCode: "BB" },
+    { earTag: "UK551643261039", dob: "29 July 2022", sex: "Male", breedName: "Charolais", breedCode: "CHA" }
+  ],
+  off: [
+    { earTag: "UK324537113235", dob: "28 March 2023", sex: "Female", breedName: "Holstein Friesian Cross", breedCode: "HOX" },
+    { earTag: "UK324537113236", dob: "12 April 2024", sex: "Male", breedName: "Holstein Friesian", breedCode: "HO" }
+  ]
+} %}

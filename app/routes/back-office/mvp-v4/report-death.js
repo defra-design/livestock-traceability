@@ -472,7 +472,9 @@ const SIGNED_IN_STAFF = {
 // For example "9 December 2026 at 10:46am"
 function formatDateTime(date) {
   const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-  const time = date.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '')
+  // Worked out by hand: en-GB formatting gives 0:24pm for 12:24pm
+  const hour = date.getHours()
+  const time = `${hour % 12 || 12}:${String(date.getMinutes()).padStart(2, '0')}${hour < 12 ? 'am' : 'pm'}`
   return `${day} at ${time}`
 }
 

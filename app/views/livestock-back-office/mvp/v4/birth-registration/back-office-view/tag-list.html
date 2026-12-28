@@ -21,6 +21,9 @@
 
 {% block content %}
 
+{# Shown for any answer that is needed but missing. Optional answers use plain text. #}
+{% set notSupplied = '<strong class="govuk-tag govuk-tag--red">Not supplied</strong>' | safe %}
+
 {% set calves = data['calves'] if data['calves'] else [] %}
 
 <div class="govuk-grid-row">
@@ -90,10 +93,10 @@
             {%- if calf['dob-day'] and calf['dob-month'] and calf['dob-year'] -%}
               {{ calf['dob-day'] }} {{ months[calf['dob-month'] | int] }} {{ calf['dob-year'] }}
             {%- else -%}
-              Not supplied
+              {{ notSupplied }}
             {%- endif -%}
           </td>
-          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ calf['sex'] | capitalize if calf['sex'] else 'Not supplied' }}">{{ calf['sex'] | capitalize if calf['sex'] else 'Not supplied' }}</td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ calf['sex'] | capitalize if calf['sex'] else 'Not supplied' }}">{{ calf['sex'] | capitalize if calf['sex'] else notSupplied }}</td>
           {% if calf['breed'] %}
           {# Breed is saved as "Name (CODE)": show the code as an abbreviation, as on the animal search table #}
           {% set breedParts = calf['breed'].split(' (') %}
@@ -101,7 +104,7 @@
           {% set breedCode = breedParts[1] | replace(')', '') if breedParts[1] else breedName %}
           <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ breedCode }}"><abbr title="{{ breedName }}">{{ breedCode }}</abbr><span class="govuk-visually-hidden">, {{ breedName }}</span></td>
           {% else %}
-          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="Not supplied">Not supplied</td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="Not supplied">{{ notSupplied }}</td>
           {% endif %}
           {% if item.ready %}
           <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="Ready to send"><strong class="govuk-tag govuk-tag--green">Ready to send</strong></td>

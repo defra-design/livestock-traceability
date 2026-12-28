@@ -1,0 +1,31 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% set journey = docsBase ~ "/report-a-cattle-" ~ direction ~ "-movement" %}
+{% set serviceCaption = "Report a cattle " ~ direction ~ " movement" %}
+{% set Direction = direction | capitalize %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Use this service to report cattle moving {{ "on to" if direction == "on" else "off" }} a holding, for a keeper who calls. This section takes you through every screen you see, in order.</p>
+
+<h2 class="govuk-heading-m">The screens in this journey</h2>
+<ol class="govuk-list govuk-list--number govuk-list--spaced">
+  {% for step in currentSection.pages %}{% if step.step %}
+  <li><a class="govuk-link" href="{{ docsBase }}/{{ step.path }}">{{ step.title }}</a></li>
+  {% endif %}{% endfor %}
+</ol>
+
+<h2 class="govuk-heading-m">Which movement to report</h2>
+<p class="govuk-body">{% if direction == "on" %}Report an on movement when animals have arrived at the caller's holding. If animals have left it, use <a class="govuk-link" href="{{ docsBase }}/report-a-cattle-off-movement">report a cattle off movement</a>.{% else %}Report an off movement when animals have left the caller's holding. If animals have arrived at it, use <a class="govuk-link" href="{{ docsBase }}/report-a-cattle-on-movement">report a cattle on movement</a>.{% endif %}</p>
+
+<h2 class="govuk-heading-m">Reporting more than one animal</h2>
+<p class="govuk-body">You enter one animal at a time. After checking its details, you see the movement report preview, where you can add more animals from the same call before sending them all together.</p>
+
+<h2 class="govuk-heading-m">Rules the service checks</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>the date of receipt and the {{ direction }} movement date must be real dates, today or in the past</li>
+  <li>each ear tag can only be added once to a report</li>
+  <li>{% if direction == "on" %}the ear tag must be a full number, for example UK123456123456{% else %}the ear tag must belong to an animal on the holding{% endif %}</li>
+</ul>
+
+{% endblock %}

@@ -247,7 +247,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/livestock-back-office/mvp/v4/birth-registration/back-office-view/holding-search?search=" ~ (data['bo-search'] | urlencode)
+    href: backHref
   }) }}
 {% endblock %}
 
@@ -288,6 +288,9 @@
             {% endif %}
             {% if errors['surrogate-dam-number'] %}
             <li><a href="#surrogate-dam-number">{{ errors['surrogate-dam-number'] }}</a></li>
+            {% endif %}
+            {% if errors['sire-number'] %}
+            <li><a href="#sire-number">{{ errors['sire-number'] }}</a></li>
             {% endif %}
           </ul>
         </div>
@@ -564,11 +567,16 @@
         </fieldset>
       </div>
 
-      <div class="govuk-form-group">
+      <div class="govuk-form-group {% if errors['sire-number'] %}govuk-form-group--error{% endif %}">
         <label class="govuk-label govuk-label--s" for="sire-number">
           Sire ear tag number (optional)
         </label>
-        <input class="govuk-input govuk-!-width-two-thirds" id="sire-number" name="sire-number" type="text" value="{{ data['sire-number'] }}">
+        {% if errors['sire-number'] %}
+        <p id="sire-number-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors['sire-number'] }}
+        </p>
+        {% endif %}
+        <input class="govuk-input govuk-!-width-two-thirds {% if errors['sire-number'] %}govuk-input--error{% endif %}" id="sire-number" name="sire-number" type="text" {% if errors['sire-number'] %}aria-describedby="sire-number-error"{% endif %} value="{{ data['sire-number'] }}">
       </div>
 
       <div class="govuk-form-group">

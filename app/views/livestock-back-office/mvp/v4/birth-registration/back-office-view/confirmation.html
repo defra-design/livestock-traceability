@@ -37,6 +37,7 @@
       </div>
     </div>
 
+    <span class="govuk-caption-l">Register a cattle birth</span>
     <h1 class="govuk-heading-l">Registration receipt</h1>
 
     {% if receipt %}
@@ -54,7 +55,6 @@
       {{ row("Number of births", receipt.birthCount) }}
       {{ row("Started", receipt.startedAt) }}
       {{ row("Submitted", receipt.submittedAt) }}
-      {{ row("Submission statement", receipt.statement) }}
     </dl>
 
     {# Hidden while the select user screen is out of the flow – not deleted

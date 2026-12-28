@@ -1,0 +1,179 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Movement details" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% block head %}
+  {{ super() }}
+  <link href="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.css" rel="stylesheet" media="all" />
+  <style>
+    .autocomplete__wrapper {
+      max-width: 20.5em;
+    }
+    .autocomplete__hint,
+    .autocomplete__input,
+    .autocomplete__option {
+      font-family: "Transport", arial, sans-serif;
+      font-size: 1.1875rem;
+      font-weight: normal!important;
+    }
+    .govuk-form-group--error .autocomplete__input {
+      border-color: #d4351c;
+    }
+    .autocomplete__option strong {
+      font-weight: normal;
+    }
+  </style>
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: backHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% if errors['movement-receipt-date'] %}
+            <li><a href="#movement-receipt-date">{{ errors['movement-receipt-date'] }}</a></li>
+            {% endif %}
+            {% if errors['movement-date'] %}
+            <li><a href="#movement-date">{{ errors['movement-date'] }}</a></li>
+            {% endif %}
+            {% if errors['movement-ear-tag'] %}
+            <li><a href="#movement-ear-tag">{{ errors['movement-ear-tag'] }}</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ serviceCaption }}</span>
+    <h1 class="govuk-heading-l">Movement details</h1>
+
+    <form action="{{ base }}/movement-details{{ '?from=check' if isChange }}" method="post" novalidate>
+
+      {% set receiptType = answers.receiptType or 'today' %}
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+            Date of receipt
+          </legend>
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="movement-receipt-type" name="movement-receipt-type" type="radio" value="today" {% if receiptType == 'today' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="movement-receipt-type">Today ({{ todayLabel }})</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="movement-receipt-type-2" name="movement-receipt-type" type="radio" value="custom" data-aria-controls="conditional-movement-receipt-type-2" {% if receiptType == 'custom' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="movement-receipt-type-2">Custom date</label>
+            </div>
+            <div class="govuk-radios__conditional {% if receiptType != 'custom' %}govuk-radios__conditional--hidden{% endif %}" id="conditional-movement-receipt-type-2">
+              <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
+                <div class="govuk-form-group {% if errors['movement-receipt-date'] %}govuk-form-group--error{% endif %}">
+                  <label class="govuk-label" for="movement-receipt-date">
+                    Enter date of receipt
+                  </label>
+                  <div id="movement-receipt-date-hint" class="govuk-hint">
+                    For example, 27/3/2026
+                  </div>
+                  {% if errors['movement-receipt-date'] %}
+                  <p id="movement-receipt-date-error" class="govuk-error-message">
+                    <span class="govuk-visually-hidden">Error:</span> {{ errors['movement-receipt-date'] }}
+                  </p>
+                  {% endif %}
+                  <input class="govuk-input moj-js-datepicker-input {% if errors['movement-receipt-date'] %}govuk-input--error{% endif %}" id="movement-receipt-date" name="movement-receipt-date" type="text" aria-describedby="movement-receipt-date-hint{% if errors['movement-receipt-date'] %} movement-receipt-date-error{% endif %}" autocomplete="off" value="{{ answers.receiptDate if receiptType == 'custom' }}">
+                </div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
+        <div class="govuk-form-group {% if errors['movement-date'] %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--s" for="movement-date">
+            {{ direction | capitalize }} movement date
+          </label>
+          <div id="movement-date-hint" class="govuk-hint">
+            For example, 27/3/2026
+          </div>
+          {% if errors['movement-date'] %}
+          <p id="movement-date-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors['movement-date'] }}
+          </p>
+          {% endif %}
+          <input class="govuk-input moj-js-datepicker-input {% if errors['movement-date'] %}govuk-input--error{% endif %}" id="movement-date" name="movement-date" type="text" aria-describedby="movement-date-hint{% if errors['movement-date'] %} movement-date-error{% endif %}" autocomplete="off" value="{{ answers.date }}">
+        </div>
+      </div>
+
+      <div class="govuk-form-group {% if errors['movement-ear-tag'] %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--s" for="movement-ear-tag">
+          Animal ear tag number
+        </label>
+        {% if direction == 'on' %}
+        {# The animal is not on this holding yet, so there is no list to choose from #}
+        <div id="movement-ear-tag-hint" class="govuk-hint">
+          Enter the full number, for example UK123456123456
+        </div>
+        {% endif %}
+        {% if errors['movement-ear-tag'] %}
+        <p id="movement-ear-tag-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors['movement-ear-tag'] }}
+        </p>
+        {% endif %}
+        {% if direction == 'on' %}
+        <input class="govuk-input govuk-input--width-20 {% if errors['movement-ear-tag'] %}govuk-input--error{% endif %}" id="movement-ear-tag" name="movement-ear-tag" type="text" spellcheck="false" autocomplete="off" aria-describedby="movement-ear-tag-hint{% if errors['movement-ear-tag'] %} movement-ear-tag-error{% endif %}" value="{{ answers.earTag }}">
+        {% else %}
+        <select id="movement-ear-tag" name="movement-ear-tag" aria-describedby="{% if errors['movement-ear-tag'] %}movement-ear-tag-error{% endif %}">
+          <option value=""></option>
+          {% for animal in herd %}
+          <option value="{{ animal.earTagNumber }}" {% if answers.earTag == animal.earTagNumber %}selected{% endif %}>{{ animal.earTagNumber }}</option>
+          {% endfor %}
+        </select>
+        {% endif %}
+      </div>
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+
+  <div class="govuk-grid-column-one-quarter">
+    {# No user is selected in this flow, so the sidebar shows the holding only #}
+    {% set hideKeeper = true %}
+    {% set guidanceHref = "/livestock-back-office/mvp/v4/documentation/report-a-cattle-" ~ direction ~ "-movement" %}
+    {% set guidanceText = serviceCaption %}
+    {% include "livestock-back-office/mvp/v4/birth-registration/_keeper-sidebar.html" %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+  {% if direction == 'off' %}
+  {% include "mvp-front-office/v8/partials/enhance-autocomplete.html" %}
+  <script>
+    enhanceWithDescription('movement-ear-tag')
+  </script>
+  {% endif %}
+{% endblock %}

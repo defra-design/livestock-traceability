@@ -117,6 +117,7 @@ function getCalves(data) {
 function clearCurrentCalf(data) {
   CALF_FIELDS.forEach(f => delete data[f])
   delete data['current-calf']
+  delete data['calf-valid']
 }
 
 // Today as d/m/yyyy, the format the date picker uses for data-max-date
@@ -140,6 +141,41 @@ function isInFuture([day, month, year]) {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
   return new Date(Number(year), Number(month) - 1, Number(day)) > today
+}
+
+// Typed ear tags are saved in capitals without spaces
+function normaliseEarTag(value) {
+  return String(value || '').toUpperCase().replace(/\s/g, '')
+}
+
+// UK tags are UK and 12 numbers. Tags from other countries vary in length.
+function isFullEarTag(value) {
+  return /^UK\d{12}$/.test(value) || /^(?!UK)[A-Z]{2}\d{8,12}$/.test(value)
+}
+
+// Errors for the dam and sire ear tags. All can be left blank.
+function parentErrors(data) {
+  const errors = {}
+  const calfTag = data['ear-tag-number']
+  const check = (field, name) => {
+    const tag = data[field]
+    if (!tag) return
+    if (!isFullEarTag(tag)) {
+      errors[field] = `Enter the full ear tag number of the ${name}, for example UK123456501100`
+    } else if (tag === calfTag) {
+      errors[field] = `Ear tag number of the ${name} must be different from the calf's`
+    }
+  }
+  if (data['dam-type'] === 'genetic') {
+    check('genetic-dam-number', 'genetic dam')
+  } else if (data['dam-type'] === 'surrogate') {
+    data['surrogate-genetic-dam-number'] = normaliseEarTag(data['surrogate-genetic-dam-number'])
+    check('surrogate-genetic-dam-number', 'genetic dam')
+    check('surrogate-dam-number', 'surrogate dam')
+  }
+  data['sire-number'] = normaliseEarTag(data['sire-number'])
+  check('sire-number', 'sire')
+  return errors
 }
 
 // Whether the ear tag is already used by another calf in this registration
@@ -297,9 +333,18 @@ router.use(`${ROOT}/default-keeper-view`, (req, res, next) => {
   next()
 })
 
+// Back from the form. Never to the holding search once there are calves, as
+// choosing a holding there starts a new registration and clears them.
+function formBackHref(data) {
+  // Changing an answer on a calf that has already been to the check page
+  if (data['calf-valid']) return `${BASE}/check-calf-details`
+  if (getCalves(data).length) return `${BASE}/tag-list`
+  return `${BASE}/holding-search?search=${encodeURIComponent(data['bo-search'] || '')}`
+}
+
 // Everything the single page form needs, including the sidebar's holding and person
 function formLocals(data) {
-  return { maxDob: todayForDatePicker(), todayLabel: todayForLabel(), ...sidebarLocals(data, 'back-office-view') }
+  return { maxDob: todayForDatePicker(), todayLabel: todayForLabel(), backHref: formBackHref(data), ...sidebarLocals(data, 'back-office-view') }
 }
 
 router.get(BASE, (req, res) => {
@@ -351,9 +396,13 @@ router.post(BASE, (req, res) => {
     }
   }
 
+  Object.assign(errors, parentErrors(data))
+
   if (Object.keys(errors).length > 0) {
+    delete data['calf-valid']
     return res.render(`${VIEWS}/index`, { ...formLocals(data), errors })
   }
+  data['calf-valid'] = true
 
   // Keep only the dam answers for the option chosen. The surrogate option has
   // its own genetic dam field on this page; the check page reads genetic-dam-number.
@@ -369,8 +418,9 @@ router.post(BASE, (req, res) => {
 
 router.get(`${BASE}/check-calf-details`, (req, res) => {
   const data = req.session.data
-  // Nothing loaded, for example after pressing Back from the list of calves
-  if (!data['ear-tag-number']) {
+  // Nothing loaded, for example after pressing Back from the list of calves,
+  // or the form still has errors
+  if (!data['calf-valid']) {
     return res.redirect(`${BASE}/tag-list`)
   }
   // Date of receipt is optional, so it may not be there
@@ -379,7 +429,7 @@ router.get(`${BASE}/check-calf-details`, (req, res) => {
 
 router.post(`${BASE}/check-calf-details`, (req, res) => {
   const data = req.session.data
-  if (!data['ear-tag-number']) {
+  if (!data['calf-valid']) {
     return res.redirect(`${BASE}/tag-list`)
   }
   const calf = {}
@@ -408,6 +458,7 @@ router.get(`${BASE}/calf/:index`, (req, res) => {
   clearCurrentCalf(data)
   Object.assign(data, calf)
   data['current-calf'] = index
+  data['calf-valid'] = true
   res.redirect(`${BASE}/check-calf-details`)
 })
 
@@ -422,6 +473,7 @@ router.get(`${BASE}/calf/:index/change`, (req, res) => {
   clearCurrentCalf(data)
   Object.assign(data, calf)
   data['current-calf'] = index
+  data['calf-valid'] = true
   res.redirect(BASE)
 })
 
@@ -437,6 +489,7 @@ router.get(`${BASE}/calf/:index/remove`, (req, res) => {
   clearCurrentCalf(data)
   Object.assign(data, calf)
   data['current-calf'] = index
+  data['calf-valid'] = true
   res.redirect(`${BASE}/remove-calf?from=tag-list`)
 })
 
@@ -582,14 +635,16 @@ router.get(`${BASE}/submit`, (req, res) => {
 const SIGNED_IN_STAFF = {
   name: 'Sarah Thompson',
   staffId: 'BO-10427',
-  team: 'BCMS Customer Services',
+  team: 'Livestock support team',
   email: 'sarah.thompson@example.com'
 }
 
 // For example "9 December 2026 at 10:46am"
 function formatDateTime(date) {
   const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-  const time = date.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '')
+  // Worked out by hand: en-GB formatting gives 0:24pm for 12:24pm
+  const hour = date.getHours()
+  const time = `${hour % 12 || 12}:${String(date.getMinutes()).padStart(2, '0')}${hour < 12 ? 'am' : 'pm'}`
   return `${day} at ${time}`
 }
 

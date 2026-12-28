@@ -19,6 +19,9 @@
 
 {% block content %}
 
+{# Shown for any answer that is needed but missing. Optional answers use plain text. #}
+{% set notSupplied = '<strong class="govuk-tag govuk-tag--red">Not supplied</strong>' | safe %}
+
 {% set deaths = data['deaths'] if data['deaths'] else [] %}
 
 <div class="govuk-grid-row">
@@ -72,15 +75,15 @@
         {% set row = rows[loop.index0] if rows else {} %}
         <tr class="govuk-table__row">
           <td class="govuk-table__cell"><a class="govuk-link" href="/livestock-back-office/mvp/v4/report-death/death/{{ loop.index0 }}">{{ death['death-ear-tag-number'] }}</a></td>
-          <td class="govuk-table__cell">{{ row.dateOfDeath or 'Not supplied' }}</td>
-          <td class="govuk-table__cell">{{ row.dateOfBirth or 'Not supplied' }}</td>
-          <td class="govuk-table__cell">{{ row.sex or 'Not supplied' }}</td>
+          <td class="govuk-table__cell">{{ row.dateOfDeath or notSupplied }}</td>
+          <td class="govuk-table__cell">{{ row.dateOfBirth or notSupplied }}</td>
+          <td class="govuk-table__cell">{{ row.sex or notSupplied }}</td>
           <td class="govuk-table__cell">
             {%- if row.breedName -%}
               <abbr title="{{ row.breedName }}">{{ row.breedCode }}</abbr>
               <span class="govuk-visually-hidden">, {{ row.breedName }}</span>
             {%- else -%}
-              Not supplied
+              {{ notSupplied }}
             {%- endif -%}
           </td>
           <td class="govuk-table__cell">

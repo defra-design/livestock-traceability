@@ -18,6 +18,30 @@
 {% block head %}
   {{ super() }}
   <style>
+    /* Holding preview: who the drafts belong to, above a line and the table */
+    .app-holding-preview__details {
+      margin: 0 0 20px;
+    }
+    .app-holding-preview__item {
+      margin-bottom: 15px;
+    }
+    .app-holding-preview__item dt {
+      font-weight: 700;
+    }
+    .app-holding-preview__item dd {
+      margin: 0;
+    }
+    @media (min-width: 40.0625em) {
+      .app-holding-preview__details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px 60px;
+      }
+      .app-holding-preview__item {
+        margin-bottom: 0;
+      }
+    }
+
     /* Selectable rows, as the MoJ multi-select table: a small checkbox in its
        own narrow column, and the whole row can be clicked. The 40px checkbox
        target sits in the cell with 2px top and bottom padding, so rows stay
@@ -97,20 +121,34 @@
     </div>
     {% endif %}
 
-    <h1 class="govuk-heading-l">
-      <span class="govuk-caption-l">Amend a draft application</span>
-      {{ holding.holdingName }}
-    </h1>
-
-    <p class="govuk-body">
-      <a class="govuk-link" href="/livestock-back-office/mvp/v4/holdings/{{ holding.id }}" target="_blank" rel="noopener noreferrer">View holding information (new tab)</a>
-    </p>
-
   </div>
 </div>
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
+
+    {% set address = holding.address %}
+    <div class="app-holding-preview">
+      <h1 class="govuk-heading-l">
+        <span class="govuk-caption-l">Amend a draft animal record</span>
+        {{ holding.holdingName }}
+      </h1>
+
+      <dl class="app-holding-preview__details govuk-body">
+        <div class="app-holding-preview__item">
+          <dt>CPH number</dt>
+          <dd><a class="govuk-link" href="/livestock-back-office/mvp/v4/holdings/{{ holding.id }}" target="_blank" rel="noopener noreferrer">{{ holding.cph }}<span class="govuk-visually-hidden"> (opens in new tab)</span></a></dd>
+        </div>
+        <div class="app-holding-preview__item">
+          <dt>Address</dt>
+          <dd>{% if address.addressLine1 != holding.holdingName %}{{ address.addressLine1 }}, {% endif %}{% if address.addressLine2 %}{{ address.addressLine2 }}, {% endif %}{{ address.town }}, {{ address.postcode }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-m">Animals in draft</h2>
 
     {% if animals | length %}
     <form action="{{ base }}/holding/{{ holding.id }}{% if page > 1 %}?page={{ page }}{% endif %}" method="post" novalidate>
@@ -122,9 +160,9 @@
         <span class="govuk-visually-hidden">Error:</span> {{ errors['ad-selected-animals'] }}
       </p>
       {% endif %}
-    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Animals in suspense">
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Animals in draft">
     <table class="govuk-table govuk-!-margin-bottom-0 app-selectable-table" data-module="moj-sortable-table">
-      <caption class="govuk-table__caption govuk-visually-hidden">Animals in suspense</caption>
+      <caption class="govuk-table__caption govuk-visually-hidden">Animals in draft</caption>
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
           <th scope="col" class="govuk-table__header app-selectable-table__checkbox-cell">

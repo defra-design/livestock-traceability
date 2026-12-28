@@ -24,11 +24,15 @@
 
 {% block content %}
 
+{# Shown for any answer that is needed but missing. Optional answers use plain text. #}
+{% set notSupplied = '<strong class="govuk-tag govuk-tag--red">Not supplied</strong>' | safe %}
+
 {% set calves = data['calves'] if data['calves'] else [] %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    <span class="govuk-caption-l">Register a cattle birth</span>
     <h1 class="govuk-heading-l">
       Registration preview
     </h1>
@@ -107,10 +111,10 @@
                 {%- if calf['dob-day'] and calf['dob-month'] and calf['dob-year'] -%}
                   {{ calf['dob-day'] }} {{ months[calf['dob-month'] | int] }} {{ calf['dob-year'] }}
                 {%- else -%}
-                  Not supplied
+                  {{ notSupplied }}
                 {%- endif -%}
               </td>
-              <td class="govuk-table__cell">{{ calf['sex'] | capitalize if calf['sex'] else 'Not supplied' }}</td>
+              <td class="govuk-table__cell">{{ calf['sex'] | capitalize if calf['sex'] else notSupplied }}</td>
               <td class="govuk-table__cell">
                 {%- if calf['breed'] -%}
                   {#- Breed is saved as "Name (CODE)": show the code as an abbreviation, as on the animal search table -#}
@@ -120,7 +124,7 @@
                   <abbr title="{{ breedName }}">{{ breedCode }}</abbr>
                   <span class="govuk-visually-hidden">, {{ breedName }}</span>
                 {%- else -%}
-                  Not supplied
+                  {{ notSupplied }}
                 {%- endif -%}
               </td>
               <td class="govuk-table__cell">

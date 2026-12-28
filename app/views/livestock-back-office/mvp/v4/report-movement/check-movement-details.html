@@ -1,0 +1,86 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName = "Check movement details" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: backHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{# Shown for any answer that is needed but missing. Optional answers use plain text. #}
+{% set notSupplied = '<strong class="govuk-tag govuk-tag--red">Not supplied</strong>' | safe %}
+
+{% set changeHref = base ~ "/movement-details?from=check" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds-from-desktop">
+
+    <span class="govuk-caption-l">{{ serviceCaption }}</span>
+    <h1 class="govuk-heading-l">Check movement details</h1>
+
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date of receipt</dt>
+        <dd class="govuk-summary-list__value">{{ animal.receiptDate or notSupplied }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#movement-receipt-type">Change<span class="govuk-visually-hidden"> date of receipt</span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">{{ direction | capitalize }} movement date</dt>
+        <dd class="govuk-summary-list__value">{{ animal.movementDate or notSupplied }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#movement-date">Change<span class="govuk-visually-hidden"> {{ direction }} movement date</span></a>
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Animal ear tag number</dt>
+        <dd class="govuk-summary-list__value">{{ animal.earTag or notSupplied }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ changeHref }}#movement-ear-tag">Change<span class="govuk-visually-hidden"> animal ear tag number</span></a>
+        </dd>
+      </div>
+
+      {# These come from the animal's record, so cannot be changed here #}
+      {% if animal.record %}
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Date of birth</dt>
+        <dd class="govuk-summary-list__value">{{ animal.record.dateOfBirth | fullDateFormat }}</dd>
+      </div>
+
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Sex</dt>
+        <dd class="govuk-summary-list__value">{{ animal.record.sex }}</dd>
+      </div>
+
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Breed</dt>
+        <dd class="govuk-summary-list__value">{{ animal.record.breed.name }} ({{ animal.record.breed.code }})</dd>
+      </div>
+      {% endif %}
+
+    </dl>
+
+    <form action="{{ base }}/check-movement-details" method="post" novalidate>
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
