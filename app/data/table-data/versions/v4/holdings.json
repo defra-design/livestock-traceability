@@ -995,7 +995,24 @@
           "mark": "UK864202"
         }
       ],
-      "holdingStartDate": "2019-05-20"
+      "holdingStartDate": "2019-05-20",
+      "owner": {
+        "role": "owner",
+        "firstName": "Megan",
+        "lastName": "Holt",
+        "name": "Megan Holt",
+        "email": "megan.holt@example.com",
+        "phone": "07700 900201",
+        "mobile": "07700 900201",
+        "address": {
+          "addressLine1": "Northfield Farm",
+          "addressLine2": "Market Lane",
+          "town": "Ripon",
+          "county": "North Yorkshire",
+          "postcode": "HG4 3AA",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-022",
@@ -1022,7 +1039,24 @@
           "mark": "UK522634"
         }
       ],
-      "holdingStartDate": "2018-09-03"
+      "holdingStartDate": "2018-09-03",
+      "owner": {
+        "role": "owner",
+        "firstName": "Thomas",
+        "lastName": "Ashworth",
+        "name": "Thomas Ashworth",
+        "email": "thomas.ashworth@example.com",
+        "phone": "07700 900202",
+        "mobile": "07700 900202",
+        "address": {
+          "addressLine1": "Bramble Hill Farm",
+          "addressLine2": "Bramble Road",
+          "town": "Ludlow",
+          "county": "Shropshire",
+          "postcode": "SY8 4DL",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-023",
@@ -1049,7 +1083,24 @@
           "mark": "UK159517"
         }
       ],
-      "holdingStartDate": "2020-02-10"
+      "holdingStartDate": "2020-02-10",
+      "owner": {
+        "role": "owner",
+        "firstName": "Priya",
+        "lastName": "Nair",
+        "name": "Priya Nair",
+        "email": "priya.nair@example.com",
+        "phone": "07700 900203",
+        "mobile": "07700 900203",
+        "address": {
+          "addressLine1": "White House Farm",
+          "addressLine2": "Mill Lane",
+          "town": "Lincoln",
+          "county": "Lincolnshire",
+          "postcode": "LN4 2PT",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-024",
@@ -1076,7 +1127,24 @@
           "mark": "UK132588"
         }
       ],
-      "holdingStartDate": "2016-11-14"
+      "holdingStartDate": "2016-11-14",
+      "owner": {
+        "role": "owner",
+        "firstName": "Gareth",
+        "lastName": "Bowen",
+        "name": "Gareth Bowen",
+        "email": "gareth.bowen@example.com",
+        "phone": "07700 900204",
+        "mobile": "07700 900204",
+        "address": {
+          "addressLine1": "Penrhos Farm",
+          "addressLine2": "Ffordd y Bryn",
+          "town": "Brecon",
+          "county": "Powys",
+          "postcode": "LD3 9AP",
+          "country": "Wales"
+        }
+      }
     },
     {
       "id": "holding-025",
@@ -1103,7 +1171,24 @@
           "mark": "UK551643"
         }
       ],
-      "holdingStartDate": "2017-03-27"
+      "holdingStartDate": "2017-03-27",
+      "owner": {
+        "role": "owner",
+        "firstName": "Fiona",
+        "lastName": "Marsh",
+        "name": "Fiona Marsh",
+        "email": "fiona.marsh@example.com",
+        "phone": "07700 900205",
+        "mobile": "07700 900205",
+        "address": {
+          "addressLine1": "Lower Moor Farm",
+          "addressLine2": "Moor Road",
+          "town": "Taunton",
+          "county": "Somerset",
+          "postcode": "TA4 6QJ",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-026",
@@ -1130,7 +1215,24 @@
           "mark": "UK310588"
         }
       ],
-      "holdingStartDate": "2014-08-18"
+      "holdingStartDate": "2014-08-18",
+      "owner": {
+        "role": "owner",
+        "firstName": "Thomas",
+        "lastName": "Ashworth",
+        "name": "Thomas Ashworth",
+        "email": "thomas.ashworth@example.com",
+        "phone": "07700 900202",
+        "mobile": "07700 900202",
+        "address": {
+          "addressLine1": "Bramble Hill Farm",
+          "addressLine2": "Bramble Road",
+          "town": "Ludlow",
+          "county": "Shropshire",
+          "postcode": "SY8 4DL",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-027",
@@ -1157,7 +1259,24 @@
           "mark": "UK946914"
         }
       ],
-      "holdingStartDate": "2013-06-24"
+      "holdingStartDate": "2013-06-24",
+      "owner": {
+        "role": "owner",
+        "firstName": "Isaac",
+        "lastName": "Webb",
+        "name": "Isaac Webb",
+        "email": "isaac.webb@example.com",
+        "phone": "07700 900206",
+        "mobile": "07700 900206",
+        "address": {
+          "addressLine1": "Brook Farm",
+          "addressLine2": "Water Lane",
+          "town": "Chester",
+          "county": "Cheshire",
+          "postcode": "CH3 8NE",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-028",
@@ -1184,7 +1303,24 @@
           "mark": "UK052474"
         }
       ],
-      "holdingStartDate": "2021-01-11"
+      "holdingStartDate": "2021-01-11",
+      "owner": {
+        "role": "owner",
+        "firstName": "Nadia",
+        "lastName": "Rahman",
+        "name": "Nadia Rahman",
+        "email": "nadia.rahman@example.com",
+        "phone": "07700 900207",
+        "mobile": "07700 900207",
+        "address": {
+          "addressLine1": "Woodside Farm",
+          "addressLine2": "Wood Lane",
+          "town": "York",
+          "county": "North Yorkshire",
+          "postcode": "YO41 4RT",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-029",
@@ -1211,7 +1347,24 @@
           "mark": "UK859075"
         }
       ],
-      "holdingStartDate": "2019-10-07"
+      "holdingStartDate": "2019-10-07",
+      "owner": {
+        "role": "owner",
+        "firstName": "Colin",
+        "lastName": "Postlethwaite",
+        "name": "Colin Postlethwaite",
+        "email": "colin.postlethwaite@example.com",
+        "phone": "07700 900208",
+        "mobile": "07700 900208",
+        "address": {
+          "addressLine1": "Mill House Farm",
+          "addressLine2": "Station Road",
+          "town": "Norwich",
+          "county": "Norfolk",
+          "postcode": "NR15 2HT",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-030",
@@ -1238,7 +1391,24 @@
           "mark": "UK457586"
         }
       ],
-      "holdingStartDate": "2020-06-15"
+      "holdingStartDate": "2020-06-15",
+      "owner": {
+        "role": "owner",
+        "firstName": "Ruth",
+        "lastName": "Garside",
+        "name": "Ruth Garside",
+        "email": "ruth.garside@example.com",
+        "phone": "07700 900209",
+        "mobile": "07700 900209",
+        "address": {
+          "addressLine1": "Cedar Farm",
+          "addressLine2": "Cedar Lane",
+          "town": "Exeter",
+          "county": "Devon",
+          "postcode": "EX6 6LP",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-031",
@@ -1265,7 +1435,24 @@
           "mark": "UK017373"
         }
       ],
-      "holdingStartDate": "2015-09-28"
+      "holdingStartDate": "2015-09-28",
+      "owner": {
+        "role": "owner",
+        "firstName": "Gareth",
+        "lastName": "Bowen",
+        "name": "Gareth Bowen",
+        "email": "gareth.bowen@example.com",
+        "phone": "07700 900204",
+        "mobile": "07700 900204",
+        "address": {
+          "addressLine1": "Penrhos Farm",
+          "addressLine2": "Ffordd y Bryn",
+          "town": "Brecon",
+          "county": "Powys",
+          "postcode": "LD3 9AP",
+          "country": "Wales"
+        }
+      }
     },
     {
       "id": "holding-032",
@@ -1292,7 +1479,24 @@
           "mark": "UK439125"
         }
       ],
-      "holdingStartDate": "2018-04-23"
+      "holdingStartDate": "2018-04-23",
+      "owner": {
+        "role": "owner",
+        "firstName": "Simon",
+        "lastName": "Yeo",
+        "name": "Simon Yeo",
+        "email": "simon.yeo@example.com",
+        "phone": "07700 900210",
+        "mobile": "07700 900210",
+        "address": {
+          "addressLine1": "Higher West Farm",
+          "addressLine2": "West Lane",
+          "town": "Plymouth",
+          "county": "Devon",
+          "postcode": "PL7 7RD",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-033",
@@ -1319,7 +1523,24 @@
           "mark": "UK755898"
         }
       ],
-      "holdingStartDate": "2016-01-18"
+      "holdingStartDate": "2016-01-18",
+      "owner": {
+        "role": "owner",
+        "firstName": "Lucy",
+        "lastName": "Pemberton",
+        "name": "Lucy Pemberton",
+        "email": "lucy.pemberton@example.com",
+        "phone": "07700 900211",
+        "mobile": "07700 900211",
+        "address": {
+          "addressLine1": "Old Rectory Farm",
+          "addressLine2": "Rectory Lane",
+          "town": "Gloucester",
+          "county": "Gloucestershire",
+          "postcode": "GL4 8SA",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-034",
@@ -1346,7 +1567,24 @@
           "mark": "UK939086"
         }
       ],
-      "holdingStartDate": "2022-03-07"
+      "holdingStartDate": "2022-03-07",
+      "owner": {
+        "role": "owner",
+        "firstName": "James",
+        "lastName": "Williams",
+        "name": "James Williams",
+        "email": "james.williams2@example.com",
+        "phone": "07700 900212",
+        "mobile": "07700 900212",
+        "address": {
+          "addressLine1": "Bridge Farm",
+          "addressLine2": "Bridge Lane",
+          "town": "Derby",
+          "county": "Derbyshire",
+          "postcode": "DE6 5PA",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-035",
@@ -1373,7 +1611,24 @@
           "mark": "UK251278"
         }
       ],
-      "holdingStartDate": "2017-12-04"
+      "holdingStartDate": "2017-12-04",
+      "owner": {
+        "role": "owner",
+        "firstName": "Aled",
+        "lastName": "Rees",
+        "name": "Aled Rees",
+        "email": "aled.rees@example.com",
+        "phone": "07700 900213",
+        "mobile": "07700 900213",
+        "address": {
+          "addressLine1": "Moss Bank Farm",
+          "addressLine2": "Moss Road",
+          "town": "Lancaster",
+          "county": "Lancashire",
+          "postcode": "LA2 9DX",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-036",
@@ -1400,7 +1655,24 @@
           "mark": "UK414344"
         }
       ],
-      "holdingStartDate": "2019-02-25"
+      "holdingStartDate": "2019-02-25",
+      "owner": {
+        "role": "owner",
+        "firstName": "Judith",
+        "lastName": "Kerr",
+        "name": "Judith Kerr",
+        "email": "judith.kerr@example.com",
+        "phone": "07700 900214",
+        "mobile": "07700 900214",
+        "address": {
+          "addressLine1": "Green Lane Farm",
+          "addressLine2": "Green Lane",
+          "town": "Carlisle",
+          "county": "Cumbria",
+          "postcode": "CA5 8LD",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-037",
@@ -1427,7 +1699,24 @@
           "mark": "UK925327"
         }
       ],
-      "holdingStartDate": "2014-11-10"
+      "holdingStartDate": "2014-11-10",
+      "owner": {
+        "role": "owner",
+        "firstName": "Gareth",
+        "lastName": "Bowen",
+        "name": "Gareth Bowen",
+        "email": "gareth.bowen@example.com",
+        "phone": "07700 900204",
+        "mobile": "07700 900204",
+        "address": {
+          "addressLine1": "Penrhos Farm",
+          "addressLine2": "Ffordd y Bryn",
+          "town": "Brecon",
+          "county": "Powys",
+          "postcode": "LD3 9AP",
+          "country": "Wales"
+        }
+      }
     },
     {
       "id": "holding-038",
@@ -1454,7 +1743,24 @@
           "mark": "UK321512"
         }
       ],
-      "holdingStartDate": "2020-09-21"
+      "holdingStartDate": "2020-09-21",
+      "owner": {
+        "role": "owner",
+        "firstName": "Dominic",
+        "lastName": "Shaw",
+        "name": "Dominic Shaw",
+        "email": "dominic.shaw@example.com",
+        "phone": "07700 900215",
+        "mobile": "07700 900215",
+        "address": {
+          "addressLine1": "Home Farm",
+          "addressLine2": "Home Lane",
+          "town": "Leicester",
+          "county": "Leicestershire",
+          "postcode": "LE8 8UJ",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-039",
@@ -1481,7 +1787,24 @@
           "mark": "UK113048"
         }
       ],
-      "holdingStartDate": "2021-05-17"
+      "holdingStartDate": "2021-05-17",
+      "owner": {
+        "role": "owner",
+        "firstName": "Eleanor",
+        "lastName": "Vickers",
+        "name": "Eleanor Vickers",
+        "email": "eleanor.vickers@example.com",
+        "phone": "07700 900216",
+        "mobile": "07700 900216",
+        "address": {
+          "addressLine1": "East View Farm",
+          "addressLine2": "East Road",
+          "town": "Durham",
+          "county": "County Durham",
+          "postcode": "DH7 5RE",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-040",
@@ -1508,7 +1831,24 @@
           "mark": "UK765131"
         }
       ],
-      "holdingStartDate": "2018-07-09"
+      "holdingStartDate": "2018-07-09",
+      "owner": {
+        "role": "owner",
+        "firstName": "Patrick",
+        "lastName": "Doyle",
+        "name": "Patrick Doyle",
+        "email": "patrick.doyle@example.com",
+        "phone": "07700 900217",
+        "mobile": "07700 900217",
+        "address": {
+          "addressLine1": "Maple Farm",
+          "addressLine2": "Maple Lane",
+          "town": "Hereford",
+          "county": "Herefordshire",
+          "postcode": "HR2 6JL",
+          "country": "England"
+        }
+      }
     },
     {
       "id": "holding-041",

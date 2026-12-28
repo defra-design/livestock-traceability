@@ -13,20 +13,7 @@
 {% endblock %}
 
 {% block beforeContent %}
-{% set pathParts = currentPath.split('/') %}
-{% set currentBaseUrl = '/' + pathParts[1] + '/' + pathParts[2] + '/' + pathParts[3] + '/' %}
-{{ govukBreadcrumbs({
-items: [
-{
-text: "Home",
-href: currentBaseUrl+"home"
-},
-{
-text: "Keepers",
-href: currentBaseUrl+"users"
-}
-]
-}) }}
+{% include "./components/_return-link-keeper.html" %}
 {% endblock %}
 
 {% block content %}

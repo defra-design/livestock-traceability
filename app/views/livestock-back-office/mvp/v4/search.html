@@ -1,0 +1,225 @@
+{% extends "layouts/main-backoffice.html" %}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
+{# Search across all records. Routes are in
+   app/routes/back-office/mvp-v4/search.js. Read only: it links to records,
+   and does not start any task. #}
+
+{% set root = "/livestock-back-office/mvp/v4" %}
+{% set pageName = ("Error: " if error else "") ~ (search ~ (" - " ~ show | capitalize if total else "") ~ " - Search" if searched else "Search") %}
+
+{% block header %}
+{% include "./components/_navigation.html" %}
+{% endblock %}
+
+{% macro earTag(value) %}<span class="govuk-visually-hidden">{{ value | formatReference }}</span><span aria-hidden="true" class="app-ear-tag__value">{{ value | formatEarTag | safe }}</span>{% endmacro %}
+
+{# The arrows used by the MoJ sortable table #}
+{% macro sortArrow(sort) %}<svg width="22" height="22" focusable="false" aria-hidden="true" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+{%- if sort == "ascending" %}<path d="M6.5625 15.5L11 6.63125L15.4375 15.5H6.5625Z" fill="currentColor"/>
+{%- elif sort == "descending" %}<path d="M15.4375 7L11 15.8687L6.5625 7L15.4375 7Z" fill="currentColor"/>
+{%- else %}<path d="M8.1875 9.5L10.9609 3.95703L13.7344 9.5H8.1875Z" fill="currentColor"/><path d="M13.7344 12.0781L10.9609 17.6211L8.1875 12.0781H13.7344Z" fill="currentColor"/>{% endif %}</svg>{% endmacro %}
+
+{% block head %}
+  {{ super() }}
+  <style>
+    /* Sort links that look like the MoJ sortable table's heading buttons */
+    .app-sort-link {
+      display: inline-flex;
+      align-items: center;
+      color: #005ea5;
+      text-decoration: none;
+    }
+    .app-sort-link:focus {
+      outline: none;
+      color: #0b0c0c;
+      background-color: #ffdd00;
+      box-shadow: 0 -2px #ffdd00, 0 4px #0b0c0c;
+    }
+    /* Only show the pane's outline for keyboard users, who need it to scroll */
+    .moj-scrollable-pane:focus:not(:focus-visible) {
+      outline: none;
+      box-shadow: none;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if error %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li><a href="#search">{{ error }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <form action="{{ root }}/search" method="get" role="search" novalidate>
+      <div class="search-wrapper govuk-form-group {% if error %}govuk-form-group--error{% endif %}">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="search">Search all records</label>
+        </h1>
+        <div id="search-hint" class="govuk-hint">
+          Enter an ear tag, CPH number, herd mark, name, place or postcode
+        </div>
+        {% if error %}
+        <p id="search-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ error }}
+        </p>
+        {% endif %}
+        <div class="search-input-wrapper">
+          <input type="search" value="{{ search }}" id="search" name="search" class="govuk-input {% if error %}govuk-input--error{% endif %}" aria-describedby="search-hint{% if error %} search-error{% endif %}" autocomplete="off" spellcheck="false">
+          <div class="search-input-submit-wrapper">
+            <button type="submit" class="search-submit">Search</button>
+          </div>
+        </div>
+      </div>
+
+      {# In the form, so the boxes are sent with the search #}
+      <details class="govuk-details" {% if advancedOpen %}open{% endif %}>
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">Advanced search</span>
+        </summary>
+        <div class="govuk-details__text">
+          <div class="govuk-form-group govuk-!-margin-bottom-0">
+            <fieldset class="govuk-fieldset">
+              <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Include in results</legend>
+              <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+                {% for option in options %}
+                <div class="govuk-checkboxes__item">
+                  <input class="govuk-checkboxes__input" id="include-{{ loop.index }}" name="include" type="checkbox" value="{{ option.value }}" {% if option.checked %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label" for="include-{{ loop.index }}">{{ option.text }}</label>
+                </div>
+                {% endfor %}
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </details>
+    </form>
+
+    {% if searched %}
+    <p class="govuk-body" aria-live="polite">
+      {{ total }} {{ "record matches" if total == 1 else "records match" }} <strong>‘{{ search }}’</strong>
+    </p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="{{ root }}/search">Clear search</a>
+    </p>
+    {% endif %}
+
+    {% if not searched or not total %}
+    {% if searched %}
+    <p class="govuk-body">Check the spelling, or search for part of a name or number.</p>
+    {% endif %}
+    <p class="govuk-body">You can search using:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>all or part of an ear tag, for example UK864202917556</li>
+      <li>a CPH number, for example 35/244/0001</li>
+      <li>a herd mark, for example UK864202</li>
+      <li>a keeper or holding name, for example James Williams or Oakfield Farm</li>
+      <li>a town, county or postcode, for example Cumbria or SY4 1AB</li>
+      <li>a phone number or email address</li>
+    </ul>
+    {% endif %}
+
+  </div>
+</div>
+
+{% if searched and total %}
+<nav class="moj-sub-navigation" aria-label="Search results">
+  <ul class="moj-sub-navigation__list">
+    {% for tab in tabs %}
+    <li class="moj-sub-navigation__item">
+      <a class="moj-sub-navigation__link" {% if tab.current %}aria-current="page"{% endif %} href="{{ tab.href }}">{{ tab.text }} ({{ tab.count }})</a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>
+
+<section class="govuk-!-margin-bottom-8" aria-labelledby="{{ show }}-heading">
+  <h2 class="govuk-heading-m" id="{{ show }}-heading">{{ show | capitalize }}</h2>
+
+  {% if not section.total %}
+  <p class="govuk-body">No {{ show }} match ‘{{ search }}’.</p>
+  {% else %}
+  <div class="moj-scrollable-pane govuk-!-margin-bottom-4" role="region" tabindex="0" aria-label="{{ show | capitalize }} matching {{ search }}">
+  <table class="govuk-table govuk-!-margin-bottom-0">
+    <caption class="govuk-table__caption govuk-visually-hidden">{{ show | capitalize }} matching {{ search }} (column headers with links are sortable)</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        {% for column in section.columns %}
+        <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="{{ column.sort }}"><a class="app-sort-link" href="{{ column.href }}">{{ column.text }}{{ sortArrow(column.sort) }}</a></th>
+        {% endfor %}
+      </tr>
+    </thead>
+
+    {% if show == "animals" %}
+    <tbody class="govuk-table__body">
+      {% for animal in section.items %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-ear-tag-link" href="{{ root }}/cattle/{{ animal.earTagNumber }}?{{ returnQuery }}">{{ earTag(animal.earTagNumber) }}</a></td>
+        <td class="govuk-table__cell app-table__cell--no-wrap">{{ animal.dateOfBirth | shortDateFormat }}</td>
+        <td class="govuk-table__cell">{{ animal.sex | first }}<span class="govuk-visually-hidden">, {{ animal.sex }}</span></td>
+        <td class="govuk-table__cell"><abbr title="{{ animal.breed.name }}">{{ animal.breed.code }}</abbr><span class="govuk-visually-hidden">, {{ animal.breed.name }}</span></td>
+        <td class="govuk-table__cell">
+          {%- if animal.status == "Alive" -%}
+          <strong class="govuk-tag govuk-tag--green">Alive</strong>
+          {%- elif animal.status == "Deceased" -%}
+          <strong class="govuk-tag govuk-tag--grey">Deceased</strong>
+          {%- else -%}
+          {{ animal.status }}
+          {%- endif -%}
+        </td>
+        <td class="govuk-table__cell"><a class="govuk-link" href="{{ root }}/holdings/{{ animal.holding.id }}?{{ returnQuery }}">{{ animal.cph }}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+
+    {% elif show == "holdings" %}
+    <tbody class="govuk-table__body">
+      {% for holding in section.items %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ root }}/holdings/{{ holding.id }}?{{ returnQuery }}">{{ holding.cph }}</a></td>
+        <td class="govuk-table__cell">{{ holding.holdingName }}</td>
+        <td class="govuk-table__cell">{{ holding.address.town }}, {{ holding.address.county }}, {{ holding.address.postcode }}</td>
+        {# Hidden for now – not deleted
+        <td class="govuk-table__cell">{{ holding.holdingType }}</td>
+        #}
+        <td class="govuk-table__cell">{{ holding.status }}</td>
+        <td class="govuk-table__cell">{{ holding.matches | join(", ") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+
+    {% else %}
+    <tbody class="govuk-table__body">
+      {% for keeper in section.items %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell"><a class="govuk-link" href="{{ root }}/users/{{ keeper.id }}?{{ returnQuery }}">{{ keeper.name }}</a></td>
+        <td class="govuk-table__cell">{{ keeper.address.town }}, {{ keeper.address.county }}, {{ keeper.address.postcode }}</td>
+        <td class="govuk-table__cell app-table__cell--no-wrap">{{ keeper.phone }}</td>
+        <td class="govuk-table__cell">{{ keeper.holdings | length }}</td>
+        <td class="govuk-table__cell">{{ keeper.matches | join(", ") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% endif %}
+  </table>
+  </div>
+
+  <p class="govuk-body">
+    {% if section.total == 1 %}Showing 1 result{% else %}Showing {{ section.from }} to {{ section.to }} of {{ section.total }} results{% endif %}
+  </p>
+  {% if section.pagination %}{{ govukPagination(section.pagination) }}{% endif %}
+  {% endif %}
+</section>
+{% endif %}
+
+{% endblock %}

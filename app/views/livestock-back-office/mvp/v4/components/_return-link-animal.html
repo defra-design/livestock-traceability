@@ -2,7 +2,15 @@
 {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
 {% set currentBaseUrl = '/' + baseURL + '/' %}
 
-{% if query.fromSearch %}
+{# From the search across all records. "show" stops an exact match opening again #}
+{% if query.fromSearchAll %}
+  <a
+          class="govuk-back-link"
+          href="/{{baseURL}}/search?search={{ query.fromSearchAll | urlencode }}&show={{ (query.show or 'animals') | urlencode }}{% for name in ['include', 'sort', 'order', 'page'] %}{% if query[name] %}&{{ name }}={{ query[name] | urlencode }}{% endif %}{% endfor %}"
+  >
+    Back
+  </a>
+{% elseif query.fromSearch %}
   <a
           class="govuk-back-link"
           href="/{{baseURL}}/cattle?search={{ query.fromSearch | urlencode }}"

@@ -142,12 +142,13 @@
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Genetic dam</dt>
         <dd class="govuk-summary-list__value">
-          <a
-                  class="govuk-link"
-                  href="{{ currentBaseUrl }}cattle/{{ animal.dam.geneticDam.earTagNumber }}?returnUrl={{ (currentBaseUrl+'cattle/'+animal.earTagNumber) | urlencode }}"
-          >
+          {% if animal.dam.geneticDam %}
+          <a class="govuk-link" href="/{{ baseURL }}/cattle/{{ animal.dam.geneticDam.earTagNumber }}?fromEarTag={{ animal.earTagNumber }}">
             {{ animal.dam.geneticDam.earTagNumber | formatReference }}
           </a>
+          {% else %}
+          Not recorded
+          {% endif %}
         </dd>
       </div>
 
@@ -279,7 +280,7 @@ Not supplied
           {% if animalLocations.birth.id %}
           <a
                   class="govuk-link"
-                  href="{{ currentBaseUrl }}holdings/{{ animalLocations.birth.id }}"
+                  href="/{{ baseURL }}/holdings/{{ animalLocations.birth.id }}"
           >
             {{ animalLocations.birth.cph }}
           </a>

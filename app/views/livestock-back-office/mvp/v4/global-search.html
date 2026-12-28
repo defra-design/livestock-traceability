@@ -1,6 +1,6 @@
 {% extends "layouts/main-backoffice.html" %}
 
-{# Search in the primary navigation: choose what to search for, then go to that
+{# The first version of search, kept at /search-v1 and not linked to: choose what to search for, then go to that
    search page. Routes are in app/routes/back-office/mvp-v4/backoffice.js. #}
 
 {% set pageName = ("Error: " if errors else "") ~ "Search" %}
@@ -28,7 +28,7 @@
 
     <h1 class="govuk-heading-l">Search</h1>
 
-    <form action="/livestock-back-office/mvp/v4/search" method="post" novalidate>
+    <form action="/livestock-back-office/mvp/v4/search-v1" method="post" novalidate>
       <div class="govuk-form-group {% if errors %}govuk-form-group--error{% endif %}">
         <fieldset class="govuk-fieldset"{% if errors %} aria-describedby="search-for-error"{% endif %}>
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
