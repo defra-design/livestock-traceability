@@ -1,0 +1,67 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{# Search in the primary navigation: choose what to search for, then go to that
+   search page. Routes are in app/routes/back-office/mvp-v4/backoffice.js. #}
+
+{% set pageName = ("Error: " if errors else "") ~ "Search" %}
+
+{% block header %}
+{% include "./components/_navigation.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li><a href="#search-for">{{ errors['v4-search-for'] }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="govuk-heading-l">Search</h1>
+
+    <form action="/livestock-back-office/mvp/v4/search" method="post" novalidate>
+      <div class="govuk-form-group {% if errors %}govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset"{% if errors %} aria-describedby="search-for-error"{% endif %}>
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+            <h2 class="govuk-fieldset__heading">What do you want to search for?</h2>
+          </legend>
+          {% if errors %}
+          <p id="search-for-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors['v4-search-for'] }}
+          </p>
+          {% endif %}
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="search-for" name="v4-search-for" type="radio" value="animal" {% if not errors and data['v4-search-for'] == 'animal' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="search-for">Animal</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="search-for-2" name="v4-search-for" type="radio" value="holding" {% if not errors and data['v4-search-for'] == 'holding' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="search-for-2">Holding</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="search-for-3" name="v4-search-for" type="radio" value="keeper" {% if not errors and data['v4-search-for'] == 'keeper' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="search-for-3">Keeper</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <button type="submit" class="govuk-button" data-module="govuk-button">
+        Continue
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

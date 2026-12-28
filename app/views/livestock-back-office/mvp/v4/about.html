@@ -1,0 +1,18 @@
+{% extends "layouts/prototype-about.html" %}
+
+{% set prototypeName = "MVP version 4" %}
+{% set prototypeHref = "/livestock-back-office/mvp/v4/" %}
+{% set prototypeDate = "December 2026" %}
+{% set prototypeAuthor = "Jamie Hylands" %}
+
+{% block aboutContent %}
+    <p class="govuk-body">
+      This version builds on version 3 with a new service structure, guidance for staff and more ways to amend an application. It adds:
+    </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>a primary navigation, with separate home and services pages</li>
+      <li>documentation and guidance to help staff support keepers over the phone, including each step of registering a cattle birth</li>
+      <li>amending a draft application, where staff can change details, view activity history, and submit or delete drafts</li>
+      <li>amending an application in suspense</li>
+    </ul>
+{% endblock %}

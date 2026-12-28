@@ -218,3 +218,7 @@
 {% for n in range(501100, 501110) %}{% set geneticDams = (geneticDams.push("UK123456" ~ n), geneticDams) %}{% endfor %}
 {% set surrogateDams = [] %}
 {% for n in range(601200, 601210) %}{% set surrogateDams = (surrogateDams.push("UK123456" ~ n), surrogateDams) %}{% endfor %}
+
+{# Animals on the holding, offered when reporting a death (livestock-back-office/mvp/v4/report-death) #}
+{% set herdEarTags = [] %}
+{% for n in range(301550, 301555) %}{% set herdEarTags = (herdEarTags.push("UK123456" ~ n), herdEarTags) %}{% endfor %}

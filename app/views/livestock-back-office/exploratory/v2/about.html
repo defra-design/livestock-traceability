@@ -1,0 +1,23 @@
+{% extends "layouts/prototype-about.html" %}
+
+{% set prototypeName = "Exploratory version 2" %}
+{% set prototypeHref = "/livestock-back-office/exploratory/v3/" %}
+{% set prototypeDate = "July to September 2026" %}
+{% set prototypeAuthor = "Richard Hatton" %}
+
+{% block aboutContent %}
+    <p class="govuk-body">
+      Earlier design explorations used to test ideas before they were taken into the Steel thread or MVP.
+      These are not current service versions.
+    </p>
+    <p class="govuk-body">
+      Exploratory designs mainly around searching, viewing and filtering records. This includes:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>searching records</li>
+      <li>filters</li>
+      <li>issues</li>
+      <li>activity</li>
+    </ul>
+{% endblock %}

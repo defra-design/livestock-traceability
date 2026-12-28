@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Are you sure you want to cancel this registration?" %}
+{% set pageName="Are you sure you want to remove this animal from the registration?" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% block beforeContent %}
@@ -27,8 +27,9 @@
       <div class="govuk-form-group">
         <fieldset class="govuk-fieldset">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <span class="govuk-caption-l">Register a cattle birth</span>
             <h1 class="govuk-fieldset__heading">
-              Are you sure you want to cancel this registration?
+              Are you sure you want to remove this animal from the registration?
             </h1>
           </legend>
           <p class="govuk-body">{{ data['ear-tag-number'] }}</p>

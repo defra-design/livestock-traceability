@@ -1,0 +1,59 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{# Laid out as the register a birth submission page. These were sent once before, so the wording says updated. #}
+{% set count = animals | length %}
+{% set isDelete = action == "delete" %}
+{% if isDelete %}
+{% set pageName = "Delete suspended animal " ~ ("record" if count == 1 else "records") %}
+{% else %}
+{% set pageName = "Now submit the updated cattle " ~ ("registration" if count == 1 else "registrations") %}
+{% endif %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: summaryHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Amend a suspended animal record</span>
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+
+    {% if isDelete %}
+    <p class="govuk-body">Deleted records cannot be recovered. {{ "This animal" if count == 1 else "These animals" }} will not be registered.</p>
+    {% else %}
+    <p class="govuk-body">By submitting {{ "this updated cattle birth report" if count == 1 else "these updated cattle birth reports" }} you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">You are {{ "deleting" if isDelete else "submitting" }} {{ count }} {{ "suspended record" if isDelete else "updated registration" }}{{ "" if count == 1 else "s" }}</h2>
+    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-7">
+      {% for animal in animals %}
+      <li>{{ animal['ear-tag-number'] }}</li>
+      {% endfor %}
+    </ul>
+
+    <form action="{{ base }}/holding/{{ holding.id }}/confirm" method="post" novalidate>
+      <button type="submit" class="govuk-button{{ " govuk-button--warning" if isDelete }}" data-module="govuk-button">
+        {{ ("Delete record" if count == 1 else "Delete records") if isDelete else "Accept and send" }}
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

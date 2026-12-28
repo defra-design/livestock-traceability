@@ -102,6 +102,14 @@
               {{ field.label }}
             </label>
           </h1>
+          {# The failed checks this answer could resolve #}
+          {% if issues | length %}
+          <div id="as-value-issues" class="govuk-inset-text govuk-!-margin-top-0">
+            {% for issue in issues %}
+            <p class="govuk-body">{{ issue.message }}.</p>
+            {% endfor %}
+          </div>
+          {% endif %}
           {% if field.type == 'date' %}
           <div id="as-value-hint" class="govuk-hint">For example, 27/3/2026</div>
           {% elif field.hint %}
@@ -113,7 +121,7 @@
           </p>
           {% endif %}
 
-          {% set ariaDescribedBy %}{% if field.type == 'date' or field.hint %}as-value-hint{% endif %}{% if error %} as-value-error{% endif %}{% endset %}
+          {% set ariaDescribedBy %}{% if issues | length %}as-value-issues {% endif %}{% if field.type == 'date' or field.hint %}as-value-hint{% endif %}{% if error %} as-value-error{% endif %}{% endset %}
 
           {% if field.type == 'breed' %}
           <select id="as-value" name="as-value" {% if error %}aria-describedby="as-value-error"{% endif %}>
@@ -134,7 +142,7 @@
       {% endif %}
 
       {{ govukButton({
-        text: "Save and continue"
+        text: "Continue"
       }) }}
 
     </form>

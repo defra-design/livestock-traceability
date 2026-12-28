@@ -1,0 +1,49 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{# Shared by the on and off movement journeys. The screens match the keeper
+   service, mvp-front-office/v8/report-on-movement and report-off-movement. #}
+{% set journey = docsBase ~ "/report-a-cattle-" ~ direction ~ "-movement" %}
+{% set Direction = direction | capitalize %}
+
+{% block docsContent %}
+
+{% call example("Confirmation") %}
+<div class="govuk-panel govuk-panel--confirmation">
+  <p class="govuk-panel__title">2 movements reported</p>
+</div>
+<p class="govuk-body govuk-!-margin-top-6">We have received your movement report. You will also receive a confirmation email.</p>
+<p class="govuk-heading-m">What happens next</p>
+<p class="govuk-body">Records for all animals reported in the movement will be updated in the next 48 hours.</p>
+<p class="govuk-body">You will receive an email once your report has been reviewed if it is successful or we require further information.</p>
+<a href="#" class="govuk-button">Return to the homepage</a>
+{% endcall %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Guidance for this screen</h2>
+<div class="govuk-accordion app-docs-accordion" data-module="govuk-accordion" data-remember-expanded="false" id="docs-sections">
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What happens next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the keeper gets a confirmation email</li>
+        <li>the records for the animals are updated within 48 hours</li>
+        <li>the keeper gets another email when the report has been reviewed, to say if it was successful or if more information is needed</li>
+      </ul>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Where the keeper goes next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      <p class="govuk-body">Return to the homepage takes the keeper back to their <a class="govuk-link" href="{{ journey }}/holding-overview">holding overview</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set count = receipt.birthCount %}
+{% set outcome = count ~ (" updated registration submitted" if count == 1 else " updated registrations submitted") %}
+{% set pageName = "Registration receipt" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Success
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          {{ outcome }}
+        </h3>
+        <p class="govuk-body">{{ "This registration is" if count == 1 else "These registrations are" }} no longer in suspense and will be checked again. This may take up to 24 hours. The keeper will be notified if {{ "it is" if count == 1 else "they are" }} successful or if we need further information.</p>
+      </div>
+    </div>
+
+    <span class="govuk-caption-l">Amend a suspended animal record</span>
+    <h1 class="govuk-heading-l">Registration receipt</h1>
+
+    {% if receipt %}
+    {% macro row(key, value) %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">{{ key }}</dt>
+        <dd class="govuk-summary-list__value">{{ value | safe }}</dd>
+      </div>
+    {% endmacro %}
+
+    <h2 class="govuk-heading-m">Submission</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Reference", receipt.reference) }}
+      {{ row("Type", "Updated cattle birth registration") }}
+      {{ row("Number of registrations", receipt.birthCount) }}
+      {{ row("Submitted", receipt.submittedAt) }}
+    </dl>
+
+    {% if holding %}
+    {% set addr = holding.address or {} %}
+    <h2 class="govuk-heading-m">Holding</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("CPH", holding.cph) }}
+      {{ row("Holding name", holding.holdingName) }}
+      {% if holding.businessName %}{{ row("Business name", holding.businessName) }}{% endif %}
+      {% set addressHtml %}{% if addr.addressLine1 and addr.addressLine1 != holding.holdingName %}{{ addr.addressLine1 }}<br>{% endif %}{% if addr.addressLine2 %}{{ addr.addressLine2 }}<br>{% endif %}{% if addr.town %}{{ addr.town }}<br>{% endif %}{% if addr.county %}{{ addr.county }}<br>{% endif %}{{ addr.postcode }}{% endset %}
+      {{ row("Address", addressHtml) }}
+    </dl>
+    {% endif %}
+
+    {% if receipt.submittedBy %}
+    <h2 class="govuk-heading-m">Submitted by</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Name", receipt.submittedBy.name) }}
+      {{ row("Staff ID", receipt.submittedBy.staffId) }}
+      {{ row("Team", receipt.submittedBy.team) }}
+      {{ row("Email", receipt.submittedBy.email) }}
+    </dl>
+    {% endif %}
+    {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-button-group">
+      <a href="/livestock-back-office/mvp/v4/" class="govuk-button" role="button" draggable="false" data-module="govuk-button">
+        Return to the homepage
+      </a>
+      <a href="/livestock-back-office/mvp/v4/birth-registration/amend-suspense/holding/{{ holding.id }}" class="govuk-button govuk-button--secondary" role="button" draggable="false" data-module="govuk-button">
+        Return to holding overview
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

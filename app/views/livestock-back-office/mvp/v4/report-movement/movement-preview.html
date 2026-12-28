@@ -1,0 +1,143 @@
+{% extends "layouts/main-backoffice.html" %}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Movement report preview" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: backHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{# Shown for any answer that is needed but missing. Optional answers use plain text. #}
+{% set notSupplied = '<strong class="govuk-tag govuk-tag--red">Not supplied</strong>' | safe %}
+
+{% set addAnotherError = errors['movement-add-another'] if errors else "" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% if errors['movement-add-another'] %}
+            <li><a href="#movement-add-another">{{ errors['movement-add-another'] }}</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ serviceCaption }}</span>
+    <h1 class="govuk-heading-l">Movement report preview</h1>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% if paging.total %}
+    {% set tableTitle = "Animals moving " ~ ("on to" if direction == "on" else "off") ~ " the holding" %}
+    <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="{{ tableTitle }}">
+    <table class="govuk-table" data-module="moj-sortable-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">{{ tableTitle }}</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Ear tag</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">{{ direction | capitalize }} movement date</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Date of birth</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Sex</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Breed</th>
+          <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for row in paging.pageItems %}
+        {% set dobParts = row.record.dateOfBirth.split("-") %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ row.earTag }}"><a class="govuk-link" href="{{ base }}/animal/{{ row.index }}">{{ row.earTag }}</a></td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ row.movementDateSort }}">{{ row.movementDate or notSupplied }}</td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ dobParts[2] }}{{ dobParts[1] }}{{ dobParts[0] }}">{{ row.record.dateOfBirth | fullDateFormat }}</td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ row.record.sex }}">{{ row.record.sex }}</td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ row.record.breed.code }}"><abbr title="{{ row.record.breed.name }}">{{ row.record.breed.code }}</abbr><span class="govuk-visually-hidden">, {{ row.record.breed.name }}</span></td>
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="{{ base }}/animal/{{ row.index }}/remove">Remove<span class="govuk-visually-hidden"> {{ row.earTag }}</span></a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+
+    <p class="govuk-body">
+      {% if paging.total == 1 %}
+      Showing 1 result
+      {% else %}
+      Showing {{ paging.showingFrom }} to {{ paging.showingTo }} of {{ paging.total }} results
+      {% endif %}
+    </p>
+
+    {% if paging.pagination %}
+    {{ govukPagination(paging.pagination) }}
+    {% endif %}
+    {% else %}
+    <div class="govuk-inset-text">
+      No animals have been added.
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form action="{{ base }}/movement-preview" method="post" novalidate>
+      <div class="govuk-form-group {% if addAnotherError %}govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset" {% if addAnotherError %}aria-describedby="movement-add-another-error"{% endif %}>
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+            Add more animals
+          </legend>
+          {% if addAnotherError %}
+          <p id="movement-add-another-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ addAnotherError }}
+          </p>
+          {% endif %}
+          <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="movement-add-another" name="movement-add-another" type="radio" value="yes">
+              <label class="govuk-label govuk-radios__label" for="movement-add-another">Yes</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="movement-add-another-2" name="movement-add-another" type="radio" value="no" {% if addAnother == 'no' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="movement-add-another-2">No</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

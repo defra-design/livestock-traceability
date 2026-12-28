@@ -1,11 +1,28 @@
 {% extends "layouts/main-backoffice.html" %}
 
-{% set pageName = "Livestock back office MVP version 4 prototype" %}
+{# Home page for a signed in member of back office staff. The data comes from
+   app/routes/back-office/mvp-v4/home.js. #}
+
+{% set pageName = "Home" %}
 
 {% block header %}
 {% include "./components/_navigation.html" %}
 {% endblock %}
 
-{# Left blank for now: the links to each journey are on the services page #}
 {% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-2">
+      <span class="govuk-caption-l">{{ user.team }}</span>
+      {{ user.name }}
+    </h1>
+    <p class="govuk-hint govuk-!-margin-bottom-0">You last signed in on {{ lastSignedIn }}</p>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+  </div>
+</div>
+
 {% endblock %}

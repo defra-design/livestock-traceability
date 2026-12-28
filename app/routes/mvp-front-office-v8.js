@@ -509,9 +509,19 @@ router.get('/mvp-front-office/v8/my-holdings/holding-overview', (req, res) => {
     (animal) => animal.status !== 'Deceased' && animal.status !== 'Sold'
   )
 
-  const errorRecordsCount = 3
+  // The totals match the lists each card links to
+  const errorRecordsCount = getErrorRecords().filter((record) => !record.hidden).length
 
-  res.render('mvp-front-office/v8/my-holdings/holding-overview', { holding, cattle, errorRecordsCount })
+  // The rows on the in progress page are written in its template: 3 births,
+  // 2 movements and 1 death. Update this if they change.
+  const inProgressCount = 6
+
+  res.render('mvp-front-office/v8/my-holdings/holding-overview', {
+    holding,
+    cattleCount: cattle.length,
+    inProgressCount,
+    errorRecordsCount
+  })
 })
 
 router.get('/mvp-front-office/v8/my-holdings', (req, res) => {

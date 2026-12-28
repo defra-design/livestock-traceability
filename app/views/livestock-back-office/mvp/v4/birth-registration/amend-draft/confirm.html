@@ -7,9 +7,14 @@
 
 {% endblock %}
 
-{% set what = "this draft application" if animals | length == 1 else "these " ~ (animals | length) ~ " draft applications" %}
-{% set question = "Are you sure you want to " ~ action ~ " " ~ what ~ "?" %}
-{% set pageName = question %}
+{# Submit matches the register a birth submission page. Delete has the same layout with its own wording. #}
+{% set count = animals | length %}
+{% set isDelete = action == "delete" %}
+{% if isDelete %}
+{% set pageName = "Delete draft animal " ~ ("record" if count == 1 else "records") %}
+{% else %}
+{% set pageName = "Now submit your cattle registration" %}
+{% endif %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}
@@ -26,37 +31,26 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    <span class="govuk-caption-l">Amend a draft animal record</span>
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+
+    {% if isDelete %}
+    <p class="govuk-body">Deleted drafts cannot be recovered. {{ "This animal" if count == 1 else "These animals" }} will not be registered.</p>
+    {% else %}
+    <p class="govuk-body">By submitting this cattle birth report you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">You are {{ "deleting" if isDelete else "registering" }} {{ count }} {{ "draft" if isDelete else "animal" }}{{ "" if count == 1 else "s" }}</h2>
+    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-7">
+      {% for animal in animals %}
+      <li>{{ animal['ear-tag-number'] }}</li>
+      {% endfor %}
+    </ul>
+
     <form action="{{ base }}/holding/{{ holding.id }}/confirm" method="post" novalidate>
-
-      <div class="govuk-form-group">
-        <fieldset class="govuk-fieldset">
-          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-            <h1 class="govuk-fieldset__heading">
-              {{ question }}
-            </h1>
-          </legend>
-          {% if animals | length == 1 %}
-          <p class="govuk-body">{{ animals[0]['ear-tag-number'] }}</p>
-          {% else %}
-          <ul class="govuk-list">
-            {% for animal in animals %}
-            <li>{{ animal['ear-tag-number'] }}</li>
-            {% endfor %}
-          </ul>
-          {% endif %}
-
-          <div class="govuk-button-group">
-            <button type="submit" class="govuk-button" data-module="govuk-button">
-              Yes
-            </button>
-            <a href="{{ summaryHref }}" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
-              No
-            </a>
-          </div>
-
-        </fieldset>
-      </div>
-
+      <button type="submit" class="govuk-button{{ " govuk-button--warning" if isDelete }}" data-module="govuk-button">
+        {{ ("Delete draft" if count == 1 else "Delete drafts") if isDelete else "Accept and send" }}
+      </button>
     </form>
 
   </div>

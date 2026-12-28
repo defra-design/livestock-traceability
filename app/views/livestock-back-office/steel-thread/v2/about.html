@@ -1,0 +1,24 @@
+{% extends "layouts/prototype-about.html" %}
+
+{% set prototypeName = "Steel Thread version 2" %}
+{% set prototypeHref = "/livestock-back-office/steel-thread/v2/" %}
+{% set prototypeDate = "September 2026" %}
+{% set prototypeAuthor = "Richard Hatton" %}
+{% set prototypeStatus = "Reviewed by BCMS on 9 September 2026" %}
+
+{% block aboutContent %}
+    <p class="govuk-body">
+      Earlier versions of the stripped-back Steel thread prototype.
+    </p>
+    <p class="govuk-body">
+      Full initial version for finding and viewing records, designed after the initial session at the BCMS office.
+      It includes:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>animal search and animal details</li>
+      <li>animal history</li>
+      <li>holding search and details based on the front office</li>
+      <li>keeper search</li>
+    </ul>
+{% endblock %}

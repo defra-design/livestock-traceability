@@ -1,0 +1,23 @@
+{% extends "layouts/prototype-about.html" %}
+
+{% set prototypeName = "MVP version 1" %}
+{% set prototypeHref = "/livestock-back-office/mvp/v1/" %}
+{% set prototypeDate = "September 2026" %}
+{% set prototypeAuthor = "Richard Hatton" %}
+{% set prototypeStatus = "Tested 29 to 30 Sept" %}
+{% set researchHref = "https://app.mural.co/t/defraallcompany8330/m/defraallcompany8330/1783945103663/e9bf709b6db698634c9bf5d6f8381b7023640479?wid=0-1788964107886" %}
+
+{% block aboutContent %}
+    <p class="govuk-body">
+      A stripped back version of <a href="/livestock-back-office/exploratory/v3/" class="govuk-link"> Exploratory - version 3
+      </a>. This should be seen as a fuller prototype building on the Steel thread and selected exploratory work.
+      The current focus includes:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>updated animal search results, including status, more inline with data points</li>
+      <li>changes to the animal details page</li>
+      <li>birth place added to animal details, with dam and sire moved higher in the page</li>
+      <li>changes to the holding details with introduction of registered keeper details</li>
+    </ul>
+{% endblock %}

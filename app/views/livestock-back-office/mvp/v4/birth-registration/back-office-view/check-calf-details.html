@@ -19,29 +19,44 @@
 
 {% block content %}
 
+{# Shown for any answer that is needed but missing. Optional answers use plain text. #}
+{% set notSupplied = '<strong class="govuk-tag govuk-tag--red">Not supplied</strong>' | safe %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds-from-desktop">
 
+    <span class="govuk-caption-l">Register a cattle birth</span>
     <h1 class="govuk-heading-l">Check calf details</h1>
 
     {# Every Change link goes back to the single page form, at the field #}
     {% set changeHref = "/livestock-back-office/mvp/v4/birth-registration/back-office-view" %}
 
+    {# Shown if any row below says Not supplied, except the sire details, which are optional #}
+    {% set hasDob = data['dob-day'] and data['dob-month'] and data['dob-year'] %}
+    {% set hasDam = data['dam-type'] and data['genetic-dam-number'] and (data['dam-type'] != 'surrogate' or data['surrogate-dam-number']) %}
+    {% if not (receiptParts and data['ear-tag-number'] and hasDob and data['sex'] and data['breed'] and hasDam) %}
+    <div class="govuk-warning-text">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-visually-hidden">Warning</span>
+        Some details have not been supplied. This animal will be saved as a draft and will not be sent for registration.
+      </strong>
+    </div>
+    {% endif %}
+
     <dl class="govuk-summary-list govuk-!-margin-bottom-9">
 
-      {# The date picker gives a single d/m/yyyy value #}
-      {% set receiptParts = (data['date-of-receipt'] or '').trim().split('/') %}
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Date of receipt</dt>
-        <dd class="govuk-summary-list__value">{% if receiptParts | length == 3 and receiptParts[0] and receiptParts[1] and receiptParts[2] %}{{ receiptParts[0] }} {{ ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][receiptParts[1] | int] }} {{ receiptParts[2] }}{% else %}Not supplied{% endif %}</dd>
+        <dd class="govuk-summary-list__value">{% if receiptParts %}{{ receiptParts[0] }} {{ ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][receiptParts[1] | int] }} {{ receiptParts[2] }}{% else %}{{ notSupplied }}{% endif %}</dd>
         <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="{{ changeHref }}#date-of-receipt">Change<span class="govuk-visually-hidden"> date of receipt</span></a>
+          <a class="govuk-link" href="{{ changeHref }}#date-of-receipt-type">Change<span class="govuk-visually-hidden"> date of receipt</span></a>
         </dd>
       </div>
 
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Animal ear tag number</dt>
-        <dd class="govuk-summary-list__value">{{ data['ear-tag-number'] if data['ear-tag-number'] else 'Not supplied' }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['ear-tag-number'] if data['ear-tag-number'] else notSupplied }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="{{ changeHref }}#ear-tag-number">Change<span class="govuk-visually-hidden"> ear tag number</span></a>
         </dd>
@@ -49,7 +64,7 @@
 
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Date of birth</dt>
-        <dd class="govuk-summary-list__value">{% if data['dob-day'] and data['dob-month'] and data['dob-year'] %}{{ data['dob-day'] }} {{ ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][data['dob-month'] | int] }} {{ data['dob-year'] }}{% else %}Not supplied{% endif %}</dd>
+        <dd class="govuk-summary-list__value">{% if data['dob-day'] and data['dob-month'] and data['dob-year'] %}{{ data['dob-day'] }} {{ ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][data['dob-month'] | int] }} {{ data['dob-year'] }}{% else %}{{ notSupplied }}{% endif %}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="{{ changeHref }}#dob">Change<span class="govuk-visually-hidden"> date of birth</span></a>
         </dd>
@@ -57,7 +72,7 @@
 
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Sex</dt>
-        <dd class="govuk-summary-list__value">{{ data['sex'] | capitalize if data['sex'] else 'Not supplied' }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['sex'] | capitalize if data['sex'] else notSupplied }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="{{ changeHref }}#sex">Change<span class="govuk-visually-hidden"> sex</span></a>
         </dd>
@@ -65,7 +80,7 @@
 
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Breed</dt>
-        <dd class="govuk-summary-list__value">{{ data['breed'] if data['breed'] else 'Not supplied' }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['breed'] if data['breed'] else notSupplied }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="{{ changeHref }}#breed">Change<span class="govuk-visually-hidden"> breed</span></a>
         </dd>
@@ -73,7 +88,7 @@
 
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Dam type</dt>
-        <dd class="govuk-summary-list__value">{{ data['dam-type'] | capitalize if data['dam-type'] else 'Not supplied' }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['dam-type'] | capitalize if data['dam-type'] else notSupplied }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="{{ changeHref }}#dam-type">Change<span class="govuk-visually-hidden"> dam type</span></a>
         </dd>
@@ -82,14 +97,14 @@
       {% if data['dam-type'] == 'surrogate' %}
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Genetic dam ear tag number</dt>
-        <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] if data['genetic-dam-number'] else 'Not supplied' }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] if data['genetic-dam-number'] else notSupplied }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="{{ changeHref }}#surrogate-genetic-dam-number">Change<span class="govuk-visually-hidden"> genetic dam ear tag number</span></a>
         </dd>
       </div>
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Surrogate dam ear tag number</dt>
-        <dd class="govuk-summary-list__value">{{ data['surrogate-dam-number'] if data['surrogate-dam-number'] else 'Not supplied' }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['surrogate-dam-number'] if data['surrogate-dam-number'] else notSupplied }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="{{ changeHref }}#surrogate-dam-number">Change<span class="govuk-visually-hidden"> surrogate dam ear tag number</span></a>
         </dd>
@@ -97,7 +112,7 @@
       {% else %}
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Genetic dam ear tag number</dt>
-        <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] if data['genetic-dam-number'] else 'Not supplied' }}</dd>
+        <dd class="govuk-summary-list__value">{{ data['genetic-dam-number'] if data['genetic-dam-number'] else notSupplied }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="{{ changeHref }}#genetic-dam-number">Change<span class="govuk-visually-hidden"> genetic dam ear tag number</span></a>
         </dd>

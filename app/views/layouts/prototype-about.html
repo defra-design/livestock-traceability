@@ -1,0 +1,61 @@
+{#
+About page for a prototype, linked from the versions table on /livestock-back-office.
+Pages set prototypeName, prototypeHref, prototypeDate and prototypeAuthor, and
+optionally prototypeStatus, prototypeRelease and researchHref, then fill the
+aboutContent block with the description.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "About " + prototypeName %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/livestock-back-office"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">About {{ prototypeName }}</h1>
+
+    {% block aboutContent %}{% endblock %}
+
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date</dt>
+        <dd class="govuk-summary-list__value">{{ prototypeDate }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Author</dt>
+        <dd class="govuk-summary-list__value">{{ prototypeAuthor }}</dd>
+      </div>
+      {% if prototypeRelease %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Status</dt>
+        <dd class="govuk-summary-list__value">{{ prototypeRelease }}</dd>
+      </div>
+      {% endif %}
+      {% if prototypeStatus %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Testing</dt>
+        <dd class="govuk-summary-list__value">
+          {{ prototypeStatus }}
+          {% if researchHref %}<br><a class="govuk-link" href="{{ researchHref }}">View research findings notes</a>{% endif %}
+        </dd>
+      </div>
+      {% endif %}
+    </dl>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="{{ prototypeHref }}">View the prototype</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}
