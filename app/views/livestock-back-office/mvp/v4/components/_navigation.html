@@ -3,18 +3,18 @@
 
 {% set v4Href = "/livestock-back-office/mvp/v4" %}
 
-{# Primary navigation. Profile and Sign out are placeholders until those
-   pages exist. #}
+{# Primary navigation. Sign out is a placeholder until that
+   page exists. #}
 {% set primaryNavItems = [
   { href: v4Href ~ "/", text: "Home" },
   { href: v4Href ~ "/services", text: "Services" },
   { href: v4Href ~ "/search", text: "Search" },
   { href: v4Href ~ "/documentation", text: "Documentation" },
-  { href: "#", text: "Profile" },
+  { href: v4Href ~ "/profile", text: "Profile" },
   { href: "#", text: "Sign out", classes: "app-defra-header__navigation-item--right" }
 ] %}
 
-{# Highlight Home, Services and Search on their own pages, and Documentation on all of its pages #}
+{# Highlight Home, Services, Search and Profile on their own pages, and Documentation on all of its pages #}
 {% set primaryNavSelected = "" %}
 {% set primaryNavPath = currentPath | default("", true) %}
 {% if primaryNavPath == v4Href or primaryNavPath == v4Href ~ "/" %}
@@ -23,6 +23,8 @@
   {% set primaryNavSelected = v4Href ~ "/services" %}
 {% elif primaryNavPath == v4Href ~ "/search" or primaryNavPath == v4Href ~ "/search/" %}
   {% set primaryNavSelected = v4Href ~ "/search" %}
+{% elif primaryNavPath == v4Href ~ "/profile" or primaryNavPath == v4Href ~ "/profile/" %}
+  {% set primaryNavSelected = v4Href ~ "/profile" %}
 {% elif primaryNavPath.indexOf(v4Href ~ "/documentation") == 0 %}
   {% set primaryNavSelected = v4Href ~ "/documentation" %}
 {% endif %}

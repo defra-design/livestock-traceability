@@ -1,0 +1,37 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{# Profile of the signed in member of staff, based on My profile in the front
+   office. The data comes from app/routes/back-office/mvp-v4/home.js. #}
+
+{% set pageName = "Profile" %}
+
+{% block header %}
+{% include "./components/_navigation.html" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Profile</h1>
+
+    <dl class="govuk-summary-list">
+      {% for row in [
+        { key: "Name", value: user.name },
+        { key: "Email address", value: user.email },
+        { key: "Phone number", value: user.phone },
+        { key: "Staff ID", value: user.staffId },
+        { key: "Team", value: user.team }
+      ] %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">{{ row.key }}</dt>
+        <dd class="govuk-summary-list__value">{{ row.value }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+
+  </div>
+</div>
+
+{% endblock %}
