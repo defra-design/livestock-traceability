@@ -9,6 +9,7 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
+const { trailMiddleware } = require('../../../data/back-office-v4-trail.js')
 const { animals } = require('../../../data/table-data/versions/v4/livestock.json')
 const { holdings } = require('../../../data/table-data/versions/v4/holdings.json')
 const { users: keepers } = require('../../../data/table-data/versions/v4/users.json')
@@ -210,7 +211,7 @@ function paginate(items, requestedPage, pageHref) {
   }
 }
 
-router.get(BASE, (req, res) => {
+router.get(BASE, trailMiddleware, (req, res) => {
   const submitted = req.query.search !== undefined
   const search = single(req.query.search)
   const requested = single(req.query.show)
@@ -231,7 +232,10 @@ router.get(BASE, (req, res) => {
   }
 
   const exact = !requested && exactRecord(search)
-  if (exact) return res.redirect(`${exact}?fromSearchAll=${encodeURIComponent(search)}${includeQuery}`)
+  if (exact) {
+    const type = exact.includes('/cattle/') ? 'animals' : 'holdings'
+    return res.redirect(res.locals.recordHref(exact, `${BASE}?search=${encodeURIComponent(search)}&show=${type}${includeQuery}`))
+  }
 
   const found = {
     animals: findAnimals(search),
@@ -278,8 +282,8 @@ router.get(BASE, (req, res) => {
       href: tabHref(tab),
       current: tab === show
     })),
-    // Added to record links, so Back returns to these results
-    returnQuery: `fromSearchAll=${encodeURIComponent(search)}&show=${show}${includeQuery}${sortQuery}${results.page > 1 ? `&page=${results.page}` : ''}`
+    // Where Back returns to from a record: these results, in this order
+    resultsHref: `${tabHref(show)}${sortQuery}${results.page > 1 ? `&page=${results.page}` : ''}`
   })
 })
 

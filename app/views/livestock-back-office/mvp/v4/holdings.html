@@ -154,7 +154,7 @@ href: currentBaseUrl+"home"
               <th scope="col" class="govuk-table__header app-table__cell--no-wrap">
                   <a
                           class="govuk-link"
-                          href="/{{ baseURL }}/holdings/{{ holding.id }}?fromSearch={{ query.search | urlencode }}"
+                          href="{{ recordHref('/' ~ baseURL ~ '/holdings/' ~ holding.id) }}"
                   >
                       {{ holding.cph }}
                   </a>

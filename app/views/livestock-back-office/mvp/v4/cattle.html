@@ -135,7 +135,7 @@ href: currentBaseUrl+"home"
         <th scope="row" class="govuk-table__header app-table__cell--no-wrap ">
 
 
-<a class="govuk-link app-ear-tag-link" href="/{{baseURL}}/cattle/{{ animal.earTagNumber }}?fromSearch={{query.search | urlencode}}">
+<a class="govuk-link app-ear-tag-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.earTagNumber) }}">
   <span class="govuk-visually-hidden app-ear-tag__accessible">
     {{ animal.earTagNumber | formatReference }}
   </span>

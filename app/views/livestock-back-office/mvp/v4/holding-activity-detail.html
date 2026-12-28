@@ -1,0 +1,95 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{# One submission from the activity history, as in the front office #}
+
+{% set isBirth = submission.kind == "birth" %}
+{% set pageName = "Registration details" if isBirth else "Report details" %}
+
+{% block header %}
+{% include "./components/_navigation.html" %}
+{% endblock %}
+
+{% block beforeContent %}
+{% include "./components/_back-link.html" %}
+{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <style>
+    /* Only show the pane's outline for keyboard users, who need it to scroll */
+    .moj-scrollable-pane:focus:not(:focus-visible) {
+      outline: none;
+      box-shadow: none;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      {% for row in [
+        { key: "Registration date" if isBirth else "Report date", value: submission.date | shortDateFormat },
+        { key: "Type", value: submission.type },
+        { key: "Reporter", value: submission.reporter }
+      ] %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">{{ row.key }}</dt>
+        <dd class="govuk-summary-list__value">{{ row.value }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% set count = submission.animals | length %}
+    <h2 class="govuk-heading-m">{{ count }} {{ "animal" if count == 1 else "animals" }} {{ "registered" if isBirth else "reported" }}</h2>
+
+    <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Animals {{ "registered" if isBirth else "reported" }}">
+      <table class="govuk-table">
+        <caption class="govuk-table__caption govuk-visually-hidden">Animals {{ "registered" if isBirth else "reported" }}</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Ear tag number</th>
+            <th scope="col" class="govuk-table__header">Date of birth</th>
+            {% if not isBirth %}
+            <th scope="col" class="govuk-table__header">{{ "Date of death" if submission.kind == "death" else "Movement date" }}</th>
+            {% endif %}
+            <th scope="col" class="govuk-table__header">Sex</th>
+            <th scope="col" class="govuk-table__header">Breed</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for animal in submission.animals %}
+          <tr class="govuk-table__row">
+            {# A birth still in progress has no animal record to link to #}
+            <td class="govuk-table__cell app-table__cell--no-wrap">{% if animal.hasRecord %}<a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.earTagNumber) }}">{{ animal.earTagNumber | formatReference }}</a>{% else %}{{ animal.earTagNumber | formatReference }}{% endif %}</td>
+            <td class="govuk-table__cell app-table__cell--no-wrap">{{ animal.dateOfBirth | shortDateFormat }}</td>
+            {% if not isBirth %}
+            <td class="govuk-table__cell app-table__cell--no-wrap">{{ animal.happened | shortDateFormat }}</td>
+            {% endif %}
+            <td class="govuk-table__cell">{{ animal.sex }}</td>
+            <td class="govuk-table__cell"><abbr title="{{ animal.breed.name }}">{{ animal.breed.code }}</abbr><span class="govuk-visually-hidden">, {{ animal.breed.name }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="govuk-body">
+      {% if count == 1 %}Showing 1 result{% else %}Showing 1 to {{ count }} of {{ count }} results{% endif %}
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

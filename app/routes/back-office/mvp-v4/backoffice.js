@@ -10,8 +10,14 @@ const linkedAnimals = require('../../../data/table-data/versions/v4/livestock.js
 const linkedEvents = require('../../../data/table-data/versions/v4/events-linked.json');
 const linkedHoldings = require('../../../data/table-data/versions/v4/holdings.json');
 const linkedKeepers = require('../../../data/table-data/versions/v4/users.json');
+const { trailMiddleware } = require('../../../data/back-office-v4-trail.js');
+const { getActivity } = require('../../../data/back-office-v4-activity.js');
+const { getInProgress } = require('../../../data/back-office-v4-in-progress.js');
+const { suspenseAnimals } = require('./birth-registration-amend-suspense.js');
 
 module.exports = router;
+
+router.get(new RegExp('^/' + baseURL + '/(cattle|holdings|users)(/|$)'), trailMiddleware);
 
 
 /**
@@ -1730,6 +1736,10 @@ router.get('/' + baseURL + '/holdings/:id/overview', (req, res) => {
 
   return res.render(baseURL + '/holding-overview', {
     holding,
+    // The same animals as the cattle register it links to
+    cattleCount: getHoldingRegisterCattle(req, holding).cattle.length,
+    inProgressCount: getInProgress(holding).total,
+    errorRecordsCount: getErrorRecords(req, holding).length,
     baseURL
   });
 });
@@ -1779,6 +1789,77 @@ router.get('/' + baseURL + '/holdings/:id/cattle-register', (req, res) => {
   });
 });
 
+// Cattle with errors are the holding's animals in suspense, so submitting or
+// deleting one in that service takes it off the list
+function getErrorRecords(req, holding) {
+  return suspenseAnimals(
+    req.session.data,
+    getHoldingsData().holdings.find(({ id }) => id === holding.id)
+  );
+}
+
+/**
+ * In progress
+ */
+router.get('/' + baseURL + '/holdings/:id/in-progress', (req, res) => {
+  const holding = getHoldingsData().holdings.find(({ id }) => id === req.params.id);
+
+  if (!holding) {
+    return res.status(404).render(baseURL + '/404', {
+      pageTitle: 'Holding not found'
+    });
+  }
+
+  return res.render(baseURL + '/holding-in-progress', {
+    holding,
+    inProgress: getInProgress(holding),
+    baseURL
+  });
+});
+
+/**
+ * Activity history, and the details of one submission
+ */
+router.get('/' + baseURL + '/holdings/:id/activity-history', (req, res) => {
+  const holding = getHoldingsData().holdings.find(({ id }) => id === req.params.id);
+
+  if (!holding) {
+    return res.status(404).render(baseURL + '/404', {
+      pageTitle: 'Holding not found'
+    });
+  }
+
+  const activity = getActivity(holding);
+  const pageSize = 25;
+  const pageDetails = getHoldingRegisterPagination(req, activity.length, pageSize);
+
+  return res.render(baseURL + '/holding-activity-history', {
+    holding,
+    activity: activity.slice(pageDetails.startIndex, pageDetails.endIndex),
+    total: activity.length,
+    page: pageDetails.currentPage,
+    showingFrom: pageDetails.pageStart,
+    showingTo: pageDetails.pageEnd,
+    pagination: activity.length > pageSize ? pageDetails.pagination : null,
+    baseURL
+  });
+});
+
+router.get('/' + baseURL + '/holdings/:id/activity-history/:submissionId', (req, res) => {
+  const holding = getHoldingsData().holdings.find(({ id }) => id === req.params.id);
+  const submission = holding && getActivity(holding).find(({ id }) => id === req.params.submissionId);
+
+  if (!submission) {
+    return res.redirect('/' + baseURL + (holding ? '/holdings/' + holding.id + '/activity-history' : '/search'));
+  }
+
+  return res.render(baseURL + '/holding-activity-detail', {
+    holding,
+    submission,
+    baseURL
+  });
+});
+
 /**
  * Animal error record
  */
@@ -1797,6 +1878,7 @@ router.get('/' + baseURL + '/holdings/:id/animal-error-record', (req, res) => {
 
     return res.render(baseURL + '/holding-error-record', {
         holding,
+        errorRecords: getErrorRecords(req, holding),
         baseURL
     });
 });

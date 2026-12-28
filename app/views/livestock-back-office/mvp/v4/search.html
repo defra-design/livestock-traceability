@@ -164,7 +164,7 @@
     <tbody class="govuk-table__body">
       {% for animal in section.items %}
       <tr class="govuk-table__row">
-        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-ear-tag-link" href="{{ root }}/cattle/{{ animal.earTagNumber }}?{{ returnQuery }}">{{ earTag(animal.earTagNumber) }}</a></td>
+        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-ear-tag-link" href="{{ recordHref(root ~ "/cattle/" ~ animal.earTagNumber, resultsHref) }}">{{ earTag(animal.earTagNumber) }}</a></td>
         <td class="govuk-table__cell app-table__cell--no-wrap">{{ animal.dateOfBirth | shortDateFormat }}</td>
         <td class="govuk-table__cell">{{ animal.sex | first }}<span class="govuk-visually-hidden">, {{ animal.sex }}</span></td>
         <td class="govuk-table__cell"><abbr title="{{ animal.breed.name }}">{{ animal.breed.code }}</abbr><span class="govuk-visually-hidden">, {{ animal.breed.name }}</span></td>
@@ -177,7 +177,7 @@
           {{ animal.status }}
           {%- endif -%}
         </td>
-        <td class="govuk-table__cell"><a class="govuk-link" href="{{ root }}/holdings/{{ animal.holding.id }}?{{ returnQuery }}">{{ animal.cph }}</a></td>
+        <td class="govuk-table__cell"><a class="govuk-link" href="{{ recordHref(root ~ "/holdings/" ~ animal.holding.id, resultsHref) }}">{{ animal.cph }}</a></td>
       </tr>
       {% endfor %}
     </tbody>
@@ -186,7 +186,7 @@
     <tbody class="govuk-table__body">
       {% for holding in section.items %}
       <tr class="govuk-table__row">
-        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ root }}/holdings/{{ holding.id }}?{{ returnQuery }}">{{ holding.cph }}</a></td>
+        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ recordHref(root ~ "/holdings/" ~ holding.id, resultsHref) }}">{{ holding.cph }}</a></td>
         <td class="govuk-table__cell">{{ holding.holdingName }}</td>
         <td class="govuk-table__cell">{{ holding.address.town }}, {{ holding.address.county }}, {{ holding.address.postcode }}</td>
         {# Hidden for now – not deleted
@@ -202,7 +202,7 @@
     <tbody class="govuk-table__body">
       {% for keeper in section.items %}
       <tr class="govuk-table__row">
-        <td class="govuk-table__cell"><a class="govuk-link" href="{{ root }}/users/{{ keeper.id }}?{{ returnQuery }}">{{ keeper.name }}</a></td>
+        <td class="govuk-table__cell"><a class="govuk-link" href="{{ recordHref(root ~ "/users/" ~ keeper.id, resultsHref) }}">{{ keeper.name }}</a></td>
         <td class="govuk-table__cell">{{ keeper.address.town }}, {{ keeper.address.county }}, {{ keeper.address.postcode }}</td>
         <td class="govuk-table__cell app-table__cell--no-wrap">{{ keeper.phone }}</td>
         <td class="govuk-table__cell">{{ keeper.holdings | length }}</td>

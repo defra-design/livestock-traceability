@@ -2,7 +2,7 @@
 
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
-{% set pageName="Cattle register" %}
+{% set pageName="Cattle on holding" %}
 
 {% set activeNav = "holdings" %}
 
@@ -14,8 +14,7 @@
 
 {% block beforeContent %}
 
-{% set currentBaseUrl = '/' + baseURL + '/' %}
-{% block filterBar %}{% include "./components/_return-link-holding.html" %}{% endblock %}
+{% include "./components/_back-link.html" %}
 {% endblock %}
 
 {% block content %}
@@ -25,15 +24,8 @@
 {%- from "govuk/components/table/macro.njk" import govukTable -%}
 
 
-        <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">
-            <span class="govuk-caption-l">
-                {{ holding.cph }}
-            </span>
-            {{ holding.holdingName }}
-        </h1>
-       <!-- Import sub navigation and set which tab is active-->
-{% set currentTab = 'records'%}
-{% block subnav %}{% include "./components/_subnav-holding.html" %}{% endblock %}
+<span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
+<h1 class="govuk-heading-l">Cattle on holding</h1>
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
@@ -42,9 +34,9 @@
         method="get"
         action="{{ currentPath }}"
 >
-  {% if query.fromSearch %}
-    <input type="hidden" name="fromSearch" value="{{ query.fromSearch }}">
-  {% endif %}
+  {% for page in trail %}
+    <input type="hidden" name="back" value="{{ page }}">
+  {% endfor %}
   <div class="govuk-form-group">
     <h2 class="govuk-label-wrapper">
       <label class="govuk-label govuk-label--m" for="search">
@@ -85,7 +77,7 @@
 
         {% if search %}
         <p class="govuk-body">
-          <a class="govuk-link" href="{{ currentPath }}{% if query.fromSearch %}?fromSearch={{ query.fromSearch | urlencode }}{% endif %}">
+          <a class="govuk-link" href="{{ tabHref(currentPath) }}">
             Clear search
           </a>
         </p>
@@ -117,7 +109,7 @@
     {% set registrationSort = animal.dateOfRegistration.slice(6,10) + animal.dateOfRegistration.slice(3,5) + animal.dateOfRegistration.slice(0,2) %}
     <tr class="govuk-table__row">
         <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ animal.earTagNumber.slice(2,12) }}">
-            <a class="govuk-link" href="/{{ baseURL }}/cattle/{{ animal.earTagNumber }}?fromHolding={{ holding.id }}">
+            <a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.earTagNumber) }}">
                 {{ animal.earTagNumber | formatReference }}
             </a>
         </td>

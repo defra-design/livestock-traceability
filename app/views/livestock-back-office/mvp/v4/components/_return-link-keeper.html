@@ -1,6 +1,0 @@
-{# Back to the search across all records, or to Find a keeper #}
-{% if query.fromSearchAll %}
-<a class="govuk-back-link" href="/{{ baseURL }}/search?search={{ query.fromSearchAll | urlencode }}&show={{ (query.show or 'keepers') | urlencode }}{% for name in ['include', 'sort', 'order', 'page'] %}{% if query[name] %}&{{ name }}={{ query[name] | urlencode }}{% endif %}{% endfor %}">Back</a>
-{% else %}
-<a class="govuk-back-link" href="/{{ baseURL }}/users">Back</a>
-{% endif %}
