@@ -1,19 +1,19 @@
 {% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 
+{% set keeper = "/mvp-front-office/v8" %}
 {% set journey = docsBase ~ "/report-a-cattle-death" %}
 
 {% block docsContent %}
 
-{% call example("Animal registered on holding") %}
-<span class="govuk-caption-l">Report a cattle death</span>
-<p class="govuk-heading-l">Animal details</p>
-
+{% call example("Is the animal registered?") %}
 <div class="govuk-form-group">
   <fieldset class="govuk-fieldset" aria-describedby="example-is-registered-hint">
-    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">Animal registered on holding</legend>
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+      <span class="govuk-fieldset__heading">Is the animal registered on your holding?</span>
+    </legend>
     <div id="example-is-registered-hint" class="govuk-hint">Select no if the animal has been given an animal ear tag number but died before being registered on the Livestock Reporting System.</div>
-    <div class="govuk-radios" data-module="govuk-radios">
+    <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
       <div class="govuk-radios__item">
         <input class="govuk-radios__input" id="example-is-registered" name="example-is-registered" type="radio" value="yes">
         <label class="govuk-label govuk-radios__label" for="example-is-registered">Yes</label>
@@ -40,11 +40,11 @@
       <dl class="govuk-summary-list">
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">Yes</dt>
-          <dd class="govuk-summary-list__value">The animal is already registered on the holding. You only need the date of death and ear tag.</dd>
+          <dd class="govuk-summary-list__value">The animal is already on the keeper's holding. They only give the date of death and ear tag.</dd>
         </div>
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">No</dt>
-          <dd class="govuk-summary-list__value">The animal was tagged but died before it was registered. You also need its date of birth, sex and breed.</dd>
+          <dd class="govuk-summary-list__value">The animal was tagged but died before it was registered. They also give its date of birth, sex and breed.</dd>
         </div>
       </dl>
     </div>
@@ -52,20 +52,10 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Holding details</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Errors the keeper may see</span>
       </h3>
     </div>
     <div id="docs-sections-content-2" class="govuk-accordion__section-content">
-      <p class="govuk-body">The holding you chose shows at the side of this screen and the animal details screens. Use it to check you have the right holding. It also links to this guide.</p>
-    </div>
-  </div>
-  <div class="govuk-accordion__section">
-    <div class="govuk-accordion__section-header">
-      <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Errors you may see</span>
-      </h3>
-    </div>
-    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
       <table class="govuk-table">
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
@@ -75,7 +65,7 @@
         </thead>
         <tbody class="govuk-table__body">
           <tr class="govuk-table__row">
-            <td class="govuk-table__cell">Select if the animal is already registered to the holding</td>
+            <td class="govuk-table__cell">Select if the animal is already registered to your holding</td>
             <td class="govuk-table__cell">Neither Yes nor No was chosen</td>
           </tr>
         </tbody>
@@ -85,11 +75,11 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-4">Where you go next</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
       </h3>
     </div>
-    <div id="docs-sections-content-4" class="govuk-accordion__section-content">
-      <p class="govuk-body">Yes takes you to <a class="govuk-link" href="{{ journey }}/registered-animal">animal details for a registered animal</a>. No takes you to <a class="govuk-link" href="{{ journey }}/unregistered-animal">animal details for an animal that is not registered</a>.</p>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">Yes takes the keeper to <a class="govuk-link" href="{{ journey }}/registered-animal">animal details for a registered animal</a>. No takes them to <a class="govuk-link" href="{{ journey }}/unregistered-animal">animal details for an animal that is not registered</a>.</p>
     </div>
   </div>
 </div>

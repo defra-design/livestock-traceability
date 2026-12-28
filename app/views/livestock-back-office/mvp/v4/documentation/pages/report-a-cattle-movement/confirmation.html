@@ -1,85 +1,21 @@
 {% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 
+{# Shared by the on and off movement journeys. The screens match the keeper
+   service, mvp-front-office/v8/report-on-movement and report-off-movement. #}
 {% set journey = docsBase ~ "/report-a-cattle-" ~ direction ~ "-movement" %}
-{% set serviceCaption = "Report a cattle " ~ direction ~ " movement" %}
 {% set Direction = direction | capitalize %}
 
 {% block docsContent %}
 
 {% call example("Confirmation") %}
-<div class="govuk-notification-banner govuk-notification-banner--success" role="region" aria-labelledby="example-banner-title">
-  <div class="govuk-notification-banner__header">
-    <p class="govuk-notification-banner__title" id="example-banner-title">Success</p>
-  </div>
-  <div class="govuk-notification-banner__content">
-    <p class="govuk-notification-banner__heading">2 {{ direction }} movements reported</p>
-    <p class="govuk-body">Animal records may take up to 48 hours to update. The keeper will be notified if the report is successful or if we need further information.</p>
-  </div>
+<div class="govuk-panel govuk-panel--confirmation">
+  <p class="govuk-panel__title">2 movements reported</p>
 </div>
-<span class="govuk-caption-l">{{ serviceCaption }}</span>
-<p class="govuk-heading-l">Movement report receipt</p>
-<p class="govuk-heading-m">Submission</p>
-<dl class="govuk-summary-list govuk-!-margin-bottom-8">
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Reference</dt>
-    <dd class="govuk-summary-list__value">{{ "ON" if direction == "on" else "OFF" }}-54652938</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Type</dt>
-    <dd class="govuk-summary-list__value">Cattle {{ direction }} movement report</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Number of animals</dt>
-    <dd class="govuk-summary-list__value">2</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Started</dt>
-    <dd class="govuk-summary-list__value">14 April 2026 at 10:32am</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Submitted</dt>
-    <dd class="govuk-summary-list__value">14 April 2026 at 10:44am</dd>
-  </div>
-</dl>
-<p class="govuk-heading-m">Holding</p>
-<dl class="govuk-summary-list govuk-!-margin-bottom-8">
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">CPH</dt>
-    <dd class="govuk-summary-list__value">08/362/0088</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Holding name</dt>
-    <dd class="govuk-summary-list__value">High Fell Farm</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Business name</dt>
-    <dd class="govuk-summary-list__value">High Fell Farming Partnership</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Address</dt>
-    <dd class="govuk-summary-list__value">Moorland Road<br>Kendal<br>Cumbria<br>LA8 9HS</dd>
-  </div>
-</dl>
-<p class="govuk-heading-m">Submitted by</p>
-<dl class="govuk-summary-list govuk-!-margin-bottom-8">
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Name</dt>
-    <dd class="govuk-summary-list__value">Sarah Thompson</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Staff ID</dt>
-    <dd class="govuk-summary-list__value">BO-10427</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Team</dt>
-    <dd class="govuk-summary-list__value">Livestock support team</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Email</dt>
-    <dd class="govuk-summary-list__value">sarah.thompson@example.com</dd>
-  </div>
-</dl>
+<p class="govuk-body govuk-!-margin-top-6">We have received your movement report. You will also receive a confirmation email.</p>
+<p class="govuk-heading-m">What happens next</p>
+<p class="govuk-body">Records for all animals reported in the movement will be updated in the next 48 hours.</p>
+<p class="govuk-body">You will receive an email once your report has been reviewed if it is successful or we require further information.</p>
 <a href="#" class="govuk-button">Return to the homepage</a>
 {% endcall %}
 
@@ -88,47 +24,25 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What the receipt shows</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What happens next</span>
       </h3>
     </div>
     <div id="docs-sections-content-1" class="govuk-accordion__section-content">
-      <dl class="govuk-summary-list">
-        <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">Submission</dt>
-          <dd class="govuk-summary-list__value">The reference, the number of animals, and when the report was started and submitted</dd>
-        </div>
-        <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">Holding</dt>
-          <dd class="govuk-summary-list__value">The holding the report was sent for</dd>
-        </div>
-        <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">Submitted by</dt>
-          <dd class="govuk-summary-list__value">Your name, staff ID, team and email</dd>
-        </div>
-      </dl>
-    </div>
-  </div>
-  <div class="govuk-accordion__section">
-    <div class="govuk-accordion__section-header">
-      <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What happens next</span>
-      </h3>
-    </div>
-    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
       <ul class="govuk-list govuk-list--bullet">
-        <li>animal records can take up to 48 hours to update</li>
-        <li>the keeper is told if the report is successful or if more information is needed</li>
+        <li>the keeper gets a confirmation email</li>
+        <li>the records for the animals are updated within 48 hours</li>
+        <li>the keeper gets another email when the report has been reviewed, to say if it was successful or if more information is needed</li>
       </ul>
     </div>
   </div>
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where you go next</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Where the keeper goes next</span>
       </h3>
     </div>
-    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
-      <p class="govuk-body">Return to the homepage takes you back to the back office homepage. To report a movement for another holding, select {{ serviceCaption }} on the services page.</p>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      <p class="govuk-body">Return to the homepage takes the keeper back to their <a class="govuk-link" href="{{ journey }}/holding-overview">holding overview</a>.</p>
     </div>
   </div>
 </div>

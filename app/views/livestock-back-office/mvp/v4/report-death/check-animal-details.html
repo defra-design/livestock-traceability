@@ -47,7 +47,7 @@
         <dt class="govuk-summary-list__key">Date of receipt</dt>
         <dd class="govuk-summary-list__value">{{ animal.dateOfReceipt or 'Not supplied' }}</dd>
         <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="{{ detailsHref }}#death-date-of-receipt">Change<span class="govuk-visually-hidden"> date of receipt</span></a>
+          <a class="govuk-link" href="{{ detailsHref }}#{{ 'death-receipt-type' if data['death-is-registered'] == 'yes' else 'death-date-of-receipt' }}">Change<span class="govuk-visually-hidden"> date of receipt</span></a>
         </dd>
       </div>
 

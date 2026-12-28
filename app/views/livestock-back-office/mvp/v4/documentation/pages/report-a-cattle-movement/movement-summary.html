@@ -2,24 +2,24 @@
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 {% from "livestock-back-office/mvp/v4/documentation/_movement-data.html" import movementAnimals %}
 
+{# Shared by the on and off movement journeys. The screens match the keeper
+   service, mvp-front-office/v8/report-on-movement and report-off-movement. #}
 {% set journey = docsBase ~ "/report-a-cattle-" ~ direction ~ "-movement" %}
-{% set serviceCaption = "Report a cattle " ~ direction ~ " movement" %}
 {% set Direction = direction | capitalize %}
 
 {% block docsContent %}
 {% set animals = movementAnimals[direction] %}
 
-{% call example("Movement report preview") %}
-<span class="govuk-caption-l">{{ serviceCaption }}</span>
-<p class="govuk-heading-l">Movement report preview</p>
+{% call example(Direction ~ "-movement summary") %}
+<p class="govuk-heading-l">{{ Direction }}-movement summary</p>
 <table class="govuk-table">
   <thead class="govuk-table__head">
     <tr class="govuk-table__row">
       <th scope="col" class="govuk-table__header">Ear tag</th>
-      <th scope="col" class="govuk-table__header">{{ Direction }} movement date</th>
-      <th scope="col" class="govuk-table__header">Date of birth</th>
       <th scope="col" class="govuk-table__header">Sex</th>
       <th scope="col" class="govuk-table__header">Breed</th>
+      <th scope="col" class="govuk-table__header">Movement date</th>
+      <th scope="col" class="govuk-table__header">Status</th>
       <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
     </tr>
   </thead>
@@ -27,27 +27,26 @@
     {% for animal in animals %}
     <tr class="govuk-table__row">
       <td class="govuk-table__cell"><a class="govuk-link" href="#">{{ animal.earTag }}</a></td>
-      <td class="govuk-table__cell">12 April 2026</td>
-      <td class="govuk-table__cell">{{ animal.dob }}</td>
       <td class="govuk-table__cell">{{ animal.sex }}</td>
       <td class="govuk-table__cell"><abbr title="{{ animal.breedName }}">{{ animal.breedCode }}</abbr></td>
+      <td class="govuk-table__cell">12 April 2026</td>
+      <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Ready to send</strong></td>
       <td class="govuk-table__cell"><a class="govuk-link" href="#">Remove<span class="govuk-visually-hidden"> {{ animal.earTag }}</span></a></td>
     </tr>
     {% endfor %}
   </tbody>
 </table>
-<p class="govuk-body">Showing 1 to 2 of 2 results</p>
 <div class="govuk-form-group">
   <fieldset class="govuk-fieldset">
     <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">Add more animals</legend>
     <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
       <div class="govuk-radios__item">
-        <input class="govuk-radios__input" id="example-add-more" name="example-add-more" type="radio" value="yes">
-        <label class="govuk-label govuk-radios__label" for="example-add-more">Yes</label>
+        <input class="govuk-radios__input" id="example-add-another" name="example-add-another" type="radio" value="yes">
+        <label class="govuk-label govuk-radios__label" for="example-add-another">Yes</label>
       </div>
       <div class="govuk-radios__item">
-        <input class="govuk-radios__input" id="example-add-more-2" name="example-add-more" type="radio" value="no">
-        <label class="govuk-label govuk-radios__label" for="example-add-more-2">No</label>
+        <input class="govuk-radios__input" id="example-add-another-2" name="example-add-another" type="radio" value="no">
+        <label class="govuk-label govuk-radios__label" for="example-add-another-2">No</label>
       </div>
     </div>
   </fieldset>
@@ -60,27 +59,35 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What you can do</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">Statuses</span>
       </h3>
     </div>
     <div id="docs-sections-content-1" class="govuk-accordion__section-content">
-      <ul class="govuk-list govuk-list--bullet">
-        <li>select an ear tag to open that animal's <a class="govuk-link" href="{{ journey }}/check-movement-details">check movement details</a></li>
-        <li>select Remove to take an animal out of the report – see <a class="govuk-link" href="{{ journey }}/remove-an-animal">remove an animal</a></li>
-        <li>select a column heading to sort by that column</li>
-        <li>answer Yes to add another animal</li>
-        <li>answer No to continue and send the report</li>
-      </ul>
-      <p class="govuk-body">The table shows 25 animals a page. Use the page links under it to see the rest.</p>
+      <p class="govuk-body">Animals show as <strong class="govuk-tag govuk-tag--green">Ready to send</strong> once they have an ear tag and a movement date. The keeper has to give both before an animal is added, so every animal in the list should have this status.</p>
     </div>
   </div>
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Errors you may see</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What the keeper can do</span>
       </h3>
     </div>
     <div id="docs-sections-content-2" class="govuk-accordion__section-content">
+      <ul class="govuk-list govuk-list--bullet">
+        <li>select an ear tag to open that animal's <a class="govuk-link" href="{{ journey }}/check-details">check details</a></li>
+        <li>select Remove to take an animal out of the movement – see <a class="govuk-link" href="{{ journey }}/remove-an-animal">remove an animal</a></li>
+        <li>answer Yes to add another animal, which starts again at movement details</li>
+        <li>answer No to continue and send the movement report</li>
+      </ul>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Errors the keeper may see</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
       <table class="govuk-table">
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
@@ -95,7 +102,7 @@
           </tr>
           <tr class="govuk-table__row">
             <td class="govuk-table__cell">Add at least one animal before continuing</td>
-            <td class="govuk-table__cell">You chose No but there are no animals in the report</td>
+            <td class="govuk-table__cell">The keeper chose No but there are no animals in the movement</td>
           </tr>
         </tbody>
       </table>
@@ -104,11 +111,11 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where you go next</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-4">Where the keeper goes next</span>
       </h3>
     </div>
-    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
-      <p class="govuk-body">Answering No and selecting Continue takes you to <a class="govuk-link" href="{{ journey }}/submit">submit the report</a>. Answering Yes takes you back to <a class="govuk-link" href="{{ journey }}/movement-details">movement details</a> for the next animal.</p>
+    <div id="docs-sections-content-4" class="govuk-accordion__section-content">
+      <p class="govuk-body">Answering No and selecting Continue takes the keeper to <a class="govuk-link" href="{{ journey }}/submit">submit the movement report</a>. Answering Yes takes them back to <a class="govuk-link" href="{{ journey }}/movement-details">movement details</a> for the next animal.</p>
     </div>
   </div>
 </div>

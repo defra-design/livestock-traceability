@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Submission statement" %}
+{% set pageName="Now submit your cattle death report" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% block beforeContent %}
@@ -23,13 +23,16 @@
   <div class="govuk-grid-column-two-thirds">
 
     <span class="govuk-caption-l">Report a cattle death</span>
-    <h1 class="govuk-heading-l">Submission statement</h1>
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
 
-    <p class="govuk-body">Read this statement to the caller and check they agree before you send the report.</p>
+    <p class="govuk-body">By submitting this cattle death report you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>
 
-    <div class="govuk-inset-text">
-      <p class="govuk-body govuk-!-margin-bottom-0">“Before I submit the report on your behalf, please confirm that to the best of your knowledge the details you have given me today are correct. Yes or no.”</p>
-    </div>
+    <h2 class="govuk-heading-m">You are reporting {{ data['deaths'] | length }} {{ "death" if data['deaths'] | length == 1 else "deaths" }}</h2>
+    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-7">
+      {% for death in data['deaths'] %}
+      <li>{{ death['death-ear-tag-number'] }}</li>
+      {% endfor %}
+    </ul>
 
     <form method="post" action="/livestock-back-office/mvp/v4/report-death/submit" novalidate>
       <button type="submit" class="govuk-button" data-module="govuk-button">

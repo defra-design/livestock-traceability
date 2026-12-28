@@ -30,15 +30,6 @@
     .autocomplete__option strong {
       font-weight: normal;
     }
-    .app-staff-context {
-      background-color: #f3f2f1;
-      border-left: 5px solid #505a5f;
-      padding: 20px;
-      margin-bottom: 30px;
-    }
-    .app-staff-context .govuk-form-group {
-      margin-bottom: 0;
-    }
   </style>
 {% endblock %}
 
@@ -60,6 +51,9 @@
         <h2 class="govuk-error-summary__title">There is a problem</h2>
         <div class="govuk-error-summary__body">
           <ul class="govuk-list govuk-error-summary__list">
+            {% if errors['death-date-of-receipt'] %}
+            <li><a href="#death-date-of-receipt">{{ errors['death-date-of-receipt'] }}</a></li>
+            {% endif %}
             {% if errors['death-date'] %}
             <li><a href="#death-date">{{ errors['death-date'] }}</a></li>
             {% endif %}
@@ -77,19 +71,41 @@
 
     <form action="/livestock-back-office/mvp/v4/report-death/yes/animal-details" method="post" novalidate>
 
-      {# Grey box: staff only field #}
-      <div class="app-staff-context">
-        <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
-          <div class="govuk-form-group">
-            <label class="govuk-label govuk-label--m" for="death-date-of-receipt">
-              Date of receipt
-            </label>
-            <div id="death-date-of-receipt-hint" class="govuk-hint">
-              For example, 27/3/2026
+      {% set receiptType = data['death-receipt-type'] or ('custom' if data['death-date-of-receipt'] else 'today') %}
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+            Date of receipt
+          </legend>
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="death-receipt-type" name="death-receipt-type" type="radio" value="today" {% if receiptType == 'today' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="death-receipt-type">Today ({{ todayLabel }})</label>
             </div>
-            <input class="govuk-input moj-js-datepicker-input" id="death-date-of-receipt" name="death-date-of-receipt" type="text" aria-describedby="death-date-of-receipt-hint" autocomplete="off" value="{{ data['death-date-of-receipt'] }}">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="death-receipt-type-2" name="death-receipt-type" type="radio" value="custom" data-aria-controls="conditional-death-receipt-type-2" {% if receiptType == 'custom' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="death-receipt-type-2">Custom date</label>
+            </div>
+            <div class="govuk-radios__conditional {% if receiptType != 'custom' %}govuk-radios__conditional--hidden{% endif %}" id="conditional-death-receipt-type-2">
+              <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
+                <div class="govuk-form-group {% if errors['death-date-of-receipt'] %}govuk-form-group--error{% endif %}">
+                  <label class="govuk-label" for="death-date-of-receipt">
+                    Enter date of receipt
+                  </label>
+                  <div id="death-date-of-receipt-hint" class="govuk-hint">
+                    For example, 27/3/2026
+                  </div>
+                  {% if errors['death-date-of-receipt'] %}
+                  <p id="death-date-of-receipt-error" class="govuk-error-message">
+                    <span class="govuk-visually-hidden">Error:</span> {{ errors['death-date-of-receipt'] }}
+                  </p>
+                  {% endif %}
+                  <input class="govuk-input moj-js-datepicker-input {% if errors['death-date-of-receipt'] %}govuk-input--error{% endif %}" id="death-date-of-receipt" name="death-date-of-receipt" type="text" aria-describedby="death-date-of-receipt-hint{% if errors['death-date-of-receipt'] %} death-date-of-receipt-error{% endif %}" autocomplete="off" value="{{ data['death-date-of-receipt'] if receiptType == 'custom' }}">
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </fieldset>
       </div>
 
       <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">

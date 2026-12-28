@@ -1,12 +1,13 @@
 {% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 
+{# Shared by the on and off movement journeys. The screens match the keeper
+   service, mvp-front-office/v8/report-on-movement and report-off-movement. #}
 {% set journey = docsBase ~ "/report-a-cattle-" ~ direction ~ "-movement" %}
-{% set serviceCaption = "Report a cattle " ~ direction ~ " movement" %}
 {% set Direction = direction | capitalize %}
 
 {% block docsContent %}
-<p class="govuk-body-l">Use this service to report cattle moving {{ "on to" if direction == "on" else "off" }} a holding, for a keeper who calls. This section takes you through every screen you see, in order.</p>
+<p class="govuk-body-l">Keepers report cattle moving {{ "on to" if direction == "on" else "off" }} their holding online from their holding overview. This section takes you through every screen they see, in order, so you can follow along on a call.</p>
 
 <h2 class="govuk-heading-m">The screens in this journey</h2>
 <ol class="govuk-list govuk-list--number govuk-list--spaced">
@@ -16,16 +17,16 @@
 </ol>
 
 <h2 class="govuk-heading-m">Which movement to report</h2>
-<p class="govuk-body">{% if direction == "on" %}Report an on movement when animals have arrived at the caller's holding. If animals have left it, use <a class="govuk-link" href="{{ docsBase }}/report-a-cattle-off-movement">report a cattle off movement</a>.{% else %}Report an off movement when animals have left the caller's holding. If animals have arrived at it, use <a class="govuk-link" href="{{ docsBase }}/report-a-cattle-on-movement">report a cattle on movement</a>.{% endif %}</p>
+<p class="govuk-body">{% if direction == "on" %}Keepers report an on-movement when animals have arrived at their holding. If animals have left it, they need to <a class="govuk-link" href="{{ docsBase }}/report-a-cattle-off-movement">report a cattle off-movement</a>.{% else %}Keepers report an off-movement when animals have left their holding. If animals have arrived at it, they need to <a class="govuk-link" href="{{ docsBase }}/report-a-cattle-on-movement">report a cattle on-movement</a>.{% endif %}</p>
 
 <h2 class="govuk-heading-m">Reporting more than one animal</h2>
-<p class="govuk-body">You enter one animal at a time. After checking its details, you see the movement report preview, where you can add more animals from the same call before sending them all together.</p>
+<p class="govuk-body">The keeper enters one animal at a time. After checking its details, they see the {{ direction }}-movement summary. They can add more animals before sending them all together.</p>
 
 <h2 class="govuk-heading-m">Rules the service checks</h2>
 <ul class="govuk-list govuk-list--bullet">
-  <li>the date of receipt and the {{ direction }} movement date must be real dates, today or in the past</li>
-  <li>each ear tag can only be added once to a report</li>
-  <li>{% if direction == "on" %}the ear tag must be a full number, for example UK123456123456{% else %}the ear tag must belong to an animal on the holding{% endif %}</li>
+  <li>the {{ direction }}-movement date must be a real date, today or in the past</li>
+  <li>each ear tag can only be added once to a movement</li>
+  <li>{% if direction == "on" %}the keeper must enter an ear tag number{% else %}the ear tag must be chosen from the list of animals on the keeper's holding{% endif %}</li>
 </ul>
 
 {% endblock %}

@@ -1,10 +1,11 @@
 {% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 
+{% set keeper = "/mvp-front-office/v8" %}
 {% set journey = docsBase ~ "/report-a-cattle-death" %}
 
 {% block docsContent %}
-<p class="govuk-body-l">Use this service to report a cattle death for a keeper who calls. This section takes you through every screen you see, in order.</p>
+<p class="govuk-body-l">Keepers report a cattle death online from their holding overview. This section takes you through every screen they see, in order, so you can follow along on a call.</p>
 
 <h2 class="govuk-heading-m">The screens in this journey</h2>
 <ol class="govuk-list govuk-list--number govuk-list--spaced">
@@ -14,21 +15,20 @@
 </ol>
 
 <h2 class="govuk-heading-m">How the journey branches</h2>
-<p class="govuk-body">After you find the holding, the first question asks if the animal is registered on it:</p>
+<p class="govuk-body">The first question asks if the animal is registered on the keeper's holding:</p>
 <ul class="govuk-list govuk-list--bullet">
-  <li><strong>yes</strong> – you enter the date of death and ear tag, and the rest comes from the animal's record</li>
-  <li><strong>no</strong> – you also enter the date of birth, sex and breed</li>
+  <li><strong>yes</strong> – they give the date of death and ear tag, and the rest comes from the animal's record</li>
+  <li><strong>no</strong> – they also give the date of birth, sex and breed</li>
 </ul>
 <p class="govuk-body">Both routes then go to check animal details.</p>
 
 <h2 class="govuk-heading-m">Reporting more than one death</h2>
-<p class="govuk-body">After checking an animal's details, you see the cattle death summary. You can add more animals from the same holding before sending them all together.</p>
+<p class="govuk-body">After checking an animal's details, the keeper sees the cattle death summary. They can add more animals before sending them all together.</p>
 
 <h2 class="govuk-heading-m">Rules the service checks</h2>
 <ul class="govuk-list govuk-list--bullet">
   <li>the date of death must be a real date, today or in the past</li>
   <li>each ear tag can only be added once to a report</li>
-  <li>the date of receipt is optional</li>
   <li>for an animal that is not registered, the date of birth must be a real date, today or in the past</li>
   <li>for an animal that is not registered, the date of death cannot be before the date of birth</li>
 </ul>

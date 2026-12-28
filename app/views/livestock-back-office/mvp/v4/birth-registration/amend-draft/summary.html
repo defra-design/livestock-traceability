@@ -65,6 +65,12 @@
     .app-selectable-table .app-selectable-row:hover {
       background-color: #f3f2f1;
     }
+    /* Clicking a row also focuses the scrollable pane around the table. Only
+       show its focus outline for keyboard users, who need it to scroll. */
+    .moj-scrollable-pane:focus:not(:focus-visible) {
+      outline: none;
+      box-shadow: none;
+    }
     /* Action dropdown: the browser's own arrow sits flush to the border, so
        draw the arrow instead, 10px in from the right edge */
     .app-action-select {

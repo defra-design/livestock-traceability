@@ -1,6 +1,7 @@
 {% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 
+{% set keeper = "/mvp-front-office/v8" %}
 {% set journey = docsBase ~ "/report-a-cattle-death" %}
 
 {% block docsContent %}
@@ -40,17 +41,17 @@
         </div>
       </dl>
 
-      <p class="govuk-body">Removing an animal only takes it out of this report. Nothing has been sent yet, so you can add it again later.</p>
+      <p class="govuk-body">Removing an animal only takes it out of this report. Nothing has been sent yet, so the keeper can add it again later.</p>
     </div>
   </div>
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Where you go next</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Where the keeper goes next</span>
       </h3>
     </div>
     <div id="docs-sections-content-2" class="govuk-accordion__section-content">
-      <p class="govuk-body">Both buttons take you back to the <a class="govuk-link" href="{{ journey }}/death-summary">cattle death summary</a>.</p>
+      <p class="govuk-body">Both buttons take the keeper back to the <a class="govuk-link" href="{{ journey }}/death-summary">cattle death summary</a>.</p>
     </div>
   </div>
 </div>

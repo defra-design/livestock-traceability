@@ -1,16 +1,14 @@
 {% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 
+{% set keeper = "/mvp-front-office/v8" %}
 {% set journey = docsBase ~ "/report-a-cattle-death" %}
 
 {% block docsContent %}
 
-{% call example("Submission statement") %}
-<p class="govuk-heading-l">Submission statement</p>
-<p class="govuk-body">Read this statement to the caller and check they agree before you send the report.</p>
-<div class="govuk-inset-text">
-  <p class="govuk-body govuk-!-margin-bottom-0">“Before I submit the report on your behalf, please confirm that to the best of your knowledge the details you have given me today are correct. Yes or no.”</p>
-</div>
+{% call example("Send the report") %}
+<p class="govuk-heading-l">Now send your cattle death report</p>
+<p class="govuk-body">By sending this cattle death report you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>
 <button type="button" class="govuk-button" data-module="govuk-button">Accept and send</button>
 {% endcall %}
 
@@ -19,32 +17,21 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">Reading the statement</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">About this screen</span>
       </h3>
     </div>
     <div id="docs-sections-content-1" class="govuk-accordion__section-content">
-      <p class="govuk-body">Read the statement word for word. Only select Accept and send if the caller says yes.</p>
-      <p class="govuk-body">If they say no, select Back to return to the <a class="govuk-link" href="{{ journey }}/death-summary">cattle death summary</a> and correct the details.</p>
+      <p class="govuk-body">Selecting Accept and send sends every death in the report together.</p>
     </div>
   </div>
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">About this screen</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Where the keeper goes next</span>
       </h3>
     </div>
     <div id="docs-sections-content-2" class="govuk-accordion__section-content">
-      <p class="govuk-body">Selecting Accept and send sends every death in the report together. The receipt records that the statement was read to the caller and agreed.</p>
-    </div>
-  </div>
-  <div class="govuk-accordion__section">
-    <div class="govuk-accordion__section-header">
-      <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where you go next</span>
-      </h3>
-    </div>
-    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
-      <p class="govuk-body">Selecting Accept and send takes you to the <a class="govuk-link" href="{{ journey }}/confirmation">confirmation</a>.</p>
+      <p class="govuk-body">Selecting Accept and send takes the keeper to the <a class="govuk-link" href="{{ journey }}/confirmation">confirmation</a>.</p>
     </div>
   </div>
 </div>

@@ -16,26 +16,27 @@ const VIEWS = 'livestock-back-office/mvp/v4/documentation/pages'
 // The on and off movement journeys have the same screens, so they share the
 // templates in documentation/pages/report-a-cattle-movement (templatePath).
 // Their direction, 'on' or 'off', is passed to the page for the wording.
-const MOVEMENT_PAGES = [
-  { slug: 'find-the-holding', title: 'Find the holding' },
-  { slug: 'movement-details', title: 'Movement details' },
-  { slug: 'check-movement-details', title: 'Check movement details' },
-  { slug: 'movement-preview', title: 'Movement report preview' },
-  { slug: 'remove-an-animal', title: 'Remove an animal' },
-  { slug: 'submit', title: 'Submit the report' },
-  { slug: 'confirmation', title: 'Confirmation' }
-]
-
-// The back office screens, in the order staff see them, from
-// livestock-back-office/mvp/v4/report-movement
+//
+// The keeper-facing screens, in the order the keeper sees them, from the
+// holding overview in mvp-front-office/v8 (report-on-movement and
+// report-off-movement)
 function movementSection(direction) {
-  const title = `Report a cattle ${direction} movement`
+  const title = `Report a cattle ${direction}-movement`
   return {
     title,
     path: `report-a-cattle-${direction}-movement`,
     templatePath: 'report-a-cattle-movement',
     direction,
-    pages: [{ slug: '', title, navTitle: 'Overview' }, ...MOVEMENT_PAGES.map(page => ({ ...page }))]
+    pages: [
+      { slug: '', title, navTitle: 'Overview' },
+      { slug: 'holding-overview', title: 'Holding overview' },
+      { slug: 'movement-details', title: 'Movement details' },
+      { slug: 'check-details', title: 'Check details' },
+      { slug: 'movement-summary', title: `${direction === 'on' ? 'On' : 'Off'}-movement summary` },
+      { slug: 'remove-an-animal', title: 'Remove an animal' },
+      { slug: 'submit', title: 'Submit the movement report' },
+      { slug: 'confirmation', title: 'Confirmation' }
+    ]
   }
 }
 
@@ -80,18 +81,18 @@ const SECTIONS = [
   {
     title: 'Report a cattle death',
     path: 'report-a-cattle-death',
-    // The back office screens, in the order staff see them, from
-    // livestock-back-office/mvp/v4/report-death
+    // The keeper-facing screens, in the order the keeper sees them, from
+    // mvp-front-office/v8/report-death
     pages: [
       { slug: '', title: 'Report a cattle death', navTitle: 'Overview' },
-      { slug: 'find-the-holding', title: 'Find the holding' },
-      { slug: 'is-registered', title: 'Animal registered on holding' },
+      { slug: 'holding-overview', title: 'Holding overview' },
+      { slug: 'is-registered', title: 'Is the animal registered?' },
       { slug: 'registered-animal', title: 'Animal details: registered' },
       { slug: 'unregistered-animal', title: 'Animal details: not registered' },
       { slug: 'check-animal-details', title: 'Check animal details' },
       { slug: 'death-summary', title: 'Cattle death summary' },
       { slug: 'remove-an-animal', title: 'Remove an animal' },
-      { slug: 'submit', title: 'Submission statement' },
+      { slug: 'submit', title: 'Send the report' },
       { slug: 'confirmation', title: 'Confirmation' }
     ]
   },

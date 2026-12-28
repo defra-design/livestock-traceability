@@ -36,7 +36,7 @@ function searchHoldings(search) {
 // Details of the death currently being entered or edited. Saved deaths are
 // copied into data['deaths'] from these fields on the check page.
 const DEATH_FIELDS = [
-  'death-is-registered', 'death-date-of-receipt', 'death-ear-tag-number',
+  'death-is-registered', 'death-receipt-type', 'death-date-of-receipt', 'death-ear-tag-number',
   'death-date', 'death-date-day', 'death-date-month', 'death-date-year',
   'death-dob', 'death-dob-day', 'death-dob-month', 'death-dob-year',
   'death-sex', 'death-breed'
@@ -84,7 +84,8 @@ function animalInfo(death) {
 
   // Breed is saved as "Name (CODE)"
   const [breedName, breedCode] = String(breed || '').split(' (')
-  // Date of receipt is optional and not checked, so only show a real date
+  // Date of receipt is optional and not checked for animals that are not
+  // registered, so only show a real date
   const receipt = String(death['death-date-of-receipt'] || '').trim().split('/')
   return {
     dateOfReceipt: receipt.length === 3 && realDate(...receipt) ? formatDate(...receipt) : '',
@@ -166,7 +167,13 @@ function isInFuture(date) {
 }
 
 function renderDetails(res, page, errors) {
-  res.render(`livestock-back-office/mvp/v4/report-death/${page}/animal-details`, { errors, maxDate: todayForDatePicker() })
+  const maxDate = todayForDatePicker()
+  res.render(`livestock-back-office/mvp/v4/report-death/${page}/animal-details`, {
+    errors,
+    maxDate,
+    // For the Today option in date of receipt, for example "5 January 2026"
+    todayLabel: formatDate(...maxDate.split('/'))
+  })
 }
 
 function clearReport(data) {
@@ -228,6 +235,9 @@ router.post(`${BASE}/is-registered`, (req, res) => {
 
   if (answer === 'yes') {
     UNREGISTERED_FIELDS.forEach(f => delete data[f])
+  } else {
+    // Today or custom date is only asked for registered animals
+    delete data['death-receipt-type']
   }
 
   if (data['change'] === 'true') {
@@ -254,6 +264,22 @@ router.post(`${BASE}/yes/animal-details`, (req, res) => {
   const errors = {}
 
   splitDatePickerValue(data, 'death-date')
+
+  // Date of receipt is today unless a custom date is given
+  if (data['death-receipt-type'] !== 'custom') {
+    data['death-receipt-type'] = 'today'
+    data['death-date-of-receipt'] = todayForDatePicker()
+  } else {
+    const receipt = String(data['death-date-of-receipt'] || '').trim()
+    const receiptDate = realDate(...receipt.split('/'))
+    if (!receipt) {
+      errors['death-date-of-receipt'] = 'Enter the date of receipt'
+    } else if (!receiptDate) {
+      errors['death-date-of-receipt'] = 'Date of receipt must be a real date, for example 27/3/2026'
+    } else if (isInFuture(receiptDate)) {
+      errors['death-date-of-receipt'] = 'Date of receipt must be today or in the past'
+    }
+  }
 
   if (!data['death-ear-tag-number']) {
     errors['death-ear-tag-number'] = 'Enter all or part of the animal ear tag number you are reporting'
@@ -465,7 +491,7 @@ router.get(`${BASE}/submit`, (req, res) => {
 const SIGNED_IN_STAFF = {
   name: 'Sarah Thompson',
   staffId: 'BO-10427',
-  team: 'BCMS Customer Services',
+  team: 'Livestock support team',
   email: 'sarah.thompson@example.com'
 }
 
@@ -485,7 +511,6 @@ function buildReceipt(data, holding) {
   return {
     reference: 'DR-' + now.getTime().toString().slice(-8),
     deathCount: getDeaths(data).length,
-    statement: 'Read to the caller and agreed',
     startedAt: formatDateTime(started),
     submittedAt: formatDateTime(now),
     submittedBy: SIGNED_IN_STAFF,

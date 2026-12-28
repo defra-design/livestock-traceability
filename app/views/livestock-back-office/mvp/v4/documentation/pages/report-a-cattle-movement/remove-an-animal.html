@@ -2,8 +2,9 @@
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 {% from "livestock-back-office/mvp/v4/documentation/_movement-data.html" import movementAnimals %}
 
+{# Shared by the on and off movement journeys. The screens match the keeper
+   service, mvp-front-office/v8/report-on-movement and report-off-movement. #}
 {% set journey = docsBase ~ "/report-a-cattle-" ~ direction ~ "-movement" %}
-{% set serviceCaption = "Report a cattle " ~ direction ~ " movement" %}
 {% set Direction = direction | capitalize %}
 
 {% block docsContent %}
@@ -13,8 +14,7 @@
 <div class="govuk-form-group">
   <fieldset class="govuk-fieldset">
     <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-      <span class="govuk-caption-l">{{ serviceCaption }}</span>
-      <span class="govuk-fieldset__heading">Are you sure you want to remove this animal from the report?</span>
+      <span class="govuk-fieldset__heading">Are you sure you want to remove this animal from the movement?</span>
     </legend>
     <p class="govuk-body">{{ animals[1].earTag }}</p>
     <div class="govuk-button-group">
@@ -37,24 +37,24 @@
       <dl class="govuk-summary-list">
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">Yes</dt>
-          <dd class="govuk-summary-list__value">Removes the animal from this report</dd>
+          <dd class="govuk-summary-list__value">Removes the animal from this movement and goes back to the {{ direction }}-movement summary</dd>
         </div>
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">No</dt>
-          <dd class="govuk-summary-list__value">Keeps the animal in this report</dd>
+          <dd class="govuk-summary-list__value">Keeps the animal and goes back to the {{ direction }}-movement summary</dd>
         </div>
       </dl>
-      <p class="govuk-body">Removing an animal only takes it out of this report. Nothing has been sent yet, so you can add it again later.</p>
+      <p class="govuk-body">Removing an animal only takes it out of this movement. Nothing has been sent yet, so the keeper can add it again later.</p>
     </div>
   </div>
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Where you go next</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Where the keeper goes next</span>
       </h3>
     </div>
     <div id="docs-sections-content-2" class="govuk-accordion__section-content">
-      <p class="govuk-body">Both buttons take you back to the <a class="govuk-link" href="{{ journey }}/movement-preview">movement report preview</a>.</p>
+      <p class="govuk-body">Both buttons take the keeper back to the <a class="govuk-link" href="{{ journey }}/movement-summary">{{ direction }}-movement summary</a>.</p>
     </div>
   </div>
 </div>

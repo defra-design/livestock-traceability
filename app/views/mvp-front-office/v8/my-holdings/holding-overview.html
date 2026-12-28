@@ -55,7 +55,7 @@
             <div class="govuk-grid-column-one-third">
                 <a href="/mvp-front-office/v8/my-holdings/cattle-on-holding" class="app-traffic-card app-traffic-card--green">
                     <span class="app-traffic-card__inner">
-                        <span class="app-traffic-card__number">18</span>
+                        <span class="app-traffic-card__number">{{ cattleCount }}</span>
                         <span class="app-traffic-card__label">Cattle on holding</span>
                     </span>
                 </a>
@@ -63,7 +63,7 @@
             <div class="govuk-grid-column-one-third">
                 <a href="/mvp-front-office/v8/my-holdings/in-progress" class="app-traffic-card app-traffic-card--amber">
                     <span class="app-traffic-card__inner">
-                        <span class="app-traffic-card__number">4</span>
+                        <span class="app-traffic-card__number">{{ inProgressCount }}</span>
                         <span class="app-traffic-card__label">In progress</span>
                     </span>
                 </a>
@@ -71,7 +71,7 @@
             <div class="govuk-grid-column-one-third">
                 <a href="/mvp-front-office/v8/my-holdings/cattle-error-records" class="app-traffic-card app-traffic-card--red">
                     <span class="app-traffic-card__inner">
-                        <span class="app-traffic-card__number">3</span>
+                        <span class="app-traffic-card__number">{{ errorRecordsCount }}</span>
                         <span class="app-traffic-card__label">Cattle with errors</span>
                     </span>
                 </a>

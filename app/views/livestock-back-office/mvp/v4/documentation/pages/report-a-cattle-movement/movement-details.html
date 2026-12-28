@@ -1,54 +1,31 @@
 {% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 
+{# Shared by the on and off movement journeys. The screens match the keeper
+   service, mvp-front-office/v8/report-on-movement and report-off-movement. #}
 {% set journey = docsBase ~ "/report-a-cattle-" ~ direction ~ "-movement" %}
-{% set serviceCaption = "Report a cattle " ~ direction ~ " movement" %}
 {% set Direction = direction | capitalize %}
 
 {% block docsContent %}
 
-{# Working copy of the back office screen. Nothing is saved or sent. #}
+{# Working copy of the keeper's screen. Nothing is saved or sent. #}
 {% call example("Movement details") %}
-<span class="govuk-caption-l">{{ serviceCaption }}</span>
 <p class="govuk-heading-l">Movement details</p>
-<div class="govuk-form-group">
-  <fieldset class="govuk-fieldset">
-    <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Date of receipt</legend>
-    <div class="govuk-radios" data-module="govuk-radios">
-      <div class="govuk-radios__item">
-        <input class="govuk-radios__input" id="example-receipt-type" name="example-receipt-type" type="radio" value="today" checked>
-        <label class="govuk-label govuk-radios__label" for="example-receipt-type">Today (14 April 2026)</label>
-      </div>
-      <div class="govuk-radios__item">
-        <input class="govuk-radios__input" id="example-receipt-type-2" name="example-receipt-type" type="radio" value="custom" data-aria-controls="conditional-example-receipt-type-2">
-        <label class="govuk-label govuk-radios__label" for="example-receipt-type-2">Custom date</label>
-      </div>
-      <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-example-receipt-type-2">
 <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDob }}">
   <div class="govuk-form-group">
-    <label class="govuk-label" for="example-receipt">Enter date of receipt</label>
-    <div id="example-receipt-hint" class="govuk-hint">For example, 27/3/2026</div>
-    <input class="govuk-input moj-js-datepicker-input" id="example-receipt" type="text" aria-describedby="example-receipt-hint" autocomplete="off">
-  </div>
-</div>
-      </div>
-    </div>
-  </fieldset>
-</div>
-<div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDob }}">
-  <div class="govuk-form-group">
-    <label class="govuk-label govuk-label--s" for="example-movement-date">{{ Direction }} movement date</label>
-    <div id="example-movement-date-hint" class="govuk-hint">For example, 27/3/2026</div>
+    <label class="govuk-label govuk-label--m" for="example-movement-date">{{ Direction }}-movement date</label>
+    <div id="example-movement-date-hint" class="govuk-hint">Select from the calendar or enter manually, for example 27/3/2026</div>
     <input class="govuk-input moj-js-datepicker-input" id="example-movement-date" type="text" aria-describedby="example-movement-date-hint" autocomplete="off">
   </div>
 </div>
 <div class="govuk-form-group">
-  <label class="govuk-label govuk-label--s" for="example-ear-tag">Animal ear tag number</label>
+  <label class="govuk-label govuk-label--m" for="example-ear-tag">Ear tag number</label>
   {% if direction == "on" %}
-  <div id="example-ear-tag-hint" class="govuk-hint">Enter the full number, for example UK123456123456</div>
+  <div id="example-ear-tag-hint" class="govuk-hint">Enter the full animal ear tag number. For example, UK123456123456</div>
   <input class="govuk-input govuk-input--width-20" id="example-ear-tag" type="text" spellcheck="false" autocomplete="off" aria-describedby="example-ear-tag-hint">
   {% else %}
-  <select id="example-ear-tag">
+  <div id="example-ear-tag-hint" class="govuk-hint">Enter all or part of the animal ear tag number, for example the last 3 digits or your herd mark</div>
+  <select id="example-ear-tag" aria-describedby="example-ear-tag-hint">
     <option value=""></option>
     {% for animal in data.livestockSameHerd.animals %}{% if animal.status == "Alive" %}
     <option value="{{ animal.earTagNumber }}">{{ animal.earTagNumber }}</option>
@@ -64,31 +41,27 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What to enter on this screen</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What the keeper gives on this screen</span>
       </h3>
     </div>
     <div id="docs-sections-content-1" class="govuk-accordion__section-content">
       <dl class="govuk-summary-list">
         <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">Date of receipt</dt>
-          <dd class="govuk-summary-list__value">Required. The date we received the report. It is set to today. Choose Custom date to enter an earlier one.</dd>
+          <dt class="govuk-summary-list__key">{{ Direction }}-movement date</dt>
+          <dd class="govuk-summary-list__value">Required. The date the animal moved {{ "on to" if direction == "on" else "off" }} the holding. Chosen from the calendar or typed as day/month/year, for example 27/3/2026.</dd>
         </div>
         <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">{{ Direction }} movement date</dt>
-          <dd class="govuk-summary-list__value">Required. The date the animal moved {{ "on to" if direction == "on" else "off" }} the holding. Choose it from the calendar or type it as day/month/year, for example 27/3/2026.</dd>
-        </div>
-        <div class="govuk-summary-list__row">
-          <dt class="govuk-summary-list__key">Animal ear tag number</dt>
-          <dd class="govuk-summary-list__value">{% if direction == "on" %}Required. Type the full number. The animal is coming from another holding, so there is no list to choose from.{% else %}Required. Type part of the number, for example the last 3 digits or the herd mark, and choose it from the list.{% endif %}</dd>
+          <dt class="govuk-summary-list__key">Ear tag number</dt>
+          <dd class="govuk-summary-list__value">{% if direction == "on" %}Required. The keeper types the full number. The animal is coming from another holding, so there is no list to choose from.{% else %}Required. The keeper types part of the number, for example the last 3 digits or their herd mark, and chooses it from the list of animals on their holding.{% endif %}</dd>
         </div>
       </dl>
-      <p class="govuk-body">You are not asked for the date of birth, sex or breed. These come from the animal's record and show on the next screen.</p>
+      <p class="govuk-body">The keeper is not asked for the date of birth, sex or breed. These come from the animal's record and show on the next screen.</p>
     </div>
   </div>
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Errors you may see</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Errors the keeper may see</span>
       </h3>
     </div>
     <div id="docs-sections-content-2" class="govuk-accordion__section-content">
@@ -101,43 +74,29 @@
         </thead>
         <tbody class="govuk-table__body">
           <tr class="govuk-table__row">
-            <td class="govuk-table__cell">Enter the date of receipt</td>
-            <td class="govuk-table__cell">You chose Custom date but did not enter one</td>
-          </tr>
-          <tr class="govuk-table__row">
-            <td class="govuk-table__cell">Date of receipt must be a real date, for example 27/3/2026</td>
-            <td class="govuk-table__cell">The date does not exist, for example 31/2/2026</td>
-          </tr>
-          <tr class="govuk-table__row">
-            <td class="govuk-table__cell">Date of receipt must be today or in the past</td>
-            <td class="govuk-table__cell">The date is in the future</td>
-          </tr>
-          <tr class="govuk-table__row">
-            <td class="govuk-table__cell">Enter the {{ direction }} movement date</td>
+            <td class="govuk-table__cell">Enter the movement date</td>
             <td class="govuk-table__cell">The movement date is missing</td>
           </tr>
           <tr class="govuk-table__row">
-            <td class="govuk-table__cell">{{ Direction }} movement date must be a real date, for example 27/3/2026</td>
+            <td class="govuk-table__cell">Movement date must be a real date, for example 27/3/2026</td>
             <td class="govuk-table__cell">The date does not exist, for example 31/2/2026</td>
           </tr>
           <tr class="govuk-table__row">
-            <td class="govuk-table__cell">{{ Direction }} movement date must be today or in the past</td>
+            <td class="govuk-table__cell">Movement date must be today or in the past</td>
             <td class="govuk-table__cell">The date is in the future</td>
           </tr>
-          {% if direction == "on" %}
           <tr class="govuk-table__row">
-            <td class="govuk-table__cell">Enter the full animal ear tag number, for example UK123456123456</td>
-            <td class="govuk-table__cell">The ear tag is missing or not a full number. UK numbers have UK and 12 digits.</td>
-          </tr>
-          {% else %}
-          <tr class="govuk-table__row">
-            <td class="govuk-table__cell">Enter all or part of the animal ear tag number and select it from the list</td>
+            {% if direction == "on" %}
+            <td class="govuk-table__cell">Enter the full animal ear tag number</td>
+            <td class="govuk-table__cell">No ear tag was entered</td>
+            {% else %}
+            <td class="govuk-table__cell">Enter all or part of the ear tag number and select from the list</td>
             <td class="govuk-table__cell">No ear tag was chosen from the list</td>
+            {% endif %}
           </tr>
-          {% endif %}
           <tr class="govuk-table__row">
-            <td class="govuk-table__cell">This animal ear tag number has already been added to this report</td>
-            <td class="govuk-table__cell">You have already added this animal to this report</td>
+            <td class="govuk-table__cell">This ear tag number has already been added to this movement</td>
+            <td class="govuk-table__cell">The keeper has already added this animal to this movement</td>
           </tr>
         </tbody>
       </table>
@@ -146,11 +105,11 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where you go next</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
       </h3>
     </div>
     <div id="docs-sections-content-3" class="govuk-accordion__section-content">
-      <p class="govuk-body">Selecting Continue takes you to <a class="govuk-link" href="{{ journey }}/check-movement-details">check movement details</a>.</p>
+      <p class="govuk-body">Selecting Continue takes the keeper to <a class="govuk-link" href="{{ journey }}/check-details">check details</a>.</p>
     </div>
   </div>
 </div>

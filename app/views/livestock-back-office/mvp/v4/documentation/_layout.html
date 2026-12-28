@@ -53,29 +53,35 @@ app/routes/back-office/mvp-v4/documentation.js.
       }
     }
 
+    /* The usual space above and below main is moved inside the two columns,
+       so the sidebar's border runs from the header to the footer */
+    .app-docs-layout .govuk-main-wrapper {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
     .app-docs {
       display: flex;
-      align-items: flex-start;
+      align-items: stretch;
       gap: 50px;
+      min-height: 100vh;
+    }
+    .app-docs__sidebar-column {
+      flex: 0 0 250px;
+      border-right: 1px solid var(--govuk-border-colour, #cecece);
     }
 
     /* Sidebar: stays in view and scrolls on its own when the list is longer than the window */
     .app-docs__sidebar {
-      flex: 0 0 250px;
       position: sticky;
       top: 0;
       max-height: 100vh;
       overflow-y: auto;
       box-sizing: border-box;
-      padding: 0 15px 30px 0;
+      padding: 40px 15px 30px 0;
       overscroll-behavior: contain;
     }
     .app-docs__filter {
       margin-bottom: 25px;
-    }
-    .app-docs__filter .govuk-label {
-      font-size: 1rem;
-      font-weight: 700;
     }
     .app-docs__filter .govuk-input {
       font-size: 1rem;
@@ -182,6 +188,8 @@ app/routes/back-office/mvp-v4/documentation.js.
       max-width: 960px;
       margin-right: auto;
       margin-left: auto;
+      padding-top: 40px;
+      padding-bottom: 40px;
     }
 
     /* Example frame around each component */
@@ -241,13 +249,20 @@ app/routes/back-office/mvp-v4/documentation.js.
     @media (max-width: 48.0525em) {
       .app-docs {
         display: block;
+        min-height: 0;
+      }
+      .app-docs__sidebar-column {
+        border-right: 0;
+        border-bottom: 1px solid var(--govuk-border-colour, #cecece);
       }
       .app-docs__sidebar {
         position: static;
         max-height: none;
-        margin-bottom: 30px;
+        padding-top: 20px;
         padding-bottom: 10px;
-        border-bottom: 1px solid #b1b4b6;
+      }
+      .app-docs__content {
+        padding-top: 30px;
       }
     }
   </style>
@@ -256,14 +271,20 @@ app/routes/back-office/mvp-v4/documentation.js.
 {% block content %}
 <div class="app-docs">
 
+  <div class="app-docs__sidebar-column">
   <nav class="app-docs__sidebar" id="app-docs-sidebar" aria-label="Documentation and guidance">
 
     {# Filter: needs JavaScript, so it's shown by the script below #}
-    <div class="govuk-form-group app-docs__filter" id="app-docs-filter" hidden>
-      <label class="govuk-label" for="app-docs-filter-input">Search the guide</label>
-      <input class="govuk-input" id="app-docs-filter-input" type="search" autocomplete="off" spellcheck="false" aria-controls="app-docs-menu">
+    <form class="govuk-form-group app-docs__filter" id="app-docs-filter" role="search" novalidate hidden>
+      <label class="govuk-visually-hidden" for="app-docs-filter-input">Search the guide</label>
+      <div class="search-input-wrapper">
+        <input class="govuk-input" id="app-docs-filter-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-controls="app-docs-menu">
+        <div class="search-input-submit-wrapper">
+          <button type="submit" class="search-submit">Search</button>
+        </div>
+      </div>
       <p class="govuk-body app-docs__no-results govuk-!-margin-top-2 govuk-!-margin-bottom-0" id="app-docs-no-results" role="status" hidden>No pages match your search</p>
-    </div>
+    </form>
 
     <div id="app-docs-menu">
     {% for section in sections %}
@@ -289,6 +310,7 @@ app/routes/back-office/mvp-v4/documentation.js.
     {% endfor %}
     </div>
   </nav>
+  </div>
 
   <div class="app-docs__content">
     {% if page.section != page.title %}
@@ -346,6 +368,18 @@ app/routes/back-office/mvp-v4/documentation.js.
       var noResults = document.getElementById('app-docs-no-results')
       var saved = null
       filter.hidden = false
+
+      // The menu is filtered while typing, so the button and Enter move to
+      // the first page that matches
+      filter.addEventListener('submit', function (event) {
+        event.preventDefault()
+        if (!input.value.trim()) {
+          input.focus()
+          return
+        }
+        var first = sidebar.querySelector('[data-docs-section]:not([hidden]) [data-docs-item]:not([hidden]) a')
+        if (first) first.focus()
+      })
 
       input.addEventListener('input', function () {
         var query = input.value.trim().toLowerCase()
