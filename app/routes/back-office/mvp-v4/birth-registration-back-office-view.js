@@ -13,6 +13,13 @@ const BASE = '/livestock-back-office/mvp/v4/birth-registration/back-office-view'
 const VIEWS = 'livestock-back-office/mvp/v4/birth-registration/back-office-view'
 const START = '/livestock-back-office/mvp/v4/'
 
+// Save before redirecting, so the next page never loads with old answers
+router.use(BASE, (req, res, next) => {
+  const redirect = res.redirect.bind(res)
+  res.redirect = (...args) => req.session.save(() => redirect(...args))
+  next()
+})
+
 // Holdings and the people registered to them, read-only, from the same data
 // the v4 back office uses. A person is linked to a holding through their
 // holdings list (role: owner, keeper or agent).
@@ -98,7 +105,7 @@ function peopleForView(view, holding) {
 // Details of the calf currently being entered or edited. Saved calves are
 // copied into data['calves'] from these fields on the check page.
 const CALF_FIELDS = [
-  'date-of-receipt', 'ear-tag-number', 'dob', 'dob-day', 'dob-month', 'dob-year', 'sex',
+  'date-of-receipt-type', 'date-of-receipt', 'ear-tag-number', 'dob', 'dob-day', 'dob-month', 'dob-year', 'sex',
   'breed', 'dam-type', 'genetic-dam-number', 'surrogate-genetic-dam-number',
   'surrogate-dam-number', 'sire-number', 'sire-name'
 ]
@@ -116,6 +123,35 @@ function clearCurrentCalf(data) {
 function todayForDatePicker() {
   const today = new Date()
   return `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`
+}
+
+// A d/m/yyyy value as [day, month, year], or nothing if it's not a real date
+function realDateParts(value) {
+  const match = String(value || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
+  if (!match) return
+  const [day, month, year] = match.slice(1).map(Number)
+  const date = new Date(year, month - 1, day)
+  if (date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day) {
+    return [day, month, year].map(String)
+  }
+}
+
+function isInFuture([day, month, year]) {
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  return new Date(Number(year), Number(month) - 1, Number(day)) > today
+}
+
+// Whether the ear tag is already used by another calf in this registration
+function isDuplicateTag(data) {
+  const currentIndex = data['current-calf'] === undefined ? -1 : Number(data['current-calf'])
+  return getCalves(data).some((calf, i) =>
+    i !== currentIndex && calf['ear-tag-number'] === data['ear-tag-number'])
+}
+
+// Today for the date of receipt option, for example "5 January 1978"
+function todayForLabel() {
+  return new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 // The CPH search and "Who are you helping?" screens come first in all three
@@ -222,8 +258,7 @@ router.get(`${BASE}/select-holding/:holdingId`, (req, res) => {
   delete data['add-another']
   delete data['change']
   clearCurrentCalf(data)
-  // Save first, so the form never loads before the new holding is stored
-  req.session.save(() => res.redirect(BASE))
+  res.redirect(BASE)
 })
 
 // The holding and person shown in the keeper sidebar (_keeper-sidebar.html)
@@ -264,7 +299,7 @@ router.use(`${ROOT}/default-keeper-view`, (req, res, next) => {
 
 // Everything the single page form needs, including the sidebar's holding and person
 function formLocals(data) {
-  return { maxDob: todayForDatePicker(), ...sidebarLocals(data, 'back-office-view') }
+  return { maxDob: todayForDatePicker(), todayLabel: todayForLabel(), ...sidebarLocals(data, 'back-office-view') }
 }
 
 router.get(BASE, (req, res) => {
@@ -274,23 +309,50 @@ router.get(BASE, (req, res) => {
 router.post(BASE, (req, res) => {
   const data = req.session.data
 
+  const errors = {}
+
+  // Date of receipt is optional: today, or a custom date that must be real
+  if (data['date-of-receipt-type'] === 'today') {
+    data['date-of-receipt'] = todayForDatePicker()
+  } else if (data['date-of-receipt-type'] === 'custom') {
+    const receiptParts = realDateParts(data['date-of-receipt'])
+    if (!(data['date-of-receipt'] || '').trim()) {
+      errors['date-of-receipt'] = 'Enter the date of receipt'
+    } else if (!receiptParts) {
+      errors['date-of-receipt'] = 'Date of receipt must be a real date, for example 01/05/2026'
+    } else if (isInFuture(receiptParts)) {
+      errors['date-of-receipt'] = 'Date of receipt must be today or in the past'
+    }
+  } else {
+    delete data['date-of-receipt']
+  }
+
   // The ear tag number is the only required answer
   if (!data['ear-tag-number']) {
-    return res.render(`${VIEWS}/index`, {
-      ...formLocals(data),
-      errors: { 'ear-tag-number': 'Enter all or part of the animal ear tag number you are registering' }
-    })
+    errors['ear-tag-number'] = 'Enter all or part of the animal ear tag number you are registering'
+  } else if (isDuplicateTag(data)) {
+    errors['ear-tag-number'] = 'This animal ear tag number has already been added to this registration'
   }
 
   // Date picker gives a single d/m/yyyy value - split it into the
-  // dob-day/month/year fields the check page reads
-  const dobParts = (data['dob'] || '').trim().split('/')
-  if (dobParts.length === 3 && dobParts.every(Boolean)) {
+  // dob-day/month/year fields the check page reads. It can be left blank.
+  const dobParts = realDateParts(data['dob'])
+  if (dobParts) {
     [data['dob-day'], data['dob-month'], data['dob-year']] = dobParts
+    if (isInFuture(dobParts)) {
+      errors['dob'] = 'Date of birth must be today or in the past'
+    }
   } else {
     delete data['dob-day']
     delete data['dob-month']
     delete data['dob-year']
+    if ((data['dob'] || '').trim()) {
+      errors['dob'] = 'Date of birth must be a real date, for example 01/05/2026'
+    }
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return res.render(`${VIEWS}/index`, { ...formLocals(data), errors })
   }
 
   // Keep only the dam answers for the option chosen. The surrogate option has
@@ -306,11 +368,20 @@ router.post(BASE, (req, res) => {
 })
 
 router.get(`${BASE}/check-calf-details`, (req, res) => {
-  res.render(`${VIEWS}/check-calf-details`)
+  const data = req.session.data
+  // Nothing loaded, for example after pressing Back from the list of calves
+  if (!data['ear-tag-number']) {
+    return res.redirect(`${BASE}/tag-list`)
+  }
+  // Date of receipt is optional, so it may not be there
+  res.render(`${VIEWS}/check-calf-details`, { receiptParts: realDateParts(data['date-of-receipt']) })
 })
 
 router.post(`${BASE}/check-calf-details`, (req, res) => {
   const data = req.session.data
+  if (!data['ear-tag-number']) {
+    return res.redirect(`${BASE}/tag-list`)
+  }
   const calf = {}
   CALF_FIELDS.forEach(f => {
     if (data[f] !== undefined) calf[f] = data[f]
@@ -385,25 +456,125 @@ router.post(`${BASE}/remove-calf`, (req, res) => {
   res.redirect(`${BASE}/tag-list`)
 })
 
-router.get(`${BASE}/tag-list`, (req, res) => {
-  res.render(`${VIEWS}/tag-list`)
-})
+// A calf is ready to send when it has everything except the sire details, the
+// same rule as the warning on the check page
+function isReadyToSend(calf) {
+  const hasDob = calf['dob-day'] && calf['dob-month'] && calf['dob-year']
+  const hasDam = calf['dam-type'] && calf['genetic-dam-number'] &&
+    (calf['dam-type'] !== 'surrogate' || calf['surrogate-dam-number'])
+  return Boolean(calf['date-of-receipt'] && calf['ear-tag-number'] && hasDob && calf['sex'] && calf['breed'] && hasDam)
+}
 
-router.post(`${BASE}/tag-list`, (req, res) => {
-  const data = req.session.data
-  const addAnother = data['add-another']
-  delete data['add-another']
+// Results per page, as in the other v4 results tables
+const PAGE_SIZE = 25
 
-  if (addAnother === 'yes') {
-    clearCurrentCalf(data)
-    return res.redirect(BASE)
+function paginate(items, requestedPage, pageHref) {
+  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE))
+  const page = Math.min(Math.max(parseInt(requestedPage, 10) || 1, 1), totalPages)
+  return {
+    pageItems: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+    page,
+    pagination: totalPages > 1 ? {
+      previous: page > 1 ? { href: pageHref(page - 1) } : undefined,
+      next: page < totalPages ? { href: pageHref(page + 1) } : undefined,
+      items: Array.from({ length: totalPages }, (_, i) => i + 1).map(number => ({
+        number,
+        current: number === page,
+        href: pageHref(number)
+      }))
+    } : null,
+    showingFrom: items.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1,
+    showingTo: Math.min(page * PAGE_SIZE, items.length),
+    total: items.length
   }
+}
 
-  res.redirect(`${BASE}/submit`)
+// The Registration preview table, one page at a time. Each calf keeps its
+// place in the full list for its links.
+function tagListLocals(data, query) {
+  const items = getCalves(data).map((calf, index) => ({
+    calf,
+    index,
+    ready: isReadyToSend(calf),
+    // yyyymmdd, so the column sorts in date order; 0 when not supplied
+    dobSort: calf['dob-year'] && calf['dob-month'] && calf['dob-day']
+      ? calf['dob-year'] + calf['dob-month'].padStart(2, '0') + calf['dob-day'].padStart(2, '0')
+      : '0'
+  }))
+  return {
+    paging: paginate(items, query.page, pageNumber => `${BASE}/tag-list?page=${pageNumber}`),
+    incompleteCount: items.filter(item => !item.ready).length
+  }
+}
+
+// The tabbed version's Incomplete and Ready to send tabs. Each calf keeps its place in the full
+// list for its links. Each tab has its own page number, and its page links
+// keep the other tab's page and reopen the same tab.
+function tagListTabsLocals(data, query) {
+  const items = getCalves(data).map((calf, index) => ({ calf, index }))
+  const tabItems = {
+    incomplete: items.filter(item => !isReadyToSend(item.calf)),
+    'ready-to-send': items.filter(item => isReadyToSend(item.calf))
+  }
+  const tabs = {}
+  Object.keys(tabItems).forEach(id => {
+    tabs[id] = paginate(tabItems[id], query[`${id}-page`], pageNumber => {
+      const params = new URLSearchParams()
+      Object.keys(tabItems).forEach(tabId => {
+        const page = tabId === id ? pageNumber : query[`${tabId}-page`]
+        if (page) params.set(`${tabId}-page`, page)
+      })
+      return `${BASE}/tag-list-tabs?${params.toString()}#${id}`
+    })
+  })
+  return { tabs }
+}
+
+// The Registration preview, and a tabbed version of it kept for review.
+// Nothing links to tag-list-tabs.
+Object.entries({
+  'tag-list': tagListLocals,
+  'tag-list-tabs': tagListTabsLocals
+}).forEach(([page, getLocals]) => {
+  router.get(`${BASE}/${page}`, (req, res) => {
+    res.render(`${VIEWS}/${page}`, getLocals(req.session.data, req.query))
+  })
+
+  router.post(`${BASE}/${page}`, (req, res) => {
+    const data = req.session.data
+    const addAnother = data['add-another']
+    delete data['add-another']
+
+    const errors = {}
+    let incompleteHref
+    if (!addAnother) {
+      errors['add-another'] = 'Select yes to add additional animals or no to continue'
+    } else if (addAnother === 'no' && getCalves(data).length === 0) {
+      errors['incomplete'] = 'Add at least one animal before continuing'
+    } else if (addAnother === 'no' && !getCalves(data).some(isReadyToSend)) {
+      errors['incomplete'] = 'Complete the details for at least one animal before continuing'
+      incompleteHref = `${BASE}/calf/0`
+    }
+    if (Object.keys(errors).length > 0) {
+      return res.render(`${VIEWS}/${page}`, { ...getLocals(data, req.query), errors, incompleteHref })
+    }
+
+    if (addAnother === 'yes') {
+      clearCurrentCalf(data)
+      return res.redirect(BASE)
+    }
+
+    res.redirect(`${BASE}/submit`)
+  })
 })
 
 router.get(`${BASE}/submit`, (req, res) => {
-  res.render(`${VIEWS}/submit`)
+  // Only complete animals go forward from here. Incomplete ones stay as drafts.
+  const toSend = getCalves(req.session.data).filter(isReadyToSend)
+  if (toSend.length === 0) {
+    return res.redirect(`${BASE}/tag-list`)
+  }
+  res.render(`${VIEWS}/submit`, { toSend })
 })
 
 // Mock signed-in back office staff member. The prototype has no sign-in,
@@ -455,7 +626,12 @@ function buildReceipt(data, calves, view) {
 
 router.post(`${BASE}/submit`, (req, res) => {
   const data = req.session.data
-  const calves = getCalves(data)
+  // Only complete animals are registered and counted on the receipt
+  const calves = getCalves(data).filter(isReadyToSend)
+  // Nothing to send, for example after pressing Back from the confirmation page
+  if (calves.length === 0) {
+    return res.redirect(`${BASE}/tag-list`)
+  }
   data['registered-count'] = calves.length
   data['bo-receipt'] = buildReceipt(data, calves, 'back-office-view')
 

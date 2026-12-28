@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Register a cattle birth" %}
+{% set pageName="Search by CPH number or postcode" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% block beforeContent %}
@@ -22,17 +22,14 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-l">
-      Register a cattle birth
-    </h1>
-
     <form method="GET" action="/livestock-back-office/mvp/v4/birth-registration/back-office-view/holding-search">
       <div class="search-wrapper govuk-form-group">
-        <h2 class="govuk-label-wrapper">
-          <label class="govuk-label govuk-label--m" for="search-holding">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="search-holding">
+            <span class="govuk-caption-l">Register a cattle birth</span>
             Search by CPH number or postcode
           </label>
-        </h2>
+        </h1>
 
         <div class="search-input-wrapper">
           <input type="search" value="{{ search }}" id="search-holding" name="search" title="Search" class="govuk-input" spellcheck="false" autocomplete="off">

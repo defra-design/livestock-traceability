@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Animal details" %}
+{% set pageName="Animal registered on holding" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% block beforeContent %}
@@ -37,15 +37,15 @@
     </div>
     {% endif %}
 
-    <span class="govuk-caption-l">Report a cattle death</span>
-    <h1 class="govuk-heading-l">Animal details</h1>
-
     <form action="/livestock-back-office/mvp/v4/report-death/is-registered" method="post" novalidate>
 
       <div class="govuk-form-group {% if errors['death-is-registered'] %}govuk-form-group--error{% endif %}">
         <fieldset class="govuk-fieldset" aria-describedby="death-is-registered-hint{% if errors['death-is-registered'] %} death-is-registered-error{% endif %}">
-          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-            Animal registered on holding
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <span class="govuk-caption-l">Report a cattle death</span>
+            <h1 class="govuk-fieldset__heading">
+              Animal registered on holding
+            </h1>
           </legend>
           <div id="death-is-registered-hint" class="govuk-hint">
             Select no if the animal has been given an animal ear tag number but died before being registered on the Livestock Reporting System.

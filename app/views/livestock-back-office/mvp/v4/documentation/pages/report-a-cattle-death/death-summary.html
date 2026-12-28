@@ -1,7 +1,6 @@
 {% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 
-{% set keeper = "/mvp-front-office/v8" %}
 {% set journey = docsBase ~ "/report-a-cattle-death" %}
 
 {% block docsContent %}
@@ -61,14 +60,14 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What the keeper can do</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What you can do</span>
       </h3>
     </div>
     <div id="docs-sections-content-1" class="govuk-accordion__section-content">
       <ul class="govuk-list govuk-list--bullet">
         <li>select an ear tag to open that animal's <a class="govuk-link" href="{{ journey }}/check-animal-details">check animal details</a></li>
         <li>select Remove to take an animal out of the report – see <a class="govuk-link" href="{{ journey }}/remove-an-animal">remove an animal</a></li>
-        <li>answer Yes to add another animal, which starts again at <a class="govuk-link" href="{{ journey }}/is-registered">is the animal registered?</a></li>
+        <li>answer Yes to add another animal, which starts again at <a class="govuk-link" href="{{ journey }}/is-registered">animal registered on holding</a></li>
         <li>answer No to continue and send the report</li>
       </ul>
     </div>
@@ -76,7 +75,7 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Errors the keeper may see</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Errors you may see</span>
       </h3>
     </div>
     <div id="docs-sections-content-2" class="govuk-accordion__section-content">
@@ -94,7 +93,7 @@
           </tr>
           <tr class="govuk-table__row">
             <td class="govuk-table__cell">Add at least one animal before continuing</td>
-            <td class="govuk-table__cell">The keeper chose No but there are no animals in the report</td>
+            <td class="govuk-table__cell">You chose No but there are no animals in the report</td>
           </tr>
           <tr class="govuk-table__row">
             <td class="govuk-table__cell">Complete all required animal details before continuing</td>
@@ -107,11 +106,11 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where you go next</span>
       </h3>
     </div>
     <div id="docs-sections-content-3" class="govuk-accordion__section-content">
-      <p class="govuk-body">Answering No and selecting Continue takes the keeper to <a class="govuk-link" href="{{ journey }}/submit">send the report</a>. Answering Yes takes them back to <a class="govuk-link" href="{{ journey }}/is-registered">is the animal registered?</a> for the next animal.</p>
+      <p class="govuk-body">Answering No and selecting Continue takes you to the <a class="govuk-link" href="{{ journey }}/submit">submission statement</a>. Answering Yes takes you back to <a class="govuk-link" href="{{ journey }}/is-registered">animal registered on holding</a> for the next animal.</p>
     </div>
   </div>
 </div>

@@ -51,18 +51,18 @@ const SECTIONS = [
   {
     title: 'Report a cattle death',
     path: 'report-a-cattle-death',
-    // The keeper-facing screens, in the order the keeper sees them, from
-    // mvp-front-office/v8/report-death
+    // The back office screens, in the order staff see them, from
+    // livestock-back-office/mvp/v4/report-death
     pages: [
       { slug: '', title: 'Report a cattle death', navTitle: 'Overview' },
-      { slug: 'holding-overview', title: 'Holding overview' },
-      { slug: 'is-registered', title: 'Is the animal registered?' },
+      { slug: 'find-the-holding', title: 'Find the holding' },
+      { slug: 'is-registered', title: 'Animal registered on holding' },
       { slug: 'registered-animal', title: 'Animal details: registered' },
       { slug: 'unregistered-animal', title: 'Animal details: not registered' },
       { slug: 'check-animal-details', title: 'Check animal details' },
       { slug: 'death-summary', title: 'Cattle death summary' },
       { slug: 'remove-an-animal', title: 'Remove an animal' },
-      { slug: 'submit', title: 'Send the report' },
+      { slug: 'submit', title: 'Submission statement' },
       { slug: 'confirmation', title: 'Confirmation' }
     ]
   },

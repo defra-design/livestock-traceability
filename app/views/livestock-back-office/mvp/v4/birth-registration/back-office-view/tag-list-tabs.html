@@ -1,0 +1,213 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{# Tabbed version of the Registration preview, kept for review. Nothing links to
+   it: open /back-office-view/tag-list-tabs. The live version is tag-list.html. #}
+
+
+{% block header %}
+
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+
+{% endblock %}
+
+{% set pageName="Registration preview" %}
+{% set serviceName = "Livestock Registration Service" %}
+
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{% set calves = data['calves'] if data['calves'] else [] %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      Registration preview
+    </h1>
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% if errors['incomplete'] %}
+            <li><a href="{{ incompleteHref or '/livestock-back-office/mvp/v4/birth-registration/back-office-view' }}">{{ errors['incomplete'] }}</a></li>
+            {% endif %}
+            {% if errors['add-another'] %}
+            <li><a href="#add-another">{{ errors['add-another'] }}</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    {# Hidden for now – not deleted.
+    <p class="govuk-body">
+      Select the tag number from the list to update calf, dam and sire details. You can use the status indicator to check which animals are ready to send.
+    </p>
+    #}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% if calves | length %}
+    {% set months = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] %}
+
+    {# The calves in each tab, and their paging, come from the route #}
+    {% set tabList = [
+      { id: "incomplete", title: "Incomplete", paging: tabs["incomplete"], hint: "Saved as drafts. Add the missing details to send for registration.", empty: "No animals are incomplete." },
+      { id: "ready-to-send", title: "Ready to send", paging: tabs["ready-to-send"], empty: "No animals are ready to send." }
+    ] %}
+
+    <div class="govuk-tabs" data-module="govuk-tabs">
+      <h2 class="govuk-tabs__title">Contents</h2>
+      <ul class="govuk-tabs__list">
+        {% for tab in tabList %}
+        <li class="govuk-tabs__list-item {% if loop.first %}govuk-tabs__list-item--selected{% endif %}">
+          <a class="govuk-tabs__tab" href="#{{ tab.id }}">{{ tab.title }} ({{ tab.paging.total }})</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% for tab in tabList %}
+      <div class="govuk-tabs__panel {% if not loop.first %}govuk-tabs__panel--hidden{% endif %}" id="{{ tab.id }}">
+        <h2 class="govuk-heading-m">{{ tab.title }}</h2>
+        {% if tab.paging.total %}
+        {% if tab.hint %}<p class="govuk-hint">{{ tab.hint }}</p>{% endif %}
+        <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ tab.title }} cattle births">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-visually-hidden">{{ tab.title }} cattle births</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Ear tag</th>
+              <th scope="col" class="govuk-table__header">Date of birth</th>
+              <th scope="col" class="govuk-table__header">Sex</th>
+              <th scope="col" class="govuk-table__header">Breed</th>
+              <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for item in tab.paging.pageItems %}
+            {% set calf = item.calf %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/back-office-view/calf/{{ item.index }}">{{ calf['ear-tag-number'] }}</a></td>
+              <td class="govuk-table__cell">
+                {%- if calf['dob-day'] and calf['dob-month'] and calf['dob-year'] -%}
+                  {{ calf['dob-day'] }} {{ months[calf['dob-month'] | int] }} {{ calf['dob-year'] }}
+                {%- else -%}
+                  Not supplied
+                {%- endif -%}
+              </td>
+              <td class="govuk-table__cell">{{ calf['sex'] | capitalize if calf['sex'] else 'Not supplied' }}</td>
+              <td class="govuk-table__cell">
+                {%- if calf['breed'] -%}
+                  {#- Breed is saved as "Name (CODE)": show the code as an abbreviation, as on the animal search table -#}
+                  {%- set breedParts = calf['breed'].split(' (') -%}
+                  {%- set breedName = breedParts[0] -%}
+                  {%- set breedCode = breedParts[1] | replace(')', '') if breedParts[1] else breedName -%}
+                  <abbr title="{{ breedName }}">{{ breedCode }}</abbr>
+                  <span class="govuk-visually-hidden">, {{ breedName }}</span>
+                {%- else -%}
+                  Not supplied
+                {%- endif -%}
+              </td>
+              <td class="govuk-table__cell">
+                <a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/back-office-view/calf/{{ item.index }}/remove">Remove<span class="govuk-visually-hidden"> {{ calf['ear-tag-number'] }}</span></a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        </div>
+
+        <p class="govuk-body">
+          {% if tab.paging.total == 1 %}
+          Showing 1 result
+          {% else %}
+          Showing {{ tab.paging.showingFrom }} to {{ tab.paging.showingTo }} of {{ tab.paging.total }} results
+          {% endif %}
+        </p>
+
+        {% if tab.paging.pagination %}
+        {{ govukPagination({
+          landmarkLabel: tab.title ~ " pages",
+          previous: tab.paging.pagination.previous,
+          next: tab.paging.pagination.next,
+          items: tab.paging.pagination.items
+        }) }}
+        {% endif %}
+        {% else %}
+        <p class="govuk-body">{{ tab.empty }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% if tabs["ready-to-send"].total and not tabs["incomplete"].total %}
+    {# Nothing is incomplete, so open on Ready to send. Runs before the tabs are set up. #}
+    <script>
+      if (!window.location.hash) window.history.replaceState(null, '', '#ready-to-send')
+    </script>
+    {% endif %}
+    {% else %}
+    <div class="govuk-inset-text">
+      No calves have been added.
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form class="form" action="/livestock-back-office/mvp/v4/birth-registration/back-office-view/tag-list-tabs" method="post">
+      <div class="govuk-form-group {% if errors['add-another'] %}govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset" aria-describedby="{% if errors['add-another'] %}add-another-error{% endif %}">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+            Add more animals
+          </legend>
+          {# Hidden for now – not deleted.
+          <div id="add-another-hint" class="govuk-hint">
+            You can add calves from different dams or siblings from a multiple birth.
+          </div>
+          #}
+          {% if errors['add-another'] %}
+          <p id="add-another-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors['add-another'] }}
+          </p>
+          {% endif %}
+          <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="add-another" name="add-another" type="radio" value="yes" {% if data['add-another'] == 'yes' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="add-another">Yes</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="add-another-2" name="add-another" type="radio" value="no" {% if data['add-another'] == 'no' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="add-another-2">No</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -174,6 +174,8 @@ function clearReport(data) {
   delete data['deaths']
   delete data['add-more-deaths']
   delete data['reported-count']
+  delete data['bo-death-receipt']
+  delete data['bo-death-started']
 }
 
 router.use(BASE, (req, res, next) => {
@@ -210,6 +212,7 @@ router.get(`${BASE}/select-holding/:holdingId`, (req, res) => {
   }
   clearReport(data)
   data['bo-death-holding-id'] = holding.id
+  data['bo-death-started'] = new Date().toISOString()
   res.redirect(`${BASE}/is-registered`)
 })
 
@@ -458,6 +461,41 @@ router.get(`${BASE}/submit`, (req, res) => {
   res.render('livestock-back-office/mvp/v4/report-death/submit')
 })
 
+// Mock signed-in back office staff member, as in the birth flow
+const SIGNED_IN_STAFF = {
+  name: 'Sarah Thompson',
+  staffId: 'BO-10427',
+  team: 'BCMS Customer Services',
+  email: 'sarah.thompson@example.com'
+}
+
+// For example "9 December 2026 at 10:46am"
+function formatDateTime(date) {
+  const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  const time = date.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '')
+  return `${day} at ${time}`
+}
+
+// Receipt for the confirmation page. Built before the deaths are cleared.
+function buildReceipt(data, holding) {
+  const now = new Date()
+  const started = data['bo-death-started'] ? new Date(data['bo-death-started']) : now
+  return {
+    reference: 'DR-' + now.getTime().toString().slice(-8),
+    deathCount: getDeaths(data).length,
+    statement: 'Read to the caller and agreed',
+    startedAt: formatDateTime(started),
+    submittedAt: formatDateTime(now),
+    submittedBy: SIGNED_IN_STAFF,
+    holding: {
+      cph: holding.cph,
+      holdingName: holding.holdingName,
+      businessName: holding.businessName,
+      address: holding.address
+    }
+  }
+}
+
 router.post(`${BASE}/submit`, (req, res) => {
   const data = req.session.data
   // Already sent, for example after pressing Back from the confirmation page
@@ -465,6 +503,7 @@ router.post(`${BASE}/submit`, (req, res) => {
     return res.redirect(`${BASE}/add-more-deaths`)
   }
   data['reported-count'] = getDeaths(data).length
+  data['bo-death-receipt'] = buildReceipt(data, res.locals.keeperHolding)
   delete data['deaths']
   clearCurrentDeath(data)
   res.redirect(`${BASE}/confirmation`)

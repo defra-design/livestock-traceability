@@ -1,19 +1,86 @@
 {% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 
-{% set keeper = "/mvp-front-office/v8" %}
 {% set journey = docsBase ~ "/report-a-cattle-death" %}
 
 {% block docsContent %}
 
 {% call example("Confirmation") %}
-<div class="govuk-panel govuk-panel--confirmation">
-  <p class="govuk-panel__title">2 deaths reported</p>
+<div class="govuk-notification-banner govuk-notification-banner--success" role="region" aria-labelledby="example-banner-title">
+  <div class="govuk-notification-banner__header">
+    <p class="govuk-notification-banner__title" id="example-banner-title">Success</p>
+  </div>
+  <div class="govuk-notification-banner__content">
+    <p class="govuk-notification-banner__heading">2 deaths reported</p>
+    <p class="govuk-body">Updates may take up to 24 hours to appear on the holding's cattle list. The keeper will be notified if the report is successful or if we need further information.</p>
+  </div>
 </div>
-<p class="govuk-body govuk-!-margin-top-6">We have received your death report. You will also receive a confirmation email.</p>
-<p class="govuk-heading-m">What happens next</p>
-<p class="govuk-body">Animal updates may take up to 24 hours to appear in your cattle on holding list.</p>
-<p class="govuk-body">You will receive an email once your report has been reviewed if it is successful or we require further information.</p>
+<p class="govuk-heading-l">Death report receipt</p>
+<p class="govuk-heading-m">Submission</p>
+<dl class="govuk-summary-list govuk-!-margin-bottom-8">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Reference</dt>
+    <dd class="govuk-summary-list__value">DR-54652938</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Type</dt>
+    <dd class="govuk-summary-list__value">Cattle death report</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Number of deaths</dt>
+    <dd class="govuk-summary-list__value">2</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Started</dt>
+    <dd class="govuk-summary-list__value">14 April 2026 at 10:32am</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Submitted</dt>
+    <dd class="govuk-summary-list__value">14 April 2026 at 10:44am</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Submission statement</dt>
+    <dd class="govuk-summary-list__value">Read to the caller and agreed</dd>
+  </div>
+</dl>
+<p class="govuk-heading-m">Holding</p>
+<dl class="govuk-summary-list govuk-!-margin-bottom-8">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">CPH</dt>
+    <dd class="govuk-summary-list__value">08/362/0088</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Holding name</dt>
+    <dd class="govuk-summary-list__value">High Fell Farm</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Business name</dt>
+    <dd class="govuk-summary-list__value">High Fell Farming Partnership</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Address</dt>
+    <dd class="govuk-summary-list__value">Moorland Road<br>Kendal<br>Cumbria<br>LA8 9HS</dd>
+  </div>
+</dl>
+<p class="govuk-heading-m">Submitted by</p>
+<dl class="govuk-summary-list govuk-!-margin-bottom-8">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Name</dt>
+    <dd class="govuk-summary-list__value">Sarah Thompson</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Staff ID</dt>
+    <dd class="govuk-summary-list__value">BO-10427</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Team</dt>
+    <dd class="govuk-summary-list__value">BCMS Customer Services</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Email</dt>
+    <dd class="govuk-summary-list__value">sarah.thompson@example.com</dd>
+  </div>
+</dl>
 <a href="#" class="govuk-button">Return to the homepage</a>
 {% endcall %}
 
@@ -22,25 +89,47 @@
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What happens next</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-1">What the receipt shows</span>
       </h3>
     </div>
     <div id="docs-sections-content-1" class="govuk-accordion__section-content">
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Submission</dt>
+          <dd class="govuk-summary-list__value">The reference, the number of deaths, when the report was started and submitted, and that the statement was agreed</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Holding</dt>
+          <dd class="govuk-summary-list__value">The holding the report was sent for</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Submitted by</dt>
+          <dd class="govuk-summary-list__value">Your name, staff ID, team and email</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <div class="govuk-accordion__section">
+    <div class="govuk-accordion__section-header">
+      <h3 class="govuk-accordion__section-heading">
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">What happens next</span>
+      </h3>
+    </div>
+    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
       <ul class="govuk-list govuk-list--bullet">
-        <li>the keeper gets a confirmation email</li>
-        <li>the cattle on holding list can take up to 24 hours to update</li>
-        <li>the keeper gets another email if the report is successful or if more information is needed</li>
+        <li>updates can take up to 24 hours to appear on the holding's cattle list</li>
+        <li>the keeper is told if the report is successful or if more information is needed</li>
       </ul>
     </div>
   </div>
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-2">Where the keeper goes next</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where you go next</span>
       </h3>
     </div>
-    <div id="docs-sections-content-2" class="govuk-accordion__section-content">
-      <p class="govuk-body">Return to the homepage takes the keeper back to their <a class="govuk-link" href="{{ journey }}/holding-overview">holding overview</a>.</p>
+    <div id="docs-sections-content-3" class="govuk-accordion__section-content">
+      <p class="govuk-body">Return to the homepage takes you back to the back office homepage. To report a death for another holding, select Report a cattle death on the services page.</p>
     </div>
   </div>
 </div>

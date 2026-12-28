@@ -1,7 +1,6 @@
 {% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
 {% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
 
-{% set keeper = "/mvp-front-office/v8" %}
 {% set journey = docsBase ~ "/report-a-cattle-death" %}
 
 {% block docsContent %}
@@ -13,6 +12,11 @@
     <dt class="govuk-summary-list__key">Animal registered on holding</dt>
     <dd class="govuk-summary-list__value">Yes</dd>
     <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> whether the animal is registered on holding</span></a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Date of receipt</dt>
+    <dd class="govuk-summary-list__value">14 April 2026</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> date of receipt</span></a></dd>
   </div>
   <div class="govuk-summary-list__row">
     <dt class="govuk-summary-list__key">Date of death</dt>
@@ -59,10 +63,10 @@
         <tbody class="govuk-table__body">
           <tr class="govuk-table__row">
             <td class="govuk-table__cell">Animal registered on holding</td>
-            <td class="govuk-table__cell"><a class="govuk-link" href="{{ journey }}/is-registered">Is the animal registered?</a></td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="{{ journey }}/is-registered">Animal registered on holding</a></td>
           </tr>
           <tr class="govuk-table__row">
-            <td class="govuk-table__cell">Date of death or animal ear tag number</td>
+            <td class="govuk-table__cell">Date of receipt, date of death or animal ear tag number</td>
             <td class="govuk-table__cell">Animal details, for a <a class="govuk-link" href="{{ journey }}/registered-animal">registered animal</a> or an <a class="govuk-link" href="{{ journey }}/unregistered-animal">animal that is not registered</a></td>
           </tr>
           <tr class="govuk-table__row">
@@ -72,7 +76,7 @@
         </tbody>
       </table>
 
-      <p class="govuk-body">After changing an answer, the keeper comes straight back to this screen. If they change from registered to not registered, they are asked for the date of birth, sex and breed first.</p>
+      <p class="govuk-body">After changing an answer, you come straight back to this screen. If you change from registered to not registered, you are asked for the date of birth, sex and breed first.</p>
     </div>
   </div>
   <div class="govuk-accordion__section">
@@ -82,14 +86,14 @@
       </h3>
     </div>
     <div id="docs-sections-content-2" class="govuk-accordion__section-content">
-      <p class="govuk-body">For a registered animal, the date of birth, sex and breed come from its record. They have no Change link because the keeper cannot change them here.</p>
-      <p class="govuk-body">If one of them looks wrong, ask the keeper to check they chose the right ear tag.</p>
+      <p class="govuk-body">For a registered animal, the date of birth, sex and breed come from its record. They have no Change link because you cannot change them here.</p>
+      <p class="govuk-body">If one of them looks wrong to the caller, check you chose the right ear tag.</p>
     </div>
   </div>
   <div class="govuk-accordion__section">
     <div class="govuk-accordion__section-header">
       <h3 class="govuk-accordion__section-heading">
-        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where the keeper goes next</span>
+        <span class="govuk-accordion__section-button" id="docs-sections-heading-3">Where you go next</span>
       </h3>
     </div>
     <div id="docs-sections-content-3" class="govuk-accordion__section-content">

@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Register a cattle birth" %}
+{% set pageName="Animal details" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% set breeds = [
@@ -223,7 +223,9 @@
   {{ super() }}
   <link href="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.css" rel="stylesheet" media="all" />
   <style>
-    .autocomplete__wrapper {
+    /* .app-autocomplete-width makes a plain text input the same width as an autocomplete */
+    .autocomplete__wrapper,
+    .app-autocomplete-width {
       max-width: 20.5em;
     }
     .autocomplete__hint,
@@ -238,15 +240,6 @@
     }
     .autocomplete__option strong {
       font-weight: normal;
-    }
-    .app-staff-context {
-      background-color: #f3f2f1;
-      border-left: 5px solid #505a5f;
-      padding: 20px;
-      margin-bottom: 30px;
-    }
-    .app-staff-context .govuk-form-group {
-      margin-bottom: 0;
     }
   </style>
 {% endblock %}
@@ -269,6 +262,9 @@
         <h2 class="govuk-error-summary__title">There is a problem</h2>
         <div class="govuk-error-summary__body">
           <ul class="govuk-list govuk-error-summary__list">
+            {% if errors['date-of-receipt'] %}
+            <li><a href="#date-of-receipt">{{ errors['date-of-receipt'] }}</a></li>
+            {% endif %}
             {% if errors['ear-tag-number'] %}
             <li><a href="#ear-tag-number">{{ errors['ear-tag-number'] }}</a></li>
             {% endif %}
@@ -299,28 +295,52 @@
     </div>
     {% endif %}
 
-    <h1 class="govuk-heading-l">Register a cattle birth</h1>
+    <span class="govuk-caption-l">Register a cattle birth</span>
+    <h1 class="govuk-heading-l">Animal details</h1>
 
     <form action="/livestock-back-office/mvp/v4/birth-registration/back-office-view" method="post" novalidate>
 
-      {# Grey box: staff only field #}
-      <div class="app-staff-context">
-        <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDob }}">
-          <div class="govuk-form-group {% if errors['date-of-receipt'] %}govuk-form-group--error{% endif %}">
-            <label class="govuk-label govuk-label--s" for="date-of-receipt">
-              Date of receipt
-            </label>
-            <div id="date-of-receipt-hint" class="govuk-hint">
-              For example, 27/3/2026
-            </div>
-            {% if errors['date-of-receipt'] %}
-            <p id="date-of-receipt-error" class="govuk-error-message">
-              <span class="govuk-visually-hidden">Error:</span> {{ errors['date-of-receipt'] }}
-            </p>
-            {% endif %}
-            <input class="govuk-input moj-js-datepicker-input {% if errors['date-of-receipt'] %}govuk-input--error{% endif %}" id="date-of-receipt" name="date-of-receipt" type="text" aria-describedby="date-of-receipt-hint{% if errors['date-of-receipt'] %} date-of-receipt-error{% endif %}" autocomplete="off" value="{{ data['date-of-receipt'] }}">
+      {% set receiptType = data['date-of-receipt-type'] or ('custom' if data['date-of-receipt'] else 'today') %}
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+            Date of receipt
+          </legend>
+          {# Hidden for now – not deleted. To show it again, also add
+             aria-describedby="date-of-receipt-type-hint" to the fieldset above.
+          <div id="date-of-receipt-type-hint" class="govuk-hint">
+            Visible to LRS staff only
           </div>
-        </div>
+          #}
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="date-of-receipt-type" name="date-of-receipt-type" type="radio" value="today" {% if receiptType == 'today' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="date-of-receipt-type">Today ({{ todayLabel }})</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="date-of-receipt-type-2" name="date-of-receipt-type" type="radio" value="custom" data-aria-controls="conditional-date-of-receipt-type-2" {% if receiptType == 'custom' %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="date-of-receipt-type-2">Custom date</label>
+            </div>
+            <div class="govuk-radios__conditional {% if receiptType != 'custom' %}govuk-radios__conditional--hidden{% endif %}" id="conditional-date-of-receipt-type-2">
+              <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDob }}">
+                <div class="govuk-form-group {% if errors['date-of-receipt'] %}govuk-form-group--error{% endif %}">
+                  <label class="govuk-label" for="date-of-receipt">
+                    Enter date of receipt
+                  </label>
+                  <div id="date-of-receipt-hint" class="govuk-hint">
+                    For example, 27/3/2026
+                  </div>
+                  {% if errors['date-of-receipt'] %}
+                  <p id="date-of-receipt-error" class="govuk-error-message">
+                    <span class="govuk-visually-hidden">Error:</span> {{ errors['date-of-receipt'] }}
+                  </p>
+                  {% endif %}
+                  <input class="govuk-input moj-js-datepicker-input {% if errors['date-of-receipt'] %}govuk-input--error{% endif %}" id="date-of-receipt" name="date-of-receipt" type="text" aria-describedby="date-of-receipt-hint{% if errors['date-of-receipt'] %} date-of-receipt-error{% endif %}" autocomplete="off" value="{{ data['date-of-receipt'] if receiptType == 'custom' }}">
+                </div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
       </div>
 
       <div class="govuk-form-group {% if errors['ear-tag-number'] %}govuk-form-group--error{% endif %}">
@@ -505,14 +525,16 @@
                   <span class="govuk-visually-hidden">Error:</span> {{ errors['surrogate-genetic-dam-number'] }}
                 </p>
                 {% endif %}
-                <input class="govuk-input govuk-input--width-20 {% if errors['surrogate-genetic-dam-number'] %}govuk-input--error{% endif %}"
-                  id="surrogate-genetic-dam-number"
-                  name="surrogate-genetic-dam-number"
-                  type="text"
-                  spellcheck="false"
-                  autocomplete="off"
-                  aria-describedby="{% if errors['surrogate-genetic-dam-number'] %}surrogate-genetic-dam-number-error{% endif %}"
-                  value="{{ data['surrogate-genetic-dam-number'] }}">
+                <div class="app-autocomplete-width">
+                  <input class="govuk-input {% if errors['surrogate-genetic-dam-number'] %}govuk-input--error{% endif %}"
+                    id="surrogate-genetic-dam-number"
+                    name="surrogate-genetic-dam-number"
+                    type="text"
+                    spellcheck="false"
+                    autocomplete="off"
+                    aria-describedby="{% if errors['surrogate-genetic-dam-number'] %}surrogate-genetic-dam-number-error{% endif %}"
+                    value="{{ data['surrogate-genetic-dam-number'] }}">
+                </div>
               </div>
               <div class="govuk-form-group {% if errors['surrogate-dam-number'] %}govuk-form-group--error{% endif %}">
                 <label class="govuk-label" for="surrogate-dam-number">

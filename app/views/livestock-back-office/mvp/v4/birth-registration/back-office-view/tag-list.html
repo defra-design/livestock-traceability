@@ -10,6 +10,8 @@
 {% set pageName="Registration preview" %}
 {% set serviceName = "Livestock Registration Service" %}
 
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
@@ -24,6 +26,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    <span class="govuk-caption-l">Register a cattle birth</span>
     <h1 class="govuk-heading-l">
       Registration preview
     </h1>
@@ -60,59 +63,71 @@
 
     {% if calves | length %}
     {% set months = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] %}
-    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Cattle births to register">
-    <table class="govuk-table">
+
+    {% if incompleteCount %}
+    <p class="govuk-hint">Incomplete animals will be saved as drafts. Add the missing details to send for registration.</p>
+    {% endif %}
+
+    <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Cattle births to register">
+    <table class="govuk-table" data-module="moj-sortable-table">
       <caption class="govuk-table__caption govuk-visually-hidden">Cattle births to register</caption>
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
-          <th scope="col" class="govuk-table__header">Ear tag</th>
-          <th scope="col" class="govuk-table__header">Date of birth</th>
-          <th scope="col" class="govuk-table__header">Sex</th>
-          <th scope="col" class="govuk-table__header">Breed</th>
-          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Ear tag</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Date of birth</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Sex</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Breed</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Status</th>
           <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
         </tr>
       </thead>
       <tbody class="govuk-table__body">
-        {% for calf in calves %}
-        {% set isComplete = calf['ear-tag-number'] and calf['dob-day'] and calf['dob-month'] and calf['dob-year'] and calf['sex'] and calf['breed'] and (calf['genetic-dam-number'] or calf['surrogate-dam-number']) %}
+        {% for item in paging.pageItems %}
+        {% set calf = item.calf %}
         <tr class="govuk-table__row">
-          <td class="govuk-table__cell"><a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/back-office-view/calf/{{ loop.index0 }}/change">{{ calf['ear-tag-number'] }}</a></td>
-          <td class="govuk-table__cell">
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ calf['ear-tag-number'] }}"><a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/back-office-view/calf/{{ item.index }}">{{ calf['ear-tag-number'] }}</a></td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.dobSort }}">
             {%- if calf['dob-day'] and calf['dob-month'] and calf['dob-year'] -%}
               {{ calf['dob-day'] }} {{ months[calf['dob-month'] | int] }} {{ calf['dob-year'] }}
             {%- else -%}
               Not supplied
             {%- endif -%}
           </td>
-          <td class="govuk-table__cell">{{ calf['sex'] | capitalize if calf['sex'] else 'Not supplied' }}</td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ calf['sex'] | capitalize if calf['sex'] else 'Not supplied' }}">{{ calf['sex'] | capitalize if calf['sex'] else 'Not supplied' }}</td>
+          {% if calf['breed'] %}
+          {# Breed is saved as "Name (CODE)": show the code as an abbreviation, as on the animal search table #}
+          {% set breedParts = calf['breed'].split(' (') %}
+          {% set breedName = breedParts[0] %}
+          {% set breedCode = breedParts[1] | replace(')', '') if breedParts[1] else breedName %}
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ breedCode }}"><abbr title="{{ breedName }}">{{ breedCode }}</abbr><span class="govuk-visually-hidden">, {{ breedName }}</span></td>
+          {% else %}
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="Not supplied">Not supplied</td>
+          {% endif %}
+          {% if item.ready %}
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="Ready to send"><strong class="govuk-tag govuk-tag--green">Ready to send</strong></td>
+          {% else %}
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="Incomplete"><strong class="govuk-tag govuk-tag--blue">Incomplete</strong></td>
+          {% endif %}
           <td class="govuk-table__cell">
-            {%- if calf['breed'] -%}
-              {#- Breed is saved as "Name (CODE)": show the code as an abbreviation, as on the animal search table -#}
-              {%- set breedParts = calf['breed'].split(' (') -%}
-              {%- set breedName = breedParts[0] -%}
-              {%- set breedCode = breedParts[1] | replace(')', '') if breedParts[1] else breedName -%}
-              <abbr title="{{ breedName }}">{{ breedCode }}</abbr>
-              <span class="govuk-visually-hidden">, {{ breedName }}</span>
-            {%- else -%}
-              Not supplied
-            {%- endif -%}
-          </td>
-          <td class="govuk-table__cell">
-            {% if isComplete %}
-              <strong class="govuk-tag govuk-tag--green">Ready to send</strong>
-            {% else %}
-              <strong class="govuk-tag govuk-tag--blue">Incomplete</strong>
-            {% endif %}
-          </td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/back-office-view/calf/{{ loop.index0 }}/remove">Remove<span class="govuk-visually-hidden"> {{ calf['ear-tag-number'] }}</span></a>
+            <a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/back-office-view/calf/{{ item.index }}/remove">Remove<span class="govuk-visually-hidden"> {{ calf['ear-tag-number'] }}</span></a>
           </td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
     </div>
+
+    <p class="govuk-body">
+      {% if paging.total == 1 %}
+      Showing 1 result
+      {% else %}
+      Showing {{ paging.showingFrom }} to {{ paging.showingTo }} of {{ paging.total }} results
+      {% endif %}
+    </p>
+
+    {% if paging.pagination %}
+    {{ govukPagination(paging.pagination) }}
+    {% endif %}
     {% else %}
     <div class="govuk-inset-text">
       No calves have been added.

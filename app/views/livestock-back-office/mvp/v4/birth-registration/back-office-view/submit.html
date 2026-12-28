@@ -22,13 +22,18 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-l">Submission statement</h1>
+    <span class="govuk-caption-l">Register a cattle birth</span>
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
 
-    <p class="govuk-body">Read this statement to the caller and check they agree before you send the registration.</p>
+    <p class="govuk-body">By submitting this cattle birth report you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>
 
-    <div class="govuk-inset-text">
-      <p class="govuk-body govuk-!-margin-bottom-0">“Before I submit the registration on your behalf, please confirm that to the best of your knowledge the details you have given me today are correct. Yes or no.”</p>
-    </div>
+    <h2 class="govuk-heading-m">You are registering {{ toSend | length }} {{ "animal" if toSend | length == 1 else "animals" }}</h2>
+    {# Incomplete animals stay as drafts and are not shown here #}
+    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-7">
+      {% for calf in toSend %}
+      <li>{{ calf['ear-tag-number'] }}</li>
+      {% endfor %}
+    </ul>
 
     <form method="post" action="/livestock-back-office/mvp/v4/birth-registration/back-office-view/submit" novalidate>
       <button type="submit" class="govuk-button" data-module="govuk-button">
