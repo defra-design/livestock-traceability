@@ -7,11 +7,27 @@
 
 {% endblock %}
 
-{% set pageName="Check calf details" %}
+{# One template for both sub navigation items. section is "details" or "validation". #}
+{% set isValidation = section == "validation" %}
+{% set pageName = "Validation summary" if isValidation else "Registration details" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
 {% set animalHref = base ~ "/holding/" ~ holding.id ~ "/animal/" ~ animal.id %}
+
+{% block head %}
+  {{ super() }}
+  <style>
+    .app-validation-checks {
+      overflow-x: auto;
+    }
+    /* Only show the focus outline for keyboard users, who need it to scroll */
+    .app-validation-checks:focus-visible {
+      outline: 3px solid #ffdd00;
+      box-shadow: 0 0 0 6px #0b0c0c;
+    }
+  </style>
+{% endblock %}
 
 {% block beforeContent %}
   {{ govukBackLink({
@@ -49,9 +65,81 @@
 
     <h1 class="govuk-heading-l">
       <span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
-      Check calf details
+      {{ animal['ear-tag-number'] }}
     </h1>
 
+    <nav class="moj-sub-navigation" aria-label="Sub navigation">
+      <ul class="moj-sub-navigation__list">
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link" {% if not isValidation %}aria-current="page"{% endif %} href="{{ animalHref }}">Registration details</a>
+        </li>
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link" {% if isValidation %}aria-current="page"{% endif %} href="{{ animalHref }}/validation-summary">Validation summary ({{ animal.checks | length }})</a>
+        </li>
+      </ul>
+    </nav>
+
+    {# Why the record is in suspense: the checks it failed, until each is resolved #}
+    {% if animal.issues | length or not animal.complete %}
+    <div class="govuk-warning-text">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-visually-hidden">Warning</span>
+        {% if animal.issues | length %}
+        This registration has {{ animal.issues | length }} validation {{ "error" if animal.issues | length == 1 else "errors" }} and is currently in suspense.
+        {% else %}
+        Some details have not been supplied. This registration will stay in suspense.
+        {% endif %}
+      </strong>
+    </div>
+    {% else %}
+    <div class="govuk-inset-text">
+      The details with validation errors have been updated. This registration is ready to send and will be checked again.
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% if isValidation %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {# The checks the registration still fails. Checks that passed are not shown. #}
+    <h2 class="govuk-heading-m">Validation summary</h2>
+    {% if animal.checks | length %}
+    <div class="app-validation-checks" role="region" tabindex="0" aria-label="Failed validation checks">
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Failed validation checks</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Error</th>
+          <th scope="col" class="govuk-table__header">Explanation</th>
+          <th scope="col" class="govuk-table__header">Resolution</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for check in animal.checks %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ check.error }}</td>
+          <td class="govuk-table__cell">{{ check.explanation }}</td>
+          <td class="govuk-table__cell">{{ check.resolution }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="govuk-body">There are no validation errors to resolve.</p>
+    {% endif %}
+
+  </div>
+</div>
+{% else %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds-from-desktop">
+
+    <h2 class="govuk-heading-m">Registration details</h2>
     <dl class="govuk-summary-list govuk-!-margin-bottom-9">
       {% for row in rows %}
       {# Surrogate dam only for a surrogate dam birth #}
@@ -81,5 +169,6 @@
 
   </div>
 </div>
+{% endif %}
 
 {% endblock %}

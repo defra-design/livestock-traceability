@@ -11,10 +11,37 @@
 {% set serviceName = "Livestock Registration Service" %}
 
 {% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}
+{% set showSexAndBreed = false %}
+
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
 
 {% block head %}
   {{ super() }}
   <style>
+    /* Holding preview: who the animals belong to, above a line and the table */
+    .app-holding-preview__details {
+      margin: 0 0 20px;
+    }
+    .app-holding-preview__item {
+      margin-bottom: 15px;
+    }
+    .app-holding-preview__item dt {
+      font-weight: 700;
+    }
+    .app-holding-preview__item dd {
+      margin: 0;
+    }
+    @media (min-width: 40.0625em) {
+      .app-holding-preview__details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px 60px;
+      }
+      .app-holding-preview__item {
+        margin-bottom: 0;
+      }
+    }
+
     /* Selectable rows, as the MoJ multi-select table: a small checkbox in its
        own narrow column, and the whole row can be clicked. The 40px checkbox
        target sits in the cell with 2px top and bottom padding, so rows stay
@@ -37,6 +64,12 @@
     }
     .app-selectable-table .app-selectable-row:hover {
       background-color: #f3f2f1;
+    }
+    /* Clicking a row also focuses the scrollable pane around the table. Only
+       show its focus outline for keyboard users, who need it to scroll. */
+    .moj-scrollable-pane:focus:not(:focus-visible) {
+      outline: none;
+      box-shadow: none;
     }
     /* Action dropdown: the browser's own arrow sits flush to the border, so
        draw the arrow instead, 10px in from the right edge */
@@ -94,23 +127,37 @@
     </div>
     {% endif %}
 
-    <h1 class="govuk-heading-l">
-      <span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
-      Animals in suspense
-    </h1>
-
-    <p class="govuk-body">
-      {{ animals | length }} {{ 'animal is' if animals | length == 1 else 'animals are' }} in suspense on this holding. Select an ear tag number to check and change the animal's details. To submit or delete animals, select them and choose an action.
-    </p>
-
   </div>
 </div>
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
+    {% set address = holding.address %}
+    <div class="app-holding-preview">
+      <h1 class="govuk-heading-l">
+        <span class="govuk-caption-l">Amend a suspended animal record</span>
+        {{ holding.holdingName }}
+      </h1>
+
+      <dl class="app-holding-preview__details govuk-body">
+        <div class="app-holding-preview__item">
+          <dt>CPH number</dt>
+          <dd><a class="govuk-link" href="/livestock-back-office/mvp/v4/holdings/{{ holding.id }}" target="_blank" rel="noopener noreferrer">{{ holding.cph }}<span class="govuk-visually-hidden"> (opens in new tab)</span></a></dd>
+        </div>
+        <div class="app-holding-preview__item">
+          <dt>Address</dt>
+          <dd>{% if address.addressLine1 != holding.holdingName %}{{ address.addressLine1 }}, {% endif %}{% if address.addressLine2 %}{{ address.addressLine2 }}, {% endif %}{{ address.town }}, {{ address.postcode }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-m">Animals in suspense</h2>
+
     {% if animals | length %}
-    <form action="{{ base }}/holding/{{ holding.id }}" method="post" novalidate>
+    <form action="{{ base }}/holding/{{ holding.id }}{% if page > 1 %}?page={{ page }}{% endif %}" method="post" novalidate>
     <div class="govuk-form-group govuk-!-margin-bottom-4 {% if errors['as-selected-animals'] %}govuk-form-group--error{% endif %}">
     <fieldset class="govuk-fieldset" {% if errors['as-selected-animals'] %}aria-describedby="as-selected-animals-error"{% endif %}>
       <legend class="govuk-fieldset__legend govuk-visually-hidden">Select animals</legend>
@@ -136,8 +183,12 @@
           </th>
           <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="ascending">Ear tag</th>
           <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Date of birth</th>
+          {# Sex and breed hidden for now – not deleted. Set showSexAndBreed to true to show them again. #}
+          {% if showSexAndBreed %}
           <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Sex</th>
           <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Breed</th>
+          {% endif %}
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Date suspended</th>
           {# Reason for suspense hidden for now – not deleted
           <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Reason for suspense</th>
           #}
@@ -157,8 +208,9 @@
             </div>
           </td>
           <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ base }}/holding/{{ holding.id }}/animal/{{ animal.id }}">{{ animal['ear-tag-number'] }}</a></td>
-          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ animal.dobSort }}">{% if animal.dobRaw %}{{ animal.dobRaw | shortDateFormat }}{% else %}<strong class="govuk-tag govuk-tag--red">Not supplied</strong>{% endif %}</td>
-          <td class="govuk-table__cell">{% if animal.sex %}{{ animal.sex | capitalize }}{% else %}<strong class="govuk-tag govuk-tag--red">Not supplied</strong>{% endif %}</td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ animal.dobSort }}">{% if animal.dobRaw %}{{ animal.dobRaw | shortDateFormat }}{% else %}<span aria-hidden="true">—</span><span class="govuk-visually-hidden">Not supplied</span>{% endif %}</td>
+          {% if showSexAndBreed %}
+          <td class="govuk-table__cell">{% if animal.sex %}<abbr title="{{ animal.sex | capitalize }}">{{ animal.sex | first | upper }}</abbr><span class="govuk-visually-hidden">, {{ animal.sex }}</span>{% else %}<span aria-hidden="true">—</span><span class="govuk-visually-hidden">Not supplied</span>{% endif %}</td>
           <td class="govuk-table__cell">
             {%- if animal.breed -%}
               {#- Breed is saved as "Name (CODE)": show the code as an abbreviation, as on the registration summary -#}
@@ -168,9 +220,11 @@
               <abbr title="{{ breedName }}">{{ breedCode }}</abbr>
               <span class="govuk-visually-hidden">, {{ breedName }}</span>
             {%- else -%}
-              <strong class="govuk-tag govuk-tag--red">Not supplied</strong>
+              <span aria-hidden="true">—</span><span class="govuk-visually-hidden">Not supplied</span>
             {%- endif -%}
           </td>
+          {% endif %}
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ animal.suspendedSort }}">{{ animal.suspendedRaw | shortDateFormat }}</td>
           {# Reason for suspense hidden for now – not deleted
           <td class="govuk-table__cell">{{ animal.suspenseReason }}</td>
           #}
@@ -188,6 +242,18 @@
     </div>
     </fieldset>
     </div>
+
+    <p class="govuk-body">
+      {% if total == 1 %}
+      Showing 1 result
+      {% else %}
+      Showing {{ showingFrom }} to {{ showingTo }} of {{ total }} results
+      {% endif %}
+    </p>
+
+    {% if pagination %}
+    {{ govukPagination(pagination) }}
+    {% endif %}
 
     {# Placeholder, shown until an action is chosen; it can't be picked #}
     {% set actionItems = [{ value: '', text: 'Select an action', disabled: true, selected: not action }] %}
