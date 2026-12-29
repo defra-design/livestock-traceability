@@ -10,7 +10,7 @@
     border-top: 2px solid #0b0c0c;
     padding-top: 15px;
   }
-  .app-keeper-sidebar__section {
+  .app-keeper-sidebar .app-keeper-sidebar__section {
     border-top: 1px solid #b1b4b6;
     padding-top: 15px;
     margin-top: 30px;
@@ -55,9 +55,9 @@
   {% endif %}
 
   {% if guidanceHref %}
-  <h2 class="govuk-heading-s app-keeper-sidebar__section">Guidance</h2>
+  <h2 class="govuk-heading-s app-keeper-sidebar__section govuk-!-margin-bottom-1">Guidance</h2>
   <p class="govuk-body-s">
-    <a class="govuk-link" href="{{ guidanceHref }}" target="_blank" rel="noopener noreferrer">{{ guidanceText }} (new tab)</a>
+    <a class="govuk-link" href="{{ guidanceHref }}" target="_blank" rel="noopener noreferrer">{{ guidanceText }} (opens in new tab)</a>
   </p>
   {% endif %}
 </aside>

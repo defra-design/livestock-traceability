@@ -13,7 +13,8 @@
 
   defraHeader params (same shape as dwpHeader so pages can switch easily):
     serviceName, serviceHref, action, actionHref,
-    navigation: { items: [{ href, text, classes }], selectedItem: href, classes }
+    navigation: { items: [{ href, text, classes }], selectedItem: href, classes,
+      collapsible: true for a Menu button on small screens }
 #}
 
 {% macro defraHeader(params) %}
@@ -30,9 +31,13 @@
       {%- endif %}
     </div>
     {%- if params.navigation and params.navigation.items | length %}
-      <nav class="app-defra-header__navigation{{ ' ' ~ params.navigation.classes if params.navigation.classes }}" aria-label="{{ params.navigation.ariaLabel | default('Menu') }}">
+      <nav class="app-defra-header__navigation{{ ' ' ~ params.navigation.classes if params.navigation.classes }}" aria-label="{{ params.navigation.ariaLabel | default('Menu') }}"{% if params.navigation.collapsible %} data-module="govuk-service-navigation"{% endif %}>
         <div class="govuk-width-container">
-          <ul class="app-defra-header__navigation-list">
+          {%- if params.navigation.collapsible %}
+          {# Shown and worked by the GOV.UK service navigation script. Without JavaScript the links always show. #}
+          <button type="button" class="app-defra-header__menu-button govuk-js-service-navigation-toggle" aria-controls="app-defra-navigation" hidden aria-hidden="true">Menu</button>
+          {%- endif %}
+          <ul class="app-defra-header__navigation-list"{% if params.navigation.collapsible %} id="app-defra-navigation"{% endif %}>
             {%- for item in params.navigation.items %}
               {%- set current = item.href and item.href == selectedHref %}
               <li class="app-defra-header__navigation-item{{ ' app-defra-header__navigation-item--current' if current }}{{ ' ' ~ item.classes if item.classes }}">

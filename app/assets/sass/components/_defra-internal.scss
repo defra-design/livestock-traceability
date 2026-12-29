@@ -121,6 +121,77 @@ $app-defra-green: #00a33b;
     @include govuk-link-style-no-underline;
     @include govuk-link-style-text;
   }
+
+  .app-defra-header__navigation-list[hidden] {
+    display: none;
+  }
+
+  // Small screens: a Menu button, and the links in one column with the current
+  // one marked on the left, as in the GOV.UK service navigation
+  @include govuk-media-query($until: tablet) {
+    .app-defra-header__navigation-list {
+      flex-direction: column;
+      padding-bottom: govuk-spacing(3);
+    }
+
+    .app-defra-header__navigation-item {
+      padding: 0;
+      border-bottom: 0;
+    }
+
+    .app-defra-header__navigation-item--right {
+      margin-left: 0;
+    }
+
+    // The whole row can be tapped
+    .app-defra-header__navigation-link {
+      display: block;
+      padding: govuk-spacing(2) 0;
+    }
+
+    .app-defra-header__navigation-item--current {
+      margin-left: govuk-spacing(-3);
+      padding-left: govuk-spacing(2);
+      border-left: 5px solid $app-defra-green;
+    }
+  }
+}
+
+.app-defra-header__menu-button {
+  @include govuk-font($size: 19, $weight: bold);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $govuk-text-colour;
+  cursor: pointer;
+
+  &:focus {
+    @include govuk-focused-text;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  // Arrow: down when closed, up when open
+  &::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: -4px 3px 0 govuk-spacing(2);
+    border: solid currentcolor;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+
+  &[aria-expanded="true"]::after {
+    margin-top: 5px;
+    transform: rotate(-135deg);
+  }
 }
 
 .app-defra-footer {
