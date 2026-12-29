@@ -1,4 +1,4 @@
-// Shared by the v4 reissue and replace passport services
+// Shared by the v4 passport services
 
 const { events } = require('./table-data/versions/v4/events-linked.json')
 
@@ -18,6 +18,36 @@ function formatDateTime(date) {
   return `${day} at ${hour % 12 || 12}:${String(date.getMinutes()).padStart(2, '0')}${hour < 12 ? 'am' : 'pm'}`
 }
 
+// What the services have done to passports in this session, by ear tag, so that
+// each of them and the animal's record show the same passport. The shared data
+// is never changed. It lasts until the prototype's data is cleared.
+const CHANGED = 'v4-passports'
+
+// An animal, with its passport as it is now
+const withPassport = (data, animal) => ({
+  ...animal,
+  administrativeStatus: { ...animal.administrativeStatus, ...(data[CHANGED] || {})[animal.earTagNumber] }
+})
+
+function recordPassport(data, animal, changes) {
+  data[CHANGED] = { ...data[CHANGED], [animal.earTagNumber]: { ...(data[CHANGED] || {})[animal.earTagNumber], ...changes } }
+}
+
+// The changes when an animal gets another passport. Dates are dd-mm-yyyy, as
+// in the data.
+function nextPassport({ administrativeStatus: { passportVersion } }) {
+  const now = new Date()
+  const pad = number => String(number).padStart(2, '0')
+  return {
+    passportStatus: 'Valid',
+    passportVersion: passportVersion + 1,
+    passportLastIssued: `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()}`
+  }
+}
+
+// The passport's status when a notice of registration is issued in its place
+const NOR_ISSUED = { passportStatus: 'Notice of registration' }
+
 // What staff need to look at before they say the history is right
 function issuesFor(animal) {
   const { movementStatus, passportVersion } = animal.administrativeStatus
@@ -31,4 +61,4 @@ function issuesFor(animal) {
   ]
 }
 
-module.exports = { SIGNED_IN_STAFF, formatDateTime, issuesFor }
+module.exports = { NOR_ISSUED, SIGNED_IN_STAFF, formatDateTime, issuesFor, nextPassport, recordPassport, withPassport }

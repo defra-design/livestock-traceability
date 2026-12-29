@@ -15,7 +15,7 @@
     {% if sent and sent.status == "waiting" %}
     <div class="govuk-inset-text">
       <p class="govuk-body">A request to replace this passport is waiting for approval. It was sent on {{ sent.sentAt }}.</p>
-      <p class="govuk-body"><a class="govuk-link" href="{{ animalHref }}/approve">Review this request as an approver</a></p>
+      <p class="govuk-body"><a class="govuk-link" href="{{ animalHref }}/approve">Review this request as a team leader</a></p>
     </div>
     {% elif sent %}
     <div class="govuk-inset-text">
@@ -37,10 +37,10 @@
       {{ row("Animal status", animal.status) }}
     </dl>
 
-    <h2 class="govuk-heading-m">Original passport</h2>
+    <h2 class="govuk-heading-m">Passport</h2>
     <dl class="govuk-summary-list govuk-!-margin-bottom-8">
-      {{ row("Passport status", passport.passportStatus) }}
-      {{ passportRows(passport) }}
+      {{ row("Passport status", currentPassport.passportStatus) }}
+      {{ passportRows(currentPassport) }}
     </dl>
 
     {% if not blocked and not sent %}

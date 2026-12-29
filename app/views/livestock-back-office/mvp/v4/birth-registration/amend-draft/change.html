@@ -8,7 +8,7 @@
 
 {% endblock %}
 
-{% set pageName = field.label %}
+{% set pageName = ("Error: " if errors else "") ~ field.label %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}

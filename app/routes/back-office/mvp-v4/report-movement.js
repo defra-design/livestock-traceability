@@ -11,6 +11,8 @@ const START = `${V4}/`
 const VIEWS = 'livestock-back-office/mvp/v4/report-movement'
 
 const { holdings } = require('../../../data/table-data/versions/v4/holdings.json')
+const { animalsOn, holdingSearch } = require('../../../data/back-office-v4-service-search.js')
+const { animals } = require('../../../data/table-data/versions/v4/livestock.json')
 
 // Used when a page is opened directly without choosing a holding
 const DEFAULT_HOLDING_ID = 'holding-001'
@@ -29,23 +31,6 @@ const pad = value => String(value).padStart(2, '0')
 
 function findHolding(id) {
   return holdings.find(holding => holding.id === id)
-}
-
-// CPH numbers and postcodes compared without slashes, spaces or case
-function normalise(value) {
-  return String(value || '').toLowerCase().replace(/[\s/]/g, '')
-}
-
-// Matches all or part of the CPH number or postcode, in CPH order (the
-// results table starts sorted by CPH number)
-function searchHoldings(search) {
-  const query = normalise(search)
-  if (!query) return []
-  return holdings
-    .filter(holding =>
-      normalise(holding.cph).includes(query) ||
-      normalise(holding.address && holding.address.postcode).includes(query))
-    .sort((a, b) => String(a.cph).localeCompare(String(b.cph), 'en', { numeric: true }))
 }
 
 // Date pickers give a d/m/yyyy value. Returns a Date, or null if it isn't a real one.
@@ -108,25 +93,24 @@ function paginate(items, requestedPage, pageHref) {
   }
 }
 
-// Off movements: the animal is on the holding, so it is chosen from the herd
-function herdAnimals(data) {
-  return data.livestockSameHerd.animals.filter(animal => animal.status === 'Alive')
-}
+const livingAnimals = animals.filter(animal => animal.status === 'Alive')
 
-function findOffAnimal(data, earTag) {
-  return herdAnimals(data).find(animal => animal.earTagNumber === earTag) || null
+// Off movements: the animal is on the holding, so it is chosen from the herd
+const herdAnimals = holding => animalsOn(holding).filter(animal => animal.status === 'Alive')
+
+function findOffAnimal(holding, earTag) {
+  return herdAnimals(holding).find(animal => animal.earTagNumber === earTag) || null
 }
 
 // On movements: the animal comes from another holding, so its full ear tag is
-// typed and looked up in the national record. Any full ear tag is accepted:
-// for one we don't hold, borrow a national record's details, always the same
-// one for the same ear tag.
-function findOnAnimal(data, earTag) {
-  const animals = data.livestock.animals.filter(animal => animal.status === 'Alive')
-  const match = animals.find(animal => animal.earTagNumber === earTag)
+// typed and looked up in all the records. Any full ear tag is accepted: for one
+// we don't hold, borrow another record's details, always the same one for the
+// same ear tag.
+function findOnAnimal(holding, earTag) {
+  const match = livingAnimals.find(animal => animal.earTagNumber === earTag)
   if (match || !earTag) return match || null
   const hash = [...earTag].reduce((total, char) => (total * 31 + char.charCodeAt(0)) % 100000, 0)
-  return animals[hash % animals.length]
+  return livingAnimals[hash % livingAnimals.length]
 }
 
 const MOVEMENTS = [
@@ -151,9 +135,11 @@ const FORM_FIELDS = ['movement-receipt-type', 'movement-receipt-date', 'movement
 MOVEMENTS.forEach(({ direction, findAnimal, referencePrefix, tagError }) => {
   const base = `${V4}/report-${direction}-movement`
   const sessionKey = `bo-${direction}-movement`
+  // The holding search results, for Back
+  const resultsKey = `${sessionKey}-search-path`
 
   // The report is kept under one session key:
-  //   holdingId, startedAt, search
+  //   holdingId, startedAt
   //   animals: those added to the report
   //   current: { index, animal }, the animal on the check page. index is its
   //     place in animals, or -1 if it has not been added yet
@@ -166,6 +152,8 @@ MOVEMENTS.forEach(({ direction, findAnimal, referencePrefix, tagError }) => {
     return data[sessionKey]
   }
 
+  const holdingOf = req => findHolding(getReport(req).holdingId) || findHolding(DEFAULT_HOLDING_ID)
+
   // An animal's answers as they are played back, with its details from the record
   function animalInfo(req, animal) {
     const date = parseDate(animal.date)
@@ -175,7 +163,7 @@ MOVEMENTS.forEach(({ direction, findAnimal, referencePrefix, tagError }) => {
       movementDate: formatDate(date),
       // yyyymmdd, so the column sorts in date order
       movementDateSort: date ? `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}` : '0',
-      record: findAnimal(req.session.data, animal.earTag)
+      record: findAnimal(holdingOf(req), animal.earTag)
     }
   }
 
@@ -183,7 +171,7 @@ MOVEMENTS.forEach(({ direction, findAnimal, referencePrefix, tagError }) => {
     const report = getReport(req)
     // Opened from a Change link on the check page
     const isChange = req.query.from === 'check' && Boolean(report.current)
-    let backHref = `${base}/holding-search${report.search ? `?search=${encodeURIComponent(report.search)}` : ''}`
+    let backHref = req.session.data[resultsKey] || `${base}/holding-search`
     if (isChange) {
       backHref = `${base}/check-movement-details`
     } else if (report.animals.length) {
@@ -193,7 +181,7 @@ MOVEMENTS.forEach(({ direction, findAnimal, referencePrefix, tagError }) => {
     }
     return {
       answers: report.current ? report.current.animal : {},
-      herd: direction === 'off' ? herdAnimals(req.session.data) : [],
+      herd: direction === 'off' ? herdAnimals(holdingOf(req)) : [],
       isChange,
       backHref,
       maxDate: todayForDatePicker(),
@@ -220,7 +208,7 @@ MOVEMENTS.forEach(({ direction, findAnimal, referencePrefix, tagError }) => {
     res.locals.direction = direction
     res.locals.serviceCaption = `Report a cattle ${direction} movement`
     // The holding shown in the sidebar
-    res.locals.keeperHolding = findHolding(getReport(req).holdingId) || findHolding(DEFAULT_HOLDING_ID)
+    res.locals.keeperHolding = holdingOf(req)
 
     // Save before redirecting, so the next page never loads with old answers
     const redirect = res.redirect.bind(res)
@@ -231,14 +219,19 @@ MOVEMENTS.forEach(({ direction, findAnimal, referencePrefix, tagError }) => {
   // Linked from the services page: clear any previous report
   router.get(`${base}/start`, (req, res) => {
     delete req.session.data[sessionKey]
+    delete req.session.data[resultsKey]
     res.redirect(`${base}/holding-search`)
   })
 
-  router.get(`${base}/holding-search`, (req, res) => {
-    const search = String(req.query.search || '').trim()
-    getReport(req).search = search
-    res.render(`${VIEWS}/holding-search`, { search, results: searchHoldings(search) })
-  })
+  // An animal moving on is still at another holding, so an ear tag would find
+  // the wrong one
+  router.get(`${base}/holding-search`, holdingSearch({
+    serviceTitle: `Report a cattle ${direction} movement`,
+    searchHref: `${base}/holding-search`,
+    holdingHref: holding => `${base}/select-holding/${holding.id}`,
+    resultsKey,
+    byAnimal: direction === 'off'
+  }))
 
   // Holding chosen from the results table: start a new report for it
   router.get(`${base}/select-holding/:holdingId`, (req, res) => {
@@ -249,7 +242,6 @@ MOVEMENTS.forEach(({ direction, findAnimal, referencePrefix, tagError }) => {
     req.session.data[sessionKey] = {
       holdingId: holding.id,
       startedAt: new Date().toISOString(),
-      search: getReport(req).search,
       animals: []
     }
     res.redirect(`${base}/movement-details`)
@@ -293,7 +285,7 @@ MOVEMENTS.forEach(({ direction, findAnimal, referencePrefix, tagError }) => {
       errors['movement-date'] = `${direction === 'on' ? 'On' : 'Off'} movement date must be today or in the past`
     }
 
-    const isKnownTag = direction === 'on' ? isFullEarTag(animal.earTag) : Boolean(findAnimal(req.session.data, animal.earTag))
+    const isKnownTag = direction === 'on' ? isFullEarTag(animal.earTag) : Boolean(findAnimal(holdingOf(req), animal.earTag))
     if (!isKnownTag) {
       errors['movement-ear-tag'] = tagError
     } else if (report.animals.some((other, i) => i !== index && other.earTag === animal.earTag)) {

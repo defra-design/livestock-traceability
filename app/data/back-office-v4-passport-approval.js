@@ -1,6 +1,6 @@
 // The replace and cancel passport services. Staff find an animal, answer some
-// questions, check them and send them for approval. An approver, who is someone
-// else, approves the request or returns it with a reason.
+// questions, check them and send them for approval. A team leader, who is
+// someone else, approves the request or returns it with a reason.
 //
 // Requests are kept in the session until the service is started again:
 //   <sessionKey>       the one in progress
@@ -9,8 +9,8 @@
 // Views, in the service's folder: search, holding, animal, one for each
 // question, check, approve and confirmation.
 
-const { passportHolding, passportSearch, single } = require('./back-office-v4-passport-search.js')
-const { SIGNED_IN_STAFF, formatDateTime, issuesFor } = require('./back-office-v4-passport.js')
+const { passportHolding, passportSearch, single } = require('./back-office-v4-service-search.js')
+const { SIGNED_IN_STAFF, formatDateTime, issuesFor, recordPassport, withPassport } = require('./back-office-v4-passport.js')
 const { animals } = require('./table-data/versions/v4/livestock.json')
 const { holdings } = require('./table-data/versions/v4/holdings.json')
 
@@ -56,8 +56,9 @@ const readerFor = prefix => (question, req) => {
      questions  by page, in order. "read" gives the answers and any errors.
      blockedBy  why an animal's passport cannot be dealt with, or nothing
      describe   more for the views, from the request and the animal
+     outcome    what changes on the passport once a request is approved
      extend     more for the views, from the session and what they have so far */
-function addPassportService(router, { base, views, sessionKey, prefix, reference, questions, blockedBy, describe, extend }) {
+function addPassportService(router, { base, views, sessionKey, prefix, reference, questions, blockedBy, describe, outcome, extend }) {
   const animalPath = `${base}/animal/:earTag`
   const sentKey = `${sessionKey}-sent`
   const pages = [...Object.keys(questions), 'check']
@@ -93,9 +94,12 @@ function addPassportService(router, { base, views, sessionKey, prefix, reference
 
   router.use(animalPath, (req, res, next) => {
     const data = req.session.data
-    const animal = animals.find(({ earTagNumber }) => earTagNumber === req.params.earTag)
-    if (!animal) return res.redirect(`${base}/search`)
-    const sent = (data[sentKey] || {})[animal.earTagNumber]
+    const found = animals.find(({ earTagNumber }) => earTagNumber === req.params.earTag)
+    if (!found) return res.redirect(`${base}/search`)
+    const current = withPassport(data, found)
+    const sent = (data[sentKey] || {})[found.earTagNumber]
+    // A request is about the passport as it was when it was sent
+    const animal = sent ? { ...current, administrativeStatus: sent.passport } : current
     const saved = data[sessionKey] && data[sessionKey].earTag === animal.earTagNumber ? data[sessionKey] : { earTag: animal.earTagNumber }
     const request = sent ? sent.request : saved
     Object.assign(res.locals, {
@@ -106,7 +110,8 @@ function addPassportService(router, { base, views, sessionKey, prefix, reference
       holding: holdings.find(({ cph }) => cph === animal.cph),
       animalHref: `${base}/animal/${animal.earTagNumber}`,
       issues: issuesFor(animal),
-      blocked: blockedBy(animal),
+      currentPassport: current.administrativeStatus,
+      blocked: sent ? undefined : blockedBy(animal),
       ...describe(request, animal)
     })
     if (extend) Object.assign(res.locals, extend(req.session.data, res.locals))
@@ -162,6 +167,7 @@ function addPassportService(router, { base, views, sessionKey, prefix, reference
     const now = new Date()
     saveSent(req, animal, {
       request,
+      passport: animal.administrativeStatus,
       status: 'waiting',
       reference: `${reference}-${now.getTime().toString().slice(-8)}`,
       sentAt: formatDateTime(now),
@@ -198,6 +204,7 @@ function addPassportService(router, { base, views, sessionKey, prefix, reference
     const now = formatDateTime(new Date())
     if (answers.approve === 'yes') {
       saveSent(req, animal, { ...sent, status: 'approved', approvedAt: now, approvedBy: APPROVER })
+      recordPassport(data, animal, outcome(sent.request, animal))
       return res.redirect(`${animalHref}/confirmation`)
     }
     // Back to the member of staff, with their answers and the reason

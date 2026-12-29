@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Animal details" %}
+{% set pageName = ("Error: " if errors else "") ~ "Animal details" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% set breeds = [

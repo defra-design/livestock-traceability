@@ -8,29 +8,14 @@ const BASE = '/livestock-back-office/mvp/v4/report-death'
 const START = '/livestock-back-office/mvp/v4/'
 
 const { holdings } = require('../../../data/table-data/versions/v4/holdings.json')
+const { animalsOn, holdingSearch } = require('../../../data/back-office-v4-service-search.js')
+const { animals } = require('../../../data/table-data/versions/v4/livestock.json')
 
 // Used when a page is opened directly without choosing a holding
 const DEFAULT_HOLDING_ID = 'holding-001'
 
 function findHolding(id) {
   return holdings.find(holding => holding.id === id)
-}
-
-// CPH numbers and postcodes compared without slashes, spaces or case
-function normalise(value) {
-  return String(value || '').toLowerCase().replace(/[\s/]/g, '')
-}
-
-// Matches all or part of the CPH number or postcode, in CPH order (the
-// results table starts sorted by CPH number)
-function searchHoldings(search) {
-  const query = normalise(search)
-  if (!query) return []
-  return holdings
-    .filter(holding =>
-      normalise(holding.cph).includes(query) ||
-      normalise(holding.address && holding.address.postcode).includes(query))
-    .sort((a, b) => String(a.cph).localeCompare(String(b.cph), 'en', { numeric: true }))
 }
 
 // Details of the death currently being entered or edited. Saved deaths are
@@ -50,15 +35,8 @@ const UNREGISTERED_FIELDS = [
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
-// Dummy herd records for the ear tags offered when the animal is registered
-// to the holding, so their date of birth, sex and breed can be played back
-const REGISTERED_ANIMALS = {
-  UK123456301550: { dob: '14/2/2022', sex: 'female', breed: 'Holstein Friesian (HO)' },
-  UK123456301551: { dob: '3/6/2021', sex: 'female', breed: 'Aberdeen Angus (AA)' },
-  UK123456301552: { dob: '22/9/2023', sex: 'male', breed: 'Limousin (LIM)' },
-  UK123456301553: { dob: '8/4/2020', sex: 'female', breed: 'Hereford (HER)' },
-  UK123456301554: { dob: '30/11/2024', sex: 'male', breed: 'Charolais (CHA)' }
-}
+// The animals registered to a holding that can be reported dead
+const animalsOnHolding = holding => animalsOn(holding).filter(({ status }) => status !== 'Deceased')
 
 function formatDate(day, month, year) {
   return day && month && year ? `${Number(day)} ${MONTHS[Number(month) - 1]} ${year}` : ''
@@ -69,12 +47,11 @@ function formatDate(day, month, year) {
 function animalInfo(death) {
   let dob, sex, breed
   if (death['death-is-registered'] === 'yes') {
-    const record = REGISTERED_ANIMALS[death['death-ear-tag-number']]
+    const record = animals.find(({ earTagNumber }) => earTagNumber === death['death-ear-tag-number'])
     if (record) {
-      const [day, month, year] = record.dob.split('/')
-      dob = formatDate(day, month, year)
+      dob = formatDate(...record.dateOfBirth.split('-'))
       sex = record.sex
-      breed = record.breed
+      breed = `${record.breed.name} (${record.breed.code})`
     }
   } else {
     dob = formatDate(death['death-dob-day'], death['death-dob-month'], death['death-dob-year'])
@@ -171,7 +148,7 @@ function isInFuture(date) {
 function questionBackHref(data) {
   if (data['change'] === 'true') return `${BASE}/check-animal-details`
   if (getDeaths(data).length) return `${BASE}/add-more-deaths`
-  return `${BASE}/holding-search?search=${encodeURIComponent(data['bo-death-search'] || '')}`
+  return data['bo-death-search-path'] || `${BASE}/holding-search`
 }
 
 function detailsBackHref(data) {
@@ -189,6 +166,7 @@ function renderDetails(res, page, data, errors) {
   res.render(`livestock-back-office/mvp/v4/report-death/${page}/animal-details`, {
     errors,
     backHref: detailsBackHref(data),
+    herd: animalsOnHolding(res.locals.keeperHolding),
     maxDate,
     // For the Today option in date of receipt, for example "5 January 2026"
     todayLabel: formatDate(...maxDate.split('/'))
@@ -219,15 +197,16 @@ router.get(`${BASE}/start`, (req, res) => {
   const data = req.session.data
   clearReport(data)
   delete data['bo-death-holding-id']
-  delete data['bo-death-search']
+  delete data['bo-death-search-path']
   res.redirect(`${BASE}/holding-search`)
 })
 
-router.get(`${BASE}/holding-search`, (req, res) => {
-  const search = String(req.query.search || '').trim()
-  req.session.data['bo-death-search'] = search
-  res.render('livestock-back-office/mvp/v4/report-death/holding-search', { search, results: searchHoldings(search) })
-})
+router.get(`${BASE}/holding-search`, holdingSearch({
+  serviceTitle: 'Report a cattle death',
+  searchHref: `${BASE}/holding-search`,
+  holdingHref: holding => `${BASE}/select-holding/${holding.id}`,
+  resultsKey: 'bo-death-search-path'
+}))
 
 // Holding chosen from the results table: start a new report for it
 router.get(`${BASE}/select-holding/:holdingId`, (req, res) => {
@@ -307,6 +286,8 @@ router.post(`${BASE}/yes/animal-details`, (req, res) => {
 
   if (!data['death-ear-tag-number']) {
     errors['death-ear-tag-number'] = 'Enter all or part of the animal ear tag number you are reporting'
+  } else if (!animalsOnHolding(res.locals.keeperHolding).some(({ earTagNumber }) => earTagNumber === data['death-ear-tag-number'])) {
+    errors['death-ear-tag-number'] = 'Select an animal on this holding from the list'
   } else if (duplicateTagError(data)) {
     errors['death-ear-tag-number'] = duplicateTagError(data)
   }

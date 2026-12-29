@@ -1,0 +1,23 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{# Find the holding: the first page of the births, deaths, movements, drafts and
+   suspended records services. The route gives the service's title and links. #}
+
+{% set pageName = ("Error: " if errors else "") ~ (search ~ " - " if searched else "") ~ "Find the holding" %}
+
+{% block header %}
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all services",
+    href: "/livestock-back-office/mvp/v4/services"
+  }) }}
+{% endblock %}
+
+{% block content %}
+{% set searchHeading = "Find the holding" %}
+{% set searchHint = "Search by CPH number, herd mark, postcode or the ear tag number of an animal on the holding" if byAnimal else "Search by CPH number, herd mark or postcode" %}
+{% include "livestock-back-office/mvp/v4/components/_service-search.html" %}
+{% endblock %}

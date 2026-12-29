@@ -18,7 +18,7 @@ const ROOT = '/livestock-back-office/mvp/v4'
 const BASE = `${ROOT}/search`
 const VIEW = 'livestock-back-office/mvp/v4/search'
 const PAGE_SIZE = 25
-const MIN_LENGTH = 3
+const MIN_LENGTH = 2
 // In A to Z order
 const TABS = ['animals', 'holdings', 'keepers']
 

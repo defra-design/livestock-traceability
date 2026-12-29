@@ -13,6 +13,7 @@ const linkedKeepers = require('../../../data/table-data/versions/v4/users.json')
 const { trailMiddleware } = require('../../../data/back-office-v4-trail.js');
 const { getActivity } = require('../../../data/back-office-v4-activity.js');
 const { getInProgress } = require('../../../data/back-office-v4-in-progress.js');
+const { withPassport } = require('../../../data/back-office-v4-passport.js');
 const { suspenseAnimals } = require('./birth-registration-amend-suspense.js');
 
 module.exports = router;
@@ -1175,11 +1176,14 @@ function registerCattleRoute(urlPath, viewPath) {
  */
 
 function getCattleDetails(req, earTagNumber) {
-  const animal = getAnimalByEarTag(req, earTagNumber);
+  const record = getAnimalByEarTag(req, earTagNumber);
 
-  if (!animal) {
+  if (!record) {
     return null;
   }
+
+  // With anything the passport services have changed
+  const animal = withPassport(req.session.data, record);
 
   const offspring = getOffspring(req, animal);
   const animalEvents = getAnimalEvents(req, animal);
@@ -1232,7 +1236,7 @@ function registerCattleDetailsRoute(urlPath, viewPath) {
 
     if (!cattleDetails) {
       return res.status(404).render(baseURL + '/404', {
-        pageTitle: 'Cattle record not found'
+        pageName: 'Cattle record not found'
       });
     }
 
@@ -1262,7 +1266,7 @@ function registerCattleHistoryRoute(urlPath, viewPath) {
 
       if (!cattleDetails) {
         return res.status(404).render(baseURL + '/404', {
-          pageTitle: 'Cattle record not found'
+          pageName: 'Cattle record not found'
         });
       }
 
@@ -1570,7 +1574,7 @@ router.get('/' + baseURL + '/events/:id', (req, res) => {
 
   if (!event) {
     return res.status(404).render(baseURL + '/404', {
-      pageTitle: 'Event not found'
+      pageName: 'Event not found'
     });
   }
 
@@ -1753,7 +1757,7 @@ router.get('/' + baseURL + '/holdings/:id/cattle-register', (req, res) => {
 
   if (!holding) {
     return res.status(404).render(baseURL + '/404', {
-      pageTitle: 'Holding not found'
+      pageName: 'Holding not found'
     });
   }
 
@@ -1806,7 +1810,7 @@ router.get('/' + baseURL + '/holdings/:id/in-progress', (req, res) => {
 
   if (!holding) {
     return res.status(404).render(baseURL + '/404', {
-      pageTitle: 'Holding not found'
+      pageName: 'Holding not found'
     });
   }
 
@@ -1825,7 +1829,7 @@ router.get('/' + baseURL + '/holdings/:id/activity-history', (req, res) => {
 
   if (!holding) {
     return res.status(404).render(baseURL + '/404', {
-      pageTitle: 'Holding not found'
+      pageName: 'Holding not found'
     });
   }
 
@@ -1894,7 +1898,7 @@ function registerCattleActivityRoute(urlPath, viewPath) {
 
       if (!cattleDetails) {
         return res.status(404).render(baseURL + '/404', {
-          pageTitle: 'Cattle record not found'
+          pageName: 'Cattle record not found'
         });
       }
 
@@ -1997,7 +2001,7 @@ router.get('/' + baseURL + '/users/:id', (req, res) => {
 
   if (!user) {
     return res.status(404).render(baseURL + '/404', {
-      pageName: 'User not found'
+      pageName: 'Keeper not found'
     });
   }
 
@@ -2033,7 +2037,7 @@ router.get('/' + baseURL + '/users/:id/holdings', (req, res) => {
 
   if (!user) {
     return res.status(404).render(baseURL + '/404', {
-      pageName: 'User not found'
+      pageName: 'Keeper not found'
     });
   }
 
@@ -2068,7 +2072,7 @@ router.get('/' + baseURL + '/users/:id/activity', (req, res) => {
 
   if (!user) {
     return res.status(404).render(baseURL + '/404', {
-      pageName: 'User not found'
+      pageName: 'Keeper not found'
     });
   }
 

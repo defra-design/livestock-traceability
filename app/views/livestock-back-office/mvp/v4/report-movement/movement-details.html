@@ -143,6 +143,9 @@
         {% if direction == 'on' %}
         <input class="govuk-input govuk-input--width-20 {% if errors['movement-ear-tag'] %}govuk-input--error{% endif %}" id="movement-ear-tag" name="movement-ear-tag" type="text" spellcheck="false" autocomplete="off" aria-describedby="movement-ear-tag-hint{% if errors['movement-ear-tag'] %} movement-ear-tag-error{% endif %}" value="{{ answers.earTag }}">
         {% else %}
+        {% if not herd | length %}
+        <p class="govuk-body">There are no living animals on this holding.</p>
+        {% endif %}
         <select id="movement-ear-tag" name="movement-ear-tag" aria-describedby="{% if errors['movement-ear-tag'] %}movement-ear-tag-error{% endif %}">
           <option value=""></option>
           {% for animal in herd %}

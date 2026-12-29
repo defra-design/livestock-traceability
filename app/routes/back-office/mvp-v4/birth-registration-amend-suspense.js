@@ -14,16 +14,7 @@ const VIEWS = 'livestock-back-office/mvp/v4/birth-registration/amend-suspense'
 
 const { trailMiddleware } = require('../../../data/back-office-v4-trail.js')
 const { holdings } = require('../../../data/table-data/versions/v4/holdings.json')
-
-// CPH numbers compared without slashes, spaces or case
-function normaliseCph(value) {
-  return String(value || '').toLowerCase().replace(/[\s/]/g, '')
-}
-
-// Postcodes compared without spaces or case
-function normalisePostcode(value) {
-  return String(value || '').toLowerCase().replace(/\s/g, '')
-}
+const { holdingSearch } = require('../../../data/back-office-v4-service-search.js')
 
 function findHolding(id) {
   return holdings.find(holding => holding.id === id)
@@ -246,23 +237,15 @@ router.use(BASE, (req, res, next) => {
   next()
 })
 
-// Search: CPH number or postcode, as in the register a birth search, each with its count of animals in suspense
-router.get(`${BASE}/search`, (req, res) => {
-  const search = (req.query.search || '').trim()
-  const locals = { search }
-  if (search) {
-    const query = normaliseCph(search)
-    locals.results = !query ? [] : holdings
-      .filter(holding =>
-        normaliseCph(holding.cph).includes(query) ||
-        normalisePostcode(holding.address && holding.address.postcode).includes(query))
-      .sort((a, b) => String(a.cph).localeCompare(String(b.cph), 'en', { numeric: true }))
-      .map(holding => ({ ...holding, suspenseCount: suspenseAnimals(req.session.data, holding).length }))
-  }
-  // Remembered for the summary page's back link
-  req.session.data['v4-as-search-path'] = req.originalUrl
-  res.render(`${VIEWS}/search`, locals)
-})
+// Find the holding, with its count of animals in suspense
+router.get(`${BASE}/search`, holdingSearch({
+  serviceTitle: 'Amend a suspended animal record',
+  searchHref: `${BASE}/search`,
+  holdingHref: holding => `${BASE}/holding/${holding.id}`,
+  resultsKey: 'v4-as-search-path',
+  countHeading: 'Animals in suspense',
+  countOf: (data, holding) => suspenseAnimals(data, holding).length
+}))
 
 // Registration summary: the holding's animals in suspense
 router.get(`${BASE}/holding/:holdingId`, (req, res) => {

@@ -21,7 +21,7 @@
       {{ govukTextarea({
         id: "cp-reason-notes", name: "cp-reason-notes", rows: 4, value: answers.reasonNotes,
         label: { text: "What is the evidence for this?", classes: "govuk-label--m" },
-        hint: { text: "The approver will use this to make their decision" },
+        hint: { text: "The team leader will use this to make their decision" },
         errorMessage: { text: errors["cp-reason-notes"] } if errors and errors["cp-reason-notes"]
       }) }}
       {{ govukButton({ text: "Continue" }) }}

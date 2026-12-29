@@ -44,8 +44,8 @@
 
     <h2 class="govuk-heading-m">Passport</h2>
     <dl class="govuk-summary-list govuk-!-margin-bottom-8">
-      {{ row("Passport status", "Cancelled" if sent and sent.status == "approved" else passport.passportStatus) }}
-      {{ passportRows(passport) }}
+      {{ row("Passport status", currentPassport.passportStatus) }}
+      {{ passportRows(currentPassport) }}
     </dl>
 
     {% if not blocked and not sent %}

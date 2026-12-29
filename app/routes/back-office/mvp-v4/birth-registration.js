@@ -18,7 +18,7 @@ const CALF_FIELDS = [
   'date-of-receipt-type', 'date-of-receipt', 'ear-tag-number', 'dob', 'dob-day', 'dob-month', 'dob-year', 'sex',
   'breed', 'dam-type', 'genetic-dam-number', 'surrogate-dam-number',
   'sire-number', 'sire-name', 'surrogate-genetic-dam-number', 'current-calf', 'calf-valid', 'change', 'calves', 'add-another',
-  'bo-search', 'bo-holding-id', 'bo-person-id', 'bo-other-name', 'bo-other-email', 'bo-started',
+  'bo-search', 'bo-search-path', 'bo-holding-id', 'bo-person-id', 'bo-other-name', 'bo-other-email', 'bo-started',
   'v4-am-search-path', 'search-type', 'am-ear-tag', 'am-amend-ear-tag'
 ]
 

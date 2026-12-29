@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Animals in suspense" %}
+{% set pageName = ("Error: " if errors else "") ~ "Animals in suspense" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-suspense" %}

@@ -14,8 +14,8 @@ const ROOT = '/livestock-back-office/mvp/v4'
 const BASE = `${ROOT}/passport-reissue`
 const VIEWS = 'livestock-back-office/mvp/v4/passport-reissue'
 
-const { passportHolding, passportSearch, single } = require('../../../data/back-office-v4-passport-search.js')
-const { SIGNED_IN_STAFF, formatDateTime, issuesFor } = require('../../../data/back-office-v4-passport.js')
+const { passportHolding, passportSearch, single } = require('../../../data/back-office-v4-service-search.js')
+const { SIGNED_IN_STAFF, formatDateTime, issuesFor, nextPassport, recordPassport, withPassport } = require('../../../data/back-office-v4-passport.js')
 const { animals } = require('../../../data/table-data/versions/v4/livestock.json')
 const { holdings } = require('../../../data/table-data/versions/v4/holdings.json')
 const { events } = require('../../../data/table-data/versions/v4/events-linked.json')
@@ -129,8 +129,9 @@ const canSend = reissue => reissue.documentMatches === 'yes' && reissue.historyC
 
 router.use(ANIMAL, (req, res, next) => {
   const data = req.session.data
-  const animal = animals.find(({ earTagNumber }) => earTagNumber === req.params.earTag)
-  if (!animal) return res.redirect(`${BASE}/search`)
+  const found = animals.find(({ earTagNumber }) => earTagNumber === req.params.earTag)
+  if (!found) return res.redirect(`${BASE}/search`)
+  const animal = withPassport(data, found)
   const { passportStatus } = animal.administrativeStatus
   const saved = data['v4-pr']
   res.locals.animal = animal
@@ -278,6 +279,7 @@ router.post(`${ANIMAL}/check`, (req, res) => {
   if (canSend(reissue)) {
     const { passportVersion } = animal.administrativeStatus
     data['v4-pr-sent'] = { ...data['v4-pr-sent'], [animal.earTagNumber]: { ...receipt, version: passportVersion + 1, previousVersion: passportVersion } }
+    recordPassport(data, animal, nextPassport(animal))
   } else {
     data['v4-pr-refused'] = { ...data['v4-pr-refused'], [animal.earTagNumber]: { ...receipt, findings: findingsFor(reissue) } }
   }

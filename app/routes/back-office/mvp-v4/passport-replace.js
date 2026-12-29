@@ -9,6 +9,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 // registration (NOR) if not. The charge and the NOR follow
 // https://www.gov.uk/guidance/get-a-cattle-passport
 const { VERIFY_QUESTIONS, addPassportService, choice, isVerified } = require('../../../data/back-office-v4-passport-approval.js')
+const { NOR_ISSUED, nextPassport } = require('../../../data/back-office-v4-passport.js')
 
 const REASONS = [
   { value: 'lost', text: 'Lost' },
@@ -51,7 +52,8 @@ addPassportService(router, {
     reasonText: (REASONS.find(({ value }) => value === request.reason) || {}).text,
     passes: isVerified(request),
     newVersion: animal.administrativeStatus.passportVersion + 1
-  })
+  }),
+  outcome: (request, animal) => (isVerified(request) ? nextPassport(animal) : NOR_ISSUED)
 })
 
 module.exports = router

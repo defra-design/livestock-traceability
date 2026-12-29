@@ -27,12 +27,11 @@
       <div class="govuk-form-group">
         <fieldset class="govuk-fieldset">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-            <span class="govuk-caption-l">Report a cattle death</span>
+            <span class="govuk-caption-l">{{ data['death-ear-tag-number'] }} – {{ keeperHolding.cph }}</span>
             <h1 class="govuk-fieldset__heading">
               Are you sure you want to remove this animal from the report?
             </h1>
           </legend>
-          <p class="govuk-body">{{ data['death-ear-tag-number'] }}</p>
 
           <div class="govuk-button-group">
             <button type="submit" class="govuk-button" data-module="govuk-button">

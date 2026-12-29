@@ -10,7 +10,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 //      a new application, which ends in a passport or a notice of
 //      registration (NOR).
 const { VERIFY_QUESTIONS, addPassportService, choice, isVerified, readerFor } = require('../../../data/back-office-v4-passport-approval.js')
-const { SIGNED_IN_STAFF, formatDateTime } = require('../../../data/back-office-v4-passport.js')
+const { NOR_ISSUED, SIGNED_IN_STAFF, formatDateTime, nextPassport, recordPassport } = require('../../../data/back-office-v4-passport.js')
 
 const BASE = '/livestock-back-office/mvp/v4/passport-cancel'
 const VIEWS = 'livestock-back-office/mvp/v4/passport-cancel'
@@ -50,6 +50,7 @@ addPassportService(router, {
     if (passportStatus !== 'Valid') return `its status is ${passportStatus.toLowerCase()}`
   },
   describe: request => ({ reasons: REASONS, reasonText: reasonText(request.reason) }),
+  outcome: () => ({ passportStatus: 'Cancelled' }),
   // The new application, which the animal and the receipt link to
   extend(data, { animal, animalHref, sent }) {
     const application = (data[APPLICATIONS] || {})[animal.earTagNumber] || {}
@@ -117,7 +118,9 @@ Object.entries(APPLICATION).forEach(([page, question]) => {
 router.get(`${ANIMAL}/application/check`, (req, res) => res.render(`${VIEWS}/application-check`))
 
 router.post(`${ANIMAL}/application/check`, (req, res) => {
+  const { animal, verified } = res.locals
   const now = new Date()
+  recordPassport(req.session.data, animal, verified ? nextPassport(animal) : NOR_ISSUED)
   saveApplication(req, res, {
     completed: { reference: 'NP-' + now.getTime().toString().slice(-8), at: formatDateTime(now), by: SIGNED_IN_STAFF }
   })

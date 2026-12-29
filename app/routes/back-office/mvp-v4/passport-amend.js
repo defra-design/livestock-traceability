@@ -11,7 +11,8 @@ const BASE = '/livestock-back-office/mvp/v4/passport-amend'
 const VIEWS = 'livestock-back-office/mvp/v4/passport-amend'
 const PAGE_SIZE = 25
 
-const { animalsOn, passportSearch } = require('../../../data/back-office-v4-passport-search.js')
+const { animalsOn, passportSearch } = require('../../../data/back-office-v4-service-search.js')
+const { withPassport } = require('../../../data/back-office-v4-passport.js')
 const { holdings } = require('../../../data/table-data/versions/v4/holdings.json')
 
 // What can be amended, in the order shown. `current` is what the passport
@@ -177,7 +178,7 @@ router.get(`${BASE}/holding/:holdingId`, (req, res) => {
     search,
     holdingTotal: all.length,
     total: matches.length,
-    animals: matches.slice(from, from + PAGE_SIZE).map(animal => ({ ...animal, sent: Boolean(sent[animal.earTagNumber]) })),
+    animals: matches.slice(from, from + PAGE_SIZE).map(animal => ({ ...withPassport(data, animal), sent: Boolean(sent[animal.earTagNumber]) })),
     from: from + 1,
     to: Math.min(from + PAGE_SIZE, matches.length),
     pagination: totalPages > 1 ? {
@@ -193,8 +194,9 @@ router.get(`${BASE}/holding/:holdingId`, (req, res) => {
 
 router.use(`${BASE}/holding/:holdingId/animal/:earTag`, (req, res, next) => {
   const { holding, holdingHref } = res.locals
-  const animal = animalsOn(holding).find(({ earTagNumber }) => earTagNumber === req.params.earTag)
-  if (!animal) return res.redirect(holdingHref)
+  const found = animalsOn(holding).find(({ earTagNumber }) => earTagNumber === req.params.earTag)
+  if (!found) return res.redirect(holdingHref)
+  const animal = withPassport(req.session.data, found)
   res.locals.animal = animal
   res.locals.animalHref = `${holdingHref}/animal/${animal.earTagNumber}`
   res.locals.amendment = amendmentFor(req.session.data, animal)

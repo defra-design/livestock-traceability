@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Animals in draft" %}
+{% set pageName = ("Error: " if errors else "") ~ "Animals in draft" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% set base = "/livestock-back-office/mvp/v4/birth-registration/amend-draft" %}

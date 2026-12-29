@@ -27,7 +27,6 @@
         <h3 class="govuk-notification-banner__heading">
           {{ outcome }}
         </h3>
-        <p class="govuk-body">{{ "This registration is" if count == 1 else "These registrations are" }} no longer in suspense and will be checked again. This may take up to 24 hours. The keeper will be notified if {{ "it is" if count == 1 else "they are" }} successful or if we need further information.</p>
       </div>
     </div>
 
@@ -61,6 +60,9 @@
       {{ row("Address", addressHtml) }}
     </dl>
     {% endif %}
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body govuk-!-margin-bottom-8">{{ "This registration is" if count == 1 else "These registrations are" }} no longer in suspense and will be checked again. This may take up to 24 hours. The keeper will be notified if {{ "it is" if count == 1 else "they are" }} successful or if we need further information.</p>
 
     {% if receipt.submittedBy %}
     <h2 class="govuk-heading-m">Submitted by</h2>

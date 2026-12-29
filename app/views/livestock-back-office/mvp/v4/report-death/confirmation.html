@@ -28,7 +28,6 @@
         <h3 class="govuk-notification-banner__heading">
           {{ outcome }}
         </h3>
-        <p class="govuk-body">Updates may take up to 24 hours to appear on the holding's cattle list. The keeper will be notified if the report is successful or if we need further information.</p>
       </div>
     </div>
 
@@ -64,6 +63,9 @@
     </dl>
     {% endif %}
 
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body govuk-!-margin-bottom-8">Updates may take up to 24 hours to appear on the holding's cattle list. The keeper will be notified if the report is successful or if we need further information.</p>
+
     {% if receipt.submittedBy %}
     <h2 class="govuk-heading-m">Submitted by</h2>
     <dl class="govuk-summary-list govuk-!-margin-bottom-8">
@@ -81,11 +83,14 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <p class="govuk-body">
+    <div class="govuk-button-group">
       <a href="/livestock-back-office/mvp/v4/" class="govuk-button" role="button" draggable="false" data-module="govuk-button">
         Return to the homepage
       </a>
-    </p>
+      <a href="/livestock-back-office/mvp/v4/report-death/start" class="govuk-button govuk-button--secondary" role="button" draggable="false" data-module="govuk-button">
+        Report another cattle death
+      </a>
+    </div>
 
   </div>
 </div>

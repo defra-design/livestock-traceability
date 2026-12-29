@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Death report preview" %}
+{% set pageName = ("Error: " if errors else "") ~ "Death report preview" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% block beforeContent %}

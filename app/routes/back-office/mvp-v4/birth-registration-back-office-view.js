@@ -24,6 +24,7 @@ router.use(BASE, (req, res, next) => {
 // the v4 back office uses. A person is linked to a holding through their
 // holdings list (role: owner, keeper or agent).
 const { holdings } = require('../../../data/table-data/versions/v4/holdings.json')
+const { holdingSearch } = require('../../../data/back-office-v4-service-search.js')
 const { users } = require('../../../data/table-data/versions/v2/users.json')
 
 // Used when the form is opened directly without choosing a holding and person
@@ -39,8 +40,8 @@ function normalisePostcode(value) {
   return String(value || '').toLowerCase().replace(/\s/g, '')
 }
 
-// Matches all or part of the CPH number. With includePostcode (back office
-// view only), also matches all or part of the holding's postcode.
+// Matches all or part of the CPH number. With includePostcode (default
+// keeper view only), also matches all or part of the holding's postcode.
 function searchHoldings(search, includePostcode = false) {
   const query = normaliseCph(search)
   if (!query) return []
@@ -204,41 +205,39 @@ const IDENTIFY_NEXT = {
 Object.entries(IDENTIFY_NEXT).forEach(([view, next]) => {
   const viewBase = `${ROOT}/${view}`
   const viewTemplates = `livestock-back-office/mvp/v4/birth-registration/${view}`
-  // The single-page (back office) and multi-page (default keeper) views
-  // search by postcode as well as CPH
+  // The default keeper view searches by postcode as well as CPH
   const includePostcode = view !== 'enhanced-keeper-view'
 
-  // First screen: search for the holding by CPH and choose one result
-  router.get(`${viewBase}/holding-search`, (req, res) => {
-    const search = (req.query.search || '').trim()
-    req.session.data['bo-search'] = search
-    const results = searchHoldings(search, includePostcode)
-    // The back office view shows results in a table that starts sorted by CPH
-    if (view === 'back-office-view') {
-      results.sort((a, b) => String(a.cph).localeCompare(String(b.cph), 'en', { numeric: true }))
-    }
-    res.render(`${viewTemplates}/holding-search`, { search, results })
-  })
+  // The back office view has its own search, below
+  if (view !== 'back-office-view') {
+    // First screen: search for the holding by CPH and choose one result
+    router.get(`${viewBase}/holding-search`, (req, res) => {
+      const search = (req.query.search || '').trim()
+      req.session.data['bo-search'] = search
+      const results = searchHoldings(search, includePostcode)
+      res.render(`${viewTemplates}/holding-search`, { search, results })
+    })
 
-  router.post(`${viewBase}/holding-search`, (req, res) => {
-    const data = req.session.data
-    const search = (data['search'] || '').trim()
-    delete data['search']
+    router.post(`${viewBase}/holding-search`, (req, res) => {
+      const data = req.session.data
+      const search = (data['search'] || '').trim()
+      delete data['search']
 
-    if (!findHolding(data['bo-holding-id'])) {
-      return res.render(`${viewTemplates}/holding-search`, {
-        search,
-        results: searchHoldings(search, includePostcode),
-        errors: { 'bo-holding-id': 'Select the holding' }
-      })
-    }
+      if (!findHolding(data['bo-holding-id'])) {
+        return res.render(`${viewTemplates}/holding-search`, {
+          search,
+          results: searchHoldings(search, includePostcode),
+          errors: { 'bo-holding-id': 'Select the holding' }
+        })
+      }
 
-    // A different holding means a different set of people to choose from
-    delete data['bo-person-id']
-    delete data['bo-other-name']
-    delete data['bo-other-email']
-    res.redirect(`${viewBase}/identify-confirmation`)
-  })
+      // A different holding means a different set of people to choose from
+      delete data['bo-person-id']
+      delete data['bo-other-name']
+      delete data['bo-other-email']
+      res.redirect(`${viewBase}/identify-confirmation`)
+    })
+  }
 
   // Second screen: choose which registered keeper or agent is being helped
   router.get(`${viewBase}/identify-confirmation`, (req, res) => {
@@ -340,13 +339,20 @@ function formBackHref(data, query = {}) {
   // unless Back on the check page led here
   if (data['calf-valid'] && query.from !== 'back') return `${BASE}/check-calf-details`
   if (getCalves(data).length) return `${BASE}/tag-list`
-  return `${BASE}/holding-search?search=${encodeURIComponent(data['bo-search'] || '')}`
+  return data['bo-search-path'] || `${BASE}/holding-search`
 }
 
 // Everything the single page form needs, including the sidebar's holding and person
 function formLocals(data, query) {
   return { maxDob: todayForDatePicker(), todayLabel: todayForLabel(), backHref: formBackHref(data, query), ...sidebarLocals(data, 'back-office-view') }
 }
+
+router.get(`${BASE}/holding-search`, holdingSearch({
+  serviceTitle: 'Register a cattle birth',
+  searchHref: `${BASE}/holding-search`,
+  holdingHref: holding => `${BASE}/select-holding/${holding.id}`,
+  resultsKey: 'bo-search-path'
+}))
 
 router.get(BASE, (req, res) => {
   res.render(`${VIEWS}/index`, formLocals(req.session.data, req.query))
@@ -499,6 +505,8 @@ router.get(`${BASE}/calf/:index/remove`, (req, res) => {
 })
 
 router.get(`${BASE}/remove-calf`, (req, res) => {
+  // Nothing to remove, for example if the page is opened directly
+  if (req.session.data['current-calf'] === undefined) return res.redirect(`${BASE}/tag-list`)
   const returnHref = req.query.from === 'tag-list' ? `${BASE}/tag-list` : undefined
   res.render(`${VIEWS}/remove-calf`, { returnHref })
 })

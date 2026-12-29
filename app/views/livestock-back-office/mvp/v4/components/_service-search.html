@@ -1,6 +1,7 @@
-{# Find an animal, at the start of the passport services. One box for animals
-   and holdings, with results in tabs, as in the search across all records
-   (../search.html). The search is in app/data/back-office-v4-passport-search.js. #}
+{# The search at the start of the services: one box, then the results, as in
+   the search across all records (../search.html). Passport services find an
+   animal, with "tabs" for animals and holdings. The others find a holding.
+   The search is in app/data/back-office-v4-service-search.js. #}
 {% from "govuk/components/pagination/macro.njk" import govukPagination %}
 {% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import passportTag, animalTag %}
 
@@ -9,15 +10,15 @@
 
     {% include "livestock-back-office/mvp/v4/passport-reissue/_error-summary.html" %}
 
-    <form action="{{ base }}/search" method="get" role="search" novalidate>
+    <form action="{{ searchHref or (base ~ "/search") }}" method="get" role="search" novalidate>
       <div class="search-wrapper govuk-form-group {% if errors %}govuk-form-group--error{% endif %}">
         <h1 class="govuk-label-wrapper">
           <label class="govuk-label govuk-label--l" for="search">
             <span class="govuk-caption-l">{{ serviceTitle }}</span>
-            Find the animal
+            {{ searchHeading or "Find the animal" }}
           </label>
         </h1>
-        <div id="search-hint" class="govuk-hint">Search by ear tag number, CPH number, herd mark or postcode</div>
+        <div id="search-hint" class="govuk-hint">{{ searchHint or "Search by ear tag number, CPH number, herd mark or postcode" }}</div>
         {% if errors %}
         <p id="search-error" class="govuk-error-message">
           <span class="govuk-visually-hidden">Error:</span> {{ errors.search }}
@@ -34,17 +35,18 @@
 
     {% if searched %}
     <p class="govuk-body" aria-live="polite">
-      {{ total }} {{ "record matches" if total == 1 else "records match" }} <strong>‘{{ search }}’</strong>
+      {% set noun = "record" if tabs else "holding" %}
+      {{ total }} {{ noun ~ (" matches" if total == 1 else "s match") }} <strong>‘{{ search }}’</strong>
     </p>
     <p class="govuk-body">
-      <a class="govuk-link" href="{{ base }}/search">Clear search</a>
+      <a class="govuk-link" href="{{ searchHref or (base ~ "/search") }}">Clear search</a>
     </p>
     {% endif %}
 
     {% if searched and not total %}
     <p class="govuk-body">Check the number or postcode, or search for part of it. For example:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>an ear tag number, UK314575863782</li>
+      {% if tabs or byAnimal %}<li>an ear tag number, UK314575863782</li>{% endif %}
       <li>a CPH number, 08/362/0088</li>
       <li>a herd mark, UK789012</li>
       <li>a postcode, LA8 9HS</li>
@@ -55,6 +57,7 @@
 </div>
 
 {% if searched and total %}
+{% if tabs %}
 <nav class="moj-sub-navigation" aria-label="Search results">
   <ul class="moj-sub-navigation__list">
     {% for tab in tabs %}
@@ -64,6 +67,7 @@
     {% endfor %}
   </ul>
 </nav>
+{% endif %}
 
 <section class="govuk-!-margin-bottom-8" aria-labelledby="{{ show }}-heading">
   <h2 class="govuk-heading-m" id="{{ show }}-heading">{{ show | capitalize }}</h2>
@@ -105,14 +109,14 @@
         <th scope="col" class="govuk-table__header">CPH number</th>
         <th scope="col" class="govuk-table__header">Holding name</th>
         <th scope="col" class="govuk-table__header">Location</th>
-        <th scope="col" class="govuk-table__header">Animals</th>
+        <th scope="col" class="govuk-table__header">{{ countHeading or "Animals" }}</th>
         <th scope="col" class="govuk-table__header">Matched on</th>
       </tr>
     </thead>
     <tbody class="govuk-table__body">
       {% for holding in section.items %}
       <tr class="govuk-table__row">
-        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ base }}/holding/{{ holding.id }}">{{ holding.cph }}</a></td>
+        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ holding.href }}">{{ holding.cph }}</a></td>
         <td class="govuk-table__cell">{{ holding.holdingName }}</td>
         <td class="govuk-table__cell">{{ holding.address.town }}, {{ holding.address.county }}, {{ holding.address.postcode }}</td>
         <td class="govuk-table__cell">{{ holding.animalCount }}</td>

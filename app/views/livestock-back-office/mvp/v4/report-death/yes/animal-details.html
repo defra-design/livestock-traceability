@@ -7,7 +7,7 @@
 
 {% endblock %}
 
-{% set pageName="Animal details" %}
+{% set pageName = ("Error: " if errors else "") ~ "Animal details" %}
 {% set serviceName = "Livestock Registration Service" %}
 
 {% block head %}
@@ -134,14 +134,15 @@
           <span class="govuk-visually-hidden">Error:</span> {{ errors['death-ear-tag-number'] }}
         </p>
         {% endif %}
+        {% if not herd | length %}
+        <p class="govuk-body">There are no living animals on this holding.</p>
+        {% endif %}
         <div class="govuk-input__wrapper">
           <select id="death-ear-tag-number" name="death-ear-tag-number" {% if errors['death-ear-tag-number'] %}aria-describedby="death-ear-tag-number-error"{% endif %}>
             <option value=""></option>
-            <option value="UK123456301550" {% if data['death-ear-tag-number'] == 'UK123456301550' %}selected{% endif %}>UK123456301550</option>
-            <option value="UK123456301551" {% if data['death-ear-tag-number'] == 'UK123456301551' %}selected{% endif %}>UK123456301551</option>
-            <option value="UK123456301552" {% if data['death-ear-tag-number'] == 'UK123456301552' %}selected{% endif %}>UK123456301552</option>
-            <option value="UK123456301553" {% if data['death-ear-tag-number'] == 'UK123456301553' %}selected{% endif %}>UK123456301553</option>
-            <option value="UK123456301554" {% if data['death-ear-tag-number'] == 'UK123456301554' %}selected{% endif %}>UK123456301554</option>
+            {% for animal in herd %}
+            <option value="{{ animal.earTagNumber }}" {% if data['death-ear-tag-number'] == animal.earTagNumber %}selected{% endif %}>{{ animal.earTagNumber }}</option>
+            {% endfor %}
           </select>
         </div>
       </div>
