@@ -44,7 +44,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: animalHref
+    href: tabHref(animalHref)
   }) }}
 {% endblock %}
 
@@ -66,7 +66,7 @@
     </div>
     {% endif %}
 
-    <form action="{{ animalHref }}/change/{{ fieldName }}" method="post" novalidate>
+    <form action="{{ tabHref(animalHref ~ "/change/" ~ fieldName) }}" method="post" novalidate>
 
       {% if field.type == 'radios' %}
 
@@ -148,7 +148,7 @@
     </form>
 
     <p class="govuk-body">
-      <a class="govuk-link" href="{{ animalHref }}">Cancel</a>
+      <a class="govuk-link" href="{{ tabHref(animalHref) }}">Cancel</a>
     </p>
 
   </div>

@@ -491,7 +491,7 @@ function changeLocals(holding, animal, fieldName, extra) {
   }
 }
 
-router.get(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, (req, res) => {
+router.get(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, trailMiddleware, (req, res) => {
   const holding = findHolding(req.params.holdingId)
   const animal = holding && findAnimal(req.session.data, holding, req.params.earTag)
   if (!animal || !FIELDS[req.params.field]) {
@@ -500,7 +500,7 @@ router.get(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, (req, res)
   res.render(`${VIEWS}/change`, changeLocals(holding, animal, req.params.field))
 })
 
-router.post(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, (req, res) => {
+router.post(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, trailMiddleware, (req, res) => {
   const data = req.session.data
   const fieldName = req.params.field
   const field = FIELDS[fieldName]
@@ -528,7 +528,8 @@ router.post(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, (req, res
   if (fieldName === 'dam-type' && value === 'genetic') changes['surrogate-dam-number'] = ''
   amendments[holding.id][animal.id] = changes
 
-  res.redirect(`${BASE}/holding/${holding.id}/animal/${encodeURIComponent(animal.id)}`)
+  // Keep the route to the animal, so its Back link does not change
+  res.redirect(res.locals.tabHref(`${BASE}/holding/${holding.id}/animal/${encodeURIComponent(animal.id)}`))
 })
 
 // Start: clear any changes from an earlier visit

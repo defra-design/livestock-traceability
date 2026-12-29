@@ -97,7 +97,7 @@
     <tr class="govuk-table__row">
         <td class="govuk-table__cell">
             {% if item.holding %}
-            <a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/holdings/' ~ item.holding.id) }}">
+            <a class="govuk-link app-table__primary-link" href="{{ recordHref('/' ~ baseURL ~ '/holdings/' ~ item.holding.id) }}">
                 {{ item.cph }}
             </a>
             {% else %}

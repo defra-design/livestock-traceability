@@ -47,7 +47,7 @@
         <tbody class="govuk-table__body">
           {% for record in errorRecords %}
           <tr class="govuk-table__row">
-            <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/birth-registration/amend-suspense/holding/' ~ holding.id ~ '/animal/' ~ record.id) }}">{{ record['ear-tag-number'] | formatReference }}</a></td>
+            <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ recordHref('/' ~ baseURL ~ '/birth-registration/amend-suspense/holding/' ~ holding.id ~ '/animal/' ~ record.id) }}">{{ record['ear-tag-number'] }}</a></td>
             <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ record.suspendedSort }}">{{ record.suspendedRaw | shortDateFormat }}</td>
             <td class="govuk-table__cell">{{ record.suspenseReason }}</td>
             <td class="govuk-table__cell">

@@ -12,8 +12,6 @@
 {% include "./components/_navigation.html" %}
 {% endblock %}
 
-{% macro earTag(value) %}<span class="govuk-visually-hidden">{{ value | formatReference }}</span><span aria-hidden="true" class="app-ear-tag__value">{{ value | formatEarTag | safe }}</span>{% endmacro %}
-
 {# The arrows used by the MoJ sortable table #}
 {% macro sortArrow(sort) %}<svg width="22" height="22" focusable="false" aria-hidden="true" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 {%- if sort == "ascending" %}<path d="M6.5625 15.5L11 6.63125L15.4375 15.5H6.5625Z" fill="currentColor"/>
@@ -62,20 +60,17 @@
     {% endif %}
 
     <form action="{{ root }}/search" method="get" role="search" novalidate>
-      <div class="search-wrapper govuk-form-group {% if error %}govuk-form-group--error{% endif %}">
+      <div class="search-wrapper govuk-form-group govuk-!-margin-bottom-4 {% if error %}govuk-form-group--error{% endif %}">
         <h1 class="govuk-label-wrapper">
           <label class="govuk-label govuk-label--l" for="search">Search all records</label>
         </h1>
-        <div id="search-hint" class="govuk-hint">
-          Enter an ear tag, CPH number, herd mark, name, place or postcode
-        </div>
         {% if error %}
         <p id="search-error" class="govuk-error-message">
           <span class="govuk-visually-hidden">Error:</span> {{ error }}
         </p>
         {% endif %}
         <div class="search-input-wrapper">
-          <input type="search" value="{{ search }}" id="search" name="search" class="govuk-input {% if error %}govuk-input--error{% endif %}" aria-describedby="search-hint{% if error %} search-error{% endif %}" autocomplete="off" spellcheck="false">
+          <input type="search" value="{{ search }}" id="search" name="search" class="govuk-input {% if error %}govuk-input--error{% endif %}"{% if error %} aria-describedby="search-error"{% endif %} autocomplete="off" spellcheck="false">
           <div class="search-input-submit-wrapper">
             <button type="submit" class="search-submit">Search</button>
           </div>
@@ -90,7 +85,7 @@
         <div class="govuk-details__text">
           <div class="govuk-form-group govuk-!-margin-bottom-0">
             <fieldset class="govuk-fieldset">
-              <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Include in results</legend>
+              <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Include in results:</legend>
               <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
                 {% for option in options %}
                 <div class="govuk-checkboxes__item">
@@ -164,7 +159,7 @@
     <tbody class="govuk-table__body">
       {% for animal in section.items %}
       <tr class="govuk-table__row">
-        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-ear-tag-link" href="{{ recordHref(root ~ "/cattle/" ~ animal.earTagNumber, resultsHref) }}">{{ earTag(animal.earTagNumber) }}</a></td>
+        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ recordHref(root ~ "/cattle/" ~ animal.earTagNumber, resultsHref) }}">{{ animal.earTagNumber }}</a></td>
         <td class="govuk-table__cell app-table__cell--no-wrap">{{ animal.dateOfBirth | shortDateFormat }}</td>
         <td class="govuk-table__cell">{{ animal.sex | first }}<span class="govuk-visually-hidden">, {{ animal.sex }}</span></td>
         <td class="govuk-table__cell"><abbr title="{{ animal.breed.name }}">{{ animal.breed.code }}</abbr><span class="govuk-visually-hidden">, {{ animal.breed.name }}</span></td>
@@ -186,7 +181,7 @@
     <tbody class="govuk-table__body">
       {% for holding in section.items %}
       <tr class="govuk-table__row">
-        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ recordHref(root ~ "/holdings/" ~ holding.id, resultsHref) }}">{{ holding.cph }}</a></td>
+        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ recordHref(root ~ "/holdings/" ~ holding.id, resultsHref) }}">{{ holding.cph }}</a></td>
         <td class="govuk-table__cell">{{ holding.holdingName }}</td>
         <td class="govuk-table__cell">{{ holding.address.town }}, {{ holding.address.county }}, {{ holding.address.postcode }}</td>
         {# Hidden for now – not deleted
@@ -202,7 +197,7 @@
     <tbody class="govuk-table__body">
       {% for keeper in section.items %}
       <tr class="govuk-table__row">
-        <td class="govuk-table__cell"><a class="govuk-link" href="{{ recordHref(root ~ "/users/" ~ keeper.id, resultsHref) }}">{{ keeper.name }}</a></td>
+        <td class="govuk-table__cell"><a class="govuk-link app-table__primary-link" href="{{ recordHref(root ~ "/users/" ~ keeper.id, resultsHref) }}">{{ keeper.name }}</a></td>
         <td class="govuk-table__cell">{{ keeper.address.town }}, {{ keeper.address.county }}, {{ keeper.address.postcode }}</td>
         <td class="govuk-table__cell app-table__cell--no-wrap">{{ keeper.phone }}</td>
         <td class="govuk-table__cell">{{ keeper.holdings | length }}</td>

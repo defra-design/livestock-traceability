@@ -159,7 +159,7 @@
           {%- endif -%}
         </dd>
         <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="{{ animalHref }}/change/{{ row.field }}">Change<span class="govuk-visually-hidden"> {{ row.key | lower }}</span></a>
+          <a class="govuk-link" href="{{ tabHref(animalHref ~ "/change/" ~ row.field) }}">Change<span class="govuk-visually-hidden"> {{ row.key | lower }}</span></a>
         </dd>
       </div>
       {% endif %}

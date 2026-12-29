@@ -13,7 +13,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "javascript:window.history.back()"
+    href: backHref
   }) }}
 {% endblock %}
 
@@ -74,7 +74,7 @@
         {% for death in deaths %}
         {% set row = rows[loop.index0] if rows else {} %}
         <tr class="govuk-table__row">
-          <td class="govuk-table__cell"><a class="govuk-link" href="/livestock-back-office/mvp/v4/report-death/death/{{ loop.index0 }}">{{ death['death-ear-tag-number'] }}</a></td>
+          <td class="govuk-table__cell"><a class="govuk-link app-table__primary-link" href="/livestock-back-office/mvp/v4/report-death/death/{{ loop.index0 }}">{{ death['death-ear-tag-number'] }}</a></td>
           <td class="govuk-table__cell">{{ row.dateOfDeath or notSupplied }}</td>
           <td class="govuk-table__cell">{{ row.dateOfBirth or notSupplied }}</td>
           <td class="govuk-table__cell">{{ row.sex or notSupplied }}</td>

@@ -109,8 +109,8 @@
     {% set registrationSort = animal.dateOfRegistration.slice(6,10) + animal.dateOfRegistration.slice(3,5) + animal.dateOfRegistration.slice(0,2) %}
     <tr class="govuk-table__row">
         <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ animal.earTagNumber.slice(2,12) }}">
-            <a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.earTagNumber) }}">
-                {{ animal.earTagNumber | formatReference }}
+            <a class="govuk-link app-table__primary-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.earTagNumber) }}">
+                {{ animal.earTagNumber }}
             </a>
         </td>
         <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ dobSort }}">

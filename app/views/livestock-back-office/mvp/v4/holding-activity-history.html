@@ -54,7 +54,7 @@
         <tbody class="govuk-table__body">
           {% for item in activity %}
           <tr class="govuk-table__row">
-            <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/holdings/' ~ holding.id ~ '/activity-history/' ~ item.id) }}">{{ item.date | shortDateFormat }}<span class="govuk-visually-hidden"> {{ item.type | lower }}</span></a></td>
+            <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ recordHref('/' ~ baseURL ~ '/holdings/' ~ holding.id ~ '/activity-history/' ~ item.id) }}">{{ item.date | shortDateFormat }}<span class="govuk-visually-hidden"> {{ item.type | lower }}</span></a></td>
             <td class="govuk-table__cell">{{ item.type }}</td>
             <td class="govuk-table__cell">{{ item.reporter }}</td>
           </tr>

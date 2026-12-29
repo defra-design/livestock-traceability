@@ -82,7 +82,7 @@
             {% for holding in results %}
             {% set address = holding.address %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="/livestock-back-office/mvp/v4/report-death/select-holding/{{ holding.id }}">{{ holding.cph }}</a></td>
+              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="/livestock-back-office/mvp/v4/report-death/select-holding/{{ holding.id }}">{{ holding.cph }}</a></td>
               <td class="govuk-table__cell app-table__cell--no-wrap">{{ holding.holdingName }}</td>
               <td class="govuk-table__cell app-table__cell--no-wrap">{{ address.addressLine1 }}, {{ address.town }}</td>
               <td class="govuk-table__cell app-table__cell--no-wrap">{{ address.postcode }}</td>

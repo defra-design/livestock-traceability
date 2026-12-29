@@ -207,7 +207,7 @@
               </label>
             </div>
           </td>
-          <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ base }}/holding/{{ holding.id }}/animal/{{ animal.id }}">{{ animal['ear-tag-number'] }}</a></td>
+          <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ base }}/holding/{{ holding.id }}/animal/{{ animal.id }}">{{ animal['ear-tag-number'] }}</a></td>
           <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ animal.dobSort }}">{% if animal.dobRaw %}{{ animal.dobRaw | shortDateFormat }}{% else %}<span aria-hidden="true">—</span><span class="govuk-visually-hidden">Not supplied</span>{% endif %}</td>
           {% if showSexAndBreed %}
           <td class="govuk-table__cell">{% if animal.sex %}<abbr title="{{ animal.sex | capitalize }}">{{ animal.sex | first | upper }}</abbr><span class="govuk-visually-hidden">, {{ animal.sex }}</span>{% else %}<span aria-hidden="true">—</span><span class="govuk-visually-hidden">Not supplied</span>{% endif %}</td>

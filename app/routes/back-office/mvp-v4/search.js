@@ -166,19 +166,19 @@ const isOpen = holding => holding.status === 'Active'
 const OPTIONS = [
   {
     value: 'deceased-animals',
-    text: 'Show deceased animals',
+    text: 'Deceased animals',
     type: 'animals',
     applies: animal => animal.status === 'Deceased'
   },
   {
     value: 'inactive-holdings',
-    text: 'Show inactive holdings',
+    text: 'Inactive holdings',
     type: 'holdings',
     applies: holding => !isOpen(holding)
   },
   {
     value: 'inactive-keepers',
-    text: 'Show keepers with no active holdings',
+    text: 'Keepers with no active holdings',
     type: 'keepers',
     applies: keeper => !keeper.holdings.some(link => isOpen(holdingById.get(link.holdingId)))
   }

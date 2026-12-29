@@ -105,7 +105,7 @@
           <tbody class="govuk-table__body">
             {% for animal in animals %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="/livestock-back-office/mvp/v4/cattle/{{ animal.earTag }}?back={{ (currentPath ~ '?search=' ~ (search | urlencode)) | urlencode }}">{{ animal.earTag }}</a></td>
+              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="/livestock-back-office/mvp/v4/cattle/{{ animal.earTag }}?back={{ (currentPath ~ '?search=' ~ (search | urlencode)) | urlencode }}">{{ animal.earTag }}</a></td>
               <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ animal.dateOfBirthSort }}">{{ (animal.dateOfBirthRaw | shortDateFormat) if animal.dateOfBirthRaw else "Not supplied" }}</td>
               <td class="govuk-table__cell app-table__cell--no-wrap">
                 {% if animal.sex %}
@@ -159,7 +159,7 @@
             <tr class="govuk-table__row">
               {% for column in columns %}
               {% if column == "cph" %}
-              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ base }}/select-holding/{{ holding.id }}">{{ holding.cph }}</a></td>
+              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ base }}/select-holding/{{ holding.id }}">{{ holding.cph }}</a></td>
               {% elif column == "holding-name" %}
               <td class="govuk-table__cell app-table__cell--no-wrap">{{ holding.holdingName }}</td>
               {% elif column == "address" %}

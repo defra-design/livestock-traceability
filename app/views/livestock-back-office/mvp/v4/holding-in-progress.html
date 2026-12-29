@@ -52,7 +52,7 @@
           <tbody class="govuk-table__body">
             {% for item in inProgress.births %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell app-table__cell--no-wrap">{{ item.earTagNumber | formatReference }}</td>
+              <td class="govuk-table__cell app-table__cell--no-wrap">{{ item.earTagNumber }}</td>
               <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.dateOfBirth.slice(6,10) + item.dateOfBirth.slice(3,5) + item.dateOfBirth.slice(0,2) }}">{{ item.dateOfBirth | shortDateFormat }}</td>
               <td class="govuk-table__cell app-table__cell--no-wrap">{{ item.sex }}</td>
               <td class="govuk-table__cell app-table__cell--no-wrap"><abbr title="{{ item.breed.name }}">{{ item.breed.code }}</abbr><span class="govuk-visually-hidden">, {{ item.breed.name }}</span></td>
@@ -87,7 +87,7 @@
           <tbody class="govuk-table__body">
             {% for item in inProgress.movements %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ item.animal.earTagNumber) }}">{{ item.animal.earTagNumber | formatReference }}</a></td>
+              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ item.animal.earTagNumber) }}">{{ item.animal.earTagNumber }}</a></td>
               <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.date.slice(6,10) + item.date.slice(3,5) + item.date.slice(0,2) }}">{{ item.date | shortDateFormat }}</td>
               <td class="govuk-table__cell app-table__cell--no-wrap">{{ item.type }}</td>
               <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.dateReported.slice(6,10) + item.dateReported.slice(3,5) + item.dateReported.slice(0,2) }}">{{ item.dateReported | shortDateFormat }}</td>
@@ -122,7 +122,7 @@
           <tbody class="govuk-table__body">
             {% for item in inProgress.deaths %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ item.animal.earTagNumber) }}">{{ item.animal.earTagNumber | formatReference }}</a></td>
+              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ item.animal.earTagNumber) }}">{{ item.animal.earTagNumber }}</a></td>
               <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.animal.dateOfBirth.slice(6,10) + item.animal.dateOfBirth.slice(3,5) + item.animal.dateOfBirth.slice(0,2) }}">{{ item.animal.dateOfBirth | shortDateFormat }}</td>
               <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.dateOfDeath.slice(6,10) + item.dateOfDeath.slice(3,5) + item.dateOfDeath.slice(0,2) }}">{{ item.dateOfDeath | shortDateFormat }}</td>
               <td class="govuk-table__cell app-table__cell--no-wrap">{{ item.animal.sex }}</td>

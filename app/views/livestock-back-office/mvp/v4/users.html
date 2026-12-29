@@ -137,7 +137,7 @@ href: currentBaseUrl+"home"
     {% for user in users %}
     <tr class="govuk-table__row">
         <th scope="row" class="govuk-table__header">
-            <a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/users/' ~ user.id) }}">
+            <a class="govuk-link app-table__primary-link" href="{{ recordHref('/' ~ baseURL ~ '/users/' ~ user.id) }}">
                 {{ user.name }}
             </a>
         </th>

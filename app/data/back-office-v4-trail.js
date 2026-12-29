@@ -9,10 +9,14 @@
 //
 // Views get:
 //   backHref          for the Back link
+//   backText          names the page Back goes to, as there are many areas
 //   recordHref(path)  for a link to another page. A page already on the route
 //                     is a return to it, so the route never loops.
 //   tabHref(path)     for sub navigation, where Back does not change
 //   trail             for hidden inputs in a form that reloads the page
+
+const { holdings } = require('./table-data/versions/v4/holdings.json')
+const { users: keepers } = require('./table-data/versions/v4/users.json')
 
 const ROOT = '/livestock-back-office/mvp/v4'
 const MAX_PAGES = 12
@@ -33,6 +37,37 @@ function parentOf(path) {
   return `${ROOT}/search`
 }
 
+const SEARCHES = { search: 'search', cattle: 'animal search', holdings: 'holding search', users: 'keeper search' }
+const HOLDING_PAGES = {
+  'cattle-register': 'cattle on holding',
+  'in-progress': 'in progress',
+  'animal-error-record': 'cattle with errors',
+  'activity-history': 'activity history'
+}
+
+// "Back to" and the page's name, matching its heading or tab. Just "Back" for
+// a page with no name here.
+function backTextFor(url) {
+  const [path, query] = url.split('?')
+  const [area, id, page, item] = path.slice(ROOT.length + 1).split('/')
+  const name = nameOf(area, id, page, item, new URLSearchParams(query))
+  return name ? `Back to ${name}` : 'Back'
+}
+
+function nameOf(area, id, page, item, query) {
+  if (area === 'services') return 'services'
+  if (SEARCHES[area] && !id) return query.get('search') ? 'search results' : SEARCHES[area]
+  if (area === 'cattle') return id
+  if (area === 'users') return keepers.find(keeper => keeper.id === id)?.name
+  if (area !== 'holdings') return null
+  const holding = holdings.find(holding => holding.id === id)
+  if (!holding) return null
+  if (!page) return `${holding.cph} details`
+  if (page === 'overview') return `${holding.cph} overview`
+  if (item) return item.startsWith('birth') ? 'registration details' : 'report details'
+  return HOLDING_PAGES[page]
+}
+
 function trailMiddleware(req, res, next) {
   // Only pages in this prototype, so the URL cannot send anyone elsewhere
   const trail = [].concat(req.query.back || [])
@@ -47,6 +82,7 @@ function trailMiddleware(req, res, next) {
   res.locals.backHref = trail.length
     ? withTrail(trail[trail.length - 1], trail.slice(0, -1))
     : parentOf(path)
+  res.locals.backText = backTextFor(res.locals.backHref)
   res.locals.tabHref = url => withTrail(url, trail)
   res.locals.recordHref = (url, from = here) => {
     const route = [...trail, from]

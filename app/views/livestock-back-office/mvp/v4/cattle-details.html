@@ -19,15 +19,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
     <h1 class="govuk-heading-l govuk-!-margin-bottom-6">
-      <span class="app-ear-tag">
-  <span class="govuk-visually-hidden app-ear-tag__accessible">
-    {{ animal.earTagNumber | formatReference }}
-  </span>
-
-  <span aria-hidden="true" class="app-ear-tag__value">
-    {{ animal.earTagNumber | formatEarTag | safe }}
-  </span>
-</span>
+      {{ animal.earTagNumber }}
     </h1>
 
     <nav class="moj-sub-navigation" aria-label="Sub navigation">
@@ -73,15 +65,7 @@
     <dl class="govuk-summary-list govuk-!-margin-bottom-8">
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Ear tag number</dt>
-        <dd class="govuk-summary-list__value"> <span class="app-ear-tag">
-  <span class="govuk-visually-hidden app-ear-tag__accessible">
-    {{ animal.earTagNumber | formatReference }}
-  </span>
-
-  <span aria-hidden="true" class="app-ear-tag__value">
-    {{ animal.earTagNumber | formatEarTag | safe }}
-  </span>
-</span></dd>
+        <dd class="govuk-summary-list__value"> {{ animal.earTagNumber }}</dd>
       </div>
 
       <div class="govuk-summary-list__row">
@@ -144,7 +128,7 @@
         <dd class="govuk-summary-list__value">
           {% if animal.dam.geneticDam %}
           <a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.dam.geneticDam.earTagNumber) }}">
-            {{ animal.dam.geneticDam.earTagNumber | formatReference }}
+            {{ animal.dam.geneticDam.earTagNumber }}
           </a>
           {% else %}
           Not recorded
@@ -157,7 +141,7 @@
         <dt class="govuk-summary-list__key">Surrogate dam</dt>
         <dd class="govuk-summary-list__value">
           <a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.dam.surrogateDam.earTagNumber) }}">
-            {{ animal.dam.surrogateDam.earTagNumber | formatReference }}
+            {{ animal.dam.surrogateDam.earTagNumber }}
           </a>
         </dd>
       </div>
@@ -168,7 +152,7 @@
         <dd class="govuk-summary-list__value">
               {% if animal.sire %}
           <a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.sire.earTagNumber) }}">
-            {{ animal.sire.earTagNumber | formatReference or animal.sire.name }}
+            {{ animal.sire.earTagNumber or animal.sire.name }}
           </a>
               {% else %}
 Not supplied

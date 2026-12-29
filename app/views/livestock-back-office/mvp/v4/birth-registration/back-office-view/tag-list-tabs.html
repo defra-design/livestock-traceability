@@ -106,7 +106,7 @@
             {% for item in tab.paging.pageItems %}
             {% set calf = item.calf %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell"><a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/back-office-view/calf/{{ item.index }}">{{ calf['ear-tag-number'] }}</a></td>
+              <td class="govuk-table__cell"><a class="govuk-link app-table__primary-link" href="/livestock-back-office/mvp/v4/birth-registration/back-office-view/calf/{{ item.index }}">{{ calf['ear-tag-number'] }}</a></td>
               <td class="govuk-table__cell">
                 {%- if calf['dob-day'] and calf['dob-month'] and calf['dob-year'] -%}
                   {{ calf['dob-day'] }} {{ months[calf['dob-month'] | int] }} {{ calf['dob-year'] }}

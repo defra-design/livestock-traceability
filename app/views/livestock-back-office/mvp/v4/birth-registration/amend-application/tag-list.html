@@ -77,7 +77,7 @@
         {% for calf in calves %}
         {% set isComplete = calf['ear-tag-number'] and calf['dob-day'] and calf['dob-month'] and calf['dob-year'] and calf['sex'] and calf['breed'] and (calf['genetic-dam-number'] or calf['surrogate-dam-number']) %}
         <tr class="govuk-table__row">
-          <td class="govuk-table__cell"><a class="govuk-link" href="/livestock-back-office/mvp/v4/birth-registration/amend-application/calf/{{ loop.index0 }}/change">{{ calf['ear-tag-number'] }}</a></td>
+          <td class="govuk-table__cell"><a class="govuk-link app-table__primary-link" href="/livestock-back-office/mvp/v4/birth-registration/amend-application/calf/{{ loop.index0 }}/change">{{ calf['ear-tag-number'] }}</a></td>
           <td class="govuk-table__cell">
             {%- if calf['dob-day'] and calf['dob-month'] and calf['dob-year'] -%}
               {{ calf['dob-day'] }} {{ months[calf['dob-month'] | int] }} {{ calf['dob-year'] }}

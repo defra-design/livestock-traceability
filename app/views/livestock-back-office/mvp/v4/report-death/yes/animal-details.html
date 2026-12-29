@@ -36,7 +36,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "javascript:window.history.back()"
+    href: backHref
   }) }}
 {% endblock %}
 
@@ -84,7 +84,7 @@
             </div>
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="death-receipt-type-2" name="death-receipt-type" type="radio" value="custom" data-aria-controls="conditional-death-receipt-type-2" {% if receiptType == 'custom' %}checked{% endif %}>
-              <label class="govuk-label govuk-radios__label" for="death-receipt-type-2">Custom date</label>
+              <label class="govuk-label govuk-radios__label" for="death-receipt-type-2">Different date</label>
             </div>
             <div class="govuk-radios__conditional {% if receiptType != 'custom' %}govuk-radios__conditional--hidden{% endif %}" id="conditional-death-receipt-type-2">
               <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">
