@@ -14,5 +14,8 @@
   "devDependencies": {
     "axe-core": "^4.14.1",
     "playwright": "^1.60.0"
+  },
+  "overrides": {
+    "moment": "2.31.0"
   }
 }

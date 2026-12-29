@@ -90,11 +90,16 @@ router.use((req, res, next) => {
    const obj = Object.keys(req.body).length ? req.body : req.query;
      for (const k in obj) {
        const v = obj[k];
-       if (v.includes('~')) {
+       // Repeated or nested names give lists and objects, not text
+       if (typeof v === 'string' && v.includes('~')) {
          const parts = v.split('~');
-         req.session.data[k] = parts[0];
          const href = parts[1];
-         return res.redirect(href);
+         // Only pages in this prototype, such as "/page" or "./page", so a link
+         // cannot send anyone to another website
+         if (/^\.{0,2}\/(?!\/)[^\\\x00-\x1f]*$/.test(href)) {
+           req.session.data[k] = parts[0];
+           return res.redirect(href);
+         }
        }
      }
      next();
