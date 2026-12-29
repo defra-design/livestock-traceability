@@ -1,0 +1,4752 @@
+{
+  "prototype": "mvp-front-office/v7",
+  "generatedAt": "2026-12-16T12:47:46.474Z",
+  "git": {
+    "commit": "6ddeeda",
+    "branch": "main",
+    "dirty": false
+  },
+  "model": "claude-opus-5-5",
+  "durationMinutes": 4.7,
+  "standard": "Assessed as if this prototype will be handed to developers as a reference implementation.",
+  "scoring": {
+    "weights": {
+      "critical": 3,
+      "major": 1,
+      "minor": 0.25
+    },
+    "minorCap": 3,
+    "green": 8,
+    "amber": 5,
+    "criticalForcesRed": true,
+    "redMetricCapsOverallAtAmber": true
+  },
+  "overall": {
+    "score": 7.6,
+    "light": "amber"
+  },
+  "metrics": [
+    {
+      "key": "accessibility",
+      "label": "Accessibility",
+      "score": 6.5,
+      "light": "amber",
+      "confidence": "medium",
+      "counts": {
+        "critical": 0,
+        "major": 1,
+        "minor": 10
+      },
+      "findings": 11,
+      "fromTools": 3,
+      "fromAi": 8,
+      "notes": []
+    },
+    {
+      "key": "links",
+      "label": "Broken links and dead ends",
+      "score": 9.5,
+      "light": "green",
+      "confidence": "high",
+      "counts": {
+        "critical": 0,
+        "major": 0,
+        "minor": 2
+      },
+      "findings": 2,
+      "fromTools": 2,
+      "fromAi": 0,
+      "notes": []
+    },
+    {
+      "key": "routes",
+      "label": "Journey and route integrity",
+      "score": 9,
+      "light": "green",
+      "confidence": "high",
+      "counts": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "findings": 4,
+      "fromTools": 0,
+      "fromAi": 4,
+      "notes": []
+    },
+    {
+      "key": "bugs",
+      "label": "Bugs and logic",
+      "score": 6.3,
+      "light": "amber",
+      "confidence": "medium",
+      "counts": {
+        "critical": 0,
+        "major": 1,
+        "minor": 11
+      },
+      "findings": 12,
+      "fromTools": 2,
+      "fromAi": 10,
+      "notes": []
+    },
+    {
+      "key": "govuk",
+      "label": "GOV.UK Frontend usage",
+      "score": 7,
+      "light": "amber",
+      "confidence": "high",
+      "counts": {
+        "critical": 0,
+        "major": 0,
+        "minor": 25
+      },
+      "findings": 25,
+      "fromTools": 13,
+      "fromAi": 12,
+      "notes": []
+    },
+    {
+      "key": "standards",
+      "label": "Coding standards",
+      "score": 7.5,
+      "light": "amber",
+      "confidence": "medium",
+      "counts": {
+        "critical": 0,
+        "major": 0,
+        "minor": 10
+      },
+      "findings": 10,
+      "fromTools": 1,
+      "fromAi": 9,
+      "notes": []
+    },
+    {
+      "key": "content",
+      "label": "Content and style",
+      "score": 7,
+      "light": "amber",
+      "confidence": "medium",
+      "counts": {
+        "critical": 0,
+        "major": 0,
+        "minor": 12
+      },
+      "findings": 12,
+      "fromTools": 0,
+      "fromAi": 12,
+      "notes": []
+    },
+    {
+      "key": "consistency",
+      "label": "Consistency",
+      "score": 7,
+      "light": "amber",
+      "confidence": "medium",
+      "counts": {
+        "critical": 0,
+        "major": 0,
+        "minor": 20
+      },
+      "findings": 20,
+      "fromTools": 0,
+      "fromAi": 20,
+      "notes": []
+    },
+    {
+      "key": "security",
+      "label": "Security hygiene",
+      "score": 8.5,
+      "light": "green",
+      "confidence": "medium",
+      "counts": {
+        "critical": 0,
+        "major": 1,
+        "minor": 2
+      },
+      "findings": 3,
+      "fromTools": 1,
+      "fromAi": 2,
+      "notes": []
+    },
+    {
+      "key": "maintainability",
+      "label": "Maintainability",
+      "score": 7.3,
+      "light": "amber",
+      "confidence": "high",
+      "counts": {
+        "critical": 0,
+        "major": 0,
+        "minor": 11
+      },
+      "findings": 11,
+      "fromTools": 5,
+      "fromAi": 6,
+      "notes": []
+    }
+  ],
+  "run": {
+    "crawlRan": true,
+    "axe": true,
+    "reviewers": [
+      "accessibility-govuk",
+      "content-consistency",
+      "logic-security",
+      "standards-maintainability"
+    ],
+    "findingsFromTools": 27,
+    "findingsFromAi": 83,
+    "aiFindingsDropped": 0,
+    "droppedDetail": [],
+    "verification": {
+      "checked": 3,
+      "rejected": 0,
+      "downgraded": 0,
+      "notes": [
+        "All 3 AI majors confirmed: open redirect by curl, stale autocomplete value and missing aria-describedby by headless Playwright",
+        "Crawler JS error (accessibleAutocomplete is not defined) did not reproduce in 5 fresh loads, so the crawl was re-run once"
+      ]
+    }
+  },
+  "coverage": {
+    "views": 62,
+    "routeFiles": 6,
+    "routesInScope": 109,
+    "rendersAndRedirectsChecked": 157,
+    "unverifiableRedirects": 8,
+    "staticLinksChecked": 231,
+    "externalLinks": [
+      "https://www.gov.uk/call-charges",
+      "https://www.gov.uk/government/collections/keeping-cattle-bison-and-buffalo-in-england-and-wales",
+      "https://www.gov.uk/government/organisations/british-cattle-movement-service",
+      "https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.css"
+    ],
+    "orphanPages": [
+      "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+      "app/views/mvp-front-office/v7/my-holdings/movement-history-v2.html",
+      "app/views/mvp-front-office/v7/my-holdings/movement-history-v3.html",
+      "app/views/mvp-front-office/v7/my-holdings/movement-history.html",
+      "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+      "app/views/mvp-front-office/v7/register-animal/submission-detail-pending.html",
+      "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+      "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+      "app/views/mvp-front-office/v7/report-movement/draft-movement-v1.html"
+    ],
+    "safeFilterUsages": [
+      {
+        "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+        "line": 86,
+        "code": "{{ record.evidenceHtml | safe }}"
+      }
+    ],
+    "sessionKeysReadButNeverSet": [
+      {
+        "key": "holding-id",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-manage-delegates.js:14",
+          "app/routes/mvp-front-office-v7.js:6"
+        ]
+      },
+      {
+        "key": "change",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-manage-delegates.js:35",
+          "app/routes/mvp-front-office-v7-manage-delegates.js:36",
+          "app/routes/mvp-front-office-v7-register-animal.js:34",
+          "app/routes/mvp-front-office-v7-register-animal.js:69",
+          "app/routes/mvp-front-office-v7-register-animal.js:70"
+        ]
+      },
+      {
+        "key": "calves",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-register-animal.js:7",
+          "app/routes/mvp-front-office-v7-register-animal.js:28",
+          "app/routes/mvp-front-office-v7-register-animal.js:28",
+          "app/routes/mvp-front-office-v7-register-animal.js:78",
+          "app/routes/mvp-front-office-v7-register-animal.js:307"
+        ]
+      },
+      {
+        "key": "current-calf",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-register-animal.js:33",
+          "app/routes/mvp-front-office-v7-register-animal.js:136",
+          "app/routes/mvp-front-office-v7-register-animal.js:136",
+          "app/routes/mvp-front-office-v7-register-animal.js:302",
+          "app/routes/mvp-front-office-v7-register-animal.js:302"
+        ]
+      },
+      {
+        "key": "dob-day",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-register-animal.js:149",
+          "app/routes/mvp-front-office-v7-register-animal.js:151",
+          "app/routes/mvp-front-office-v7-register-animal.js:156",
+          "app/views/mvp-front-office/v7/register-animal/calf-details.html:377",
+          "app/views/mvp-front-office/v7/register-animal/check-calf-details.html:39"
+        ]
+      },
+      {
+        "key": "dob-month",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-register-animal.js:149",
+          "app/routes/mvp-front-office-v7-register-animal.js:152",
+          "app/routes/mvp-front-office-v7-register-animal.js:156",
+          "app/views/mvp-front-office/v7/register-animal/calf-details.html:382",
+          "app/views/mvp-front-office/v7/register-animal/check-calf-details.html:39"
+        ]
+      },
+      {
+        "key": "dob-year",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-register-animal.js:149",
+          "app/routes/mvp-front-office-v7-register-animal.js:153",
+          "app/routes/mvp-front-office-v7-register-animal.js:156",
+          "app/views/mvp-front-office/v7/register-animal/calf-details.html:387",
+          "app/views/mvp-front-office/v7/register-animal/check-calf-details.html:39"
+        ]
+      },
+      {
+        "key": "registered-count",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-register-animal.js:391",
+          "app/routes/mvp-front-office-v7-register-animal.js:407",
+          "app/views/mvp-front-office/v7/register-animal/confirmation.html:10"
+        ]
+      },
+      {
+        "key": "current-death",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-death.js:27",
+          "app/routes/mvp-front-office-v7-report-death.js:45",
+          "app/routes/mvp-front-office-v7-report-death.js:45",
+          "app/routes/mvp-front-office-v7-report-death.js:240",
+          "app/routes/mvp-front-office-v7-report-death.js:240"
+        ]
+      },
+      {
+        "key": "death-dob-day",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-death.js:182",
+          "app/routes/mvp-front-office-v7-report-death.js:187",
+          "app/views/mvp-front-office/v7/report-death/check-animal-details.html:51",
+          "app/views/mvp-front-office/v7/report-death/no/animal-details.html:330"
+        ]
+      },
+      {
+        "key": "death-dob-month",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-death.js:182",
+          "app/routes/mvp-front-office-v7-report-death.js:187",
+          "app/views/mvp-front-office/v7/report-death/check-animal-details.html:51",
+          "app/views/mvp-front-office/v7/report-death/no/animal-details.html:335"
+        ]
+      },
+      {
+        "key": "death-dob-year",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-death.js:182",
+          "app/routes/mvp-front-office-v7-report-death.js:187",
+          "app/views/mvp-front-office/v7/report-death/check-animal-details.html:51",
+          "app/views/mvp-front-office/v7/report-death/no/animal-details.html:340"
+        ]
+      },
+      {
+        "key": "reported-count",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-death.js:310",
+          "app/routes/mvp-front-office-v7-report-death.js:318",
+          "app/views/mvp-front-office/v7/report-death/confirmation.html:10"
+        ]
+      },
+      {
+        "key": "movement-ear-tags",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-movement.js:48",
+          "app/routes/mvp-front-office-v7-report-movement.js:57",
+          "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html:16"
+        ]
+      },
+      {
+        "key": "movement-dates",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-movement.js:49",
+          "app/routes/mvp-front-office-v7-report-movement.js:58",
+          "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html:25"
+        ]
+      },
+      {
+        "key": "movement-animals",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-movement.js:102",
+          "app/routes/mvp-front-office-v7-report-movement.js:115",
+          "app/routes/mvp-front-office-v7-report-movement.js:115",
+          "app/routes/mvp-front-office-v7-report-movement.js:129",
+          "app/routes/mvp-front-office-v7-report-movement.js:140"
+        ]
+      },
+      {
+        "key": "movement-reported-count",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-movement.js:166",
+          "app/views/mvp-front-office/v7/report-movement/confirmation.html:10"
+        ]
+      },
+      {
+        "key": "off-movement-animals",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-off-movement.js:11",
+          "app/routes/mvp-front-office-v7-report-off-movement.js:17",
+          "app/routes/mvp-front-office-v7-report-off-movement.js:17",
+          "app/routes/mvp-front-office-v7-report-off-movement.js:139",
+          "app/routes/mvp-front-office-v7-report-off-movement.js:188"
+        ]
+      },
+      {
+        "key": "off-movement-current",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-off-movement.js:22",
+          "app/routes/mvp-front-office-v7-report-off-movement.js:27",
+          "app/routes/mvp-front-office-v7-report-off-movement.js:27",
+          "app/routes/mvp-front-office-v7-report-off-movement.js:156",
+          "app/routes/mvp-front-office-v7-report-off-movement.js:171"
+        ]
+      },
+      {
+        "key": "off-movement-reported-count",
+        "readAt": [
+          "app/routes/mvp-front-office-v7-report-off-movement.js:245",
+          "app/views/mvp-front-office/v7/report-off-movement/confirmation.html:10"
+        ]
+      }
+    ],
+    "inlineStyles": 1,
+    "identicalToPrevious": {
+      "compared": 41,
+      "identical": 1,
+      "newPages": 21
+    },
+    "crawl": {
+      "axe": true,
+      "axeRuns": 120,
+      "pagesVisited": 139,
+      "pagesReachableFromStart": 94,
+      "pagesOnlyReachableViaFormsOrUnreachable": [
+        "/mvp-front-office/v7/my-holdings/calving-history",
+        "/mvp-front-office/v7/my-holdings/cattle-activity-record",
+        "/mvp-front-office/v7/my-holdings/cattle-details",
+        "/mvp-front-office/v7/my-holdings/cattle-error-record-detail",
+        "/mvp-front-office/v7/my-holdings/holding-details-v2",
+        "/mvp-front-office/v7/my-holdings/holding-overview-v2",
+        "/mvp-front-office/v7/my-holdings/movement-history-v2",
+        "/mvp-front-office/v7/my-holdings/movement-history-v3",
+        "/mvp-front-office/v7/my-holdings/movement-history",
+        "/mvp-front-office/v7/my-holdings",
+        "/mvp-front-office/v7/register-animal/animal-select",
+        "/mvp-front-office/v7/register-animal/tag-list",
+        "/mvp-front-office/v7/register-animal/confirmation",
+        "/mvp-front-office/v7/register-animal/dam-details",
+        "/mvp-front-office/v7/register-animal/draft-registration-v1",
+        "/mvp-front-office/v7/register-animal/genetic-dam",
+        "/mvp-front-office/v7/register-animal/remove-calf",
+        "/mvp-front-office/v7/register-animal/sire-details",
+        "/mvp-front-office/v7/register-animal/submission-detail-draft",
+        "/mvp-front-office/v7/register-animal/submission-detail-pending",
+        "/mvp-front-office/v7/register-animal/submission-detail-sent",
+        "/mvp-front-office/v7/register-animal/submission-detail",
+        "/mvp-front-office/v7/register-animal/submission-type",
+        "/mvp-front-office/v7/register-animal/submit",
+        "/mvp-front-office/v7/register-animal/surrogate-dam",
+        "/mvp-front-office/v7/register-animal/tag-list-v2",
+        "/mvp-front-office/v7/report-death/add-more-deaths",
+        "/mvp-front-office/v7/report-death/check-animal-details",
+        "/mvp-front-office/v7/report-death/confirmation",
+        "/mvp-front-office/v7/report-death/draft-death-v1",
+        "/mvp-front-office/v7/report-death/no/animal-details",
+        "/mvp-front-office/v7/report-death/submission-detail",
+        "/mvp-front-office/v7/report-death/submit",
+        "/mvp-front-office/v7/report-death/yes/animal-details",
+        "/mvp-front-office/v7/report-movement/check-movement-details",
+        "/mvp-front-office/v7/report-movement/confirmation",
+        "/mvp-front-office/v7/report-movement/draft-movement-v1",
+        "/mvp-front-office/v7/report-movement/ear-tag-numbers",
+        "/mvp-front-office/v7/report-movement/submission-detail",
+        "/mvp-front-office/v7/report-movement/submit",
+        "/mvp-front-office/v7/report-off-movement/check-movement-details",
+        "/mvp-front-office/v7/report-off-movement/confirmation",
+        "/mvp-front-office/v7/report-off-movement/movement-summary",
+        "/mvp-front-office/v7/report-off-movement/remove-animal",
+        "/mvp-front-office/v7/report-off-movement/submit"
+      ],
+      "statusCounts": {
+        "200": 134,
+        "404": 5
+      },
+      "internalLinksOutsidePrototype": {
+        "/index.html": 302,
+        "/manage-prototype": 200,
+        "/manage-prototype/clear-data": 200
+      },
+      "hitPageLimit": false
+    }
+  },
+  "previous": {
+    "file": "2026-12-03T0947-18298a9-dirty.json",
+    "overall": {
+      "score": 6.6,
+      "light": "amber"
+    }
+  },
+  "findings": [
+    {
+      "metric": "accessibility",
+      "severity": "major",
+      "rule": "hint and error message are not linked to the ear tag autocomplete on the movemen",
+      "title": "Hint and error message are not linked to the ear tag autocomplete on the movement pages",
+      "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+      "line": 273,
+      "evidence": "These pages call enhanceSelectElement directly. The library hides the select, which holds aria-describedby for the hint and error, and creates a new text input without those ids. Screen reader users on the visible field do not hear the hint or the error. partials/enhance-autocomplete.html already fixes this for the birth and death journeys. On report-movement this affects the off movement route only.",
+      "quote": "accessibleAutocomplete.enhanceSelectElement({",
+      "recommendation": "Use the enhanceWithDescription helper from partials/enhance-autocomplete.html, extended to pass onConfirm and to handle rows added by add another",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 273
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/ear-tag-numbers.html",
+          "line": 137
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "accessibility:app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html:273"
+    },
+    {
+      "metric": "bugs",
+      "severity": "major",
+      "rule": "autocomplete keeps the previous selection when the user types something that doe",
+      "title": "Autocomplete keeps the previous selection when the user types something that does not match",
+      "file": "app/views/mvp-front-office/v7/partials/enhance-autocomplete.html",
+      "line": 11,
+      "evidence": "The shared helper passes no onConfirm, so the library default only updates the hidden select when an option matches. If a user changes an ear tag or breed by clearing the box or typing an unmatched value, the old option stays selected and is submitted with no error. The two movement pages already work around this with a custom onConfirm ('Only keep a value that matches an ear tag we hold').",
+      "quote": "accessibleAutocomplete.enhanceSelectElement(Object.assign({",
+      "recommendation": "Move the custom onConfirm from report-off-movement/ear-tag-numbers.html into the shared helper so unmatched text clears the select and triggers the error.",
+      "occurrences": 7,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/partials/enhance-autocomplete.html",
+          "line": 11
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 467
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 468
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/surrogate-dam.html",
+          "line": 132
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 161
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 471
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 472
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "bugs:app/views/mvp-front-office/v7/partials/enhance-autocomplete.html:11"
+    },
+    {
+      "metric": "security",
+      "severity": "major",
+      "rule": "open redirect: any query or form value containing \"~\" redirects to the text afte",
+      "title": "Open redirect: any query or form value containing \"~\" redirects to the text after it",
+      "file": "app/routes.js",
+      "line": 97,
+      "evidence": "Shared middleware runs before every v7 route and redirects to whatever follows '~', without checking the destination. Confirmed: GET /mvp-front-office/v7/my-holdings/holding-overview?x=a~https://example.com/ returns a 302 to https://example.com/. It also breaks free text: posting sire-name 'Big~Bob' on sire details redirects to /register-animal/Bob, which does not exist.",
+      "quote": "return res.redirect(href);",
+      "recommendation": "Only allow relative paths starting with a single '/', and limit the behaviour to named radio fields or remove it for v7.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/routes.js",
+          "line": 97
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "security:app/routes.js:97"
+    },
+    {
+      "metric": "accessibility",
+      "severity": "minor",
+      "rule": "axe:region",
+      "title": "All page content should be contained by landmarks (best practice)",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+      "line": null,
+      "evidence": ".govuk-back-link  <a href=\"/mvp-front-office/v7/my-holdings/holding-overview\" class=\"govuk-back-link\">Back</a> (+110 more)",
+      "occurrences": 111,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-error-records"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-on-holding"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/download-cattle-list"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/in-progress.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/in-progress"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/movement-type.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/report-movement/movement-type"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/register-animal/calf-details"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/is-registered.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/report-death/is-registered"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/register-animal/submission-detail/7KWM-3HTP"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/submission-detail.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/report-death/submission-detail/W6CJ-4TZE"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submission-detail.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/report-movement/submission-detail/T8BM-5KQR"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submission-detail.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/report-movement/submission-detail/G3NW-7PXA"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-error-record-detail/0987-9875"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-error-record-detail/2987-1984"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-error-record-detail/3104-2276"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle/UK324537113234"
+        }
+      ],
+      "pages": [
+        "/mvp-front-office/v7/my-holdings/cattle-error-records",
+        "/mvp-front-office/v7/my-holdings/cattle-on-holding",
+        "/mvp-front-office/v7/my-holdings/download-cattle-list",
+        "/mvp-front-office/v7/my-holdings/in-progress",
+        "/mvp-front-office/v7/report-movement/movement-type",
+        "/mvp-front-office/v7/register-animal/calf-details",
+        "/mvp-front-office/v7/report-death/is-registered",
+        "/mvp-front-office/v7/register-animal/submission-detail/7KWM-3HTP",
+        "/mvp-front-office/v7/report-death/submission-detail/W6CJ-4TZE",
+        "/mvp-front-office/v7/report-movement/submission-detail/T8BM-5KQR",
+        "/mvp-front-office/v7/report-movement/submission-detail/G3NW-7PXA",
+        "/mvp-front-office/v7/my-holdings/cattle-error-record-detail/0987-9875",
+        "/mvp-front-office/v7/my-holdings/cattle-error-record-detail/2987-1984",
+        "/mvp-front-office/v7/my-holdings/cattle-error-record-detail/3104-2276",
+        "/mvp-front-office/v7/my-holdings/cattle/UK324537113234"
+      ],
+      "source": "tool",
+      "tool": "crawl",
+      "dedupeKey": "accessibility:axe:region"
+    },
+    {
+      "metric": "accessibility",
+      "severity": "minor",
+      "rule": "page title does not start with \"error: \" when validation fails",
+      "title": "Page title does not start with \"Error: \" when validation fails",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 10,
+      "evidence": "pageName is fixed and the layout outputs it unchanged, so the title is the same with and without errors. Submitting the off movement page empty gives the title \"Movement details - Report and view livestock information - GOV.UK\".",
+      "quote": "{% set pageName=\"Calf details\" %}",
+      "recommendation": "Override the pageTitle block in app/views/layouts/main.html to add \"Error: \" when errors is set, taking care that cattle-error-records.html also passes a variable called errors",
+      "occurrences": 15,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/animal-select.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/dam-details.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-type.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/surrogate-dam.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/is-registered.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/movement-type.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/ear-tag-numbers.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 10
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "accessibility:app/views/mvp-front-office/v7/register-animal/calf-details.html:10"
+    },
+    {
+      "metric": "accessibility",
+      "severity": "minor",
+      "rule": "axe:empty-heading",
+      "title": "Headings should not be empty (best practice)",
+      "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+      "line": null,
+      "evidence": "h1  <h1 class=\"govuk-heading-l\"></h1> (+6 more)",
+      "occurrences": 7,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/calving-history"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-activity-record.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-activity-record"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-details"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-error-record-detail"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v2.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/movement-history-v2"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v3.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/movement-history-v3"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/movement-history"
+        }
+      ],
+      "pages": [
+        "/mvp-front-office/v7/my-holdings/calving-history",
+        "/mvp-front-office/v7/my-holdings/cattle-activity-record",
+        "/mvp-front-office/v7/my-holdings/cattle-details",
+        "/mvp-front-office/v7/my-holdings/cattle-error-record-detail",
+        "/mvp-front-office/v7/my-holdings/movement-history-v2",
+        "/mvp-front-office/v7/my-holdings/movement-history-v3",
+        "/mvp-front-office/v7/my-holdings/movement-history"
+      ],
+      "source": "tool",
+      "tool": "crawl",
+      "dedupeKey": "accessibility:axe:empty-heading"
+    },
+    {
+      "metric": "accessibility",
+      "severity": "minor",
+      "rule": "animal pages share the same page title, so tabs cannot be told apart",
+      "title": "Animal pages share the same page title, so tabs cannot be told apart",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+      "line": 5,
+      "evidence": "Animal details, Calving history and Movement history for one animal all have a title containing only the ear tag number. The title does not say which page the user is on.",
+      "quote": "{% set pageName = animal.earTagNumber | formatReference %}",
+      "recommendation": "Add the section name, for example \"Calving history - UK 324537 113234\"",
+      "occurrences": 5,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 5
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": 3
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history.html",
+          "line": 3
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v2.html",
+          "line": 4
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v3.html",
+          "line": 3
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "accessibility:app/views/mvp-front-office/v7/my-holdings/cattle-details.html:5"
+    },
+    {
+      "metric": "accessibility",
+      "severity": "minor",
+      "rule": "links that open in a new tab do not warn the user",
+      "title": "Links that open in a new tab do not warn the user",
+      "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+      "line": 114,
+      "evidence": "Links such as \"GOV.UK guidance for cattle\", \"Contact BCMS\" and \"Find out about call charges\" use target=\"_blank\" but their text does not say they open in a new tab.",
+      "quote": "target=\"_blank\"",
+      "recommendation": "Remove target=\"_blank\", or add \"(opens in new tab)\" to the link text",
+      "occurrences": 5,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 114
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 119
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 119
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 124
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": 113
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "accessibility:app/views/mvp-front-office/v7/my-holdings/holding-overview.html:114"
+    },
+    {
+      "metric": "accessibility",
+      "severity": "minor",
+      "rule": "error summary comes after the h1 instead of at the top of the main content",
+      "title": "Error summary comes after the h1 instead of at the top of the main content",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 260,
+      "evidence": "The h1 is rendered before the error summary on these pages. Other pages in the same journeys put the summary first, as the Design System requires.",
+      "quote": "<div class=\"govuk-error-summary\" data-module=\"govuk-error-summary\">",
+      "recommendation": "Move the error summary block above the h1",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 260
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 32
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 260
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 32
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "accessibility:app/views/mvp-front-office/v7/register-animal/calf-details.html:260"
+    },
+    {
+      "metric": "accessibility",
+      "severity": "minor",
+      "rule": "data tables have no caption",
+      "title": "Data tables have no caption",
+      "file": "app/views/mvp-front-office/v7/my-holdings/activity-history.html",
+      "line": 44,
+      "evidence": "These tables have no caption and no heading of their own. Only the scrollable wrapper is labelled, so the table has no name when users navigate by table. Other tables in the prototype use a visually hidden caption.",
+      "quote": "<table class=\"govuk-table\">",
+      "recommendation": "Add a govuk-table__caption, visually hidden if needed, as in movement-summary.html",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/activity-history.html",
+          "line": 44
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 55
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 52
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 55
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "accessibility:app/views/mvp-front-office/v7/my-holdings/activity-history.html:44"
+    },
+    {
+      "metric": "accessibility",
+      "severity": "minor",
+      "rule": "axe:heading-order",
+      "title": "Heading levels should only increase by one (best practice)",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+      "line": null,
+      "evidence": "h3  <h3 class=\"govuk-heading-s\">Notice of Registration</h3> (+1 more)",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-error-record-detail/2987-1984"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-error-record-detail/3104-2276"
+        }
+      ],
+      "pages": [
+        "/mvp-front-office/v7/my-holdings/cattle-error-record-detail/2987-1984",
+        "/mvp-front-office/v7/my-holdings/cattle-error-record-detail/3104-2276"
+      ],
+      "source": "tool",
+      "tool": "crawl",
+      "dedupeKey": "accessibility:axe:heading-order"
+    },
+    {
+      "metric": "accessibility",
+      "severity": "minor",
+      "rule": "download date range inputs do not say what date format to enter",
+      "title": "Download date range inputs do not say what date format to enter",
+      "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+      "line": 101,
+      "evidence": "The From and To format hints are commented out and the fieldset hint gives no format. Every other date picker in the prototype shows an example such as 27/3/2026.",
+      "quote": "id=\"date-from\"",
+      "recommendation": "Restore a hint with an example date and link it with aria-describedby",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": 101
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": 113
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "accessibility:app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html:101"
+    },
+    {
+      "metric": "accessibility",
+      "severity": "minor",
+      "rule": "search instructions are not linked to the search input",
+      "title": "Search instructions are not linked to the search input",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+      "line": 43,
+      "evidence": "The instructions are a plain govuk-body paragraph with no id, and the search input has no aria-describedby. Screen reader users who go straight to the field do not hear them.",
+      "quote": "Use all or part of the animal ear tag number for example",
+      "recommendation": "Make the paragraph a govuk-hint with an id and reference it from the input with aria-describedby",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": 43
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "accessibility:app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html:43"
+    },
+    {
+      "metric": "links",
+      "severity": "minor",
+      "rule": "placeholder-links",
+      "title": "Placeholder links (href=\"#\") that go nowhere",
+      "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+      "line": 49,
+      "evidence": "href=\"#\" (+25 more)",
+      "occurrences": 26,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": 49
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 98
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings.html",
+          "line": 64
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/partials/header.html",
+          "line": 23
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-pending.html",
+          "line": 81
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-pending.html",
+          "line": 90
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-pending.html",
+          "line": 99
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-pending.html",
+          "line": 108
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 80
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 89
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 98
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 107
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 116
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 125
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 134
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "links:placeholder-links"
+    },
+    {
+      "metric": "links",
+      "severity": "minor",
+      "rule": "orphan-pages",
+      "title": "Pages that nothing in the prototype links or redirects to",
+      "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+      "line": 1,
+      "evidence": "/mvp-front-office/v7/my-holdings/holding-overview-v2 (+8 more)",
+      "occurrences": 9,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v2.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v3.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-pending.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/draft-movement-v1.html",
+          "line": 1
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "links:orphan-pages"
+    },
+    {
+      "metric": "routes",
+      "severity": "minor",
+      "rule": "alternative pages have forms that go nowhere",
+      "title": "Alternative pages have forms that go nowhere",
+      "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+      "line": 82,
+      "evidence": "There is no POST route for these pages, so Continue reloads the same page whatever the user selects. They are not linked from the main journey.",
+      "quote": "action=\"/mvp-front-office/v7/register-animal/tag-list-v2\"",
+      "recommendation": "Add POST routes if the pages will be used in research or handover, otherwise remove them.",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 82
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+          "line": 25
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+          "line": 25
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/draft-movement-v1.html",
+          "line": 25
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "routes:app/views/mvp-front-office/v7/register-animal/tag-list-v2.html:82"
+    },
+    {
+      "metric": "routes",
+      "severity": "minor",
+      "rule": "movement journey has no start route to clear earlier answers",
+      "title": "Movement journey has no start route to clear earlier answers",
+      "file": "app/routes/mvp-front-office-v7-report-movement.js",
+      "line": 8,
+      "evidence": "Birth and death begin at /start, which clears old answers and the shared 'change' flag. Movement links straight to movement-type. An abandoned movement reappears, and a 'change' flag left by another journey misroutes the user. Confirmed: after opening a birth Change link, the first Continue on movement type goes to check details and then back to movement type.",
+      "quote": "function returnToCheck(req, res, normalPath) {",
+      "recommendation": "Add a /start route that clears the movement fields and 'change', and link the overview to it.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-report-movement.js",
+          "line": 8
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 93
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "routes:app/routes/mvp-front-office-v7-report-movement.js:8"
+    },
+    {
+      "metric": "routes",
+      "severity": "minor",
+      "rule": "no way to remove an animal from a death report",
+      "title": "No way to remove an animal from a death report",
+      "file": "app/views/mvp-front-office/v7/report-death/check-animal-details.html",
+      "line": 89,
+      "evidence": "A death added by mistake can only be edited. Neither the check page nor the list offers remove, and there is no route for it. The birth and both movement journeys let users remove an animal.",
+      "quote": "action=\"/mvp-front-office/v7/report-death/check-animal-details\"",
+      "recommendation": "Add a remove option with a confirmation page, as in the off movement journey.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/check-animal-details.html",
+          "line": 89
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 66
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "routes:app/views/mvp-front-office/v7/report-death/check-animal-details.html:89"
+    },
+    {
+      "metric": "routes",
+      "severity": "minor",
+      "rule": "submission type page does not handle \"report an animal movement\"",
+      "title": "Submission type page does not handle \"Report an animal movement\"",
+      "file": "app/routes/mvp-front-office-v7-register-animal.js",
+      "line": 122,
+      "evidence": "The page offers birth, movement and death, but the route only handles birth and death. Choosing movement reloads the page with no error (confirmed). Choosing death goes to a species question whose answer is ignored. No v7 page links here.",
+      "quote": "res.redirect(`${BASE}/submission-type`)",
+      "recommendation": "Redirect movement to /report-movement/movement-type, or delete the page if it is not used.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 122
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "routes:app/routes/mvp-front-office-v7-register-animal.js:122"
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "draft pages have the radio values the wrong way round",
+      "title": "Draft pages have the radio values the wrong way round",
+      "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+      "line": 39,
+      "evidence": "'Start new registration' submits the value 'continue' and 'Continue draft registration' submits 'discard'. A developer wiring these up would delete the draft the user chose to continue. The death and movement versions are the same.",
+      "quote": "value=\"continue\"",
+      "recommendation": "Give each option a value that matches its label.",
+      "occurrences": 6,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+          "line": 39
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+          "line": 45
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+          "line": 39
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+          "line": 45
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/draft-movement-v1.html",
+          "line": 39
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/draft-movement-v1.html",
+          "line": 45
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "bugs:app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html:39"
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "links-without-session-data",
+      "title": "Pages build broken links when opened without session data (e.g. \"undefined\" in the URL)",
+      "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+      "line": null,
+      "evidence": "/mvp-front-office/v7/my-holdings/calving-history links to /mvp-front-office/v7/my-holdings/cattle/undefined (HTTP 404) (+4 more)",
+      "occurrences": 5,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/calving-history"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/calving-history"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/calving-history"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-activity-record.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-activity-record"
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-activity-record.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/my-holdings/cattle-activity-record"
+        }
+      ],
+      "pages": [
+        "/mvp-front-office/v7/my-holdings/calving-history",
+        "/mvp-front-office/v7/my-holdings/cattle-activity-record"
+      ],
+      "source": "tool",
+      "tool": "crawl",
+      "dedupeKey": "bugs:links-without-session-data"
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "overview counts are hardcoded and do not match the pages they link to",
+      "title": "Overview counts are hardcoded and do not match the pages they link to",
+      "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+      "line": 58,
+      "evidence": "The overview says 18 cattle on holding but the list shows 38. It says 4 in progress but that page lists 6 (3 births, 2 movements, 1 death). The route already passes cattle and errorRecordsCount, which the page ignores.",
+      "quote": "<span class=\"app-traffic-card__number\">18</span>",
+      "recommendation": "Use the values passed by the route.",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 58
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 66
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 58
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 66
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "bugs:app/views/mvp-front-office/v7/my-holdings/holding-overview.html:58"
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "a calf with no surrogate dam number is marked complete and can be sent",
+      "title": "A calf with no surrogate dam number is marked complete and can be sent",
+      "file": "app/routes/mvp-front-office-v7-register-animal.js",
+      "line": 38,
+      "evidence": "The check ignores dam-type. Confirmed: change the dam type from genetic to surrogate, return to the check page without completing the surrogate page, and Continue. The surrogate number is blank but the calf shows 'Ready to send' and can be submitted.",
+      "quote": "const damComplete = calf['genetic-dam-number'] || calf['surrogate-dam-number']",
+      "recommendation": "When dam-type is 'surrogate', require both dam numbers; when 'genetic', require the genetic number. Pass one completeness result to the template.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 38
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 64
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "bugs:app/routes/mvp-front-office-v7-register-animal.js:38"
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "movement journey accepts any text as an ear tag, and keeps it when switching to ",
+      "title": "Movement journey accepts any text as an ear tag, and keeps it when switching to an off movement",
+      "file": "app/routes/mvp-front-office-v7-report-movement.js",
+      "line": 78,
+      "evidence": "The hint asks for the full ear tag number, but only blank and duplicate values are rejected. Confirmed: 'banana' is accepted. Changing the type from on to off then returns straight to the check page, so an animal not in the herd can be reported as leaving the holding.",
+      "quote": "if (!row.earTag) {",
+      "recommendation": "Validate the ear tag format, and send users back to the ear tag page when the movement type changes.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-report-movement.js",
+          "line": 78
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-report-movement.js",
+          "line": 26
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "bugs:app/routes/mvp-front-office-v7-report-movement.js:78"
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "dead animals are listed as cattle on holding because the filter uses the wrong s",
+      "title": "Dead animals are listed as cattle on holding because the filter uses the wrong status",
+      "file": "app/routes/mvp-front-office-v7.js",
+      "line": 552,
+      "evidence": "The herd data uses the status 'Dead', never 'Deceased', so the filter does not match. UK324537113275 has status 'Dead' and is included in the 38 cattle listed.",
+      "quote": "animal.status !== 'Deceased' && animal.status !== 'Sold'",
+      "recommendation": "Filter on 'Dead', or use one status value throughout the data and code.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 552
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 509
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "bugs:app/routes/mvp-front-office-v7.js:552"
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "draft calves lose their ear tag when changed",
+      "title": "Draft calves lose their ear tag when changed",
+      "file": "app/routes/mvp-front-office-v7-register-animal.js",
+      "line": 18,
+      "evidence": "The draft ear tags are not options in the calf details select, which only has UK123456301550 to UK123456301604. Choosing Change on a draft calf opens the page with no ear tag selected, so the user must pick a different animal. The draft page is currently only reachable by URL.",
+      "quote": "'ear-tag-number': 'UK312545670001'",
+      "recommendation": "Use ear tags from the select's list, or add the saved tag as an option.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 18
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 22
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "bugs:app/routes/mvp-front-office-v7-register-animal.js:18"
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "console-error:WebSocket is already in CLOSING or CLOSED state.",
+      "title": "Console error: WebSocket is already in CLOSING or CLOSED state.",
+      "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+      "line": null,
+      "evidence": "WebSocket is already in CLOSING or CLOSED state.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+          "line": null,
+          "url": "/mvp-front-office/v7/report-death/draft-death-v1"
+        }
+      ],
+      "pages": [
+        "/mvp-front-office/v7/report-death/draft-death-v1"
+      ],
+      "source": "tool",
+      "tool": "crawl",
+      "dedupeKey": "bugs:console-error:WebSocket is already in CLOSING or CLOSED state."
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "off movement can be sent while an animal is marked incomplete",
+      "title": "Off movement can be sent while an animal is marked Incomplete",
+      "file": "app/routes/mvp-front-office-v7-report-off-movement.js",
+      "line": 213,
+      "evidence": "The summary only checks that there is at least one animal. Invalid dates stay in the session after a failed validation, so going to the check page and continuing saves an animal with a blank date. Confirmed: it shows as 'Incomplete' but answering No continues to submit and confirmation. The birth and death journeys block this.",
+      "quote": "addAnother === 'no' && getAnimals(data).length === 0",
+      "recommendation": "Check every animal is complete before continuing, as the birth and death journeys do.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-report-off-movement.js",
+          "line": 213
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "bugs:app/routes/mvp-front-office-v7-report-off-movement.js:213"
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "calving history changes shared reference data",
+      "title": "Calving history changes shared reference data",
+      "file": "app/routes/mvp-front-office-v7.js",
+      "line": 779,
+      "evidence": "offspring holds references to the animals in livestockSameHerd, which every user shares. Setting calvingIntervalDays changes those objects in memory for everyone. app/data/reference-data.js says not to change these objects in place.",
+      "quote": "calf.calvingIntervalDays = previousCalf",
+      "recommendation": "Map to new objects, for example offspring.map(calf => ({ ...calf, calvingIntervalDays })).",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 779
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "bugs:app/routes/mvp-front-office-v7.js:779"
+    },
+    {
+      "metric": "bugs",
+      "severity": "minor",
+      "rule": "download form shows success without checking the answers",
+      "title": "Download form shows success without checking the answers",
+      "file": "app/routes/mvp-front-office-v7.js",
+      "line": 614,
+      "evidence": "The POST always redirects to the success banner. Submitting with no file format, an unreal date or a 'To' date before the 'From' date still says the export has been requested.",
+      "quote": "download-cattle-list?exported=true",
+      "recommendation": "Require a file format and validate the optional date range.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 614
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "bugs:app/routes/mvp-front-office-v7.js:614"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "back links use a javascript: url with no fallback",
+      "title": "Back links use a javascript: URL with no fallback",
+      "file": "app/views/mvp-front-office/v7/report-movement/movement-type.html",
+      "line": 16,
+      "evidence": "The href is a javascript: URL, so the link does nothing without JavaScript or where a content security policy blocks inline script. After a validation error it returns to the same question.",
+      "quote": "href: \"javascript:window.history.back()\"",
+      "recommendation": "Give each back link a real URL. application.js already supports this with data-app-back-link",
+      "occurrences": 35,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/movement-type.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/animal-select.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 248
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/check-calf-details.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/dam-details.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+          "line": 39
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/remove-calf.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/sire-details.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-pending.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-type.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submit.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/surrogate-dam.html",
+          "line": 39
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/check-animal-details.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/is-registered.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 248
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/submission-detail.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/submit.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 39
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/check-movement-details.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/draft-movement-v1.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 61
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submission-detail.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submit.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/check-movement-details.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/ear-tag-numbers.html",
+          "line": 39
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/submit.html",
+          "line": 16
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/report-movement/movement-type.html:16"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:summary-list",
+      "title": "Hand-written summary-list HTML instead of the govukSummaryList macro",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+      "line": 46,
+      "evidence": "class=\"govuk-summary-list\"> (+19 more)",
+      "occurrences": 20,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 46
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 112
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 139
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": 24
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details-v2.html",
+          "line": 42
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details-v2.html",
+          "line": 84
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details.html",
+          "line": 38
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details.html",
+          "line": 93
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v3.html",
+          "line": 34
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-profile.html",
+          "line": 24
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/check-calf-details.html",
+          "line": 27
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-pending.html",
+          "line": 31
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 34
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail.html",
+          "line": 31
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/check-animal-details.html",
+          "line": 29
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:summary-list"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:button",
+      "title": "Hand-written button HTML instead of the govukButton macro",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 453,
+      "evidence": "class=\"govuk-button\" data-module=\"govuk-button\"> (+18 more)",
+      "occurrences": 19,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 453
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/check-calf-details.html",
+          "line": 114
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/check-calf-details.html",
+          "line": 118
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/confirmation.html",
+          "line": 38
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/remove-calf.html",
+          "line": 37
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/remove-calf.html",
+          "line": 40
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/sire-details.html",
+          "line": 47
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submit.html",
+          "line": 30
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/confirmation.html",
+          "line": 38
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 457
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/submit.html",
+          "line": 30
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/confirmation.html",
+          "line": 43
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 177
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 191
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submit.html",
+          "line": 30
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:button"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:fieldset",
+      "title": "Hand-written fieldset HTML instead of the govukFieldset macro",
+      "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+      "line": 86,
+      "evidence": "class=\"govuk-fieldset\" aria-describedby=\"date-range-hint\"> (+17 more)",
+      "occurrences": 18,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": 86
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 411
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/dam-details.html",
+          "line": 43
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+          "line": 28
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/remove-calf.html",
+          "line": 28
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 78
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 84
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 88
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 87
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+          "line": 28
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/is-registered.html",
+          "line": 43
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 415
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 96
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/draft-movement-v1.html",
+          "line": 28
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 98
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:fieldset"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:input",
+      "title": "Hand-written input HTML instead of the govukInput macro",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+      "line": 47,
+      "evidence": "class=\"govuk-input\"> (+15 more)",
+      "occurrences": 16,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": 47
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": 101
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": 113
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 406
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/sire-details.html",
+          "line": 37
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/sire-details.html",
+          "line": 44
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/surrogate-dam.html",
+          "line": 83
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 359
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 410
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 112
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 118
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 124
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 145
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 136
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 163
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:input"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:error-summary",
+      "title": "Hand-written error-summary HTML instead of the govukErrorSummary macro",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 260,
+      "evidence": "class=\"govuk-error-summary\" data-module=\"govuk-error-summary\"> (+13 more)",
+      "occurrences": 14,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 260
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/dam-details.html",
+          "line": 26
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+          "line": 49
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 30
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/surrogate-dam.html",
+          "line": 49
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 32
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 32
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/is-registered.html",
+          "line": 26
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 260
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 49
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 71
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/movement-type.html",
+          "line": 26
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/ear-tag-numbers.html",
+          "line": 52
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 28
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:error-summary"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:radios",
+      "title": "Hand-written radios HTML instead of the govukRadios macro",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 420,
+      "evidence": "class=\"govuk-radios govuk-radios--inline\" data-module=\"govuk-radios\"> (+12 more)",
+      "occurrences": 13,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 420
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/dam-details.html",
+          "line": 55
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+          "line": 37
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 90
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 91
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 100
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 96
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+          "line": 37
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/is-registered.html",
+          "line": 57
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 424
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/draft-movement-v1.html",
+          "line": 37
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/movement-type.html",
+          "line": 54
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 119
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:radios"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:table",
+      "title": "Hand-written table HTML instead of the govukTable macro",
+      "file": "app/views/mvp-front-office/v7/my-holdings/activity-history.html",
+      "line": 44,
+      "evidence": "class=\"govuk-table\"> (+10 more)",
+      "occurrences": 11,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/activity-history.html",
+          "line": 44
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": 29
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 52
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-pending.html",
+          "line": 67
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 66
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail.html",
+          "line": 62
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 55
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 55
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/submission-detail.html",
+          "line": 62
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submission-detail.html",
+          "line": 62
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 52
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:table"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:tag",
+      "title": "Hand-written tag HTML instead of the govukTag macro",
+      "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+      "line": 63,
+      "evidence": "class=\"govuk-tag govuk-tag--green\">Ready to send</strong> (+10 more)",
+      "occurrences": 11,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 63
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 69
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 61
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 66
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 71
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 69
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 71
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 71
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 73
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 83
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 85
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:tag"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:back-link",
+      "title": "Hand-written back-link HTML instead of the govukBackLink macro",
+      "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+      "line": 14,
+      "evidence": "class=\"govuk-back-link\">Back</a> (+9 more)",
+      "occurrences": 10,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": 14
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-activity-record.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": 11
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+          "line": 14
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": 16
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/in-progress.html",
+          "line": 14
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v2.html",
+          "line": 15
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v3.html",
+          "line": 14
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history.html",
+          "line": 14
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:back-link"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "select elements behind the autocompletes have no govuk-select class",
+      "title": "Select elements behind the autocompletes have no govuk-select class",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 298,
+      "evidence": "If the autocomplete script does not load, users get an unstyled browser select without GOV.UK focus, size or error styles.",
+      "quote": "<select id=\"ear-tag-number\"",
+      "recommendation": "Add govuk-select, and govuk-select--error when there is an error",
+      "occurrences": 9,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 298
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 445
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+          "line": 85
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/surrogate-dam.html",
+          "line": 105
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 301
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 449
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 83
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 121
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/ear-tag-numbers.html",
+          "line": 108
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/register-animal/calf-details.html:298"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:inset-text",
+      "title": "Hand-written inset-text HTML instead of the govukInsetText macro",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+      "line": 27,
+      "evidence": "class=\"govuk-inset-text\"> (+6 more)",
+      "occurrences": 7,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+          "line": 27
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": 57
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 43
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 43
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/in-progress.html",
+          "line": 27
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 80
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 97
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:inset-text"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "unknown-class:govuk-tag--blue",
+      "title": "Class \"govuk-tag--blue\" does not exist in govuk-frontend 6.5.1 (typo, removed, or custom class using the govuk- prefix)",
+      "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+      "line": 69,
+      "evidence": "class \"govuk-tag--blue\" (+4 more)",
+      "occurrences": 5,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 69
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 71
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 71
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 73
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 85
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:unknown-class:govuk-tag--blue"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "forms with server-side validation are missing novalidate",
+      "title": "Forms with server-side validation are missing novalidate",
+      "file": "app/views/mvp-front-office/v7/register-animal/animal-select.html",
+      "line": 37,
+      "evidence": "These forms do not have novalidate, while the other question forms in the prototype do.",
+      "quote": "<form class=\"form\" action=",
+      "recommendation": "Add novalidate to each form",
+      "occurrences": 5,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/animal-select.html",
+          "line": 37
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-type.html",
+          "line": 37
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 86
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 76
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 85
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/register-animal/animal-select.html:37"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:panel",
+      "title": "Hand-written panel HTML instead of the govukPanel macro",
+      "file": "app/views/mvp-front-office/v7/register-animal/confirmation.html",
+      "line": 19,
+      "evidence": "class=\"govuk-panel govuk-panel--confirmation\"> (+3 more)",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/confirmation.html",
+          "line": 19
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/confirmation.html",
+          "line": 19
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/confirmation.html",
+          "line": 23
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/confirmation.html",
+          "line": 23
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:panel"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "return button on confirmation pages is a link with type=\"submit\" and missing but",
+      "title": "Return button on confirmation pages is a link with type=\"submit\" and missing button attributes",
+      "file": "app/views/mvp-front-office/v7/register-animal/confirmation.html",
+      "line": 38,
+      "evidence": "The link is styled as a button but has an invalid type=\"submit\", and has no role=\"button\", draggable=\"false\" or data-module=\"govuk-button\". The space key does not activate it as it would a GOV.UK link button.",
+      "quote": "type=\"submit\" class=\"govuk-button\"",
+      "recommendation": "Use a normal govuk-link to return to the homepage, or govukButton with href",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/confirmation.html",
+          "line": 38
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/confirmation.html",
+          "line": 38
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/confirmation.html",
+          "line": 43
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/confirmation.html",
+          "line": 43
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/register-animal/confirmation.html:38"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "add another question is written as a statement with yes and no answers",
+      "title": "Add another question is written as a statement with yes and no answers",
+      "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+      "line": 90,
+      "evidence": "The legend \"Add more animals\" is not a question, but the radio options are Yes and No. Screen reader users hear \"Add more animals, Yes\".",
+      "quote": "Add more animals",
+      "recommendation": "Use a question, for example \"Do you need to add another animal?\"",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 90
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 86
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 89
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 112
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/register-animal/tag-list.html:90"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "several questions on one page",
+      "title": "Several questions on one page",
+      "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+      "line": 286,
+      "evidence": "The unregistered death page asks for ear tag, date of birth, date of death, sex and breed together. The calf details page asks for ear tag, date of birth, sex and breed. Each can return 4 or 5 errors at once.",
+      "quote": "<form action=\"/mvp-front-office/v7/report-death/no/animal-details\"",
+      "recommendation": "Start with one thing per page, or record the research evidence for grouping these questions",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 286
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 283
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/report-death/no/animal-details.html:286"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "date picker used for date of birth instead of the date input component",
+      "title": "Date picker used for date of birth instead of the date input component",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 406,
+      "evidence": "Users are likely to know or have a record of the date of birth. The Design System recommends the 3-field date input for these dates. A govukDateInput version is commented out just above the picker on both pages.",
+      "quote": "<input class=\"govuk-input moj-js-datepicker-input",
+      "recommendation": "Use govukDateInput for date of birth and keep the date picker for dates users need to look up",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 406
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 359
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/register-animal/calf-details.html:406"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "confirm removal pages use a fieldset and legend with no form fields",
+      "title": "Confirm removal pages use a fieldset and legend with no form fields",
+      "file": "app/views/mvp-front-office/v7/register-animal/remove-calf.html",
+      "line": 28,
+      "evidence": "The question is the legend of a fieldset that only contains a paragraph and the buttons \"Yes\" and \"No\". There are no inputs to group, and the button labels do not say what they do.",
+      "quote": "<fieldset class=\"govuk-fieldset\">",
+      "recommendation": "Use yes/no radios with a Continue button, or a plain h1 with specific buttons such as \"Remove animal\" and \"Keep animal\"",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/remove-calf.html",
+          "line": 28
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/remove-animal.html",
+          "line": 28
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/register-animal/remove-calf.html:28"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "\"incomplete\" error summary link goes to another page and has no matching message",
+      "title": "\"Incomplete\" error summary link goes to another page and has no matching message on the page",
+      "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+      "line": 38,
+      "evidence": "When animals are incomplete or missing, the summary link opens a different page. No error message appears next to the table or the radios, so the error is only shown in the summary.",
+      "quote": "incompleteHref or '/mvp-front-office/v7/register-animal/calf-details'",
+      "recommendation": "Link to the incomplete row or the question on this page and show the same message there",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 38
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 38
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/register-animal/tag-list.html:38"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "handwritten:date-input",
+      "title": "Hand-written date-input HTML instead of the govukDateInput macro",
+      "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+      "line": 108,
+      "evidence": "class=\"govuk-date-input\" id=\"death-date\">",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 108
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "govuk:handwritten:date-input"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "legend element used outside a fieldset",
+      "title": "Legend element used outside a fieldset",
+      "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+      "line": 67,
+      "evidence": "The caption and h1 are inside a legend, but there is no parent fieldset. A legend is only valid as the first child of a fieldset, and this page has a single field that does not need one.",
+      "quote": "<legend class=\"govuk-fieldset__legend govuk-fieldset__legend--l\">",
+      "recommendation": "Remove the legend and use a govuk-caption-l and h1, as on surrogate-dam.html",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+          "line": 67
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/register-animal/genetic-dam.html:67"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "success notification banner is below the h1",
+      "title": "Success notification banner is below the h1",
+      "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+      "line": 43,
+      "evidence": "After a download request the banner is rendered under the \"Download cattle history\" heading. The Design System places it immediately before the h1.",
+      "quote": "{{ govukNotificationBanner({",
+      "recommendation": "Move the banner above the h1",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": 43
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html:43"
+    },
+    {
+      "metric": "govuk",
+      "severity": "minor",
+      "rule": "extra width container nested inside the page container",
+      "title": "Extra width container nested inside the page container",
+      "file": "app/views/mvp-front-office/v7/my-profile.html",
+      "line": 16,
+      "evidence": "The layout already wraps the content block in govuk-width-container. Adding another one gives this page extra side margins on smaller screens.",
+      "quote": "<div class=\"govuk-width-container\">",
+      "recommendation": "Remove the inner govuk-width-container",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-profile.html",
+          "line": 16
+        }
+      ],
+      "source": "ai",
+      "tool": "accessibility-govuk",
+      "dedupeKey": "govuk:app/views/mvp-front-office/v7/my-profile.html:16"
+    },
+    {
+      "metric": "standards",
+      "severity": "minor",
+      "rule": "commented-out markup left in templates",
+      "title": "Commented-out markup left in templates",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 359,
+      "evidence": "Old date inputs, summary rows, navigation and table columns are commented out rather than deleted. The HTML comments are also sent to the browser.",
+      "quote": "{{ govukDateInput({",
+      "recommendation": "Delete the commented-out blocks. Git history keeps the old versions.",
+      "occurrences": 27,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 359
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 312
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 363
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 94
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details.html",
+          "line": 88
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 26
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 94
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+          "line": 27
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+          "line": 49
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+          "line": 131
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": 19
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": 71
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": 98
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": 110
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history.html",
+          "line": 47
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": 35
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": 40
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": 52
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": 59
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-profile.html",
+          "line": 41
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail.html",
+          "line": 36
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail.html",
+          "line": 69
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail.html",
+          "line": 82
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-draft.html",
+          "line": 82
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 83
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submission-detail.html",
+          "line": 36
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/submission-detail.html",
+          "line": 36
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "standards:app/views/mvp-front-office/v7/register-animal/calf-details.html:359"
+    },
+    {
+      "metric": "standards",
+      "severity": "minor",
+      "rule": "autocomplete style block repeated in seven templates",
+      "title": "Autocomplete style block repeated in seven templates",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 226,
+      "evidence": "The same style element overriding the accessible-autocomplete CSS is pasted into the head of each page.",
+      "quote": ".autocomplete__wrapper {",
+      "recommendation": "Move the rules to the app Sass, and the stylesheet link to a shared partial.",
+      "occurrences": 7,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 226
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+          "line": 17
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/surrogate-dam.html",
+          "line": 17
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 226
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 17
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 38
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/ear-tag-numbers.html",
+          "line": 17
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "standards:app/views/mvp-front-office/v7/register-animal/calf-details.html:226"
+    },
+    {
+      "metric": "standards",
+      "severity": "minor",
+      "rule": "unused variables and imports in routes and templates",
+      "title": "Unused variables and imports in routes and templates",
+      "file": "app/routes/mvp-front-office-v7.js",
+      "line": 512,
+      "evidence": "holding-overview is passed cattle and errorRecordsCount but hard-codes 18, 4 and 3. offspring is passed to cattle-details and movement-history, which never use it. in-progress and my-holdings ignore the filtered lists and search built for them. cattle-details imports govukTabs and cattle-on-holding defines statusTagClasses without using them.",
+      "quote": "const errorRecordsCount = 3",
+      "recommendation": "Use the values in the templates or remove the code that builds them.",
+      "occurrences": 7,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 512
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 742
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 1034
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 1131
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 521
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 3
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": 85
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "standards:app/routes/mvp-front-office-v7.js:512"
+    },
+    {
+      "metric": "standards",
+      "severity": "minor",
+      "rule": "holding sub navigation copied into each page while the shared partial is unused",
+      "title": "Holding sub navigation copied into each page while the shared partial is unused",
+      "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+      "line": 23,
+      "evidence": "Five pages hard-code the same three-item navigation. partials/subnavigation.html exists for this but nothing includes it, and its items are out of date, so the sideNavActive values set on pages have no effect.",
+      "quote": "<nav class=\"moj-sub-navigation govuk-!-margin-bottom-5\" aria-label=\"Sub navigation\">",
+      "recommendation": "Update the partial to the three current items, include it on each page and set sideNavActive.",
+      "occurrences": 5,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 23
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details.html",
+          "line": 24
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/activity-history.html",
+          "line": 23
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 23
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details-v2.html",
+          "line": 24
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/partials/subnavigation.html",
+          "line": 10
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "standards:app/views/mvp-front-office/v7/my-holdings/holding-overview.html:23"
+    },
+    {
+      "metric": "standards",
+      "severity": "minor",
+      "rule": "links have type=\"submit\"",
+      "title": "Links have type=\"submit\"",
+      "file": "app/views/mvp-front-office/v7/register-animal/confirmation.html",
+      "line": 38,
+      "evidence": "The 'Return to the homepage' links are anchors with type=\"submit\". On a link, type describes a MIME type, so this is invalid and misleading to copy.",
+      "quote": "type=\"submit\" class=\"govuk-button\"",
+      "recommendation": "Use govukButton with href, or remove the type attribute.",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/confirmation.html",
+          "line": 38
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/confirmation.html",
+          "line": 38
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/confirmation.html",
+          "line": 43
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/confirmation.html",
+          "line": 43
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "standards:app/views/mvp-front-office/v7/register-animal/confirmation.html:38"
+    },
+    {
+      "metric": "standards",
+      "severity": "minor",
+      "rule": "completeness rules and dummy answers worked out in templates",
+      "title": "Completeness rules and dummy answers worked out in templates",
+      "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+      "line": 64,
+      "evidence": "The tag list and deaths list repeat the rules already in isCalfComplete() and isDeathComplete() in the route files, so the two can drift apart. Calving history also derives its 'On holding' answer from the last ear tag digit in the template.",
+      "quote": "{% set isComplete = calf['ear-tag-number']",
+      "recommendation": "Work these values out in the route and pass them to the template, for example as an isComplete property on each row.",
+      "occurrences": 3,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 64
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 69
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": 47
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "standards:app/views/mvp-front-office/v7/register-animal/tag-list.html:64"
+    },
+    {
+      "metric": "standards",
+      "severity": "minor",
+      "rule": "inline-styles",
+      "title": "Inline style attributes instead of classes",
+      "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+      "line": 88,
+      "evidence": "style=\"background-color: #f6d7d2;\"",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-sent.html",
+          "line": 88
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "standards:inline-styles"
+    },
+    {
+      "metric": "standards",
+      "severity": "minor",
+      "rule": "legend used outside a fieldset",
+      "title": "legend used outside a fieldset",
+      "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+      "line": 67,
+      "evidence": "The legend, which holds the caption and h1, sits directly in a govuk-form-group div. A legend is only valid as the first child of a fieldset, and this page has a single field.",
+      "quote": "<legend class=\"govuk-fieldset__legend govuk-fieldset__legend--l\">",
+      "recommendation": "Remove the legend and use a plain caption and h1 above the form, as on surrogate-dam.html.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+          "line": 67
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "standards:app/views/mvp-front-office/v7/register-animal/genetic-dam.html:67"
+    },
+    {
+      "metric": "standards",
+      "severity": "minor",
+      "rule": "unclosed div in cattle on holding page",
+      "title": "Unclosed div in cattle on holding page",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+      "line": 28,
+      "evidence": "The bare div opened after the h1 is never closed: the template has 10 opening and 9 closing div tags, so the browser has to repair the nesting.",
+      "quote": "<div>",
+      "recommendation": "Remove the bare div, which has no class or purpose, and fix the indentation.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": 28
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "standards:app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html:28"
+    },
+    {
+      "metric": "standards",
+      "severity": "minor",
+      "rule": "comment contradicts the code it describes",
+      "title": "Comment contradicts the code it describes",
+      "file": "app/views/mvp-front-office/v7/partials/cattle-subnavigation.html",
+      "line": 17,
+      "evidence": "The comment says the tab links to the v2 timeline layout, but the link goes to /movement-history, the original page.",
+      "quote": "{# Links to the timeline layout (v2) rather than the original movement history page #}",
+      "recommendation": "Delete or correct the comment.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/partials/cattle-subnavigation.html",
+          "line": 17
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "standards:app/views/mvp-front-office/v7/partials/cattle-subnavigation.html:17"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "dam error messages do not say how to fix the problem",
+      "title": "Dam error messages do not say how to fix the problem",
+      "file": "app/routes/mvp-front-office-v7-register-animal.js",
+      "line": 262,
+      "evidence": "These messages stop the user continuing but only state an observation. They do not say whether to check the ear tag number, choose another dam or contact BCMS.",
+      "quote": "The genetic dam appears to have given birth in the past 240 days",
+      "recommendation": "Add the action, for example 'Check the ear tag number. This dam is recorded as having given birth in the past 240 days'.",
+      "occurrences": 6,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 262
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 264
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 266
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 224
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 226
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 228
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/routes/mvp-front-office-v7-register-animal.js:262"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "cattle error explanations break style rules and contradict each other",
+      "title": "Cattle error explanations break style rules and contradict each other",
+      "file": "app/routes/mvp-front-office-v7.js",
+      "line": 52,
+      "evidence": "The text uses a slash and a hyphenated range ('Genetic/surrogate', '12-15 months') and numbers as words. The same error says both 'three or more calves' and 'more than three calves'. BCMS is sometimes a third party and sometimes 'we'.",
+      "quote": "Genetic/surrogate dam appears to be 12-15 months old",
+      "recommendation": "Use 'genetic or surrogate dam', '12 to 15 months' and numerals. Agree one threshold, and refer to BCMS the same way throughout.",
+      "occurrences": 5,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 52
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 75
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 77
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 55
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 78
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/routes/mvp-front-office-v7.js:52"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "links open in a new tab without telling the user",
+      "title": "Links open in a new tab without telling the user",
+      "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+      "line": 114,
+      "evidence": "These links use target=\"_blank\" but the link text does not say '(opens in new tab)'.",
+      "quote": "target=\"_blank\" href=\"https://www.gov.uk/government/collections",
+      "recommendation": "Open them in the same tab, or add '(opens in new tab)' to the link text.",
+      "occurrences": 5,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 114
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 119
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": 113
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 119
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 124
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/views/mvp-front-office/v7/my-holdings/holding-overview.html:114"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "yes/no radios under a legend that is not a question",
+      "title": "Yes/No radios under a legend that is not a question",
+      "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+      "line": 90,
+      "evidence": "The legend 'Add more animals' is an instruction, but the answers are Yes and No. The draft births page asks a question instead: 'Do you need to add additional animals?'.",
+      "quote": "Add more animals",
+      "recommendation": "Ask a question, for example 'Do you need to add another animal?', on every add another page.",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 90
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 86
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 89
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 112
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/views/mvp-front-office/v7/register-animal/tag-list.html:90"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "confirmation page sentence about next steps is hard to follow",
+      "title": "Confirmation page sentence about next steps is hard to follow",
+      "file": "app/views/mvp-front-office/v7/report-death/confirmation.html",
+      "line": 34,
+      "evidence": "'You will receive an email once your report has been reviewed if it is successful or we require further information' runs two conditions together and uses 'require'.",
+      "quote": "if it is successful or we require further information",
+      "recommendation": "Split it up, for example 'We will review your report. We will email you to tell you if it is accepted or if we need more information.'",
+      "occurrences": 3,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/confirmation.html",
+          "line": 34
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/confirmation.html",
+          "line": 39
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/confirmation.html",
+          "line": 39
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/views/mvp-front-office/v7/report-death/confirmation.html:34"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "date errors say 'in the past' when today is also accepted",
+      "title": "Date errors say 'in the past' when today is also accepted",
+      "file": "app/routes/mvp-front-office-v7-report-death.js",
+      "line": 154,
+      "evidence": "The checks only reject future dates (isInFuture), so today is valid, but the messages say the date has to be in the past. One also uses 'needs to be' where the Design System wording is 'must be'. The birth and movement journeys correctly say 'must be today or in the past'.",
+      "quote": "Date of death needs to be in the past",
+      "recommendation": "Use 'Date of death must be today or in the past' and 'Date of birth must be today or in the past'.",
+      "occurrences": 3,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-report-death.js",
+          "line": 154
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-report-death.js",
+          "line": 191
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/routes/mvp-front-office-v7-report-death.js:154"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "abbreviations used without being explained",
+      "title": "Abbreviations used without being explained",
+      "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+      "line": 119,
+      "evidence": "'BCMS' and 'CPH' appear on their own, with no full name on the page.",
+      "quote": "Contact BCMS</a>",
+      "recommendation": "Write 'British Cattle Movement Service (BCMS)' and 'County Parish Holding (CPH) number' the first time each is used on a page.",
+      "occurrences": 3,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 119
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 124
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings.html",
+          "line": 35
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/views/mvp-front-office/v7/my-holdings/holding-overview.html:119"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "typo on confirmation pages: 'make take' instead of 'may take'",
+      "title": "Typo on confirmation pages: 'make take' instead of 'may take'",
+      "file": "app/views/mvp-front-office/v7/register-animal/confirmation.html",
+      "line": 34,
+      "evidence": "Both confirmation pages say updates 'make take up to 24 hours'.",
+      "quote": "make take up to 24 hours",
+      "recommendation": "Change to 'may take up to 24 hours'.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/confirmation.html",
+          "line": 34
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/confirmation.html",
+          "line": 31
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/views/mvp-front-office/v7/register-animal/confirmation.html:34"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "radio labels start with a lower case letter and use jargon",
+      "title": "Radio labels start with a lower case letter and use jargon",
+      "file": "app/views/mvp-front-office/v7/register-animal/dam-details.html",
+      "line": 58,
+      "evidence": "The dam type radio labels read 'calf born via genetic dam' and 'calf born via surrogate dam'. Labels should be in sentence case, and 'via' is not plain English.",
+      "quote": "calf born via genetic dam",
+      "recommendation": "Use 'Genetic dam' and 'Surrogate dam', with hint text if needed.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/dam-details.html",
+          "line": 58
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/dam-details.html",
+          "line": 62
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/views/mvp-front-office/v7/register-animal/dam-details.html:58"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "breed error message is long and describes the interface",
+      "title": "Breed error message is long and describes the interface",
+      "file": "app/routes/mvp-front-office-v7-register-animal.js",
+      "line": 166,
+      "evidence": "'Enter the animal breed or breed code into the text box and select the correct one from the suggested options' is wordy for an error message.",
+      "quote": "Enter the animal breed or breed code into the text box",
+      "recommendation": "Shorten to 'Enter a breed or breed code and select it from the list'.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 166
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-report-death.js",
+          "line": 214
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/routes/mvp-front-office-v7-register-animal.js:166"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "hint for the download date range is unclear",
+      "title": "Hint for the download date range is unclear",
+      "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+      "line": 91,
+      "evidence": "'Use the date range to view cattle registered alive or deceased on your holding between set dates' is hard to parse, and says 'view' on a download page.",
+      "quote": "Use the date range to view cattle registered alive or deceased on your holding",
+      "recommendation": "Use plainer text, for example 'Only include cattle that were on your holding between these dates. Leave blank to download your full cattle history.'",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": 91
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html:91"
+    },
+    {
+      "metric": "content",
+      "severity": "minor",
+      "rule": "success message contains prototype notes instead of real content",
+      "title": "Success message contains prototype notes instead of real content",
+      "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+      "line": 39,
+      "evidence": "The success banner tells the user 'This is a prototype - no file has actually been generated', so there is no content for developers to copy. It also calls the download an 'export'.",
+      "quote": "This is a prototype - no file has actually been generated.",
+      "recommendation": "Write the real success message, using 'download' to match the page.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html",
+          "line": 39
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "content:app/views/mvp-front-office/v7/my-holdings/download-cattle-list.html:39"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "several names for the ear tag number",
+      "title": "Several names for the ear tag number",
+      "file": "app/views/mvp-front-office/v7/register-animal/sire-details.html",
+      "line": 25,
+      "evidence": "The same thing is called 'Official animal ear tag number', 'Animal ear tag number', 'Ear tag number', 'Tag number' and 'Ear tag', sometimes within one journey.",
+      "quote": "Official animal ear tag number",
+      "recommendation": "Choose one term, for example 'Ear tag number', and use it everywhere.",
+      "occurrences": 7,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/sire-details.html",
+          "line": 25
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 287
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 105
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 58
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 58
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 56
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 121
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/register-animal/sire-details.html:25"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "ear tag numbers shown in two formats",
+      "title": "Ear tag numbers shown in two formats",
+      "file": "app/views/mvp-front-office/v7/register-animal/check-calf-details.html",
+      "line": 31,
+      "evidence": "The reporting journeys show 'UK123456301550', while the holding pages use formatReference to show 'UK 123456 301550'.",
+      "quote": "{{ data['ear-tag-number'] }}",
+      "recommendation": "Apply the formatReference filter wherever an ear tag number is shown back to the user.",
+      "occurrences": 7,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/check-calf-details.html",
+          "line": 31
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 66
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/check-animal-details.html",
+          "line": 41
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 66
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/check-movement-details.html",
+          "line": 59
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/check-movement-details.html",
+          "line": 41
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 69
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/register-animal/check-calf-details.html:31"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "dates shown in full in some places and shortened in others",
+      "title": "Dates shown in full in some places and shortened in others",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+      "line": 55,
+      "evidence": "Summary lists on detail pages show '22 Sep 2026', but summary lists on check pages show full months such as '27 March 2026'. The activity record also has leading zeros ('02 June 2023').",
+      "quote": "animal.dateOfBirth | shortDateFormat",
+      "recommendation": "Use full dates such as '22 September 2026' outside tables where space is tight, with no leading zeros.",
+      "occurrences": 7,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 55
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": 40
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail.html",
+          "line": 34
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/submission-detail.html",
+          "line": 34
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submission-detail.html",
+          "line": 34
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+          "line": 50
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 1116
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/my-holdings/cattle-details.html:55"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "animal record pages all share the same page title",
+      "title": "Animal record pages all share the same page title",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+      "line": 5,
+      "evidence": "Animal details, calving history and movement history are titled with the ear tag number only, so their titles are identical. The activity record page uses 'Activity record - [ear tag]'.",
+      "quote": "set pageName = animal.earTagNumber",
+      "recommendation": "Use one format, for example 'Calving history - UK 123456 301550'.",
+      "occurrences": 5,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-details.html",
+          "line": 5
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/calving-history.html",
+          "line": 3
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history.html",
+          "line": 3
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v2.html",
+          "line": 4
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v3.html",
+          "line": 3
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/my-holdings/cattle-details.html:5"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "page title does not match the h1",
+      "title": "Page title does not match the h1",
+      "file": "app/views/mvp-front-office/v7/report-movement/movement-type.html",
+      "line": 10,
+      "evidence": "The movement type title is 'Is this an on or off movement?' but the h1 is 'Select movement type'. The draft pages are titled 'You have a draft...' but their h1 is 'Start or continue...'. Other pages use the same text for both.",
+      "quote": "Is this an on or off movement?",
+      "recommendation": "Use the h1 text as the page title.",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/movement-type.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/draft-movement-v1.html",
+          "line": 10
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/report-movement/movement-type.html:10"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "submit pages switch between 'submit', 'send', 'report' and 'registration'",
+      "title": "Submit pages switch between 'submit', 'send', 'report' and 'registration'",
+      "file": "app/views/mvp-front-office/v7/register-animal/submit.html",
+      "line": 27,
+      "evidence": "Deaths say 'Now send your...' while births and movements say 'Now submit your...', and every button says 'Accept and send'. The births page heading says 'cattle registration' but its body says 'cattle birth report'.",
+      "quote": "By submitting this cattle birth report",
+      "recommendation": "Use 'send' throughout to match the button, and call births a 'registration' in both places.",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submit.html",
+          "line": 27
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/submit.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submit.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/submit.html",
+          "line": 10
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/register-animal/submit.html:27"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "cattle error pages have several names",
+      "title": "Cattle error pages have several names",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+      "line": 3,
+      "evidence": "The same section is called 'Cattle with errors', 'Cattle error records' and 'Animal error record'.",
+      "quote": "Animal error record - ",
+      "recommendation": "Use 'Cattle with errors' throughout.",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html",
+          "line": 3
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+          "line": 3
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+          "line": 89
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/partials/subnavigation.html",
+          "line": 7
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/my-holdings/cattle-error-record-detail.html:3"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "different names for the cph number",
+      "title": "Different names for the CPH number",
+      "file": "app/views/mvp-front-office/v7/my-holdings/holding-details.html",
+      "line": 41,
+      "evidence": "It is labelled 'County Parish Holding number', 'CPH number' and 'CPH' on different pages.",
+      "quote": "County Parish Holding number",
+      "recommendation": "Use one label, for example 'County Parish Holding (CPH) number' first and 'CPH number' after that.",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details.html",
+          "line": 41
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details-v2.html",
+          "line": 45
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings.html",
+          "line": 35
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v3.html",
+          "line": 91
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/my-holdings/holding-details.html:41"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "'animals on holding' and 'cattle on holding' used for the same list",
+      "title": "'Animals on holding' and 'Cattle on holding' used for the same list",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+      "line": 138,
+      "evidence": "The h1 and overview card say 'Cattle on holding', but the table caption and region label (read by screen readers) and the sub navigation partial say 'Animals on holding'.",
+      "quote": "caption: \"Animals on holding\"",
+      "recommendation": "Use 'Cattle on holding' everywhere.",
+      "occurrences": 3,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": 138
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": 133
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/partials/subnavigation.html",
+          "line": 5
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html:138"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "overview counts do not match the pages they link to",
+      "title": "Overview counts do not match the pages they link to",
+      "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+      "line": 58,
+      "evidence": "The overview hard-codes 18 cattle on holding and 4 in progress. The cattle on holding page shows 38 results, and the in progress page shows 3 births, 2 movements and 1 death (6).",
+      "quote": "app-traffic-card__number\">18<",
+      "recommendation": "Pass the real counts from the route (it already passes cattle) and show those.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 58
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 66
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/in-progress.html",
+          "line": 144
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 58
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 66
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/my-holdings/holding-overview.html:58"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "example date formats differ between hints and error messages",
+      "title": "Example date formats differ between hints and error messages",
+      "file": "app/routes/mvp-front-office-v7-register-animal.js",
+      "line": 55,
+      "evidence": "The birth and death hints say 'for example 27/3/2026', but the error for the same field says 'for example 01/05/2026'. The movement journeys use 27/3/2026 in both.",
+      "quote": "for example 01/05/2026",
+      "recommendation": "Use 27/3/2026 in the hints and the errors.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 55
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-report-death.js",
+          "line": 152
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 399
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 138
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/routes/mvp-front-office-v7-register-animal.js:55"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "different processing times for the same update",
+      "title": "Different processing times for the same update",
+      "file": "app/views/mvp-front-office/v7/report-movement/confirmation.html",
+      "line": 35,
+      "evidence": "The movement confirmation pages say records update within 48 hours. The overview says registrations, movements and deaths take up to 24 hours.",
+      "quote": "in the next 48 hours",
+      "recommendation": "Agree one processing time and use it everywhere.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/confirmation.html",
+          "line": 35
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/confirmation.html",
+          "line": 35
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview.html",
+          "line": 44
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/in-progress.html",
+          "line": 28
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/report-movement/confirmation.html:35"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "'movements history' and 'movement history' both used",
+      "title": "'Movements history' and 'Movement history' both used",
+      "file": "app/views/mvp-front-office/v7/my-holdings/movement-history.html",
+      "line": 31,
+      "evidence": "The tab is labelled 'Movement history', but the heading and table caption on the page say 'Movements history'.",
+      "quote": ">Movements history<",
+      "recommendation": "Use 'Movement history'.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history.html",
+          "line": 31
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v3.html",
+          "line": 57
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/partials/cattle-subnavigation.html",
+          "line": 19
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v2.html",
+          "line": 29
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/my-holdings/movement-history.html:31"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "breed codes differ between pages",
+      "title": "Breed codes differ between pages",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 100,
+      "evidence": "Users select Hereford as HE and Holstein Friesian as HF, but tables show them as HER and HO. In the breed list HO means Holstein.",
+      "quote": "{ description: \"Hereford\", code: \"HE\" }",
+      "recommendation": "Use the codes from the breed list in all tables and dummy data.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 100
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 106
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 100
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/in-progress.html",
+          "line": 52
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/in-progress.html",
+          "line": 131
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail-pending.html",
+          "line": 86
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/register-animal/calf-details.html:100"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "no navigation item is active on most holding pages",
+      "title": "No navigation item is active on most holding pages",
+      "file": "app/views/mvp-front-office/v7/partials/header.html",
+      "line": 14,
+      "evidence": "'Home' is only active on the exact overview URL. Holding details, activity history and cattle pages set activeNavItem to 'my-holdings', which the header never checks, so nothing is highlighted.",
+      "quote": "active: currentPath == \"/mvp-front-office/v7/my-holdings/holding-overview\"",
+      "recommendation": "Make the Home item active when activeNavItem is 'my-holdings', as the My profile item does.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/partials/header.html",
+          "line": 14
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-on-holding.html",
+          "line": 5
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details.html",
+          "line": 6
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/activity-history.html",
+          "line": 5
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/partials/header.html:14"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "service referred to by a different name",
+      "title": "Service referred to by a different name",
+      "file": "app/views/mvp-front-office/v7/report-death/is-registered.html",
+      "line": 50,
+      "evidence": "The hint mentions the 'Livestock Reporting System', but the service is called 'Report and view livestock information' everywhere else.",
+      "quote": "Livestock Reporting System",
+      "recommendation": "Say 'before being registered' or use the service name.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/is-registered.html",
+          "line": 50
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/report-death/is-registered.html:50"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "adding more animals works differently in each journey",
+      "title": "Adding more animals works differently in each journey",
+      "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+      "line": 192,
+      "evidence": "Births, deaths and the off movement journey use a list page with Yes/No radios after the check page. The main movement journey uses an 'Add another animal' button on the question page and goes from the check page straight to submit.",
+      "quote": "Add another animal",
+      "recommendation": "Use one add another pattern across the journeys, or record why movements differ.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 192
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/add-more-deaths.html",
+          "line": 89
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list.html",
+          "line": 90
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 112
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html:192"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "cancel button only on the births check page",
+      "title": "Cancel button only on the births check page",
+      "file": "app/views/mvp-front-office/v7/register-animal/check-calf-details.html",
+      "line": 119,
+      "evidence": "Births has a secondary 'Cancel birth registration' button next to Continue. The equivalent death and movement check pages have only Continue.",
+      "quote": "Cancel birth registration",
+      "recommendation": "Offer the same cancel option on every check page, or on none.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/check-calf-details.html",
+          "line": 119
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/check-animal-details.html",
+          "line": 90
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/check-movement-details.html",
+          "line": 92
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/check-movement-details.html",
+          "line": 68
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/register-animal/check-calf-details.html:119"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "off movement check page heading differs from the others",
+      "title": "Off movement check page heading differs from the others",
+      "file": "app/views/mvp-front-office/v7/report-off-movement/check-movement-details.html",
+      "line": 10,
+      "evidence": "This page is headed 'Check details'. The others say what is being checked: 'Check movement details', 'Check calf details' and 'Check animal details'.",
+      "quote": "Check details",
+      "recommendation": "Change to 'Check movement details'.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/check-movement-details.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/check-movement-details.html",
+          "line": 10
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/report-off-movement/check-movement-details.html:10"
+    },
+    {
+      "metric": "consistency",
+      "severity": "minor",
+      "rule": "'not provided' and 'not supplied' both used for missing answers",
+      "title": "'Not provided' and 'Not supplied' both used for missing answers",
+      "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+      "line": 70,
+      "evidence": "The births check page shows 'Not provided' for an empty answer and the movement summary shows 'Not supplied'.",
+      "quote": "Not supplied",
+      "recommendation": "Use 'Not provided' in both.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/movement-summary.html",
+          "line": 70
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/check-calf-details.html",
+          "line": 96
+        }
+      ],
+      "source": "ai",
+      "tool": "content-consistency",
+      "dedupeKey": "consistency:app/views/mvp-front-office/v7/report-off-movement/movement-summary.html:70"
+    },
+    {
+      "metric": "security",
+      "severity": "minor",
+      "rule": "third-party-asset:unpkg.com",
+      "title": "Loads code from a third-party CDN (unpkg.com) without a pinned version and without subresource integrity",
+      "file": "app/views/mvp-front-office/v7/partials/enhance-autocomplete.html",
+      "line": 1,
+      "evidence": "https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.js (+9 more)",
+      "occurrences": 10,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/partials/enhance-autocomplete.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 224
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+          "line": 15
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/surrogate-dam.html",
+          "line": 15
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 224
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 15
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 36
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/ear-tag-numbers.html",
+          "line": 264
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/ear-tag-numbers.html",
+          "line": 15
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/ear-tag-numbers.html",
+          "line": 131
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "security:third-party-asset:unpkg.com"
+    },
+    {
+      "metric": "security",
+      "severity": "minor",
+      "rule": "dummy profile uses an email address on a real public domain",
+      "title": "Dummy profile uses an email address on a real public domain",
+      "file": "app/views/mvp-front-office/v7/my-profile.html",
+      "line": 33,
+      "evidence": "jtwilliams@gmail.com could belong to a real person. Dummy data should use a reserved domain.",
+      "quote": "jtwilliams@gmail.com",
+      "recommendation": "Use an address at example.com, as session-data-defaults.js does.",
+      "occurrences": 3,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-profile.html",
+          "line": 33
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details-v2.html",
+          "line": 93
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details.html",
+          "line": 102
+        }
+      ],
+      "source": "ai",
+      "tool": "logic-security",
+      "dedupeKey": "security:app/views/mvp-front-office/v7/my-profile.html:33"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "dead-routes",
+      "title": "Dead routes: unreachable routes that point at pages which no longer exist",
+      "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+      "line": 63,
+      "evidence": "/mvp-front-office/v7/manage-delegates/add-email: res.render('mvp-front-office/v7/manage-delegates/add-email') - template missing (+20 more)",
+      "occurrences": 21,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+          "line": 63
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+          "line": 70
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+          "line": 79
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+          "line": 84
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+          "line": 93
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+          "line": 103
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+          "line": 141
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+          "line": 152
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 266
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 313
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 410
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 431
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 452
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 473
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 481
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "maintainability:dead-routes"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "large dummy data blocks in route files",
+      "title": "Large dummy data blocks in route files",
+      "file": "app/routes/mvp-front-office-v7.js",
+      "line": 12,
+      "evidence": "Error records (including blocks of HTML content), submissions, markets, showgrounds, slaughterhouses, transactions, draft calves and lists of known dam tags are all defined inside route files. Birth, movement and death reports already use JSON files in app/data/table-data.",
+      "quote": "function getErrorRecords() {",
+      "recommendation": "Move these datasets to app/data/table-data and require them. Keep the error guidance HTML in a template.",
+      "occurrences": 9,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 12
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 150
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 185
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 791
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 922
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 1114
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 16
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 210
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 246
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "maintainability:app/routes/mvp-front-office-v7.js:12"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "near-identical report templates copied for each journey",
+      "title": "Near-identical report templates copied for each journey",
+      "file": "app/views/mvp-front-office/v7/register-animal/submission-detail.html",
+      "line": 31,
+      "evidence": "The submission details pages differ mainly in labels and one or two columns. The submit pages differ only in wording and form action, and the two movement confirmation pages differ by one session key.",
+      "quote": "<dl class=\"govuk-summary-list govuk-!-margin-bottom-9\">",
+      "recommendation": "Share one template or partial per page type and pass in the labels, form action and count.",
+      "occurrences": 9,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submission-detail.html",
+          "line": 31
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submission-detail.html",
+          "line": 31
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/submission-detail.html",
+          "line": 31
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/submit.html",
+          "line": 29
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/submit.html",
+          "line": 29
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/submit.html",
+          "line": 29
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/submit.html",
+          "line": 29
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/confirmation.html",
+          "line": 10
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-off-movement/confirmation.html",
+          "line": 10
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "maintainability:app/views/mvp-front-office/v7/register-animal/submission-detail.html:31"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "duplicated-helpers",
+      "title": "Helper functions copied between route files instead of shared",
+      "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+      "line": 34,
+      "evidence": "function returnToCheck() defined in 3 files (+7 more)",
+      "occurrences": 8,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7-manage-delegates.js",
+          "line": 34
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 68
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-report-movement.js",
+          "line": 8
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-register-animal.js",
+          "line": 44
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-report-death.js",
+          "line": 54
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-report-off-movement.js",
+          "line": 48
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-report-movement.js",
+          "line": 32
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7-report-off-movement.js",
+          "line": 31
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "maintainability:duplicated-helpers"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "variant-templates",
+      "title": "Several versions of the same page kept side by side (-v2, -v3...)",
+      "file": "app/views/mvp-front-office/v7/my-holdings/holding-details-v2.html",
+      "line": 1,
+      "evidence": "holding-details-v2.html (alongside holding-details) (+7 more)",
+      "occurrences": 8,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-details-v2.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/holding-overview-v2.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v2.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/movement-history-v3.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/draft-registration-v1.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/tag-list-v2.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/draft-death-v1.html",
+          "line": 1
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-movement/draft-movement-v1.html",
+          "line": 1
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "maintainability:variant-templates"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "ear tag options hard-coded one by one in templates",
+      "title": "Ear tag options hard-coded one by one in templates",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 300,
+      "evidence": "Calf details has 55 hand-written options, and the other pages repeat the pattern. The dam tags are also listed again in the register-animal route for validation, so the two lists must be kept in step by hand.",
+      "quote": "<option value=\"UK123456301550\" {% if data['ear-tag-number'] == 'UK123456301550' %}selected{% endif %}>",
+      "recommendation": "Keep each tag list in app/data, then use it for both validation and a loop that renders the options.",
+      "occurrences": 5,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 300
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/yes/animal-details.html",
+          "line": 85
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 303
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/genetic-dam.html",
+          "line": 87
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/surrogate-dam.html",
+          "line": 107
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "maintainability:app/views/mvp-front-office/v7/register-animal/calf-details.html:300"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "pagination code copied instead of using the existing helper",
+      "title": "Pagination code copied instead of using the existing helper",
+      "file": "app/routes/mvp-front-office-v7.js",
+      "line": 568,
+      "evidence": "paginateSubmissions() already works out pages, links and showing from/to, but four other routes repeat the same 25 or so lines with only the base path and query parameters changed.",
+      "quote": "const pageSize = 25",
+      "recommendation": "Extend the helper to accept extra query parameters and use it in all the routes.",
+      "occurrences": 4,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 568
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 638
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 1071
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 1146
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "maintainability:app/routes/mvp-front-office-v7.js:568"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "cross-version-routes",
+      "title": "Route file also contains code for other prototypes (e.g. mvp-front-office/errors-empty-states)",
+      "file": "app/routes/mvp-front-office-v7.js",
+      "line": 278,
+      "evidence": "router.get('/mvp-front-office/errors-empty-states/my-holdings/register-cattle-birth', (req, res) => { (+2 more)",
+      "occurrences": 3,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 278
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 280
+        },
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 292
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "maintainability:cross-version-routes"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "breed list of over 200 lines duplicated in two templates",
+      "title": "Breed list of over 200 lines duplicated in two templates",
+      "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+      "line": 13,
+      "evidence": "Both pages hold the same list of 206 breeds, so any change has to be made twice.",
+      "quote": "{% set breeds = [",
+      "recommendation": "Move the breeds to one JSON file in app/data and pass them to both pages.",
+      "occurrences": 2,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/register-animal/calf-details.html",
+          "line": 13
+        },
+        {
+          "file": "app/views/mvp-front-office/v7/report-death/no/animal-details.html",
+          "line": 13
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "maintainability:app/views/mvp-front-office/v7/register-animal/calf-details.html:13"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "large-file:app/routes/mvp-front-office-v7.js",
+      "title": "Route file is 1185 lines long; consider splitting by journey",
+      "file": "app/routes/mvp-front-office-v7.js",
+      "line": 1,
+      "evidence": "1185 lines",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/routes/mvp-front-office-v7.js",
+          "line": 1
+        }
+      ],
+      "source": "tool",
+      "tool": "static",
+      "dedupeKey": "maintainability:large-file:app/routes/mvp-front-office-v7.js"
+    },
+    {
+      "metric": "maintainability",
+      "severity": "minor",
+      "rule": "leftover copy of the cattle list in the error records page",
+      "title": "Leftover copy of the cattle list in the error records page",
+      "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+      "line": 141,
+      "evidence": "Lines 121 to 248 are copied from cattle-on-holding.html. The route never passes cattle, search or totalCattle, so over 120 lines, including a second table, can never be shown.",
+      "quote": "{% if cattle.length %}",
+      "recommendation": "Delete everything from the aria-live paragraph to the end of the second table block.",
+      "occurrences": 1,
+      "locations": [
+        {
+          "file": "app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html",
+          "line": 141
+        }
+      ],
+      "source": "ai",
+      "tool": "standards-maintainability",
+      "dedupeKey": "maintainability:app/views/mvp-front-office/v7/my-holdings/cattle-error-records.html:141"
+    }
+  ]
+}
