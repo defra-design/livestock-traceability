@@ -1,0 +1,89 @@
+{% extends "./_layout.html" %}
+
+{% set pageName = "Check the amendment before sending it for validation" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      Check the amendment before sending it for validation
+    </h1>
+
+    {% if not supportedCount %}
+    <div class="govuk-warning-text">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-visually-hidden">Warning</span>
+        This amendment cannot be sent for validation because the evidence does not support any of the changes. Ask the keeper for more evidence.
+      </strong>
+    </div>
+    {% elif supportedCount < changes | length %}
+    <div class="govuk-inset-text">
+      Only the {{ "change" if supportedCount == 1 else "changes" }} supported by the evidence will be sent for validation.
+    </div>
+    {% endif %}
+
+    {# The evidence and notes are given once for the whole amendment, so they
+       are above the cards and not repeated in each one #}
+    <h2 class="govuk-heading-m">Evidence</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Evidence provided</dt>
+        <dd class="govuk-summary-list__value">{% for item in evidence %}{{ item }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ animalHref }}/evidence?from=check#pa-evidence">Change<span class="govuk-visually-hidden"> evidence provided</span></a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Notes</dt>
+        <dd class="govuk-summary-list__value">{{ amendment.notes or "Not provided" }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="{{ animalHref }}/evidence?from=check#pa-notes">Change<span class="govuk-visually-hidden"> notes</span></a>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Information to be amended</h2>
+    {% for change in changes %}
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title">{{ change.text }}</h3>
+      </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list">
+          <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+            <dt class="govuk-summary-list__key">Current information</dt>
+            <dd class="govuk-summary-list__value">{{ change.current }}</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Proposed change</dt>
+            <dd class="govuk-summary-list__value">{{ change.updated }}</dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="{{ animalHref }}/new-details?from=check#pa-{{ change.id }}">Change<span class="govuk-visually-hidden"> proposed change ({{ change.text }})</span></a>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Supported by evidence</dt>
+            <dd class="govuk-summary-list__value">{{ "Yes" if change.decision == "yes" else "No" }}</dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="{{ animalHref }}/evidence?from=check#pa-decision-{{ change.id }}">Change<span class="govuk-visually-hidden"> supported by evidence ({{ change.text }})</span></a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    {% endfor %}
+
+    {% if supportedCount %}
+    <form action="{{ animalHref }}/check" method="post" novalidate>
+      {{ govukButton({ text: "Send for validation", preventDoubleClick: true }) }}
+    </form>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "./_layout.html" %}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
+{% set pageName = "Select an animal" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
+    <h1 class="govuk-heading-l">Select an animal</h1>
+
+    {% if holdingTotal %}
+    <form method="GET" action="{{ holdingHref }}" novalidate>
+      <div class="search-wrapper govuk-form-group">
+        <label class="govuk-label govuk-label--s" for="search">
+          Search by ear tag number
+        </label>
+        <div id="search-hint" class="govuk-hint">
+          Enter all or part of the number, for example the last 3 digits
+        </div>
+        <div class="search-input-wrapper">
+          <input type="search" value="{{ search }}" id="search" name="search" class="govuk-input" aria-describedby="search-hint" spellcheck="false" autocomplete="off">
+          <div class="search-input-submit-wrapper">
+            <button type="submit" class="search-submit">Search</button>
+          </div>
+        </div>
+      </div>
+    </form>
+    {% endif %}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% if search %}
+    <p class="govuk-body" aria-live="polite">
+      {{ total }} {{ "animal matches" if total == 1 else "animals match" }} <strong>'{{ search }}'</strong>
+    </p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="{{ holdingHref }}">Clear search</a>
+    </p>
+    {% elif not holdingTotal %}
+    <p class="govuk-body">There are no animals on this holding.</p>
+    {% endif %}
+
+    {% if total %}
+    <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Animals on this holding">
+    <table class="govuk-table" data-module="moj-sortable-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Animals on this holding</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="ascending">Ear tag number</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Date of birth</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Sex</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Breed</th>
+          <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Passport status</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for animal in animals %}
+        {% set dob = animal.dateOfBirth %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ holdingHref }}/animal/{{ animal.earTagNumber }}">{{ animal.earTagNumber }}</a></td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ dob.slice(6, 10) + dob.slice(3, 5) + dob.slice(0, 2) }}">{{ dob | shortDateFormat }}</td>
+          <td class="govuk-table__cell">{{ animal.sex }}</td>
+          <td class="govuk-table__cell"><abbr title="{{ animal.breed.name }}">{{ animal.breed.code }}</abbr><span class="govuk-visually-hidden">, {{ animal.breed.name }}</span></td>
+          <td class="govuk-table__cell">{{ "Amendment in validation" if animal.sent else animal.administrativeStatus.passportStatus }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+
+    <p class="govuk-body">
+      {% if total == 1 %}Showing 1 result{% else %}Showing {{ from }} to {{ to }} of {{ total }} results{% endif %}
+    </p>
+    {% if pagination %}{{ govukPagination(pagination) }}{% endif %}
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

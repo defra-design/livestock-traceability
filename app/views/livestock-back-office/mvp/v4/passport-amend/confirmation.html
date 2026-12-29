@@ -1,0 +1,76 @@
+{% extends "./_layout.html" %}
+
+{% set pageName = "Amendment receipt" %}
+
+{% block content %}
+
+{% macro row(key, value) %}
+<div class="govuk-summary-list__row">
+  <dt class="govuk-summary-list__key">{{ key }}</dt>
+  <dd class="govuk-summary-list__value">{{ value }}</dd>
+</div>
+{% endmacro %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Success
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          Passport amendment sent for validation
+        </h3>
+        <p class="govuk-body">The passport will not change until the amendment has been validated.</p>
+      </div>
+    </div>
+
+    <span class="govuk-caption-l">{{ serviceTitle }}</span>
+    <h1 class="govuk-heading-l">Amendment receipt</h1>
+
+    <h2 class="govuk-heading-m">Submission</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Reference", receipt.reference) }}
+      {{ row("Animal", animal.earTagNumber) }}
+      {{ row("Holding", holding.holdingName ~ " – " ~ holding.cph) }}
+      {{ row("Evidence provided", receipt.evidence | join(", ")) }}
+      {{ row("Sent", receipt.sentAt) }}
+    </dl>
+
+    <h2 class="govuk-heading-m">Changes sent for validation</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {% for change in receipt.changes %}{{ row(change.text, change.current ~ " to " ~ change.updated) }}{% endfor %}
+    </dl>
+
+    {% if receipt.notSent | length %}
+    <h2 class="govuk-heading-m">Changes not sent</h2>
+    <p class="govuk-body">The evidence did not support these changes.</p>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {% for change in receipt.notSent %}{{ row(change.text, change.current ~ " to " ~ change.updated) }}{% endfor %}
+    </dl>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Sent by</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Name", receipt.sentBy.name) }}
+      {{ row("Staff ID", receipt.sentBy.staffId) }}
+      {{ row("Team", receipt.sentBy.team) }}
+      {{ row("Email", receipt.sentBy.email) }}
+    </dl>
+
+    <div class="govuk-button-group">
+      <a href="/livestock-back-office/mvp/v4/" class="govuk-button" role="button" draggable="false" data-module="govuk-button">
+        Return to the homepage
+      </a>
+      <a href="{{ holdingHref }}" class="govuk-button govuk-button--secondary" role="button" draggable="false" data-module="govuk-button">
+        Amend another passport on this holding
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

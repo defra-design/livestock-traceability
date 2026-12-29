@@ -1,0 +1,153 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{# Version 2 of services.html: services A to Z under letter headings, with links
+   to jump to each letter, not grouped by category.
+   Not linked to: open /services-v2. #}
+
+{% set pageName = "Services" %}
+
+{% block header %}
+{# Highlights Services in the navigation #}
+{% set currentPath = "/livestock-back-office/mvp/v4/services" %}
+{% include "./components/_navigation.html" %}
+{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <style>
+    .app-a-z {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 15px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    /* Big enough to tap */
+    .app-a-z__letter {
+      display: block;
+      min-width: 24px;
+      line-height: 30px;
+      text-align: center;
+    }
+    /* A letter with no services */
+    .app-a-z__letter--empty {
+      color: #505a5f;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+
+{# Add a service anywhere in this list: the page sorts it by name.
+   Services with "#" are placeholders until their journeys are built. #}
+{% set services = [
+  { name: "Register a cattle birth", href: "/livestock-back-office/mvp/v4/birth-registration/new/back-office-view" },
+  { name: "Report a cattle on movement", href: "/livestock-back-office/mvp/v4/report-on-movement/start" },
+  { name: "Report a cattle off movement", href: "/livestock-back-office/mvp/v4/report-off-movement/start" },
+  { name: "Report a cattle death", href: "/livestock-back-office/mvp/v4/report-death/start" },
+  { name: "Create a notice of registration (NoR)", href: "#" },
+  { name: "Amend a draft animal record", href: "/livestock-back-office/mvp/v4/birth-registration/amend-draft/start" },
+  { name: "Amend a suspended animal record", href: "/livestock-back-office/mvp/v4/birth-registration/amend-suspense/start" },
+  { name: "Resolve a movement anomaly", href: "#" },
+  { name: "Resolve a failed transaction", href: "#" },
+  { name: "Issue a cattle passport", href: "#" },
+  { name: "Amend an existing passport", href: "/livestock-back-office/mvp/v4/passport-amend/start" },
+  { name: "Reissue a cattle passport", href: "#" },
+  { name: "Replace a cattle passport", href: "#" },
+  { name: "Cancel a cattle passport", href: "#" },
+  { name: "Cancel an existing application", href: "#" }
+] %}
+
+{# A service matches when its name has every word searched for, in any order
+   and any case. With no search, every service matches. #}
+{% set search = query["service-search"] | default("", true) | string | trim %}
+{% set searchWords = (search | lower).split(" ") %}
+{% set matches = [] %}
+{% for service in services | sort(false, false, "name") %}
+  {% set missing = [] %}
+  {% for word in searchWords %}
+    {% if (service.name | lower).indexOf(word) == -1 %}{% set _ = missing.push(word) %}{% endif %}
+  {% endfor %}
+  {% if not missing | length %}{% set _ = matches.push(service) %}{% endif %}
+{% endfor %}
+
+{# Matching services by first letter, for the headings and the links to them #}
+{% set letters = [] %}
+{% for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+  {% set letterServices = [] %}
+  {% for service in matches %}
+    {% if service.name | first | upper == letter %}{% set _ = letterServices.push(service) %}{% endif %}
+  {% endfor %}
+  {% set _ = letters.push({ letter: letter, id: letter | lower, services: letterServices }) %}
+{% endfor %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      Services
+    </h1>
+
+    <form method="GET" action="/livestock-back-office/mvp/v4/services-v2" novalidate>
+      <div class="search-wrapper govuk-form-group govuk-!-margin-bottom-8">
+        <label class="govuk-label govuk-label--s" for="service-search">
+          Search for a service
+        </label>
+        <div class="search-input-wrapper">
+          <input type="search" value="{{ search }}" id="service-search" name="service-search" class="govuk-input" spellcheck="false" autocomplete="off">
+          <div class="search-input-submit-wrapper">
+            <button type="submit" class="search-submit">Search</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    {% if search %}
+    <p class="govuk-body" role="status">
+      {{ matches | length }} {{ 'service matches' if matches | length == 1 else 'services match' }} <strong>'{{ search }}'</strong>
+    </p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/livestock-back-office/mvp/v4/services-v2">Clear search</a>
+    </p>
+    {% endif %}
+
+    {# Letters with no services are not links, and are hidden from screen readers #}
+    {% if not search %}
+    <nav aria-label="A to Z of services">
+      <ol class="app-a-z govuk-body" role="list">
+        {% for item in letters %}
+        {% if item.services | length %}
+        <li><a class="app-a-z__letter govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#{{ item.id }}">{{ item.letter }}</a></li>
+        {% else %}
+        <li aria-hidden="true"><span class="app-a-z__letter app-a-z__letter--empty">{{ item.letter }}</span></li>
+        {% endif %}
+        {% endfor %}
+      </ol>
+    </nav>
+    {% endif %}
+
+    {% for item in letters %}
+    {% if item.services | length %}
+    <h2 class="govuk-heading-m" id="{{ item.id }}" tabindex="-1">
+      {{ item.letter }}
+    </h2>
+    <ul class="govuk-list govuk-!-margin-bottom-7">
+      {% for service in item.services %}
+      <li class="service-link govuk-!-margin-bottom-0">
+        <div class="service-link__name">
+          <a href="{{ service.href }}" class="service-link__overlay-link govuk-link govuk-link--no-visited-state govuk-body govuk-!-font-weight-bold govuk-!-margin-0">
+            {{ service.name }}
+          </a>
+        </div>
+        <div class="chevron"></div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% endfor %}
+
+  </div>
+</div>
+
+{% endblock %}

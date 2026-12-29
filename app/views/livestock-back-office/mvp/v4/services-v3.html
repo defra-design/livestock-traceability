@@ -1,0 +1,150 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{# Version 3 of services.html: one A to Z list, with the categories as filters.
+   Not linked to: open /services-v3. #}
+
+{% set pageName = "Services" %}
+{% set pageHref = "/livestock-back-office/mvp/v4/services-v3" %}
+
+{% block header %}
+{# Highlights Services in the navigation #}
+{% set currentPath = "/livestock-back-office/mvp/v4/services" %}
+{% include "./components/_navigation.html" %}
+{% endblock %}
+
+{% block content %}
+
+{# The same categories, in the same order, as services.html #}
+{% set categories = [
+  { value: "keeper-support", text: "Keeper support" },
+  { value: "draft-records", text: "Draft records" },
+  { value: "suspended-records", text: "Suspended records" },
+  { value: "issue-resolution", text: "Issue and exception resolution" },
+  { value: "passport-management", text: "Passport management" }
+] %}
+
+{# Add a service anywhere in this list: the page sorts it by name.
+   Services with "#" are placeholders until their journeys are built. #}
+{% set services = [
+  { name: "Register a cattle birth", category: "keeper-support", href: "/livestock-back-office/mvp/v4/birth-registration/new/back-office-view" },
+  { name: "Report a cattle on movement", category: "keeper-support", href: "/livestock-back-office/mvp/v4/report-on-movement/start" },
+  { name: "Report a cattle off movement", category: "keeper-support", href: "/livestock-back-office/mvp/v4/report-off-movement/start" },
+  { name: "Report a cattle death", category: "keeper-support", href: "/livestock-back-office/mvp/v4/report-death/start" },
+  { name: "Create a notice of registration (NoR)", category: "keeper-support", href: "#" },
+  { name: "Amend a draft animal record", category: "draft-records", href: "/livestock-back-office/mvp/v4/birth-registration/amend-draft/start" },
+  { name: "Amend a suspended animal record", category: "suspended-records", href: "/livestock-back-office/mvp/v4/birth-registration/amend-suspense/start" },
+  { name: "Resolve a movement anomaly", category: "issue-resolution", href: "#" },
+  { name: "Resolve a failed transaction", category: "issue-resolution", href: "#" },
+  { name: "Issue a cattle passport", category: "passport-management", href: "#" },
+  { name: "Amend an existing passport", category: "passport-management", href: "/livestock-back-office/mvp/v4/passport-amend/start" },
+  { name: "Reissue a cattle passport", category: "passport-management", href: "#" },
+  { name: "Replace a cattle passport", category: "passport-management", href: "#" },
+  { name: "Cancel a cattle passport", category: "passport-management", href: "#" },
+  { name: "Cancel an existing application", category: "passport-management", href: "#" }
+] %}
+
+{# The ticked categories. One gives a string and several give a list. #}
+{% set ticked = [] %}
+{% set ticked = ticked.concat(query.category or []) %}
+{% set selected = [] %}
+{% for category in categories %}
+  {% if category.value in ticked %}{% set _ = selected.push(category.value) %}{% endif %}
+{% endfor %}
+
+{# A service matches when its name has every word searched for, in any order
+   and any case, and it is in a ticked category. With no search or no ticked
+   categories, that part matches every service. #}
+{% set search = query["service-search"] | default("", true) | string | trim %}
+{% set searchWords = (search | lower).split(" ") %}
+{% set matches = [] %}
+{% for service in services | sort(false, false, "name") %}
+  {% set missing = [] %}
+  {% for word in searchWords %}
+    {% if (service.name | lower).indexOf(word) == -1 %}{% set _ = missing.push(word) %}{% endif %}
+  {% endfor %}
+  {% if not missing | length and (not selected | length or service.category in selected) %}
+    {% set _ = matches.push(service) %}
+  {% endif %}
+{% endfor %}
+
+{# One form, so searching keeps the filters and filtering keeps the search #}
+<form method="GET" action="{{ pageHref }}" novalidate>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        Services
+      </h1>
+
+      <div class="search-wrapper govuk-form-group govuk-!-margin-bottom-8">
+        <label class="govuk-label govuk-label--s" for="service-search">
+          Search for a service
+        </label>
+        <div class="search-input-wrapper">
+          <input type="search" value="{{ search }}" id="service-search" name="service-search" class="govuk-input" spellcheck="false" autocomplete="off">
+          <div class="search-input-submit-wrapper">
+            <button type="submit" class="search-submit">Search</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-third">
+
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+            Filter by category
+          </legend>
+          <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+            {% for category in categories %}
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="category-{{ loop.index }}" name="category" type="checkbox" value="{{ category.value }}" {% if category.value in selected %}checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="category-{{ loop.index }}">{{ category.text }}</label>
+            </div>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </div>
+
+      <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+        Apply filters
+      </button>
+
+    </div>
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if search or selected | length %}
+      <p class="govuk-body" role="status">
+        {{ matches | length }} {{ 'service matches' if matches | length == 1 else 'services match' }} {% if search %}<strong>'{{ search }}'</strong>{% if selected | length %} and your filters{% endif %}{% else %}your filters{% endif %}
+      </p>
+      <p class="govuk-body">
+        <a class="govuk-link" href="{{ pageHref }}">Clear {% if search and selected | length %}search and filters{% elif search %}search{% else %}filters{% endif %}</a>
+      </p>
+      {% endif %}
+
+      {% if matches | length %}
+      <ul class="govuk-list govuk-!-margin-bottom-7">
+        {% for service in matches %}
+        <li class="service-link govuk-!-margin-bottom-0">
+          <div class="service-link__name">
+            <a href="{{ service.href }}" class="service-link__overlay-link govuk-link govuk-link--no-visited-state govuk-body govuk-!-font-weight-bold govuk-!-margin-0">
+              {{ service.name }}
+            </a>
+          </div>
+          <div class="chevron"></div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+    </div>
+  </div>
+
+</form>
+
+{% endblock %}
