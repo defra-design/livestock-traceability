@@ -1,0 +1,78 @@
+{% extends "./_layout.html" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "./_macros.html" import row, animalRows, passportRows %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Is the animal’s history complete and correct?" %}
+
+{# Problems on the record and the animal's history, hidden for now – not
+   deleted. The route still sends "issues" and "history".
+
+    {% if issues | length %}
+    <div class="govuk-inset-text">
+      <h2 class="govuk-heading-s">Check before you continue</h2>
+      <ul class="govuk-list govuk-list--bullet">
+        {% for issue in issues %}<li>{{ issue }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+<div class="moj-scrollable-pane govuk-!-margin-bottom-8">
+<table class="govuk-table govuk-!-margin-bottom-0">
+  <caption class="govuk-table__caption govuk-table__caption--m">Animal history, newest first</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Date</th>
+        <th scope="col" class="govuk-table__header">Event</th>
+        <th scope="col" class="govuk-table__header">Holding</th>
+        <th scope="col" class="govuk-table__header">Details</th>
+      </tr>
+    </thead>
+  <tbody class="govuk-table__body">
+    {% for event in history %}
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell app-table__cell--no-wrap">{{ event.date | fullDateFormat }}</td>
+      <td class="govuk-table__cell">{{ event.text }}</td>
+      <td class="govuk-table__cell">{% if event.cph %}{{ event.cph }}{% if event.holding %}<br>{{ event.holding.holdingName }}{% endif %}{% endif %}</td>
+      <td class="govuk-table__cell">{{ event.notes }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+#}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "./_error-summary.html" %}
+
+    {% set historyNotes %}
+{{ govukTextarea({
+  id: "pr-history-notes", name: "pr-history-notes", rows: 3, value: answers.historyNotes,
+  label: { text: "What is wrong or missing?" },
+  hint: { text: "We will include this in an email to the keeper" },
+  errorMessage: { text: errors["pr-history-notes"] } if errors and errors["pr-history-notes"]
+}) }}
+{% endset %}
+
+    <form action="{{ formHref }}" method="post" novalidate>
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      {{ govukRadios({
+        idPrefix: "pr-history", name: "pr-history", value: answers.historyCorrect,
+        fieldset: { legend: { text: "Is the animal’s history complete and correct?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        errorMessage: { text: errors["pr-history"] } if errors and errors["pr-history"],
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No", conditional: { html: historyNotes } }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

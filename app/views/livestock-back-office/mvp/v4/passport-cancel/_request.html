@@ -1,0 +1,8 @@
+{# What staff have recorded, on the preview, approval and receipt pages. With
+   "changeHref" each answer has a Change link. #}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row, animalRows, passportRows %}
+{% macro answer(key, value, changeHref, page, id) %}{{ row(key, value, (changeHref ~ "/" ~ page ~ "?from=check#" ~ id) if changeHref) }}{% endmacro %}
+<dl class="govuk-summary-list govuk-!-margin-bottom-8">
+  {{ answer("Why it cannot be relied on", reasonText, changeHref, "reason", "cp-reason") }}
+  {{ answer("Evidence", request.reasonNotes, changeHref, "reason", "cp-reason-notes") }}
+</dl>

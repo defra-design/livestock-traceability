@@ -1,0 +1,19 @@
+{# What cancelling does, on the preview and approval pages #}
+<div class="govuk-warning-text">
+  <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+  <strong class="govuk-warning-text__text">
+    <span class="govuk-visually-hidden">Warning</span>
+    {% if animal.status == "Deceased" %}
+    Version {{ passport.passportVersion }} of this passport will no longer be valid.
+    {% else %}
+    Version {{ passport.passportVersion }} of this passport will no longer be valid. Without a passport, the animal cannot be moved without a movement licence or enter the food chain.
+    {% endif %}
+  </strong>
+</div>
+
+{% if issues | length %}
+<h2 class="govuk-heading-m">Problems on the record</h2>
+<ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-8">
+  {% for issue in issues %}<li>{{ issue }}</li>{% endfor %}
+</ul>
+{% endif %}

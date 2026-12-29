@@ -1,0 +1,26 @@
+{% extends "./_layout.html" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Which document has the keeper provided?" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "./_error-summary.html" %}
+
+    <form action="{{ formHref }}" method="post" novalidate>
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      {{ govukRadios({
+        idPrefix: "pr-document", name: "pr-document", value: answers.document,
+        fieldset: { legend: { text: "Which document has the keeper provided?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        errorMessage: { text: errors["pr-document"] } if errors and errors["pr-document"],
+        items: documents
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

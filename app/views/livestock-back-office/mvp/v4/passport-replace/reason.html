@@ -1,0 +1,42 @@
+{% extends "./_layout.html" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row, animalRows, passportRows %}
+
+{% set pageName = ("Error: " if errors else "") ~ "What has happened to the original passport?" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "livestock-back-office/mvp/v4/passport-reissue/_error-summary.html" %}
+
+    {% set unreliable %}
+    {{ govukTextarea({
+      id: "rp-reason-notes", name: "rp-reason-notes", rows: 3, value: answers.reasonNotes,
+      label: { text: "Why can it not be relied on?" },
+      errorMessage: { text: errors["rp-reason-notes"] } if errors and errors["rp-reason-notes"]
+    }) }}
+    {% endset %}
+
+    {% set items = [] %}
+    {% for reason in reasons %}
+    {% set items = (items.push({ value: reason.value, text: reason.text, conditional: { html: unreliable } if reason.value == "unreliable" }), items) %}
+    {% endfor %}
+
+    <form action="{{ formHref }}" method="post" novalidate>
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      {{ govukRadios({
+        idPrefix: "rp-reason", name: "rp-reason", value: answers.reason,
+        fieldset: { legend: { text: "What has happened to the original passport?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        errorMessage: { text: errors["rp-reason"] } if errors and errors["rp-reason"],
+        items: items
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

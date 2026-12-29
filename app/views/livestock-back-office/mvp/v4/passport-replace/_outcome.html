@@ -1,0 +1,23 @@
+{# What the checks lead to, on the preview and approval pages #}
+    <h2 class="govuk-heading-m">What will be issued</h2>
+    <div class="govuk-inset-text">
+      {% if passes %}
+      <p class="govuk-body"><strong>Replacement passport</strong></p>
+      <p class="govuk-body">Version {{ newVersion }}, sent to {{ holding.owner.name }}. Version {{ passport.passportVersion }} will no longer be valid.</p>
+      {% else %}
+      <p class="govuk-body"><strong>Notice of registration (NOR)</strong></p>
+      <p class="govuk-body">A replacement passport cannot be issued because
+        {%- if request.identity == "no" %} the animal’s identity is not verified{% endif %}
+        {%- if request.identity == "no" and request.movements == "no" %} and{% endif %}
+        {%- if request.movements == "no" %} its full movement history cannot be traced{% endif %}. The animal cannot leave the holding without a movement licence.</p>
+      {% if request.charge == "paid" %}<p class="govuk-body">The £20 charge is not refunded.</p>{% endif %}
+      {% endif %}
+    </div>
+
+    {% if issues | length %}
+    <h2 class="govuk-heading-m">Problems on the record</h2>
+    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-8">
+      {% for issue in issues %}<li>{{ issue }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+

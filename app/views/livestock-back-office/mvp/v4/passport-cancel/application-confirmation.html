@@ -1,0 +1,60 @@
+{% extends "./_layout.html" %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row %}
+
+{% set document = "New passport" if verified else "Notice of registration" %}
+{% set pageName = "Application receipt" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">Success</h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">{{ document }} issued</h3>
+        <p class="govuk-body">It will be sent to {{ holding.owner.name }}.</p>
+      </div>
+    </div>
+
+    <span class="govuk-caption-l">{{ serviceTitle }}</span>
+    <h1 class="govuk-heading-l">Application receipt</h1>
+
+    <h2 class="govuk-heading-m">Application</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Reference", application.completed.reference) }}
+      {{ row("Animal", animal.earTagNumber) }}
+      {{ row("Holding", holding.holdingName ~ " – " ~ holding.cph) }}
+      {{ row("Issued", document) }}
+      {{ row("Cancelled passport", "Version " ~ passport.passportVersion ~ ", cancelled on " ~ sent.approvedAt) }}
+      {{ row("Submitted", application.completed.at) }}
+    </dl>
+
+    <h2 class="govuk-heading-m">Checks made</h2>
+    {% include "./_application.html" %}
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    {% if verified %}
+    <p class="govuk-body govuk-!-margin-bottom-8">The keeper must not move the animal off the holding until the new passport arrives.</p>
+    {% else %}
+    <p class="govuk-body">We will send the notice with a letter that explains the keeper’s options.</p>
+    <p class="govuk-body govuk-!-margin-bottom-8">The animal cannot leave the holding without a movement licence.</p>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Submitted by</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Name", application.completed.by.name) }}
+      {{ row("Staff ID", application.completed.by.staffId) }}
+      {{ row("Team", application.completed.by.team) }}
+      {{ row("Email", application.completed.by.email) }}
+    </dl>
+
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Return to the homepage", href: "/livestock-back-office/mvp/v4/" }) }}
+      {{ govukButton({ text: "Cancel another passport", href: base ~ "/search", classes: "govuk-button--secondary" }) }}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "./_layout.html" %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row, animalRows, passportRows %}
+
+{# Sent for approval, or cancelled once it is approved #}
+{% set cancelled = sent.status == "approved" %}
+{% set pageName = "Cancellation receipt" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">Success</h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">{{ "Passport cancelled" if cancelled else "Request sent for approval" }}</h3>
+        <p class="govuk-body">{% if cancelled %}Version {{ passport.passportVersion }} is no longer valid.{% else %}The passport stays valid until the request is approved.{% endif %}</p>
+      </div>
+    </div>
+
+    <span class="govuk-caption-l">{{ serviceTitle }}</span>
+    <h1 class="govuk-heading-l">Cancellation receipt</h1>
+
+    <h2 class="govuk-heading-m">Request</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Reference", sent.reference) }}
+      {{ row("Animal", animal.earTagNumber) }}
+      {{ row("Holding", holding.holdingName ~ " – " ~ holding.cph) }}
+      {{ row("Passport version", passport.passportVersion) }}
+      {{ row("Sent for approval", sent.sentAt) }}
+      {% if cancelled %}{{ row("Approved and cancelled", sent.approvedAt) }}{% endif %}
+    </dl>
+
+    <h2 class="govuk-heading-m">Reason for cancelling</h2>
+    {% include "./_request.html" %}
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    {% if not cancelled %}
+    <p class="govuk-body govuk-!-margin-bottom-8">A team leader will review the request. They will either approve it or return it to you with a reason.</p>
+    {% else %}
+    <p class="govuk-body">We will tell {{ holding.owner.name }} that the passport is no longer valid.</p>
+    {% if application.completed %}
+    <p class="govuk-body govuk-!-margin-bottom-8">A new application was completed on {{ application.completed.at }}. <a class="govuk-link" href="{{ applicationHref }}/confirmation">View the application receipt</a></p>
+    {% elif canApply %}
+    <p class="govuk-body">If the animal needs a new passport, start a new application.</p>
+    {{ govukButton({ text: "Continue", href: applicationHref ~ "/needed", classes: "govuk-!-margin-bottom-8" }) }}
+    {% else %}
+    <p class="govuk-body govuk-!-margin-bottom-8">The animal does not need a new passport.</p>
+    {% endif %}
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Requested by</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Name", sent.sentBy.name) }}
+      {{ row("Staff ID", sent.sentBy.staffId) }}
+      {{ row("Team", sent.sentBy.team) }}
+      {{ row("Email", sent.sentBy.email) }}
+    </dl>
+
+    {% if cancelled %}
+    <h2 class="govuk-heading-m">Approved by</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Name", sent.approvedBy.name) }}
+      {{ row("Staff ID", sent.approvedBy.staffId) }}
+      {{ row("Team", sent.approvedBy.team) }}
+      {{ row("Email", sent.approvedBy.email) }}
+    </dl>
+
+    {% endif %}
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Return to the homepage", href: "/livestock-back-office/mvp/v4/", classes: "govuk-button--secondary" if canApply }) }}
+      {{ govukButton({ text: "Cancel another passport", href: base ~ "/search", classes: "govuk-button--secondary" }) }}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

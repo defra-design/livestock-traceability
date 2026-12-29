@@ -1,0 +1,133 @@
+{# Find an animal, at the start of the passport services. One box for animals
+   and holdings, with results in tabs, as in the search across all records
+   (../search.html). The search is in app/data/back-office-v4-passport-search.js. #}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import passportTag, animalTag %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "livestock-back-office/mvp/v4/passport-reissue/_error-summary.html" %}
+
+    <form action="{{ base }}/search" method="get" role="search" novalidate>
+      <div class="search-wrapper govuk-form-group {% if errors %}govuk-form-group--error{% endif %}">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="search">
+            <span class="govuk-caption-l">{{ serviceTitle }}</span>
+            Find the animal
+          </label>
+        </h1>
+        <div id="search-hint" class="govuk-hint">Search by ear tag number, CPH number, herd mark or postcode</div>
+        {% if errors %}
+        <p id="search-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.search }}
+        </p>
+        {% endif %}
+        <div class="search-input-wrapper">
+          <input type="search" value="{{ search }}" id="search" name="search" class="govuk-input {% if errors %}govuk-input--error{% endif %}" aria-describedby="search-hint{% if errors %} search-error{% endif %}" autocomplete="off" spellcheck="false">
+          <div class="search-input-submit-wrapper">
+            <button type="submit" class="search-submit">Search</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    {% if searched %}
+    <p class="govuk-body" aria-live="polite">
+      {{ total }} {{ "record matches" if total == 1 else "records match" }} <strong>‘{{ search }}’</strong>
+    </p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="{{ base }}/search">Clear search</a>
+    </p>
+    {% endif %}
+
+    {% if searched and not total %}
+    <p class="govuk-body">Check the number or postcode, or search for part of it. For example:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>an ear tag number, UK314575863782</li>
+      <li>a CPH number, 08/362/0088</li>
+      <li>a herd mark, UK789012</li>
+      <li>a postcode, LA8 9HS</li>
+    </ul>
+    {% endif %}
+
+  </div>
+</div>
+
+{% if searched and total %}
+<nav class="moj-sub-navigation" aria-label="Search results">
+  <ul class="moj-sub-navigation__list">
+    {% for tab in tabs %}
+    <li class="moj-sub-navigation__item">
+      <a class="moj-sub-navigation__link" {% if tab.current %}aria-current="page"{% endif %} href="{{ tab.href }}">{{ tab.text }} ({{ tab.count }})</a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>
+
+<section class="govuk-!-margin-bottom-8" aria-labelledby="{{ show }}-heading">
+  <h2 class="govuk-heading-m" id="{{ show }}-heading">{{ show | capitalize }}</h2>
+
+  {% if not section.total %}
+  <p class="govuk-body">No {{ show }} match ‘{{ search }}’.</p>
+  {% else %}
+  <div class="moj-scrollable-pane govuk-!-margin-bottom-4">
+  <table class="govuk-table govuk-!-margin-bottom-0">
+    <caption class="govuk-table__caption govuk-visually-hidden">{{ show | capitalize }} matching {{ search }}</caption>
+    {% if show == "animals" %}
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Ear tag</th>
+        <th scope="col" class="govuk-table__header">Date of birth</th>
+        <th scope="col" class="govuk-table__header">Sex</th>
+        <th scope="col" class="govuk-table__header">Breed</th>
+        <th scope="col" class="govuk-table__header">Status</th>
+        <th scope="col" class="govuk-table__header">Passport</th>
+        <th scope="col" class="govuk-table__header">Holding</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for animal in section.items %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ animal.href }}">{{ animal.earTagNumber }}</a></td>
+        <td class="govuk-table__cell app-table__cell--no-wrap">{{ animal.dateOfBirth | shortDateFormat }}</td>
+        <td class="govuk-table__cell">{{ animal.sex }}</td>
+        <td class="govuk-table__cell">{{ animal.breed.name }}</td>
+        <td class="govuk-table__cell">{{ animalTag(animal.status) }}</td>
+        <td class="govuk-table__cell">{{ passportTag(animal.administrativeStatus.passportStatus) }}</td>
+        <td class="govuk-table__cell">{{ animal.cph }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% else %}
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">CPH number</th>
+        <th scope="col" class="govuk-table__header">Holding name</th>
+        <th scope="col" class="govuk-table__header">Location</th>
+        <th scope="col" class="govuk-table__header">Animals</th>
+        <th scope="col" class="govuk-table__header">Matched on</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for holding in section.items %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ base }}/holding/{{ holding.id }}">{{ holding.cph }}</a></td>
+        <td class="govuk-table__cell">{{ holding.holdingName }}</td>
+        <td class="govuk-table__cell">{{ holding.address.town }}, {{ holding.address.county }}, {{ holding.address.postcode }}</td>
+        <td class="govuk-table__cell">{{ holding.animalCount }}</td>
+        <td class="govuk-table__cell">{{ holding.matches | join(", ") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% endif %}
+  </table>
+  </div>
+
+  <p class="govuk-body">
+    {% if section.total == 1 %}Showing 1 result{% else %}Showing {{ section.from }} to {{ section.to }} of {{ section.total }} results{% endif %}
+  </p>
+  {% if section.pagination %}{{ govukPagination(section.pagination) }}{% endif %}
+  {% endif %}
+</section>
+{% endif %}

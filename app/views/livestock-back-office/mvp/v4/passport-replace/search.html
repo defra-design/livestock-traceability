@@ -1,0 +1,14 @@
+{% extends "./_layout.html" %}
+
+{% set pageName = ("Error: " if errors else "") ~ (search ~ " - " if searched else "") ~ "Find the animal" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all services",
+    href: "/livestock-back-office/mvp/v4/services"
+  }) }}
+{% endblock %}
+
+{% block content %}
+{% include "livestock-back-office/mvp/v4/components/_passport-search.html" %}
+{% endblock %}

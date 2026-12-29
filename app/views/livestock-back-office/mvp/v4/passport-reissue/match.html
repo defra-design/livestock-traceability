@@ -1,0 +1,58 @@
+{% extends "./_layout.html" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "./_macros.html" import row, animalRows, passportRows %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Check the document against the record" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "./_error-summary.html" %}
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      Check the document against the record
+    </h1>
+
+    {% set documentNotes %}
+{{ govukTextarea({
+  id: "pr-document-notes", name: "pr-document-notes", rows: 3, value: answers.documentNotes,
+  label: { text: "What does not match?" },
+  hint: { text: "We will include this in an email to the keeper" },
+  errorMessage: { text: errors["pr-document-notes"] } if errors and errors["pr-document-notes"]
+}) }}
+{% endset %}
+
+    <form action="{{ formHref }}" method="post" novalidate>
+      <p class="govuk-body">Compare the {{ document | lower }} with these details.</p>
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">Details on the record</h2>
+        </div>
+        <div class="govuk-summary-card__content">
+          <dl class="govuk-summary-list">
+            {{ animalRows(animal) }}
+            {{ passportRows(passport) }}
+          </dl>
+        </div>
+      </div>
+
+      {{ govukRadios({
+        idPrefix: "pr-matches", name: "pr-matches", value: answers.documentMatches,
+        fieldset: { legend: { text: "Does the document match the record?", classes: "govuk-fieldset__legend--m" } },
+        errorMessage: { text: errors["pr-matches"] } if errors and errors["pr-matches"],
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No", conditional: { html: documentNotes } }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

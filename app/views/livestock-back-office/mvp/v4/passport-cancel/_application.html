@@ -1,0 +1,9 @@
+{# The checks in a new application. With "changeHref" each has a Change link. #}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row %}
+{% macro answer(key, value, changeHref, page, id) %}{{ row(key, value, (changeHref ~ "/" ~ page ~ "?from=check#" ~ id) if changeHref) }}{% endmacro %}
+<dl class="govuk-summary-list govuk-!-margin-bottom-8">
+  {{ answer("Identity verified", application.identity | capitalize, changeHref, "identity", "cp-identity") }}
+  {% if application.identityNotes %}{{ answer("What could not be verified", application.identityNotes, changeHref, "identity", "cp-identity-notes") }}{% endif %}
+  {{ answer("Full movement history traced", application.movements | capitalize, changeHref, "movements", "cp-movements") }}
+  {% if application.movementNotes %}{{ answer("What is wrong or missing", application.movementNotes, changeHref, "movements", "cp-movement-notes") }}{% endif %}
+</dl>

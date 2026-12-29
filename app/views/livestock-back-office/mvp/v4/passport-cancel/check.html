@@ -1,0 +1,32 @@
+{% extends "./_layout.html" %}
+
+{% set pageName = "Cancellation preview" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      Cancellation preview
+    </h1>
+
+    {% if request.returned %}
+    <div class="govuk-inset-text">
+      {{ request.returned.by }} did not approve this request on {{ request.returned.at }}: {{ request.returned.reason }}
+    </div>
+    {% endif %}
+
+    {% include "./_outcome.html" %}
+
+    <h2 class="govuk-heading-m">Reason for cancelling</h2>
+    {% set changeHref = animalHref %}
+    {% include "./_request.html" %}
+
+    <form action="{{ animalHref }}/check" method="post" novalidate>
+      {{ govukButton({ text: "Send for approval", preventDoubleClick: true }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

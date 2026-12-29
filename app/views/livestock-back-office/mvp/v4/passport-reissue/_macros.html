@@ -1,0 +1,37 @@
+{# A row in a summary list, with a Change link if it has an href #}
+{% macro row(key, value, href, hidden, actions) %}
+<div class="govuk-summary-list__row {%- if actions and not href %} govuk-summary-list__row--no-actions{% endif %}">
+  <dt class="govuk-summary-list__key">{{ key }}</dt>
+  <dd class="govuk-summary-list__value">{{ value }}</dd>
+  {% if href %}
+  <dd class="govuk-summary-list__actions"><a class="govuk-link" href="{{ href }}">Change<span class="govuk-visually-hidden"> {{ hidden or (key | lower) }}</span></a></dd>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{# The details printed on a passport, as they are on the record #}
+{% macro animalRows(animal, passport) %}
+{{ row("Ear tag number", animal.earTagNumber) }}
+{{ row("Date of birth", animal.dateOfBirth | fullDateFormat) }}
+{{ row("Sex", animal.sex) }}
+{{ row("Breed", animal.breed.name ~ " (" ~ animal.breed.code ~ ")") }}
+{{ row("Genetic dam", animal.dam.geneticDam.earTagNumber if animal.dam and animal.dam.geneticDam else "Not supplied") }}
+{% if animal.dam and animal.dam.surrogateDam %}{{ row("Surrogate dam", animal.dam.surrogateDam.earTagNumber) }}{% endif %}
+{{ row("Sire", animal.sire.earTagNumber if animal.sire and animal.sire.earTagNumber else "Not supplied") }}
+{% endmacro %}
+
+{% macro passportRows(passport) %}
+{{ row("Passport version", passport.passportVersion or "Not applicable") }}
+{{ row("Last issued", (passport.passportLastIssued | fullDateFormat) if passport.passportLastIssued else "Not issued") }}
+{% endmacro %}
+
+{% macro tag(text, greenWhen, greyWhen, otherwise) %}
+{%- set colour = otherwise %}
+{%- if text == greenWhen %}{% set colour = "green" %}{% elif text == greyWhen %}{% set colour = "grey" %}{% endif -%}
+<strong class="govuk-tag govuk-tag--{{ colour }}">{{ text }}</strong>
+{%- endmacro %}
+
+{# Only a valid passport can be reissued #}
+{% macro passportTag(status) %}{{ tag(status, "Valid", "Returned", "red") }}{% endmacro %}
+
+{% macro animalTag(status) %}{{ tag(status, "Alive", "Deceased", "orange") }}{% endmacro %}

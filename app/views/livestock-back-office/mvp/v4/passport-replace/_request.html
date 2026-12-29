@@ -1,0 +1,17 @@
+{# What staff have recorded, on the preview, approval and receipt pages. With
+   "changeHref" each answer has a Change link. #}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row, animalRows, passportRows %}
+{% macro answer(key, value, changeHref, page, id) %}{{ row(key, value, (changeHref ~ "/" ~ page ~ "?from=check#" ~ id) if changeHref) }}{% endmacro %}
+<dl class="govuk-summary-list govuk-!-margin-bottom-8">
+  {{ answer("Original passport", reasonText, changeHref, "reason", "rp-reason") }}
+  {% if request.reasonNotes %}{{ answer("Why it cannot be relied on", request.reasonNotes, changeHref, "reason", "rp-reason-notes") }}{% endif %}
+  {{ answer("Identity verified", request.identity | capitalize, changeHref, "identity", "rp-identity") }}
+  {% if request.identityNotes %}{{ answer("What could not be verified", request.identityNotes, changeHref, "identity", "rp-identity-notes") }}{% endif %}
+  {{ answer("Full movement history traced", request.movements | capitalize, changeHref, "movements", "rp-movements") }}
+  {% if request.movementNotes %}{{ answer("What is wrong or missing", request.movementNotes, changeHref, "movements", "rp-movement-notes") }}{% endif %}
+  {% if request.charge == "paid" %}
+  {{ answer("£20 charge", "Paid – " ~ request.paymentReference, changeHref, "charge", "rp-charge") }}
+  {% else %}
+  {{ answer("£20 charge", "Waived – " ~ request.waiverReason, changeHref, "charge", "rp-charge") }}
+  {% endif %}
+</dl>

@@ -1,7 +1,7 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
-// Amend an existing passport: find a holding, choose one of its animals, then
+// Amend an existing passport: find the animal, then
 //   details       the animal and its passport, with a Change link for each field
 //   change/:field the correct information and the evidence for it, then back
 //   check         check answers, then send for validation
@@ -11,7 +11,7 @@ const BASE = '/livestock-back-office/mvp/v4/passport-amend'
 const VIEWS = 'livestock-back-office/mvp/v4/passport-amend'
 const PAGE_SIZE = 25
 
-const { animals } = require('../../../data/table-data/versions/v4/livestock.json')
+const { animalsOn, passportSearch } = require('../../../data/back-office-v4-passport-search.js')
 const { holdings } = require('../../../data/table-data/versions/v4/holdings.json')
 
 // What can be amended, in the order shown. `current` is what the passport
@@ -50,16 +50,10 @@ function tagOf(parent) {
   return (parent && parent.earTagNumber) || ''
 }
 
-// CPH numbers and postcodes compared without slashes, spaces or case
-const normalise = value => String(value || '').toLowerCase().replace(/[\s/]/g, '')
 const normaliseTag = value => String(value || '').toUpperCase().replace(/\s/g, '')
 const lowerFirst = text => text[0].toLowerCase() + text.slice(1)
 
 const findHolding = id => holdings.find(holding => holding.id === id)
-
-const animalsOn = holding => animals
-  .filter(animal => animal.cph === holding.cph)
-  .sort((a, b) => a.earTagNumber.localeCompare(b.earTagNumber))
 
 // d/m/yyyy as a date, or null if it is not a real one
 function realDate(value) {
@@ -147,17 +141,12 @@ router.get(`${BASE}/start`, (req, res) => {
   res.redirect(`${BASE}/search`)
 })
 
-router.get(`${BASE}/search`, (req, res) => {
-  const search = String(req.query.search || '').trim()
-  const query = normalise(search)
-  const results = !query ? [] : holdings
-    .filter(({ cph, address }) => normalise(cph).includes(query) || normalise(address.postcode).includes(query))
-    .sort((a, b) => a.cph.localeCompare(b.cph, 'en', { numeric: true }))
-    .map(holding => ({ ...holding, animalCount: animalsOn(holding).length }))
-  // For Back on the list of animals
-  req.session.data['v4-pa-search'] = search
-  res.render(`${VIEWS}/search`, { search, results })
-})
+router.get(`${BASE}/search`, passportSearch({
+  base: BASE,
+  view: `${VIEWS}/search`,
+  sessionKey: 'v4-pa',
+  animalHref: animal => `${BASE}/holding/${holdings.find(({ cph }) => cph === animal.cph).id}/animal/${animal.earTagNumber}`
+}))
 
 /* Pages for a holding */
 
@@ -196,7 +185,7 @@ router.get(`${BASE}/holding/:holdingId`, (req, res) => {
       next: page < totalPages ? { href: pageHref(page + 1) } : undefined,
       items: Array.from({ length: totalPages }, (_, i) => ({ number: i + 1, current: i + 1 === page, href: pageHref(i + 1) }))
     } : null,
-    backHref: `${BASE}/search?search=${encodeURIComponent(data['v4-pa-search'] || '')}`
+    backHref: data['v4-pa-results'] || `${BASE}/search`
   })
 })
 
@@ -232,7 +221,8 @@ function renderDetails(req, res, errors) {
         current: display(field, field.current(animal)),
         change: canAmend ? changes.find(change => change.id === field.id) : undefined
       })),
-    backHref: list.split('?')[0] === holdingHref ? list : holdingHref
+    // The list the animal was chosen from: search results, or its holding
+    backHref: [holdingHref, `${BASE}/search`].includes(list.split('?')[0]) ? list : holdingHref
   })
 }
 

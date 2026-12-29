@@ -1,0 +1,76 @@
+{% extends "./_layout.html" %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row, animalRows, passportRows %}
+
+{# Sent for approval, or issued once it is approved #}
+{% set issued = sent.status == "approved" %}
+{% set document = "Replacement passport" if passes else "Notice of registration" %}
+{% set pageName = "Replacement receipt" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">Success</h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">{{ document ~ " issued" if issued else "Request sent for approval" }}</h3>
+        <p class="govuk-body">{% if issued %}It will be sent to {{ holding.owner.name }}.{% else %}Nothing will be issued until it is approved.{% endif %}</p>
+      </div>
+    </div>
+
+    <span class="govuk-caption-l">{{ serviceTitle }}</span>
+    <h1 class="govuk-heading-l">Replacement receipt</h1>
+
+    <h2 class="govuk-heading-m">Request</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Reference", sent.reference) }}
+      {{ row("Animal", animal.earTagNumber) }}
+      {{ row("Holding", holding.holdingName ~ " – " ~ holding.cph) }}
+      {{ row("Issued" if issued else "To be issued", document) }}
+      {% if passes %}{{ row("Passport version", newVersion) }}{% endif %}
+      {{ row("Sent for approval", sent.sentAt) }}
+      {% if issued %}{{ row("Approved", sent.approvedAt) }}{% endif %}
+    </dl>
+
+    <h2 class="govuk-heading-m">Checks made</h2>
+    {% include "./_request.html" %}
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    {% if not issued %}
+    <p class="govuk-body govuk-!-margin-bottom-8">An approver will review the request. They will either approve it or return it to you with a reason.</p>
+    {% elif passes %}
+    <p class="govuk-body">The keeper must not move the animal off the holding until the replacement passport arrives.</p>
+    <p class="govuk-body govuk-!-margin-bottom-8">Version {{ passport.passportVersion }} is no longer valid.</p>
+    {% else %}
+    <p class="govuk-body">We will send the notice with a letter that explains the keeper’s options.</p>
+    <p class="govuk-body govuk-!-margin-bottom-8">The animal cannot leave the holding without a movement licence.</p>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Requested by</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Name", sent.sentBy.name) }}
+      {{ row("Staff ID", sent.sentBy.staffId) }}
+      {{ row("Team", sent.sentBy.team) }}
+      {{ row("Email", sent.sentBy.email) }}
+    </dl>
+
+    {% if issued %}
+    <h2 class="govuk-heading-m">Approved by</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Name", sent.approvedBy.name) }}
+      {{ row("Staff ID", sent.approvedBy.staffId) }}
+      {{ row("Team", sent.approvedBy.team) }}
+      {{ row("Email", sent.approvedBy.email) }}
+    </dl>
+
+    {% endif %}
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Return to the homepage", href: "/livestock-back-office/mvp/v4/" }) }}
+      {{ govukButton({ text: "Replace another passport", href: base ~ "/search", classes: "govuk-button--secondary" }) }}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "./_layout.html" %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Verify the animal’s identity" %}
+{% set prefix = "rp-" %}
+
+{% block content %}
+{% include "livestock-back-office/mvp/v4/components/_passport-identity.html" %}
+{% endblock %}

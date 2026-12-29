@@ -1,0 +1,49 @@
+{% extends "./_layout.html" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row, animalRows, passportRows %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Has the keeper paid the £20 charge?" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "livestock-back-office/mvp/v4/passport-reissue/_error-summary.html" %}
+
+    {% set paymentReference %}
+    {{ govukInput({
+      id: "rp-payment-reference", name: "rp-payment-reference", classes: "govuk-!-width-two-thirds", value: answers.paymentReference,
+      label: { text: "Payment reference" },
+      errorMessage: { text: errors["rp-payment-reference"] } if errors and errors["rp-payment-reference"]
+    }) }}
+    {% endset %}
+
+    {% set waiverReason %}
+    {{ govukTextarea({
+      id: "rp-waiver-reason", name: "rp-waiver-reason", rows: 3, value: answers.waiverReason,
+      label: { text: "Why is the charge waived?" },
+      errorMessage: { text: errors["rp-waiver-reason"] } if errors and errors["rp-waiver-reason"]
+    }) }}
+    {% endset %}
+
+    <form action="{{ formHref }}" method="post" novalidate>
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      {{ govukRadios({
+        idPrefix: "rp-charge", name: "rp-charge", value: answers.charge,
+        fieldset: { legend: { text: "Has the keeper paid the £20 charge?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "You cannot send this for approval until the charge is paid or waived" },
+        errorMessage: { text: errors["rp-charge"] } if errors and errors["rp-charge"],
+        items: [
+          { value: "paid", text: "Yes", conditional: { html: paymentReference } },
+          { value: "waived", text: "No, the charge is waived", conditional: { html: waiverReason } }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

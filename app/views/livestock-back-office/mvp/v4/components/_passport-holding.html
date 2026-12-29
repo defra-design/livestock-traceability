@@ -1,0 +1,72 @@
+{# A holding's animals, in the reissue and replace passport services #}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import passportTag, animalTag %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
+      Select an animal
+    </h1>
+
+    {% if holdingTotal %}
+    <form action="{{ holdingHref }}" method="get" role="search" novalidate>
+      <div class="search-wrapper govuk-form-group">
+        <label class="govuk-label" for="search">Search by ear tag number</label>
+        <div class="search-input-wrapper">
+          <input type="search" value="{{ search }}" id="search" name="search" class="govuk-input" autocomplete="off" spellcheck="false">
+          <div class="search-input-submit-wrapper">
+            <button type="submit" class="search-submit">Search</button>
+          </div>
+        </div>
+      </div>
+    </form>
+    {% else %}
+    <p class="govuk-body">There are no animals on this holding.</p>
+    {% endif %}
+
+    {% if search %}
+    <p class="govuk-body" aria-live="polite">
+      {{ section.total }} {{ "animal matches" if section.total == 1 else "animals match" }} <strong>‘{{ search }}’</strong>
+    </p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="{{ holdingHref }}">Clear search</a>
+    </p>
+    {% endif %}
+  </div>
+</div>
+
+{% if section.total %}
+  <div class="moj-scrollable-pane govuk-!-margin-bottom-4">
+  <table class="govuk-table govuk-!-margin-bottom-0">
+    <caption class="govuk-table__caption govuk-visually-hidden">Animals on this holding</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Ear tag</th>
+        <th scope="col" class="govuk-table__header">Date of birth</th>
+        <th scope="col" class="govuk-table__header">Sex</th>
+        <th scope="col" class="govuk-table__header">Breed</th>
+        <th scope="col" class="govuk-table__header">Status</th>
+        <th scope="col" class="govuk-table__header">Passport</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for animal in section.items %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ base }}/animal/{{ animal.earTagNumber }}">{{ animal.earTagNumber }}</a></td>
+        <td class="govuk-table__cell app-table__cell--no-wrap">{{ animal.dateOfBirth | shortDateFormat }}</td>
+        <td class="govuk-table__cell">{{ animal.sex }}</td>
+        <td class="govuk-table__cell">{{ animal.breed.name }}</td>
+        <td class="govuk-table__cell">{{ animalTag(animal.status) }}</td>
+        <td class="govuk-table__cell">{{ passportTag(animal.administrativeStatus.passportStatus) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <p class="govuk-body">
+    {% if section.total == 1 %}Showing 1 result{% else %}Showing {{ section.from }} to {{ section.to }} of {{ section.total }} results{% endif %}
+  </p>
+  {% if section.pagination %}{{ govukPagination(section.pagination) }}{% endif %}
+{% endif %}

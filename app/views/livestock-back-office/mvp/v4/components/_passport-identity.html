@@ -1,0 +1,54 @@
+{# A check in the replace and cancel passport services. The page sets "prefix",
+   the start of its field names. #}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row, animalRows, passportRows %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "livestock-back-office/mvp/v4/passport-reissue/_error-summary.html" %}
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      Verify the animal’s identity
+    </h1>
+
+    {% set identityNotes %}
+    {{ govukTextarea({
+      id: prefix ~ "identity-notes", name: prefix ~ "identity-notes", rows: 3, value: answers.identityNotes,
+      label: { text: "What could you not verify?" },
+      errorMessage: { text: errors[prefix ~ "identity-notes"] } if errors and errors[prefix ~ "identity-notes"]
+    }) }}
+    {% endset %}
+
+    <form action="{{ formHref }}" method="post" novalidate>
+      <p class="govuk-body">Compare the details the keeper has given you with the record.</p>
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">Details on the record</h2>
+        </div>
+        <div class="govuk-summary-card__content">
+          <dl class="govuk-summary-list">
+            {{ animalRows(animal) }}
+            {{ passportRows(passport) }}
+          </dl>
+        </div>
+      </div>
+
+      {{ govukRadios({
+        idPrefix: prefix ~ "identity", name: prefix ~ "identity", value: answers.identity,
+        fieldset: { legend: { text: "Have you verified the animal’s identity?", classes: "govuk-fieldset__legend--m" } },
+        errorMessage: { text: errors[prefix ~ "identity"] } if errors and errors[prefix ~ "identity"],
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No", conditional: { html: identityNotes } }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>

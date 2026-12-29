@@ -1,0 +1,38 @@
+{% extends "./_layout.html" %}
+
+{% set pageName = "Application preview" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      Application preview
+    </h1>
+
+    <h2 class="govuk-heading-m">What will be issued</h2>
+    <div class="govuk-inset-text">
+      {% if verified %}
+      <p class="govuk-body"><strong>New passport</strong></p>
+      <p class="govuk-body">It will be sent to {{ holding.owner.name }}.</p>
+      {% else %}
+      <p class="govuk-body"><strong>Notice of registration (NOR)</strong></p>
+      <p class="govuk-body">A new passport cannot be issued because
+        {%- if application.identity == "no" %} the animal’s identity is not verified{% endif %}
+        {%- if application.identity == "no" and application.movements == "no" %} and{% endif %}
+        {%- if application.movements == "no" %} its full movement history cannot be traced{% endif %}. The animal cannot leave the holding without a movement licence.</p>
+      {% endif %}
+    </div>
+
+    <h2 class="govuk-heading-m">Your checks</h2>
+    {% set changeHref = applicationHref %}
+    {% include "./_application.html" %}
+
+    <form action="{{ applicationHref }}/check" method="post" novalidate>
+      {{ govukButton({ text: "Submit application", preventDoubleClick: true }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

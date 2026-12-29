@@ -1,0 +1,57 @@
+{% extends "./_layout.html" %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row, animalRows, passportRows %}
+
+{% set pageName = "Animal details" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
+      {{ animal.earTagNumber }}
+    </h1>
+
+    {% if sent and sent.status == "waiting" %}
+    <div class="govuk-inset-text">
+      <p class="govuk-body">A request to cancel this passport is waiting for approval. It was sent on {{ sent.sentAt }}.</p>
+      <p class="govuk-body"><a class="govuk-link" href="{{ animalHref }}/approve">Review this request as a team leader</a></p>
+    </div>
+    {% elif sent %}
+    <div class="govuk-inset-text">
+      <p class="govuk-body">This passport was cancelled on {{ sent.approvedAt }}. <a class="govuk-link" href="{{ animalHref }}/confirmation">View the receipt</a></p>
+      {% if application.completed %}
+      <p class="govuk-body">A {{ "new passport" if verified else "notice of registration" }} was issued on {{ application.completed.at }}. <a class="govuk-link" href="{{ applicationHref }}/confirmation">View the application receipt</a></p>
+      {% elif canApply %}
+      <p class="govuk-body"><a class="govuk-link" href="{{ applicationHref }}/needed">Start a new application</a></p>
+      {% endif %}
+    </div>
+    {% elif blocked %}
+    <div class="govuk-inset-text">
+      This passport cannot be cancelled because {{ blocked }}.
+    </div>
+    {% elif request.returned %}
+    <div class="govuk-inset-text">
+      {{ request.returned.by }} did not approve this request on {{ request.returned.at }}: {{ request.returned.reason }}
+    </div>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Animal details</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ animalRows(animal) }}
+      {{ row("Animal status", animal.status) }}
+    </dl>
+
+    <h2 class="govuk-heading-m">Passport</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Passport status", "Cancelled" if sent and sent.status == "approved" else passport.passportStatus) }}
+      {{ passportRows(passport) }}
+    </dl>
+
+    {% if not blocked and not sent %}
+    {{ govukButton({ text: "Continue", href: animalHref ~ ("/check" if request.returned else "/reason") }) }}
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

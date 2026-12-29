@@ -1,0 +1,51 @@
+{% extends "./_layout.html" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row, animalRows, passportRows %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Approve this request" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "livestock-back-office/mvp/v4/passport-reissue/_error-summary.html" %}
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      Approve this request
+    </h1>
+
+    <p class="govuk-body">Sent by {{ sent.sentBy.name }} on {{ sent.sentAt }}. You are reviewing it as {{ approver.name }}, {{ approver.role | lower }}.</p>
+
+    {% include "./_outcome.html" %}
+
+    <h2 class="govuk-heading-m">Checks made</h2>
+    {% include "./_request.html" %}
+
+    {% set returnReason %}
+    {{ govukTextarea({
+      id: "rp-return-reason", name: "rp-return-reason", rows: 3, value: answers.returnReason,
+      label: { text: "What needs to be changed?" },
+      errorMessage: { text: errors["rp-return-reason"] } if errors and errors["rp-return-reason"]
+    }) }}
+    {% endset %}
+
+    <form action="{{ animalHref }}/approve" method="post" novalidate>
+      {{ govukRadios({
+        idPrefix: "rp-approve", name: "rp-approve", value: answers.approve,
+        fieldset: { legend: { text: "Do you approve this request?", classes: "govuk-fieldset__legend--m" } },
+        errorMessage: { text: errors["rp-approve"] } if errors and errors["rp-approve"],
+        items: [
+          { value: "yes", text: "Yes, issue the " ~ ("replacement passport" if passes else "notice of registration") },
+          { value: "no", text: "No, return it to " ~ sent.sentBy.name, conditional: { html: returnReason } }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

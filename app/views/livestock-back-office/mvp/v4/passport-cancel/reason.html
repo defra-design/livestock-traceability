@@ -1,0 +1,32 @@
+{% extends "./_layout.html" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Why can this passport not be relied on?" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "livestock-back-office/mvp/v4/passport-reissue/_error-summary.html" %}
+
+    <form action="{{ formHref }}" method="post" novalidate>
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      {{ govukRadios({
+        idPrefix: "cp-reason", name: "cp-reason", value: answers.reason,
+        fieldset: { legend: { text: "Why can this passport not be relied on?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        errorMessage: { text: errors["cp-reason"] } if errors and errors["cp-reason"],
+        items: reasons
+      }) }}
+      {{ govukTextarea({
+        id: "cp-reason-notes", name: "cp-reason-notes", rows: 4, value: answers.reasonNotes,
+        label: { text: "What is the evidence for this?", classes: "govuk-label--m" },
+        hint: { text: "The approver will use this to make their decision" },
+        errorMessage: { text: errors["cp-reason-notes"] } if errors and errors["cp-reason-notes"]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "./_layout.html" %}
+{% from "./_macros.html" import row, animalRows, passportRows %}
+
+{% set pageName = "Animal details" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
+      {{ animal.earTagNumber }}
+    </h1>
+
+    {% if receipt %}
+    <div class="govuk-inset-text">
+      Version {{ receipt.version }} of this passport was issued on {{ receipt.sentAt }}. <a class="govuk-link" href="{{ animalHref }}/confirmation">View the receipt</a>
+    </div>
+    {% elif refusal %}
+    <div class="govuk-inset-text">
+      A request to reissue this passport was turned down on {{ refusal.sentAt }}. <a class="govuk-link" href="{{ animalHref }}/confirmation">View the receipt</a>
+    </div>
+    {% elif blocked %}
+    <div class="govuk-inset-text">
+      This passport cannot be reissued because {{ blocked }}.
+    </div>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Animal details</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ animalRows(animal) }}
+      {{ row("Animal status", animal.status) }}
+    </dl>
+
+    <h2 class="govuk-heading-m">Current passport</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Passport status", passport.passportStatus) }}
+      {{ passportRows(passport) }}
+    </dl>
+
+    {% if not blocked and not receipt %}
+    {{ govukButton({ text: "Continue", href: animalHref ~ "/reason" }) }}
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

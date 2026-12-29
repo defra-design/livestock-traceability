@@ -1,0 +1,37 @@
+{# A check in the replace and cancel passport services. The page sets "prefix",
+   the start of its field names. #}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "livestock-back-office/mvp/v4/passport-reissue/_macros.html" import row, animalRows, passportRows %}
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "livestock-back-office/mvp/v4/passport-reissue/_error-summary.html" %}
+
+    {% set movementNotes %}
+    {{ govukTextarea({
+      id: prefix ~ "movement-notes", name: prefix ~ "movement-notes", rows: 3, value: answers.movementNotes,
+      label: { text: "What is wrong or missing?" },
+      errorMessage: { text: errors[prefix ~ "movement-notes"] } if errors and errors[prefix ~ "movement-notes"]
+    }) }}
+    {% endset %}
+
+    <form action="{{ formHref }}" method="post" novalidate>
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      {{ govukRadios({
+        idPrefix: prefix ~ "movements", name: prefix ~ "movements", value: answers.movements,
+        fieldset: { legend: { text: "Can you trace the animal’s full movement history?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        errorMessage: { text: errors[prefix ~ "movements"] } if errors and errors[prefix ~ "movements"],
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No", conditional: { html: movementNotes } }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>

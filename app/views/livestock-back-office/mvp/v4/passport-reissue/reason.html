@@ -1,0 +1,41 @@
+{% extends "./_layout.html" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "./_macros.html" import row, animalRows, passportRows %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Why is another passport needed?" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "./_error-summary.html" %}
+
+    {% set otherReason %}
+    {{ govukInput({
+      id: "pr-other-reason", name: "pr-other-reason", value: answers.otherReason,
+      label: { text: "Reason" },
+      errorMessage: { text: errors["pr-other-reason"] } if errors and errors["pr-other-reason"]
+    }) }}
+    {% endset %}
+
+    {% set items = [] %}
+    {% for reason in reasons %}
+    {% set items = (items.push({ value: reason.value, text: reason.text, conditional: { html: otherReason } if reason.value == "other" }), items) %}
+    {% endfor %}
+
+    <form action="{{ formHref }}" method="post" novalidate>
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      {{ govukRadios({
+        idPrefix: "pr-reason", name: "pr-reason", value: answers.reason,
+        fieldset: { legend: { text: "Why is another passport needed?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        errorMessage: { text: errors["pr-reason"] } if errors and errors["pr-reason"],
+        items: items
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "./_layout.html" %}
+{% from "./_macros.html" import row %}
+
+{% set pageName = "Reissue preview" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      Reissue preview
+    </h1>
+
+    {% if not canSend %}
+    <div class="govuk-warning-text">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-visually-hidden">Warning</span>
+        This passport cannot be reissued because
+        {% if reissue.documentMatches == "no" %}the document does not match the record{% endif %}
+        {%- if reissue.documentMatches == "no" and reissue.historyCorrect == "no" %} and {% endif %}
+        {%- if reissue.historyCorrect == "no" %} the animal’s history is not complete and correct{% endif %}.
+      </strong>
+    </div>
+    {% if reissue.documentMatches == "no" %}
+    <p class="govuk-body">If the record is wrong, <a class="govuk-link" href="/livestock-back-office/mvp/v4/passport-amend/holding/{{ holding.id }}/animal/{{ animal.earTagNumber }}">amend the passport</a>.</p>
+    {% endif %}
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Your checks</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Reason", reason, animalHref ~ "/reason?from=check") }}
+      {{ row("Document provided", document, animalHref ~ "/document?from=check") }}
+      {{ row("Document matches the record", reissue.documentMatches | capitalize, animalHref ~ "/match?from=check#pr-matches", "whether the document matches the record") }}
+      {% if reissue.documentNotes %}{{ row("What does not match", reissue.documentNotes, animalHref ~ "/match?from=check#pr-document-notes") }}{% endif %}
+      {{ row("History complete and correct", reissue.historyCorrect | capitalize, animalHref ~ "/history?from=check#pr-history", "whether the history is complete and correct") }}
+      {% if reissue.historyNotes %}{{ row("What is wrong or missing", reissue.historyNotes, animalHref ~ "/history?from=check#pr-history-notes") }}{% endif %}
+    </dl>
+
+    {% if canSend %}
+    {% if issues | length %}
+    <div class="govuk-inset-text">
+      <p class="govuk-body">You said the history is correct, but the record shows:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        {% for issue in issues %}<li>{{ issue }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">New passport</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Version", newVersion ~ " (replaces version " ~ passport.passportVersion ~ ")") }}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Send to</dt>
+        <dd class="govuk-summary-list__value">{{ holding.owner.name }}{% set a = holding.owner.address %}{% for line in [a.addressLine1, a.addressLine2, a.town, a.county, a.postcode] %}{% if line %}<br>{{ line }}{% endif %}{% endfor %}</dd>
+      </div>
+    </dl>
+
+    {% endif %}
+
+    <form action="{{ animalHref }}/check" method="post" novalidate>
+      {{ govukButton({ text: "Reissue passport" if canSend else "Continue", preventDoubleClick: true }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

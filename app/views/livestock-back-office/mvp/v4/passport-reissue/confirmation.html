@@ -1,0 +1,68 @@
+{% extends "./_layout.html" %}
+{% from "./_macros.html" import row %}
+
+{% set pageName = "Reissue receipt" %}
+
+{# A passport that was reissued, or a request that was turned down #}
+{% set sent = receipt or refusal %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-notification-banner{% if receipt %} govuk-notification-banner--success{% endif %}" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">{{ "Success" if receipt else "Request completed" }}</h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        {% if receipt %}
+        <h3 class="govuk-notification-banner__heading">Passport reissued</h3>
+        <p class="govuk-body">Version {{ receipt.version }} will be sent to {{ receipt.sentTo.name }}. Version {{ receipt.previousVersion }} is no longer valid.</p>
+        {% else %}
+        <h3 class="govuk-notification-banner__heading">Passport not reissued</h3>
+        <p class="govuk-body">The request for another passport for {{ animal.earTagNumber }} has been turned down.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <span class="govuk-caption-l">{{ serviceTitle }}</span>
+    <h1 class="govuk-heading-l">Reissue receipt</h1>
+
+    <h2 class="govuk-heading-m">{{ "New passport" if receipt else "Request" }}</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Reference", sent.reference) }}
+      {{ row("Animal", animal.earTagNumber) }}
+      {{ row("Holding", holding.holdingName ~ " – " ~ holding.cph) }}
+      {% if receipt %}{{ row("Passport version", receipt.version) }}{% endif %}
+      {{ row("Reason for the request", sent.reason) }}
+      {{ row("Document provided", sent.document) }}
+      {{ row("Issued" if receipt else "Completed", sent.sentAt) }}
+    </dl>
+
+    {% if not receipt %}
+    <h2 class="govuk-heading-m">What was found</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {% for finding in sent.findings %}{{ row(finding.text, finding.notes) }}{% endfor %}
+    </dl>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">We will email {{ sent.sentTo.name }} at {{ sent.sentTo.email }} to explain why the passport has not been reissued.</p>
+    <p class="govuk-body govuk-!-margin-bottom-8">They can ask again if they have the correct information or another document.</p>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">{{ "Issued by" if receipt else "Completed by" }}</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      {{ row("Name", sent.sentBy.name) }}
+      {{ row("Staff ID", sent.sentBy.staffId) }}
+      {{ row("Team", sent.sentBy.team) }}
+      {{ row("Email", sent.sentBy.email) }}
+    </dl>
+
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Return to the homepage", href: "/livestock-back-office/mvp/v4/" }) }}
+      {{ govukButton({ text: "Reissue another passport", href: base ~ "/search", classes: "govuk-button--secondary" }) }}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

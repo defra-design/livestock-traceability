@@ -1,0 +1,8 @@
+{% extends "./_layout.html" %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Can you trace the animal’s full movement history?" %}
+{% set prefix = "rp-" %}
+
+{% block content %}
+{% include "livestock-back-office/mvp/v4/components/_passport-movements.html" %}
+{% endblock %}

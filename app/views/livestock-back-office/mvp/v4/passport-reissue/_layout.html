@@ -1,0 +1,20 @@
+{% extends "layouts/main-backoffice.html" %}
+
+{# Shared by the reissue a cattle passport pages. The first page sets its own
+   Back link; the others use backHref from the route. #}
+
+{% set serviceTitle = "Reissue a cattle passport" %}
+{% set base = "/livestock-back-office/mvp/v4/passport-reissue" %}
+
+{% block header %}
+  {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
+{% endblock %}
+
+{% block beforeContent %}
+  {% if backHref %}
+  {{ govukBackLink({
+    text: "Back",
+    href: backHref
+  }) }}
+  {% endif %}
+{% endblock %}
