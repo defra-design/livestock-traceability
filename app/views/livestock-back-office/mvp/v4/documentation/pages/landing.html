@@ -1,0 +1,58 @@
+{% extends "livestock-back-office/mvp/v4/documentation/_layout.html" %}
+{% from "livestock-back-office/mvp/v4/documentation/_macros.html" import example, say %}
+
+{% block docsContent %}
+<p class="govuk-body-l">Help for back office staff who support keepers and agents. Find out how each service works, what users see on screen and how to help them.</p>
+
+<ul class="card-group">
+  <li class="card-group__item">
+    <div class="card card--clickable">
+      <h2 class="govuk-heading-s card__heading govuk-!-margin-bottom-0">
+        <a class="govuk-link card__link govuk-link--no-visited-state" href="{{ docsBase }}/introduction">Getting started</a>
+      </h2>
+      {# <p class="govuk-body card__description">Taking a call, confirming who is calling, and how keepers create a GOV.UK One Login, register for a Defra account and sign in.</p> #}
+    </div>
+  </li>
+  <li class="card-group__item">
+    <div class="card card--clickable">
+      <h2 class="govuk-heading-s card__heading govuk-!-margin-bottom-0">
+        <a class="govuk-link card__link govuk-link--no-visited-state" href="{{ docsBase }}/register-a-cattle-birth">Register a cattle birth</a>
+      </h2>
+      {# <p class="govuk-body card__description">Every screen the keeper sees, in order, from their holding overview to the confirmation page.</p> #}
+    </div>
+  </li>
+  <li class="card-group__item">
+    <div class="card card--clickable">
+      <h2 class="govuk-heading-s card__heading govuk-!-margin-bottom-0">
+        <a class="govuk-link card__link govuk-link--no-visited-state" href="{{ docsBase }}/report-a-cattle-on-movement">Report a cattle on-movement</a>
+      </h2>
+      {# <p class="govuk-body card__description">Every screen the keeper sees when reporting cattle moving on to their holding, in order, from their holding overview to the confirmation page.</p> #}
+    </div>
+  </li>
+  <li class="card-group__item">
+    <div class="card card--clickable">
+      <h2 class="govuk-heading-s card__heading govuk-!-margin-bottom-0">
+        <a class="govuk-link card__link govuk-link--no-visited-state" href="{{ docsBase }}/report-a-cattle-off-movement">Report a cattle off-movement</a>
+      </h2>
+      {# <p class="govuk-body card__description">Every screen the keeper sees when reporting cattle moving off their holding, in order, from their holding overview to the confirmation page.</p> #}
+    </div>
+  </li>
+  <li class="card-group__item">
+    <div class="card card--clickable">
+      <h2 class="govuk-heading-s card__heading govuk-!-margin-bottom-0">
+        <a class="govuk-link card__link govuk-link--no-visited-state" href="{{ docsBase }}/report-a-cattle-death">Report a cattle death</a>
+      </h2>
+      {# <p class="govuk-body card__description">Every screen the keeper sees when reporting a death, in order, from their holding overview to the confirmation page.</p> #}
+    </div>
+  </li>
+</ul>
+
+{# What to say hidden for now – not deleted
+{% call example("What to say box") %}
+{{ say("This is how suggested words for the caller appear in this guide.") }}
+{% endcall %}
+
+<p class="govuk-body">Suggested words are a guide, not a script. Use your own words if they suit the caller better.</p>
+#}
+
+{% endblock %}

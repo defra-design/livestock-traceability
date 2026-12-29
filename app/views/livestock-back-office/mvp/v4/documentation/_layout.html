@@ -12,7 +12,7 @@ app/routes/back-office/mvp-v4/documentation.js.
 {# Header and main run the full width of the window #}
 {% set bodyClasses = "app-docs-layout" %}
 {% set containerClasses = "app-docs-full-width" %}
-{% set pageName = page.title ~ " – Documentation and guidance" %}
+{% set pageName = (page.title ~ " – " if page.path else "") ~ "Documentation and guidance" %}
 
 {% block header %}
   {% include "livestock-back-office/mvp/v4/components/_navigation.html" %}
@@ -238,6 +238,20 @@ app/routes/back-office/mvp-v4/documentation.js.
     /* Accordions open one section at a time: no Show all sections control */
     .app-docs-accordion .govuk-accordion__controls {
       display: none;
+    }
+
+    /* Three cards to a row, or fewer when there is less room beside the sidebar */
+    .app-docs__content .card-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      column-gap: 30px;
+    }
+
+    /* The whole card can be clicked, not only its heading */
+    .app-docs__content .card__link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
     }
 
     .app-docs__pagination {

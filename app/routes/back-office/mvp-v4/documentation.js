@@ -8,6 +8,10 @@ const router = govukPrototypeKit.requests.setupRouter()
 const BASE = '/livestock-back-office/mvp/v4/documentation'
 const VIEWS = 'livestock-back-office/mvp/v4/documentation/pages'
 
+// The first page of the portal, at BASE. It introduces every section, so it is
+// not in one itself or in the sidebar.
+const LANDING = { path: '', template: 'landing', title: 'Documentation and guidance', section: 'Documentation and guidance' }
+
 // Sidebar sections and their pages, in reading order. Each page has a
 // template at documentation/pages/<path>.html. A section with a path is a
 // journey: its pages live under that path, its first page (no slug) is the
@@ -44,7 +48,7 @@ const SECTIONS = [
   {
     title: 'Getting started',
     pages: [
-      { slug: 'introduction', title: 'Introduction' },
+      { slug: 'introduction', title: 'Getting started', navTitle: 'Introduction' },
       { slug: 'taking-a-call', title: 'Taking a call' },
       { slug: 'confirming-identity', title: 'Confirming who is calling' },
       // Authentication: how keepers get the accounts they need before they
@@ -167,7 +171,7 @@ function sameSection(other, page) {
 }
 
 router.get(BASE, (req, res) => {
-  res.redirect(`${BASE}/${PAGES[0].path}`)
+  res.render(`${VIEWS}/${LANDING.template}`, { docsBase: BASE, sections: SECTIONS, page: LANDING })
 })
 
 router.get(`${BASE}/:slug/:child?`, (req, res, next) => {
