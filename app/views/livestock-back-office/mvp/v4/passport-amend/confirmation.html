@@ -11,6 +11,16 @@
 </div>
 {% endmacro %}
 
+{% macro changeRow(change) %}
+<div class="govuk-summary-list__row">
+  <dt class="govuk-summary-list__key">{{ change.text }}</dt>
+  <dd class="govuk-summary-list__value">
+    {{ change.current }} to {{ change.updated }}
+    <div class="govuk-hint govuk-!-margin-bottom-0">Evidence provided: {{ change.evidence | join(", ") }}</div>
+  </dd>
+</div>
+{% endmacro %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
@@ -36,20 +46,19 @@
       {{ row("Reference", receipt.reference) }}
       {{ row("Animal", animal.earTagNumber) }}
       {{ row("Holding", holding.holdingName ~ " – " ~ holding.cph) }}
-      {{ row("Evidence provided", receipt.evidence | join(", ")) }}
       {{ row("Sent", receipt.sentAt) }}
     </dl>
 
     <h2 class="govuk-heading-m">Changes sent for validation</h2>
     <dl class="govuk-summary-list govuk-!-margin-bottom-8">
-      {% for change in receipt.changes %}{{ row(change.text, change.current ~ " to " ~ change.updated) }}{% endfor %}
+      {% for change in receipt.changes %}{{ changeRow(change) }}{% endfor %}
     </dl>
 
     {% if receipt.notSent | length %}
     <h2 class="govuk-heading-m">Changes not sent</h2>
-    <p class="govuk-body">The evidence did not support these changes.</p>
+    <p class="govuk-body">These changes were rejected.</p>
     <dl class="govuk-summary-list govuk-!-margin-bottom-8">
-      {% for change in receipt.notSent %}{{ row(change.text, change.current ~ " to " ~ change.updated) }}{% endfor %}
+      {% for change in receipt.notSent %}{{ changeRow(change) }}{% endfor %}
     </dl>
     {% endif %}
 

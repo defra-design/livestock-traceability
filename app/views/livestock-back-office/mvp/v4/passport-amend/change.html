@@ -1,0 +1,176 @@
+{% extends "./_layout.html" %}
+{% from "livestock-back-office/mvp/v4/birth-registration/amend-draft/_breeds.html" import breeds %}
+
+{% set pageName = ("Error: " if errors else "") ~ "Change " ~ (field.text | lower) %}
+
+{% block head %}
+  {{ super() }}
+  {% if field.type == "breed" %}
+  <link href="https://unpkg.com/accessible-autocomplete/dist/accessible-autocomplete.min.css" rel="stylesheet" media="all" />
+  <style>
+    .autocomplete__wrapper {
+      max-width: 20.5em;
+    }
+    .autocomplete__hint,
+    .autocomplete__input,
+    .autocomplete__option {
+      font-size: 1.1875rem;
+      font-weight: normal !important;
+    }
+    .govuk-form-group--error .autocomplete__input {
+      border-color: #d4351c;
+    }
+    .autocomplete__option strong {
+      font-weight: normal;
+    }
+  </style>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% include "./_error-summary.html" %}
+
+    <h1 class="govuk-heading-l">
+      <span class="govuk-caption-l">{{ animal.earTagNumber }} – {{ holding.cph }}</span>
+      Change {{ field.text | lower }}
+    </h1>
+
+    <form action="{{ formHref }}" method="post" novalidate>
+      {% set id = "pa-value" %}
+      {% set error = errors[id] if errors %}
+      {% set describedBy = id ~ "-hint" ~ (" " ~ id ~ "-error" if error else "") %}
+
+      {% set hintAndError %}
+      <div id="{{ id }}-hint" class="govuk-hint">
+        On the passport now: {{ current }}
+      </div>
+      {% if error %}
+      <p id="{{ id }}-error" class="govuk-error-message">
+        <span class="govuk-visually-hidden">Error:</span> {{ error }}
+      </p>
+      {% endif %}
+      {% endset %}
+
+      {% if field.type == "sex" %}
+      <div class="govuk-form-group {% if error %}govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset" aria-describedby="{{ describedBy }}">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">Correct {{ field.text | lower }}</legend>
+          {{ hintAndError | safe }}
+          <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+            {% for option in ["Male", "Female"] %}
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="{{ id }}{{ "-2" if not loop.first }}" name="{{ id }}" type="radio" value="{{ option }}" {% if answers.value == option %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="{{ id }}{{ "-2" if not loop.first }}">{{ option }}</label>
+            </div>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </div>
+
+      {% else %}
+      <div {% if field.type == "date" %}class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}"{% endif %}>
+        <div class="govuk-form-group {% if error %}govuk-form-group--error{% endif %}">
+          <label class="govuk-label govuk-label--m" for="{{ id }}">Correct {{ field.text | lower }}</label>
+          {{ hintAndError | safe }}
+          {% if field.type == "breed" %}
+          <select class="govuk-select" id="{{ id }}" name="{{ id }}" aria-describedby="{{ describedBy }}">
+            <option value=""></option>
+            {% for breed in breeds %}
+            {% set breedValue = breed.description ~ " (" ~ breed.code ~ ")" %}
+            <option value="{{ breedValue }}" {% if answers.value == breedValue %}selected{% endif %}>{{ breedValue }}</option>
+            {% endfor %}
+          </select>
+          {% elif field.type == "date" %}
+          <input class="govuk-input moj-js-datepicker-input {% if error %}govuk-input--error{% endif %}" id="{{ id }}" name="{{ id }}" type="text" aria-describedby="{{ describedBy }}" autocomplete="off" value="{{ answers.value }}">
+          {% else %}
+          <input class="govuk-input govuk-input--width-20 {% if error %}govuk-input--error{% endif %}" id="{{ id }}" name="{{ id }}" type="text" aria-describedby="{{ describedBy }}" spellcheck="false" autocomplete="off" value="{{ answers.value }}">
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% set error = errors["pa-evidence"] if errors %}
+      <div class="govuk-form-group {% if error %}govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset" aria-describedby="pa-evidence-hint{% if error %} pa-evidence-error{% endif %}">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+            What evidence has the keeper provided?
+          </legend>
+          <div id="pa-evidence-hint" class="govuk-hint">Select all that apply</div>
+          {% if error %}
+          <p id="pa-evidence-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ error }}
+          </p>
+          {% endif %}
+          <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+            {% for option in options %}
+            {% set id = "pa-evidence" if loop.first else "pa-evidence-" ~ loop.index %}
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="{{ id }}" name="pa-evidence" type="checkbox" value="{{ option.value }}" {% if option.checked %}checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="{{ id }}">{{ option.text }}</label>
+            </div>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </div>
+
+      {% set error = errors["pa-decision"] if errors %}
+      <div class="govuk-form-group {% if error %}govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset" {% if error %}aria-describedby="pa-decision-error"{% endif %}>
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">Decision</legend>
+          {% if error %}
+          <p id="pa-decision-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ error }}
+          </p>
+          {% endif %}
+          <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="pa-decision" name="pa-decision" type="radio" value="yes" {% if answers.decision == "yes" %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="pa-decision">Accepted</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="pa-decision-2" name="pa-decision" type="radio" value="no" {% if answers.decision == "no" %}checked{% endif %}>
+              <label class="govuk-label govuk-radios__label" for="pa-decision-2">Rejected</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      {% set error = errors["pa-notes"] if errors %}
+      <div class="govuk-form-group {% if error %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="pa-notes">Notes on your assessment</label>
+        <div id="pa-notes-hint" class="govuk-hint">
+          If you reject this change, explain why
+        </div>
+        {% if error %}
+        <p id="pa-notes-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ error }}
+        </p>
+        {% endif %}
+        <textarea class="govuk-textarea {% if error %}govuk-textarea--error{% endif %}" id="pa-notes" name="pa-notes" rows="5" aria-describedby="pa-notes-hint{% if error %} pa-notes-error{% endif %}">{{ answers.notes }}</textarea>
+      </div>
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Continue" }) }}
+        {% if canRemove %}
+        {{ govukButton({ text: "Remove this change", name: "pa-remove", value: "yes", classes: "govuk-button--secondary" }) }}
+        {% endif %}
+      </div>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+  {% if field.type == "breed" %}
+  {% include "mvp-front-office/v7/partials/enhance-autocomplete.html" %}
+  <script>
+    enhanceWithDescription('pa-value')
+  </script>
+  {% endif %}
+{% endblock %}

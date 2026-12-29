@@ -2,11 +2,9 @@ const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
 // Amend an existing passport: find a holding, choose one of its animals, then
-//   details     the animal and its passport
-//   choose      which information needs to be amended
-//   new-details the correct information
-//   evidence    whether the evidence supports each change
-//   check       check answers, then send for validation
+//   details       the animal and its passport, with a Change link for each field
+//   change/:field the correct information and the evidence for it, then back
+//   check         check answers, then send for validation
 // Nothing is changed on the animal's record: the amendment is kept in the
 // session, as one object, until the service is started again.
 const BASE = '/livestock-back-office/mvp/v4/passport-amend'
@@ -108,36 +106,28 @@ function valueError(field, value, animal) {
 }
 
 /* The amendment in progress:
-   { earTag, fields: [ids], values: {id: value}, evidence: [values],
-     decisions: {id: 'yes' or 'no'}, notes } */
+   { earTag, changes: {id: { value, evidence: [values], decision: 'yes' or 'no', notes }} } */
 
 function amendmentFor(data, animal) {
   const amendment = data['v4-pa']
-  return amendment && amendment.earTag === animal.earTagNumber ? amendment : null
+  return amendment && amendment.changes && amendment.earTag === animal.earTagNumber ? amendment : { earTag: animal.earTagNumber, changes: {} }
 }
 
-const chosenFields = amendment => FIELDS.filter(field => amendment.fields.includes(field.id))
+const evidenceText = values => EVIDENCE.filter(option => values.includes(option.value)).map(option => option.text)
 
-// The first page that still needs an answer
-function nextPage(amendment) {
-  if (!amendment) return 'choose'
-  if (amendment.fields.some(id => !amendment.values[id])) return 'new-details'
-  if (!amendment.evidence.length || amendment.fields.some(id => !amendment.decisions[id])) return 'evidence'
-  return 'check'
-}
-
-const PAGES = ['choose', 'new-details', 'evidence', 'check']
-
-// Each chosen piece of information, for the pages that list them
-const changesFor = (amendment, animal) => chosenFields(amendment).map(field => ({
-  id: field.id,
-  text: field.text,
-  type: field.type,
-  current: display(field, field.current(animal)),
-  value: amendment.values[field.id],
-  updated: display(field, amendment.values[field.id]),
-  decision: amendment.decisions[field.id]
-}))
+// Each change made so far, for the pages that list them
+const changesFor = (amendment, animal) => FIELDS.filter(field => amendment.changes[field.id]).map(field => {
+  const change = amendment.changes[field.id]
+  return {
+    id: field.id,
+    text: field.text,
+    current: display(field, field.current(animal)),
+    updated: display(field, change.value),
+    evidence: evidenceText(change.evidence),
+    decision: change.decision,
+    notes: change.notes
+  }
+})
 
 // Answers are posted with a "pa-" name. The kit also saves them to the
 // session, so they are removed to leave only the amendment.
@@ -227,15 +217,34 @@ router.use(`${BASE}/holding/:holdingId/animal/:earTag`, (req, res, next) => {
 
 const ANIMAL = `${BASE}/holding/:holdingId/animal/:earTag`
 
-router.get(ANIMAL, (req, res) => {
-  const { animal, holdingHref } = res.locals
+function renderDetails(req, res, errors) {
+  const { animal, holdingHref, amendment, canAmend } = res.locals
   const list = req.session.data['v4-pa-list'] || ''
+  const changes = changesFor(amendment, animal)
   res.render(`${VIEWS}/details`, {
+    errors,
     rows: FIELDS
-      .filter(field => field.id !== 'surrogate-dam' || field.current(animal))
-      .map(field => ({ key: field.text, value: display(field, field.current(animal)) })),
+      // Without a surrogate dam the row is only needed to add one
+      .filter(field => field.id !== 'surrogate-dam' || field.current(animal) || canAmend)
+      .map(field => ({
+        id: field.id,
+        text: field.text,
+        current: display(field, field.current(animal)),
+        change: canAmend ? changes.find(change => change.id === field.id) : undefined
+      })),
     backHref: list.split('?')[0] === holdingHref ? list : holdingHref
   })
+}
+
+router.get(ANIMAL, (req, res) => renderDetails(req, res))
+
+router.post(ANIMAL, (req, res) => {
+  const { amendment, animalHref, canAmend } = res.locals
+  if (!canAmend) return res.redirect(animalHref)
+  if (!Object.keys(amendment.changes).length) {
+    return renderDetails(req, res, { [`change-${FIELDS[0].id}`]: 'Change the information that needs to be amended before you continue' })
+  }
+  res.redirect(`${animalHref}/check`)
 })
 
 router.get(`${ANIMAL}/confirmation`, (req, res) => {
@@ -243,133 +252,91 @@ router.get(`${ANIMAL}/confirmation`, (req, res) => {
   res.render(`${VIEWS}/confirmation`)
 })
 
-// The question pages open only once the ones before them are answered
-PAGES.forEach((page, index) => {
-  router.all(`${ANIMAL}/${page}`, (req, res, next) => {
-    const { animalHref, amendment, canAmend } = res.locals
-    if (!canAmend) return res.redirect(animalHref)
-    if (index > PAGES.indexOf(nextPage(amendment))) return res.redirect(`${animalHref}/${nextPage(amendment)}`)
-    // From a Change link on the check page, Back returns there
-    res.locals.backHref = req.query.from === 'check'
-      ? `${animalHref}/check`
-      : animalHref + (index ? `/${PAGES[index - 1]}` : '')
-    res.locals.formHref = `${animalHref}/${page}${req.query.from === 'check' ? '?from=check' : ''}`
-    next()
-  })
+/* Changing one field */
+
+router.use(`${ANIMAL}/change/:fieldId`, (req, res, next) => {
+  const { animalHref, canAmend } = res.locals
+  const field = FIELDS.find(({ id }) => id === req.params.fieldId)
+  if (!canAmend || !field) return res.redirect(animalHref)
+  const fromCheck = req.query.from === 'check'
+  res.locals.field = field
+  // Back and Continue return to the page the Change link was on
+  res.locals.backHref = fromCheck ? `${animalHref}/check` : animalHref
+  res.locals.formHref = `${animalHref}/change/${field.id}${fromCheck ? '?from=check' : ''}`
+  next()
 })
 
-function renderChoose(res, selected, errors) {
-  const { animal } = res.locals
-  res.render(`${VIEWS}/choose`, {
-    errors,
-    options: FIELDS.map(field => ({
-      value: field.id,
-      text: field.text,
-      hint: display(field, field.current(animal)),
-      checked: selected.includes(field.id)
-    }))
-  })
-}
-
-router.get(`${ANIMAL}/choose`, (req, res) => {
-  renderChoose(res, res.locals.amendment ? res.locals.amendment.fields : [])
-})
-
-router.post(`${ANIMAL}/choose`, (req, res) => {
-  const { animal, animalHref } = res.locals
-  const chosen = postedList(req, 'pa-fields')
-  const fields = FIELDS.map(field => field.id).filter(id => chosen.includes(id))
-  if (!fields.length) {
-    return renderChoose(res, [], { 'pa-fields': 'Select the information that needs to be amended' })
-  }
-  // Keep the answers for anything still chosen
-  const previous = res.locals.amendment || { values: {}, evidence: [], decisions: {}, notes: '' }
-  const keep = answers => Object.fromEntries(Object.entries(answers).filter(([id]) => fields.includes(id)))
-  const amendment = { ...previous, earTag: animal.earTagNumber, fields, values: keep(previous.values), decisions: keep(previous.decisions) }
-  req.session.data['v4-pa'] = amendment
-  res.redirect(`${animalHref}/${nextPage(amendment)}`)
-})
-
-router.get(`${ANIMAL}/new-details`, (req, res) => {
-  res.render(`${VIEWS}/new-details`, { changes: changesFor(res.locals.amendment, res.locals.animal), maxDate: maxDate() })
-})
-
-function maxDate() {
+function renderChange(res, answers, errors) {
+  const { animal, field, amendment } = res.locals
   const today = new Date()
-  return `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`
+  res.render(`${VIEWS}/change`, {
+    errors,
+    answers,
+    current: display(field, field.current(animal)),
+    options: EVIDENCE.map(option => ({ ...option, checked: answers.evidence.includes(option.value) })),
+    canRemove: Boolean(amendment.changes[field.id]),
+    maxDate: `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`
+  })
 }
 
-router.post(`${ANIMAL}/new-details`, (req, res) => {
-  const { amendment, animal, animalHref } = res.locals
-  const values = {}
-  const errors = {}
-  chosenFields(amendment).forEach(field => {
-    const value = posted(req, `pa-${field.id}`)
-    values[field.id] = field.type === 'ear-tag' ? normaliseTag(value) : value
-    // 05/03/2026 and 5/3/2026 are the same date
-    if (field.type === 'date' && realDate(value)) values[field.id] = value.split('/').map(Number).join('/')
-    const error = valueError(field, values[field.id], animal)
-    if (error) errors[`pa-${field.id}`] = error
-  })
-  if (Object.keys(errors).length) {
-    const changes = changesFor({ ...amendment, values }, animal)
-    return res.render(`${VIEWS}/new-details`, { changes, errors, maxDate: maxDate() })
-  }
-  // The evidence has to be assessed again for an answer that is now different
-  amendment.fields
-    .filter(id => values[id] !== amendment.values[id])
-    .forEach(id => delete amendment.decisions[id])
-  amendment.values = values
-  res.redirect(`${animalHref}/${nextPage(amendment)}`)
+router.get(`${ANIMAL}/change/:fieldId`, (req, res) => {
+  const { amendment, field } = res.locals
+  renderChange(res, amendment.changes[field.id] || { value: '', evidence: [], decision: '', notes: '' })
 })
 
-function renderEvidence(res, answers, errors) {
-  res.render(`${VIEWS}/evidence`, {
-    errors,
-    notes: answers.notes,
-    changes: changesFor(answers, res.locals.animal),
-    options: EVIDENCE.map(option => ({ ...option, checked: answers.evidence.includes(option.value) }))
-  })
-}
+router.post(`${ANIMAL}/change/:fieldId`, (req, res) => {
+  const { amendment, animal, animalHref, backHref, field } = res.locals
+  const { [field.id]: previous, ...others } = amendment.changes
 
-router.get(`${ANIMAL}/evidence`, (req, res) => renderEvidence(res, res.locals.amendment))
+  if (posted(req, 'pa-remove')) {
+    req.session.data['v4-pa'] = { ...amendment, changes: others }
+    // Nothing is left to check once the last change is removed
+    return res.redirect(Object.keys(others).length ? backHref : animalHref)
+  }
 
-router.post(`${ANIMAL}/evidence`, (req, res) => {
-  const { amendment, animalHref } = res.locals
+  let value = posted(req, 'pa-value')
+  if (field.type === 'ear-tag') value = normaliseTag(value)
+  // 05/03/2026 and 5/3/2026 are the same date
+  if (field.type === 'date' && realDate(value)) value = value.split('/').map(Number).join('/')
   const chosen = postedList(req, 'pa-evidence')
+  const decision = posted(req, 'pa-decision')
   const answers = {
-    evidence: EVIDENCE.map(option => option.value).filter(value => chosen.includes(value)),
-    decisions: {},
+    value,
+    evidence: EVIDENCE.map(option => option.value).filter(option => chosen.includes(option)),
+    decision: ['yes', 'no'].includes(decision) ? decision : '',
     notes: posted(req, 'pa-notes')
   }
+
   const errors = {}
-  if (!answers.evidence.length) errors['pa-evidence'] = 'Select the evidence you have assessed'
-  chosenFields(amendment).forEach(field => {
-    const decision = posted(req, `pa-decision-${field.id}`)
-    if (['yes', 'no'].includes(decision)) answers.decisions[field.id] = decision
-    else errors[`pa-decision-${field.id}`] = `Select yes if the evidence supports the change to ${lowerFirst(field.text)}`
-  })
-  if (Object.values(answers.decisions).includes('no') && !answers.notes) {
-    errors['pa-notes'] = 'Enter why the evidence does not support the change'
-  }
-  if (Object.keys(errors).length) return renderEvidence(res, { ...amendment, ...answers }, errors)
-  Object.assign(amendment, answers)
-  res.redirect(`${animalHref}/check`)
+  const wrongValue = valueError(field, value, animal)
+  if (wrongValue) errors['pa-value'] = wrongValue
+  if (!answers.evidence.length) errors['pa-evidence'] = 'Select the evidence the keeper has provided'
+  if (!answers.decision) errors['pa-decision'] = 'Select whether this change is accepted or rejected'
+  if (answers.decision === 'no' && !answers.notes) errors['pa-notes'] = 'Enter why you rejected this change'
+  if (Object.keys(errors).length) return renderChange(res, answers, errors)
+
+  req.session.data['v4-pa'] = { ...amendment, changes: { ...others, [field.id]: answers } }
+  res.redirect(backHref)
 })
 
-const evidenceText = amendment => EVIDENCE.filter(option => amendment.evidence.includes(option.value)).map(option => option.text)
+/* Check and send */
+
+router.all(`${ANIMAL}/check`, (req, res, next) => {
+  const { amendment, animalHref, canAmend } = res.locals
+  if (!canAmend || !Object.keys(amendment.changes).length) return res.redirect(animalHref)
+  res.locals.backHref = animalHref
+  next()
+})
 
 router.get(`${ANIMAL}/check`, (req, res) => {
-  const { amendment, animal } = res.locals
-  const changes = changesFor(amendment, animal)
+  const changes = changesFor(res.locals.amendment, res.locals.animal)
   res.render(`${VIEWS}/check`, {
     changes,
-    supportedCount: changes.filter(change => change.decision === 'yes').length,
-    evidence: evidenceText(amendment)
+    supportedCount: changes.filter(change => change.decision === 'yes').length
   })
 })
 
-// Send for validation. Only the changes the evidence supports go forward.
+// Send for validation. Only accepted changes (decision 'yes') go forward.
 router.post(`${ANIMAL}/check`, (req, res) => {
   const { amendment, animal, animalHref } = res.locals
   const data = req.session.data
@@ -384,8 +351,7 @@ router.post(`${ANIMAL}/check`, (req, res) => {
       sentAt: formatDateTime(now),
       sentBy: SIGNED_IN_STAFF,
       changes: supported,
-      notSent: changes.filter(change => change.decision === 'no'),
-      evidence: evidenceText(amendment)
+      notSent: changes.filter(change => change.decision === 'no')
     }
   }
   delete data['v4-pa']
