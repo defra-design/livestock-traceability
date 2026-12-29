@@ -4,7 +4,7 @@
     <li class="moj-sub-navigation__item">
         <a class="moj-sub-navigation__link"
            {% if currentTab == 'overview' %}aria-current="page"{% endif %}
-           href="/{{ baseURL }}/holdings/{{ holding.id }}/overview{{ contextQuery }}"
+           href="{{ tabHref('/' ~ baseURL ~ '/holdings/' ~ holding.id ~ '/overview') }}"
         >
             Overview
         </a>
@@ -13,22 +13,20 @@
     <li class="moj-sub-navigation__item">
         <a class="moj-sub-navigation__link"
            {% if currentTab=='details' %}aria-current="page"{% endif %}
-           href="/{{ baseURL }}/holdings/{{ holding.id }}{{ contextQuery }}"
+           href="{{ tabHref('/' ~ baseURL ~ '/holdings/' ~ holding.id) }}"
         >
             Holding details
         </a>
     </li>
 
     <li class="moj-sub-navigation__item">
-        <a
-                class="moj-sub-navigation__link"
-                {% if currentTab == 'records' %}aria-current="page"{% endif %}
-                href="/{{ baseURL }}/holdings/{{ holding.id }}/cattle-register{{ contextQuery }}"
+        <a class="moj-sub-navigation__link"
+           {% if currentTab == 'activity' %}aria-current="page"{% endif %}
+           href="{{ tabHref('/' ~ baseURL ~ '/holdings/' ~ holding.id ~ '/activity-history') }}"
         >
-            Animals on holding
+            Activity history
         </a>
     </li>
-
 
 </ul>
         </nav>

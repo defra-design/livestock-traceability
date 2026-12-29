@@ -1,0 +1,5977 @@
+{
+  "recordCount": 323,
+  "events": [
+    {
+      "id": "evt_2139",
+      "animal_id": "UK778899101002",
+      "event_type": "birth",
+      "event_date": "18-04-2014",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/067/0169",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "22-04-2014",
+          "batch_id": "batch_2014_2139",
+          "defra_reference": "REG-2014-2139"
+        }
+      }
+    },
+    {
+      "id": "evt_2138",
+      "animal_id": "UK778899701001",
+      "event_type": "birth",
+      "event_date": "28-04-2014",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/067/0169",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "07-05-2014",
+          "batch_id": "batch_2014_2138",
+          "defra_reference": "REG-2014-2138"
+        }
+      }
+    },
+    {
+      "id": "evt_2126",
+      "animal_id": "UK901234101002",
+      "event_type": "birth",
+      "event_date": "25-09-2014",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "38/360/0254",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "04-10-2014",
+          "batch_id": "batch_2014_2126",
+          "defra_reference": "REG-2014-2126"
+        }
+      }
+    },
+    {
+      "id": "evt_2125",
+      "animal_id": "UK901234701001",
+      "event_type": "birth",
+      "event_date": "02-12-2014",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "38/360/0254",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "20-12-2014",
+          "batch_id": "batch_2014_2125",
+          "defra_reference": "REG-2014-2125"
+        }
+      }
+    },
+    {
+      "id": "evt_2116",
+      "animal_id": "UK345678101002",
+      "event_type": "birth",
+      "event_date": "09-04-2016",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "24/004/0158",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "15-04-2016",
+          "batch_id": "batch_2016_2116",
+          "defra_reference": "REG-2016-2116"
+        }
+      }
+    },
+    {
+      "id": "evt_2115",
+      "animal_id": "UK345678701001",
+      "event_type": "birth",
+      "event_date": "13-04-2016",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "24/004/0158",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "02-05-2016",
+          "batch_id": "batch_2016_2115",
+          "defra_reference": "REG-2016-2115"
+        }
+      }
+    },
+    {
+      "id": "evt_2132",
+      "animal_id": "UK334455701001",
+      "event_type": "birth",
+      "event_date": "09-08-2016",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/138/0094",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "25-08-2016",
+          "batch_id": "batch_2016_2132",
+          "defra_reference": "REG-2016-2132"
+        }
+      }
+    },
+    {
+      "id": "evt_2084",
+      "animal_id": "UK234567900014",
+      "event_type": "birth",
+      "event_date": "20-09-2016",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "14/185/0122",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "05-10-2016",
+          "batch_id": "batch_2016_2084",
+          "defra_reference": "REG-2016-2084"
+        }
+      }
+    },
+    {
+      "id": "evt_2082",
+      "animal_id": "UK654322301011",
+      "event_type": "birth",
+      "event_date": "09-10-2016",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "10-10-2016",
+          "batch_id": "batch_2016_2082",
+          "defra_reference": "REG-2016-2082"
+        }
+      }
+    },
+    {
+      "id": "evt_2200",
+      "animal_id": "UK778899201003",
+      "event_type": "birth",
+      "event_date": "27-12-2016",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/067/0169",
+        "dam_id": "UK778899701001",
+        "surrogate_dam_id": null,
+        "sire_id": "UK778899101002",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "07-01-2017",
+          "batch_id": "batch_2016_2200",
+          "defra_reference": "REG-2016-2200"
+        }
+      }
+    },
+    {
+      "id": "evt_2052",
+      "animal_id": "UK890123701001",
+      "event_type": "birth",
+      "event_date": "11-01-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "06/098/0141",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "28-01-2017",
+          "batch_id": "batch_2017_2052",
+          "defra_reference": "REG-2017-2052"
+        }
+      }
+    },
+    {
+      "id": "evt_2086",
+      "animal_id": "UK654322601014",
+      "event_type": "birth",
+      "event_date": "24-01-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "28-01-2017",
+          "batch_id": "batch_2017_2086",
+          "defra_reference": "REG-2017-2086"
+        }
+      }
+    },
+    {
+      "id": "evt_2088",
+      "animal_id": "UK654322101016",
+      "event_type": "birth",
+      "event_date": "13-02-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "17-02-2017",
+          "batch_id": "batch_2017_2088",
+          "defra_reference": "REG-2017-2088"
+        }
+      }
+    },
+    {
+      "id": "evt_2073",
+      "animal_id": "UK654322201003",
+      "event_type": "birth",
+      "event_date": "23-04-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "02-05-2017",
+          "batch_id": "batch_2017_2073",
+          "defra_reference": "REG-2017-2073"
+        }
+      }
+    },
+    {
+      "id": "evt_2074",
+      "animal_id": "UK654322301004",
+      "event_type": "birth",
+      "event_date": "29-06-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "18-07-2017",
+          "batch_id": "batch_2017_2074",
+          "defra_reference": "REG-2017-2074"
+        }
+      }
+    },
+    {
+      "id": "evt_2193",
+      "animal_id": "UK901234201003",
+      "event_type": "birth",
+      "event_date": "03-07-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "38/360/0254",
+        "dam_id": "UK901234701001",
+        "surrogate_dam_id": null,
+        "sire_id": "UK901234101002",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "13-07-2017",
+          "batch_id": "batch_2017_2193",
+          "defra_reference": "REG-2017-2193"
+        }
+      }
+    },
+    {
+      "id": "evt_2077",
+      "animal_id": "UK654322501006",
+      "event_type": "birth",
+      "event_date": "31-07-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "04-08-2017",
+          "batch_id": "batch_2017_2077",
+          "defra_reference": "REG-2017-2077"
+        }
+      }
+    },
+    {
+      "id": "evt_2087",
+      "animal_id": "UK654322701015",
+      "event_type": "birth",
+      "event_date": "26-08-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "08-09-2017",
+          "batch_id": "batch_2017_2087",
+          "defra_reference": "REG-2017-2087"
+        }
+      }
+    },
+    {
+      "id": "evt_2049",
+      "animal_id": "UK314575863782",
+      "event_type": "birth",
+      "event_date": "27-10-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/0088",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "06-11-2017",
+          "batch_id": "batch_2017_2049",
+          "defra_reference": "REG-2017-2049"
+        }
+      }
+    },
+    {
+      "id": "evt_2076",
+      "animal_id": "UK234567900007",
+      "event_type": "birth",
+      "event_date": "31-10-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "14/185/0122",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "08-11-2017",
+          "batch_id": "batch_2017_2076",
+          "defra_reference": "REG-2017-2076"
+        }
+      }
+    },
+    {
+      "id": "evt_2080",
+      "animal_id": "UK654322101009",
+      "event_type": "birth",
+      "event_date": "16-11-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-11-2017",
+          "batch_id": "batch_2017_2080",
+          "defra_reference": "REG-2017-2080"
+        }
+      }
+    },
+    {
+      "id": "evt_2119",
+      "animal_id": "UK567890101002",
+      "event_type": "birth",
+      "event_date": "06-12-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/755/0029",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "17-12-2017",
+          "batch_id": "batch_2017_2119",
+          "defra_reference": "REG-2017-2119"
+        }
+      }
+    },
+    {
+      "id": "evt_2124",
+      "animal_id": "UK890123201003",
+      "event_type": "birth",
+      "event_date": "14-12-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "06/098/0141",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-12-2017",
+          "batch_id": "batch_2017_2124",
+          "defra_reference": "REG-2017-2124"
+        }
+      }
+    },
+    {
+      "id": "evt_2142",
+      "animal_id": "UK101112701001",
+      "event_type": "birth",
+      "event_date": "21-12-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0056",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "09-01-2018",
+          "batch_id": "batch_2017_2142",
+          "defra_reference": "REG-2017-2142"
+        }
+      }
+    },
+    {
+      "id": "evt_2152",
+      "animal_id": "UK551643701001",
+      "event_type": "birth",
+      "event_date": "28-12-2017",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "36/427/3528",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-01-2018",
+          "batch_id": "batch_2017_2152",
+          "defra_reference": "REG-2017-2152"
+        }
+      }
+    },
+    {
+      "id": "evt_2210_off",
+      "animal_id": "UK901234201003",
+      "event_type": "movement",
+      "event_date": "30-12-2017",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "38/360/0254",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2210"
+      }
+    },
+    {
+      "id": "evt_2210_on",
+      "animal_id": "UK901234201003",
+      "event_type": "movement",
+      "event_date": "30-12-2017",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "55/209/7669",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2210"
+      }
+    },
+    {
+      "id": "evt_2113",
+      "animal_id": "UK234567201003",
+      "event_type": "birth",
+      "event_date": "06-01-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "17/087/0042",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-01-2018",
+          "batch_id": "batch_2018_2113",
+          "defra_reference": "REG-2018-2113"
+        }
+      }
+    },
+    {
+      "id": "evt_2165",
+      "animal_id": "UK017373101002",
+      "event_type": "birth",
+      "event_date": "15-01-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/042/4423",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "18-01-2018",
+          "batch_id": "batch_2018_2165",
+          "defra_reference": "REG-2018-2165"
+        }
+      }
+    },
+    {
+      "id": "evt_2094",
+      "animal_id": "UK654322601021",
+      "event_type": "birth",
+      "event_date": "17-01-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "27-01-2018",
+          "batch_id": "batch_2018_2094",
+          "defra_reference": "REG-2018-2094"
+        }
+      }
+    },
+    {
+      "id": "evt_2097",
+      "animal_id": "UK654322201024",
+      "event_type": "birth",
+      "event_date": "29-01-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "17-02-2018",
+          "batch_id": "batch_2018_2097",
+          "defra_reference": "REG-2018-2097"
+        }
+      }
+    },
+    {
+      "id": "evt_2127",
+      "animal_id": "UK112233701001",
+      "event_type": "birth",
+      "event_date": "09-02-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "28/180/0067",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "14-02-2018",
+          "batch_id": "batch_2018_2127",
+          "defra_reference": "REG-2018-2127"
+        }
+      }
+    },
+    {
+      "id": "evt_2072",
+      "animal_id": "UK654322101002",
+      "event_type": "birth",
+      "event_date": "14-02-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "03-03-2018",
+          "batch_id": "batch_2018_2072",
+          "defra_reference": "REG-2018-2072"
+        }
+      }
+    },
+    {
+      "id": "evt_2068",
+      "animal_id": "UK804878885688",
+      "event_type": "birth",
+      "event_date": "21-02-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/209/0114",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "09-03-2018",
+          "batch_id": "batch_2018_2068",
+          "defra_reference": "REG-2018-2068"
+        }
+      }
+    },
+    {
+      "id": "evt_2136",
+      "animal_id": "UK556677101002",
+      "event_type": "birth",
+      "event_date": "22-02-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "09/020/0276",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "07-03-2018",
+          "batch_id": "batch_2018_2136",
+          "defra_reference": "REG-2018-2136"
+        }
+      }
+    },
+    {
+      "id": "evt_2157",
+      "animal_id": "UK946914101002",
+      "event_type": "birth",
+      "event_date": "02-03-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "06/098/4804",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "18-03-2018",
+          "batch_id": "batch_2018_2157",
+          "defra_reference": "REG-2018-2157"
+        }
+      }
+    },
+    {
+      "id": "evt_2120",
+      "animal_id": "UK567890201003",
+      "event_type": "birth",
+      "event_date": "04-03-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/755/0029",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "18-03-2018",
+          "batch_id": "batch_2018_2120",
+          "defra_reference": "REG-2018-2120"
+        }
+      }
+    },
+    {
+      "id": "evt_2118",
+      "animal_id": "UK456780201003",
+      "event_type": "birth",
+      "event_date": "05-03-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "52/063/0317",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "16-03-2018",
+          "batch_id": "batch_2018_2118",
+          "defra_reference": "REG-2018-2118"
+        }
+      }
+    },
+    {
+      "id": "evt_2186",
+      "animal_id": "UK778901101002",
+      "event_type": "birth",
+      "event_date": "05-03-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0176",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "24-03-2018",
+          "batch_id": "batch_2018_2186",
+          "defra_reference": "REG-2018-2186"
+        }
+      }
+    },
+    {
+      "id": "evt_2121",
+      "animal_id": "UK789012101002",
+      "event_type": "birth",
+      "event_date": "12-03-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/0088",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "24-03-2018",
+          "batch_id": "batch_2018_2121",
+          "defra_reference": "REG-2018-2121"
+        }
+      }
+    },
+    {
+      "id": "evt_2114",
+      "animal_id": "UK234567301004",
+      "event_type": "birth",
+      "event_date": "18-03-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "17/087/0042",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "25-03-2018",
+          "batch_id": "batch_2018_2114",
+          "defra_reference": "REG-2018-2114"
+        }
+      }
+    },
+    {
+      "id": "evt_2131",
+      "animal_id": "UK223344101002",
+      "event_type": "birth",
+      "event_date": "30-03-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/042/0205",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "12-04-2018",
+          "batch_id": "batch_2018_2131",
+          "defra_reference": "REG-2018-2131"
+        }
+      }
+    },
+    {
+      "id": "evt_2130",
+      "animal_id": "UK223344701001",
+      "event_type": "birth",
+      "event_date": "02-04-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/042/0205",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "22-04-2018",
+          "batch_id": "batch_2018_2130",
+          "defra_reference": "REG-2018-2130"
+        }
+      }
+    },
+    {
+      "id": "evt_2172",
+      "animal_id": "UK251278701001",
+      "event_type": "birth",
+      "event_date": "05-04-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "21/148/3594",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "07-04-2018",
+          "batch_id": "batch_2018_2172",
+          "defra_reference": "REG-2018-2172"
+        }
+      }
+    },
+    {
+      "id": "evt_2153",
+      "animal_id": "UK310588701001",
+      "event_type": "birth",
+      "event_date": "06-04-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/5636",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "16-04-2018",
+          "batch_id": "batch_2018_2153",
+          "defra_reference": "REG-2018-2153"
+        }
+      }
+    },
+    {
+      "id": "evt_2164",
+      "animal_id": "UK017373701001",
+      "event_type": "birth",
+      "event_date": "07-04-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/042/4423",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-04-2018",
+          "batch_id": "batch_2018_2164",
+          "defra_reference": "REG-2018-2164"
+        }
+      }
+    },
+    {
+      "id": "evt_2141",
+      "animal_id": "UK889900101002",
+      "event_type": "birth",
+      "event_date": "09-04-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/209/0114",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "10-04-2018",
+          "batch_id": "batch_2018_2141",
+          "defra_reference": "REG-2018-2141"
+        }
+      }
+    },
+    {
+      "id": "evt_2144",
+      "animal_id": "UK101112201003",
+      "event_type": "birth",
+      "event_date": "10-04-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0056",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "15-04-2018",
+          "batch_id": "batch_2018_2144",
+          "defra_reference": "REG-2018-2144"
+        }
+      }
+    },
+    {
+      "id": "evt_2122",
+      "animal_id": "UK789012201003",
+      "event_type": "birth",
+      "event_date": "12-04-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/0088",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "02-05-2018",
+          "batch_id": "batch_2018_2122",
+          "defra_reference": "REG-2018-2122"
+        }
+      }
+    },
+    {
+      "id": "evt_2134",
+      "animal_id": "UK445566101002",
+      "event_type": "birth",
+      "event_date": "13-04-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "14/185/0122",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "16-04-2018",
+          "batch_id": "batch_2018_2134",
+          "defra_reference": "REG-2018-2134"
+        }
+      }
+    },
+    {
+      "id": "evt_2169",
+      "animal_id": "UK755898701001",
+      "event_type": "birth",
+      "event_date": "16-04-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "14/127/5156",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-04-2018",
+          "batch_id": "batch_2018_2169",
+          "defra_reference": "REG-2018-2169"
+        }
+      }
+    },
+    {
+      "id": "evt_2170",
+      "animal_id": "UK755898101002",
+      "event_type": "birth",
+      "event_date": "23-04-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "14/127/5156",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "04-05-2018",
+          "batch_id": "batch_2018_2170",
+          "defra_reference": "REG-2018-2170"
+        }
+      }
+    },
+    {
+      "id": "evt_2117",
+      "animal_id": "UK456780101002",
+      "event_type": "birth",
+      "event_date": "01-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "52/063/0317",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "21-05-2018",
+          "batch_id": "batch_2018_2117",
+          "defra_reference": "REG-2018-2117"
+        }
+      }
+    },
+    {
+      "id": "evt_2143",
+      "animal_id": "UK101112101002",
+      "event_type": "birth",
+      "event_date": "01-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0056",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "04-05-2018",
+          "batch_id": "batch_2018_2143",
+          "defra_reference": "REG-2018-2143"
+        }
+      }
+    },
+    {
+      "id": "evt_2155",
+      "animal_id": "UK310588201003",
+      "event_type": "birth",
+      "event_date": "01-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/5636",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "08-05-2018",
+          "batch_id": "batch_2018_2155",
+          "defra_reference": "REG-2018-2155"
+        }
+      }
+    },
+    {
+      "id": "evt_2177",
+      "animal_id": "UK925327101002",
+      "event_type": "birth",
+      "event_date": "07-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/209/7669",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "18-05-2018",
+          "batch_id": "batch_2018_2177",
+          "defra_reference": "REG-2018-2177"
+        }
+      }
+    },
+    {
+      "id": "evt_2140",
+      "animal_id": "UK889900701001",
+      "event_type": "birth",
+      "event_date": "09-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/209/0114",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "14-05-2018",
+          "batch_id": "batch_2018_2140",
+          "defra_reference": "REG-2018-2140"
+        }
+      }
+    },
+    {
+      "id": "evt_2085",
+      "animal_id": "UK654322501013",
+      "event_type": "birth",
+      "event_date": "10-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-05-2018",
+          "batch_id": "batch_2018_2085",
+          "defra_reference": "REG-2018-2085"
+        }
+      }
+    },
+    {
+      "id": "evt_2176",
+      "animal_id": "UK925327701001",
+      "event_type": "birth",
+      "event_date": "15-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/209/7669",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "04-06-2018",
+          "batch_id": "batch_2018_2176",
+          "defra_reference": "REG-2018-2176"
+        }
+      }
+    },
+    {
+      "id": "evt_2112",
+      "animal_id": "UK234567101002",
+      "event_type": "birth",
+      "event_date": "18-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "17/087/0042",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "04-06-2018",
+          "batch_id": "batch_2018_2112",
+          "defra_reference": "REG-2018-2112"
+        }
+      }
+    },
+    {
+      "id": "evt_2185",
+      "animal_id": "UK778901701001",
+      "event_type": "birth",
+      "event_date": "20-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0176",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "03-06-2018",
+          "batch_id": "batch_2018_2185",
+          "defra_reference": "REG-2018-2185"
+        }
+      }
+    },
+    {
+      "id": "evt_2150",
+      "animal_id": "UK132588701001",
+      "event_type": "birth",
+      "event_date": "22-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "52/063/4558",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "26-05-2018",
+          "batch_id": "batch_2018_2150",
+          "defra_reference": "REG-2018-2150"
+        }
+      }
+    },
+    {
+      "id": "evt_2156",
+      "animal_id": "UK946914701001",
+      "event_type": "birth",
+      "event_date": "24-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "06/098/4804",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "12-06-2018",
+          "batch_id": "batch_2018_2156",
+          "defra_reference": "REG-2018-2156"
+        }
+      }
+    },
+    {
+      "id": "evt_2151",
+      "animal_id": "UK132588101002",
+      "event_type": "birth",
+      "event_date": "25-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "52/063/4558",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "06-06-2018",
+          "batch_id": "batch_2018_2151",
+          "defra_reference": "REG-2018-2151"
+        }
+      }
+    },
+    {
+      "id": "evt_2129",
+      "animal_id": "UK112233201003",
+      "event_type": "birth",
+      "event_date": "27-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "28/180/0067",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "07-06-2018",
+          "batch_id": "batch_2018_2129",
+          "defra_reference": "REG-2018-2129"
+        }
+      }
+    },
+    {
+      "id": "evt_2135",
+      "animal_id": "UK556677701001",
+      "event_type": "birth",
+      "event_date": "27-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "09/020/0276",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "31-05-2018",
+          "batch_id": "batch_2018_2135",
+          "defra_reference": "REG-2018-2135"
+        }
+      }
+    },
+    {
+      "id": "evt_2048",
+      "animal_id": "UK567890701001",
+      "event_type": "birth",
+      "event_date": "29-05-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "06/098/4804",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "31-05-2018",
+          "batch_id": "batch_2018_2048",
+          "defra_reference": "REG-2018-2048"
+        }
+      }
+    },
+    {
+      "id": "evt_2133",
+      "animal_id": "UK445566701001",
+      "event_type": "birth",
+      "event_date": "08-06-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "14/185/0122",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-06-2018",
+          "batch_id": "batch_2018_2133",
+          "defra_reference": "REG-2018-2133"
+        }
+      }
+    },
+    {
+      "id": "evt_2123",
+      "animal_id": "UK890123101002",
+      "event_type": "birth",
+      "event_date": "14-06-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "06/098/0141",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "29-06-2018",
+          "batch_id": "batch_2018_2123",
+          "defra_reference": "REG-2018-2123"
+        }
+      }
+    },
+    {
+      "id": "evt_2168",
+      "animal_id": "UK439125201003",
+      "event_type": "birth",
+      "event_date": "15-06-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/138/0526",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "26-06-2018",
+          "batch_id": "batch_2018_2168",
+          "defra_reference": "REG-2018-2168"
+        }
+      }
+    },
+    {
+      "id": "evt_2128",
+      "animal_id": "UK112233101002",
+      "event_type": "birth",
+      "event_date": "16-06-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "28/180/0067",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "27-06-2018",
+          "batch_id": "batch_2018_2128",
+          "defra_reference": "REG-2018-2128"
+        }
+      }
+    },
+    {
+      "id": "evt_2137",
+      "animal_id": "UK667788701001",
+      "event_type": "birth",
+      "event_date": "17-06-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "21/148/0031",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-06-2018",
+          "batch_id": "batch_2018_2137",
+          "defra_reference": "REG-2018-2137"
+        }
+      }
+    },
+    {
+      "id": "evt_2154",
+      "animal_id": "UK310588101002",
+      "event_type": "birth",
+      "event_date": "19-06-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/5636",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "08-07-2018",
+          "batch_id": "batch_2018_2154",
+          "defra_reference": "REG-2018-2154"
+        }
+      }
+    },
+    {
+      "id": "evt_2089",
+      "animal_id": "UK654322201017",
+      "event_type": "birth",
+      "event_date": "25-06-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "01-07-2018",
+          "batch_id": "batch_2018_2089",
+          "defra_reference": "REG-2018-2089"
+        }
+      }
+    },
+    {
+      "id": "evt_2173",
+      "animal_id": "UK251278101002",
+      "event_type": "birth",
+      "event_date": "25-06-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "21/148/3594",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "26-06-2018",
+          "batch_id": "batch_2018_2173",
+          "defra_reference": "REG-2018-2173"
+        }
+      }
+    },
+    {
+      "id": "evt_2095",
+      "animal_id": "UK654322701022",
+      "event_type": "birth",
+      "event_date": "28-06-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "18-07-2018",
+          "batch_id": "batch_2018_2095",
+          "defra_reference": "REG-2018-2095"
+        }
+      }
+    },
+    {
+      "id": "evt_2188",
+      "animal_id": "UK345678201003",
+      "event_type": "birth",
+      "event_date": "14-07-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "24/004/0158",
+        "dam_id": "UK345678701001",
+        "surrogate_dam_id": null,
+        "sire_id": "UK345678101002",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "01-08-2018",
+          "batch_id": "batch_2018_2188",
+          "defra_reference": "REG-2018-2188"
+        }
+      }
+    },
+    {
+      "id": "evt_2054",
+      "animal_id": "UK925127828938",
+      "event_type": "birth",
+      "event_date": "17-07-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "31-07-2018",
+          "batch_id": "batch_2018_2054",
+          "defra_reference": "REG-2018-2054"
+        }
+      }
+    },
+    {
+      "id": "evt_2079",
+      "animal_id": "UK654322701008",
+      "event_type": "birth",
+      "event_date": "28-07-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "15-08-2018",
+          "batch_id": "batch_2018_2079",
+          "defra_reference": "REG-2018-2079"
+        }
+      }
+    },
+    {
+      "id": "evt_2058",
+      "animal_id": "UK332151260567",
+      "event_type": "birth",
+      "event_date": "01-08-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/042/0205",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "20-08-2018",
+          "batch_id": "batch_2018_2058",
+          "defra_reference": "REG-2018-2058"
+        }
+      }
+    },
+    {
+      "id": "evt_2166",
+      "animal_id": "UK439125701001",
+      "event_type": "birth",
+      "event_date": "10-09-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/138/0526",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-09-2018",
+          "batch_id": "batch_2018_2166",
+          "defra_reference": "REG-2018-2166"
+        }
+      }
+    },
+    {
+      "id": "evt_2183",
+      "animal_id": "UK765131101002",
+      "event_type": "birth",
+      "event_date": "28-09-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "17/093/4890",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "01-10-2018",
+          "batch_id": "batch_2018_2183",
+          "defra_reference": "REG-2018-2183"
+        }
+      }
+    },
+    {
+      "id": "evt_2184",
+      "animal_id": "UK765131201003",
+      "event_type": "birth",
+      "event_date": "30-09-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "17/093/4890",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-10-2018",
+          "batch_id": "batch_2018_2184",
+          "defra_reference": "REG-2018-2184"
+        }
+      }
+    },
+    {
+      "id": "evt_2075",
+      "animal_id": "UK654322401005",
+      "event_type": "birth",
+      "event_date": "01-10-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "09-10-2018",
+          "batch_id": "batch_2018_2075",
+          "defra_reference": "REG-2018-2075"
+        }
+      }
+    },
+    {
+      "id": "evt_2041",
+      "animal_id": "UK654322701001",
+      "event_type": "birth",
+      "event_date": "15-10-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "24-10-2018",
+          "batch_id": "batch_2018_2041",
+          "defra_reference": "REG-2018-2041"
+        }
+      }
+    },
+    {
+      "id": "evt_2083",
+      "animal_id": "UK654322401012",
+      "event_type": "birth",
+      "event_date": "21-10-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "10-11-2018",
+          "batch_id": "batch_2018_2083",
+          "defra_reference": "REG-2018-2083"
+        }
+      }
+    },
+    {
+      "id": "evt_2147",
+      "animal_id": "UK522634701001",
+      "event_type": "birth",
+      "event_date": "08-11-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/115/8936",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-11-2018",
+          "batch_id": "batch_2018_2147",
+          "defra_reference": "REG-2018-2147"
+        }
+      }
+    },
+    {
+      "id": "evt_2167",
+      "animal_id": "UK439125101002",
+      "event_type": "birth",
+      "event_date": "11-11-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/138/0526",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "16-11-2018",
+          "batch_id": "batch_2018_2167",
+          "defra_reference": "REG-2018-2167"
+        }
+      }
+    },
+    {
+      "id": "evt_2044",
+      "animal_id": "UK208590753232",
+      "event_type": "birth",
+      "event_date": "27-11-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/755/0029",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "10-12-2018",
+          "batch_id": "batch_2018_2044",
+          "defra_reference": "REG-2018-2044"
+        }
+      }
+    },
+    {
+      "id": "evt_2182",
+      "animal_id": "UK765131701001",
+      "event_type": "birth",
+      "event_date": "20-12-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "17/093/4890",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "30-12-2018",
+          "batch_id": "batch_2018_2182",
+          "defra_reference": "REG-2018-2182"
+        }
+      }
+    },
+    {
+      "id": "evt_2067",
+      "animal_id": "UK728753518518",
+      "event_type": "birth",
+      "event_date": "28-12-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/209/0114",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "14-01-2019",
+          "batch_id": "batch_2018_2067",
+          "defra_reference": "REG-2018-2067"
+        }
+      }
+    },
+    {
+      "id": "evt_2078",
+      "animal_id": "UK654322601007",
+      "event_type": "birth",
+      "event_date": "31-12-2018",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "08-01-2019",
+          "batch_id": "batch_2018_2078",
+          "defra_reference": "REG-2018-2078"
+        }
+      }
+    },
+    {
+      "id": "evt_2100",
+      "animal_id": "UK234567900028",
+      "event_type": "birth",
+      "event_date": "02-02-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/0088",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "05-02-2019",
+          "batch_id": "batch_2019_2100",
+          "defra_reference": "REG-2019-2100"
+        }
+      }
+    },
+    {
+      "id": "evt_2081",
+      "animal_id": "UK654322201010",
+      "event_type": "birth",
+      "event_date": "04-02-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "06-02-2019",
+          "batch_id": "batch_2019_2081",
+          "defra_reference": "REG-2019-2081"
+        }
+      }
+    },
+    {
+      "id": "evt_2060",
+      "animal_id": "UK776513151651",
+      "event_type": "birth",
+      "event_date": "18-02-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/138/0094",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "05-03-2019",
+          "batch_id": "batch_2019_2060",
+          "defra_reference": "REG-2019-2060"
+        }
+      }
+    },
+    {
+      "id": "evt_2050",
+      "animal_id": "UK701737377727",
+      "event_type": "birth",
+      "event_date": "27-02-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/5636",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "28-02-2019",
+          "batch_id": "batch_2019_2050",
+          "defra_reference": "REG-2019-2050"
+        }
+      }
+    },
+    {
+      "id": "evt_2196",
+      "animal_id": "UK334455101002",
+      "event_type": "birth",
+      "event_date": "11-03-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/138/0094",
+        "dam_id": "UK334455701001",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "13-03-2019",
+          "batch_id": "batch_2019_2196",
+          "defra_reference": "REG-2019-2196"
+        }
+      }
+    },
+    {
+      "id": "evt_2175",
+      "animal_id": "UK414344101002",
+      "event_type": "birth",
+      "event_date": "09-04-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/067/2622",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "24-04-2019",
+          "batch_id": "batch_2019_2175",
+          "defra_reference": "REG-2019-2175"
+        }
+      }
+    },
+    {
+      "id": "evt_2090",
+      "animal_id": "UK654322301018",
+      "event_type": "birth",
+      "event_date": "19-06-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "28-06-2019",
+          "batch_id": "batch_2019_2090",
+          "defra_reference": "REG-2019-2090"
+        }
+      }
+    },
+    {
+      "id": "evt_2174",
+      "animal_id": "UK414344701001",
+      "event_type": "birth",
+      "event_date": "23-06-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/067/2622",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "10-07-2019",
+          "batch_id": "batch_2019_2174",
+          "defra_reference": "REG-2019-2174"
+        }
+      }
+    },
+    {
+      "id": "evt_2102",
+      "animal_id": "UK654322601028",
+      "event_type": "birth",
+      "event_date": "24-06-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "04-07-2019",
+          "batch_id": "batch_2019_2102",
+          "defra_reference": "REG-2019-2102"
+        }
+      }
+    },
+    {
+      "id": "evt_2111",
+      "animal_id": "UK654322701036",
+      "event_type": "birth",
+      "event_date": "12-07-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "18-07-2019",
+          "batch_id": "batch_2019_2111",
+          "defra_reference": "REG-2019-2111"
+        }
+      }
+    },
+    {
+      "id": "evt_2093",
+      "animal_id": "UK654322501020",
+      "event_type": "birth",
+      "event_date": "02-09-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "06-09-2019",
+          "batch_id": "batch_2019_2093",
+          "defra_reference": "REG-2019-2093"
+        }
+      }
+    },
+    {
+      "id": "evt_2211_off",
+      "animal_id": "UK334455101002",
+      "event_type": "movement",
+      "event_date": "07-09-2019",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "10/138/0094",
+        "off_holding_type": "farm",
+        "reason": "sale at market",
+        "movement_pair_id": "evt_2211"
+      }
+    },
+    {
+      "id": "evt_2211_on",
+      "animal_id": "UK334455101002",
+      "event_type": "movement",
+      "event_date": "07-09-2019",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "27/884/0106",
+        "to_holding_type": "market",
+        "reason": "sale at market",
+        "movement_pair_id": "evt_2211"
+      }
+    },
+    {
+      "id": "evt_2212_off",
+      "animal_id": "UK334455101002",
+      "event_type": "movement",
+      "event_date": "07-09-2019",
+      "event_time": "14:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "27/884/0106",
+        "off_holding_type": "market",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2212"
+      }
+    },
+    {
+      "id": "evt_2212_on",
+      "animal_id": "UK334455101002",
+      "event_type": "movement",
+      "event_date": "07-09-2019",
+      "event_time": "16:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "14/127/5156",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2212"
+      }
+    },
+    {
+      "id": "evt_2070",
+      "animal_id": "UK558006689864",
+      "event_type": "birth",
+      "event_date": "23-09-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "06/098/0141",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "26-09-2019",
+          "batch_id": "batch_2019_2070",
+          "defra_reference": "REG-2019-2070"
+        }
+      }
+    },
+    {
+      "id": "evt_2101",
+      "animal_id": "UK654322501027",
+      "event_type": "birth",
+      "event_date": "24-09-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "06-10-2019",
+          "batch_id": "batch_2019_2101",
+          "defra_reference": "REG-2019-2101"
+        }
+      }
+    },
+    {
+      "id": "evt_2092",
+      "animal_id": "UK234567900021",
+      "event_type": "birth",
+      "event_date": "27-10-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "14/127/5156",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "15-11-2019",
+          "batch_id": "batch_2019_2092",
+          "defra_reference": "REG-2019-2092"
+        }
+      }
+    },
+    {
+      "id": "evt_2098",
+      "animal_id": "UK654322301025",
+      "event_type": "birth",
+      "event_date": "03-11-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "14-11-2019",
+          "batch_id": "batch_2019_2098",
+          "defra_reference": "REG-2019-2098"
+        }
+      }
+    },
+    {
+      "id": "evt_2043",
+      "animal_id": "UK901132588101",
+      "event_type": "birth",
+      "event_date": "13-12-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "17/087/0042",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "24-12-2019",
+          "batch_id": "batch_2019_2043",
+          "defra_reference": "REG-2019-2043"
+        }
+      }
+    },
+    {
+      "id": "evt_2146",
+      "animal_id": "UK864202101002",
+      "event_type": "birth",
+      "event_date": "13-12-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/711/0410",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "26-12-2019",
+          "batch_id": "batch_2019_2146",
+          "defra_reference": "REG-2019-2146"
+        }
+      }
+    },
+    {
+      "id": "evt_2161",
+      "animal_id": "UK859075101002",
+      "event_type": "birth",
+      "event_date": "16-12-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "28/180/5978",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "01-01-2020",
+          "batch_id": "batch_2019_2161",
+          "defra_reference": "REG-2019-2161"
+        }
+      }
+    },
+    {
+      "id": "evt_2055",
+      "animal_id": "UK241434401087",
+      "event_type": "birth",
+      "event_date": "17-12-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "17/087/0042",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "31-12-2019",
+          "batch_id": "batch_2019_2055",
+          "defra_reference": "REG-2019-2055"
+        }
+      }
+    },
+    {
+      "id": "evt_2145",
+      "animal_id": "UK864202701001",
+      "event_type": "birth",
+      "event_date": "31-12-2019",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/711/0410",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "05-01-2020",
+          "batch_id": "batch_2019_2145",
+          "defra_reference": "REG-2019-2145"
+        }
+      }
+    },
+    {
+      "id": "evt_2109",
+      "animal_id": "UK654322501034",
+      "event_type": "birth",
+      "event_date": "06-02-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "07-02-2020",
+          "batch_id": "batch_2020_2109",
+          "defra_reference": "REG-2020-2109"
+        }
+      }
+    },
+    {
+      "id": "evt_2103",
+      "animal_id": "UK654322701029",
+      "event_type": "birth",
+      "event_date": "26-02-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "10-03-2020",
+          "batch_id": "batch_2020_2103",
+          "defra_reference": "REG-2020-2103"
+        }
+      }
+    },
+    {
+      "id": "evt_2059",
+      "animal_id": "UK911304820234",
+      "event_type": "birth",
+      "event_date": "19-03-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0056",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "08-04-2020",
+          "batch_id": "batch_2020_2059",
+          "defra_reference": "REG-2020-2059"
+        }
+      }
+    },
+    {
+      "id": "evt_2066",
+      "animal_id": "UK721767122463",
+      "event_type": "birth",
+      "event_date": "28-03-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0176",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "07-04-2020",
+          "batch_id": "batch_2020_2066",
+          "defra_reference": "REG-2020-2066"
+        }
+      }
+    },
+    {
+      "id": "evt_2160",
+      "animal_id": "UK859075701001",
+      "event_type": "birth",
+      "event_date": "03-04-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "28/180/5978",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "05-04-2020",
+          "batch_id": "batch_2020_2160",
+          "defra_reference": "REG-2020-2160"
+        }
+      }
+    },
+    {
+      "id": "evt_2190",
+      "animal_id": "UK567890301004",
+      "event_type": "birth",
+      "event_date": "06-04-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/755/0029",
+        "dam_id": "UK567890101002",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "25-04-2020",
+          "batch_id": "batch_2020_2190",
+          "defra_reference": "REG-2020-2190"
+        }
+      }
+    },
+    {
+      "id": "evt_2057",
+      "animal_id": "UK592532729963",
+      "event_type": "birth",
+      "event_date": "15-04-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "28/180/0067",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "18-04-2020",
+          "batch_id": "batch_2020_2057",
+          "defra_reference": "REG-2020-2057"
+        }
+      }
+    },
+    {
+      "id": "evt_2091",
+      "animal_id": "UK654322401019",
+      "event_type": "birth",
+      "event_date": "27-04-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "04-05-2020",
+          "batch_id": "batch_2020_2091",
+          "defra_reference": "REG-2020-2091"
+        }
+      }
+    },
+    {
+      "id": "evt_2148",
+      "animal_id": "UK159517701001",
+      "event_type": "birth",
+      "event_date": "03-05-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "24/434/8280",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "23-05-2020",
+          "batch_id": "batch_2020_2148",
+          "defra_reference": "REG-2020-2148"
+        }
+      }
+    },
+    {
+      "id": "evt_2191",
+      "animal_id": "UK789012301004",
+      "event_type": "birth",
+      "event_date": "11-05-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/0088",
+        "dam_id": "UK789012101002",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "12-05-2020",
+          "batch_id": "batch_2020_2191",
+          "defra_reference": "REG-2020-2191"
+        }
+      }
+    },
+    {
+      "id": "evt_2194",
+      "animal_id": "UK112233301004",
+      "event_type": "birth",
+      "event_date": "10-06-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "28/180/0067",
+        "dam_id": "UK112233701001",
+        "surrogate_dam_id": null,
+        "sire_id": "UK112233201003",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "29-06-2020",
+          "batch_id": "batch_2020_2194",
+          "defra_reference": "REG-2020-2194"
+        }
+      }
+    },
+    {
+      "id": "evt_2042",
+      "animal_id": "UK234567701001",
+      "event_type": "birth",
+      "event_date": "13-07-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/711/0410",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "17-07-2020",
+          "batch_id": "batch_2020_2042",
+          "defra_reference": "REG-2020-2042"
+        }
+      }
+    },
+    {
+      "id": "evt_2202",
+      "animal_id": "UK101112301004",
+      "event_type": "birth",
+      "event_date": "22-07-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0056",
+        "dam_id": "UK101112701001",
+        "surrogate_dam_id": null,
+        "sire_id": "UK101112201003",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-08-2020",
+          "batch_id": "batch_2020_2202",
+          "defra_reference": "REG-2020-2202"
+        }
+      }
+    },
+    {
+      "id": "evt_2198",
+      "animal_id": "UK556677201003",
+      "event_type": "birth",
+      "event_date": "26-07-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "09/020/0276",
+        "dam_id": "UK556677701001",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "29-07-2020",
+          "batch_id": "batch_2020_2198",
+          "defra_reference": "REG-2020-2198"
+        }
+      }
+    },
+    {
+      "id": "evt_2189",
+      "animal_id": "UK456780301004",
+      "event_type": "birth",
+      "event_date": "31-07-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "52/063/0317",
+        "dam_id": "UK456780101002",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "08-08-2020",
+          "batch_id": "batch_2020_2189",
+          "defra_reference": "REG-2020-2189"
+        }
+      }
+    },
+    {
+      "id": "evt_2061",
+      "animal_id": "UK197618642125",
+      "event_type": "birth",
+      "event_date": "08-08-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "14/185/0122",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "20-08-2020",
+          "batch_id": "batch_2020_2061",
+          "defra_reference": "REG-2020-2061"
+        }
+      }
+    },
+    {
+      "id": "evt_2199",
+      "animal_id": "UK667788101002",
+      "event_type": "birth",
+      "event_date": "16-08-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "21/148/0031",
+        "dam_id": "UK667788701001",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "01-09-2020",
+          "batch_id": "batch_2020_2199",
+          "defra_reference": "REG-2020-2199"
+        }
+      }
+    },
+    {
+      "id": "evt_2149",
+      "animal_id": "UK159517101002",
+      "event_type": "birth",
+      "event_date": "25-08-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "24/434/8280",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "13-09-2020",
+          "batch_id": "batch_2020_2149",
+          "defra_reference": "REG-2020-2149"
+        }
+      }
+    },
+    {
+      "id": "evt_2197",
+      "animal_id": "UK445566201003",
+      "event_type": "birth",
+      "event_date": "07-09-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "14/185/0122",
+        "dam_id": "UK445566701001",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "20-09-2020",
+          "batch_id": "batch_2020_2197",
+          "defra_reference": "REG-2020-2197"
+        }
+      }
+    },
+    {
+      "id": "evt_2192",
+      "animal_id": "UK890123301004",
+      "event_type": "birth",
+      "event_date": "13-09-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "06/098/0141",
+        "dam_id": "UK890123101002",
+        "surrogate_dam_id": null,
+        "sire_id": "UK890123201003",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "30-09-2020",
+          "batch_id": "batch_2020_2192",
+          "defra_reference": "REG-2020-2192"
+        }
+      }
+    },
+    {
+      "id": "evt_2162",
+      "animal_id": "UK457586701001",
+      "event_type": "birth",
+      "event_date": "27-09-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/087/1170",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "05-10-2020",
+          "batch_id": "batch_2020_2162",
+          "defra_reference": "REG-2020-2162"
+        }
+      }
+    },
+    {
+      "id": "evt_2108",
+      "animal_id": "UK234567900035",
+      "event_type": "birth",
+      "event_date": "02-10-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "24/434/8280",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-10-2020",
+          "batch_id": "batch_2020_2108",
+          "defra_reference": "REG-2020-2108"
+        }
+      }
+    },
+    {
+      "id": "evt_2207_off",
+      "animal_id": "UK567890301004",
+      "event_type": "movement",
+      "event_date": "03-10-2020",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "48/755/0029",
+        "off_holding_type": "farm",
+        "reason": "sale at market",
+        "movement_pair_id": "evt_2207"
+      }
+    },
+    {
+      "id": "evt_2207_on",
+      "animal_id": "UK567890301004",
+      "event_type": "movement",
+      "event_date": "03-10-2020",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "27/884/0106",
+        "to_holding_type": "market",
+        "reason": "sale at market",
+        "movement_pair_id": "evt_2207"
+      }
+    },
+    {
+      "id": "evt_2208_off",
+      "animal_id": "UK567890301004",
+      "event_type": "movement",
+      "event_date": "03-10-2020",
+      "event_time": "14:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "27/884/0106",
+        "off_holding_type": "market",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2208"
+      }
+    },
+    {
+      "id": "evt_2208_on",
+      "animal_id": "UK567890301004",
+      "event_type": "movement",
+      "event_date": "03-10-2020",
+      "event_time": "16:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "52/063/4558",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2208"
+      }
+    },
+    {
+      "id": "evt_2163",
+      "animal_id": "UK457586101002",
+      "event_type": "birth",
+      "event_date": "07-10-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/087/1170",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "26-10-2020",
+          "batch_id": "batch_2020_2163",
+          "defra_reference": "REG-2020-2163"
+        }
+      }
+    },
+    {
+      "id": "evt_2178",
+      "animal_id": "UK321512701001",
+      "event_type": "birth",
+      "event_date": "09-11-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "22/260/4372",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "13-11-2020",
+          "batch_id": "batch_2020_2178",
+          "defra_reference": "REG-2020-2178"
+        }
+      }
+    },
+    {
+      "id": "evt_2195",
+      "animal_id": "UK223344201003",
+      "event_type": "birth",
+      "event_date": "01-12-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/042/0205",
+        "dam_id": "UK223344701001",
+        "surrogate_dam_id": null,
+        "sire_id": "UK223344101002",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "17-12-2020",
+          "batch_id": "batch_2020_2195",
+          "defra_reference": "REG-2020-2195"
+        }
+      }
+    },
+    {
+      "id": "evt_2201",
+      "animal_id": "UK889900201003",
+      "event_type": "birth",
+      "event_date": "08-12-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/209/0114",
+        "dam_id": "UK889900701001",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "25-12-2020",
+          "batch_id": "batch_2020_2201",
+          "defra_reference": "REG-2020-2201"
+        }
+      }
+    },
+    {
+      "id": "evt_2096",
+      "animal_id": "UK654322101023",
+      "event_type": "birth",
+      "event_date": "31-12-2020",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "01-01-2021",
+          "batch_id": "batch_2020_2096",
+          "defra_reference": "REG-2020-2096"
+        }
+      }
+    },
+    {
+      "id": "evt_2063",
+      "animal_id": "UK121040157101",
+      "event_type": "birth",
+      "event_date": "12-01-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "21/148/0031",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "29-01-2021",
+          "batch_id": "batch_2021_2063",
+          "defra_reference": "REG-2021-2063"
+        }
+      }
+    },
+    {
+      "id": "evt_2187",
+      "animal_id": "UK234567401005",
+      "event_type": "birth",
+      "event_date": "16-01-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "17/087/0042",
+        "dam_id": "UK234567101002",
+        "surrogate_dam_id": null,
+        "sire_id": "UK234567301004",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "01-02-2021",
+          "batch_id": "batch_2021_2187",
+          "defra_reference": "REG-2021-2187"
+        }
+      }
+    },
+    {
+      "id": "evt_2106",
+      "animal_id": "UK654322301032",
+      "event_type": "birth",
+      "event_date": "17-01-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "21-01-2021",
+          "batch_id": "batch_2021_2106",
+          "defra_reference": "REG-2021-2106"
+        }
+      }
+    },
+    {
+      "id": "evt_2214_off",
+      "animal_id": "UK101112301004",
+      "event_type": "movement",
+      "event_date": "18-01-2021",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "12/031/0056",
+        "off_holding_type": "farm",
+        "reason": "sale at market",
+        "movement_pair_id": "evt_2214"
+      }
+    },
+    {
+      "id": "evt_2214_on",
+      "animal_id": "UK101112301004",
+      "event_type": "movement",
+      "event_date": "18-01-2021",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "27/884/0106",
+        "to_holding_type": "market",
+        "reason": "sale at market",
+        "movement_pair_id": "evt_2214"
+      }
+    },
+    {
+      "id": "evt_2215_off",
+      "animal_id": "UK101112301004",
+      "event_type": "movement",
+      "event_date": "18-01-2021",
+      "event_time": "14:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "27/884/0106",
+        "off_holding_type": "market",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2215"
+      }
+    },
+    {
+      "id": "evt_2215_on",
+      "animal_id": "UK101112301004",
+      "event_type": "movement",
+      "event_date": "18-01-2021",
+      "event_time": "16:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "52/063/0317",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2215"
+      }
+    },
+    {
+      "id": "evt_2001",
+      "animal_id": "UK654322100001",
+      "event_type": "birth",
+      "event_date": "02-02-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "14-02-2021",
+          "batch_id": "batch_2021_2001",
+          "defra_reference": "REG-2021-2001"
+        }
+      }
+    },
+    {
+      "id": "evt_2105",
+      "animal_id": "UK654322201031",
+      "event_type": "birth",
+      "event_date": "04-02-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-02-2021",
+          "batch_id": "batch_2021_2105",
+          "defra_reference": "REG-2021-2105"
+        }
+      }
+    },
+    {
+      "id": "evt_2213_off",
+      "animal_id": "UK667788101002",
+      "event_type": "movement",
+      "event_date": "12-02-2021",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "21/148/0031",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2213"
+      }
+    },
+    {
+      "id": "evt_2213_on",
+      "animal_id": "UK667788101002",
+      "event_type": "movement",
+      "event_date": "12-02-2021",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "52/063/4558",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2213"
+      }
+    },
+    {
+      "id": "evt_2002",
+      "animal_id": "UK654322100002",
+      "event_type": "birth",
+      "event_date": "18-03-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "31-03-2021",
+          "batch_id": "batch_2021_2002",
+          "defra_reference": "REG-2021-2002"
+        }
+      }
+    },
+    {
+      "id": "evt_2046",
+      "animal_id": "UK039310588087",
+      "event_type": "birth",
+      "event_date": "25-03-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/138/0526",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "26-03-2021",
+          "batch_id": "batch_2021_2046",
+          "defra_reference": "REG-2021-2046"
+        }
+      }
+    },
+    {
+      "id": "evt_2159",
+      "animal_id": "UK052474101002",
+      "event_type": "birth",
+      "event_date": "14-04-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/790/3734",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "01-05-2021",
+          "batch_id": "batch_2021_2159",
+          "defra_reference": "REG-2021-2159"
+        }
+      }
+    },
+    {
+      "id": "evt_2003",
+      "animal_id": "UK654322100003",
+      "event_type": "birth",
+      "event_date": "01-05-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "14-05-2021",
+          "batch_id": "batch_2021_2003",
+          "defra_reference": "REG-2021-2003"
+        }
+      }
+    },
+    {
+      "id": "evt_2099",
+      "animal_id": "UK654322401026",
+      "event_type": "birth",
+      "event_date": "04-05-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "12-05-2021",
+          "batch_id": "batch_2021_2099",
+          "defra_reference": "REG-2021-2099"
+        }
+      }
+    },
+    {
+      "id": "evt_2064",
+      "animal_id": "UK528457090237",
+      "event_type": "birth",
+      "event_date": "14-05-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/115/8936",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "18-05-2021",
+          "batch_id": "batch_2021_2064",
+          "defra_reference": "REG-2021-2064"
+        }
+      }
+    },
+    {
+      "id": "evt_2004",
+      "animal_id": "UK654322100004",
+      "event_type": "birth",
+      "event_date": "24-05-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "27-05-2021",
+          "batch_id": "batch_2021_2004",
+          "defra_reference": "REG-2021-2004"
+        }
+      }
+    },
+    {
+      "id": "evt_2053",
+      "animal_id": "UK193908645785",
+      "event_type": "birth",
+      "event_date": "29-05-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "28/180/5978",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "18-06-2021",
+          "batch_id": "batch_2021_2053",
+          "defra_reference": "REG-2021-2053"
+        }
+      }
+    },
+    {
+      "id": "evt_2104",
+      "animal_id": "UK654322101030",
+      "event_type": "birth",
+      "event_date": "08-06-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "23-06-2021",
+          "batch_id": "batch_2021_2104",
+          "defra_reference": "REG-2021-2104"
+        }
+      }
+    },
+    {
+      "id": "evt_2209",
+      "animal_id": "UK890123301004",
+      "event_type": "death",
+      "event_date": "10-07-2021",
+      "event_time": "16:10",
+      "reported_by": "keeper",
+      "details": {
+        "cause": "natural",
+        "cause_label": "Natural death",
+        "holding_cph": "06/098/0141",
+        "linked_movement_id": null,
+        "disposal_method": null
+      }
+    },
+    {
+      "id": "evt_2204_off",
+      "animal_id": "UK234567401005",
+      "event_type": "movement",
+      "event_date": "15-07-2021",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "17/087/0042",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2204"
+      }
+    },
+    {
+      "id": "evt_2204_on",
+      "animal_id": "UK234567401005",
+      "event_type": "movement",
+      "event_date": "15-07-2021",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "55/042/4423",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2204"
+      }
+    },
+    {
+      "id": "evt_2005",
+      "animal_id": "UK654322100005",
+      "event_type": "birth",
+      "event_date": "17-07-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322101002",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "27-07-2021",
+          "batch_id": "batch_2021_2005",
+          "defra_reference": "REG-2021-2005"
+        }
+      }
+    },
+    {
+      "id": "evt_2179",
+      "animal_id": "UK113048701001",
+      "event_type": "birth",
+      "event_date": "28-07-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0054",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "30-07-2021",
+          "batch_id": "batch_2021_2179",
+          "defra_reference": "REG-2021-2179"
+        }
+      }
+    },
+    {
+      "id": "evt_2062",
+      "animal_id": "UK401215635844",
+      "event_type": "birth",
+      "event_date": "07-08-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "09/020/0276",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "12-08-2021",
+          "batch_id": "batch_2021_2062",
+          "defra_reference": "REG-2021-2062"
+        }
+      }
+    },
+    {
+      "id": "evt_2006",
+      "animal_id": "UK654322100006",
+      "event_type": "birth",
+      "event_date": "23-08-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322201003",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "31-08-2021",
+          "batch_id": "batch_2021_2006",
+          "defra_reference": "REG-2021-2006"
+        }
+      }
+    },
+    {
+      "id": "evt_2158",
+      "animal_id": "UK052474701001",
+      "event_type": "birth",
+      "event_date": "26-08-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/790/3734",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "31-08-2021",
+          "batch_id": "batch_2021_2158",
+          "defra_reference": "REG-2021-2158"
+        }
+      }
+    },
+    {
+      "id": "evt_2007",
+      "animal_id": "UK654322100007",
+      "event_type": "birth",
+      "event_date": "29-09-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322301004",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "13-10-2021",
+          "batch_id": "batch_2021_2007",
+          "defra_reference": "REG-2021-2007"
+        }
+      }
+    },
+    {
+      "id": "evt_2181",
+      "animal_id": "UK113048201003",
+      "event_type": "birth",
+      "event_date": "31-10-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0054",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-11-2021",
+          "batch_id": "batch_2021_2181",
+          "defra_reference": "REG-2021-2181"
+        }
+      }
+    },
+    {
+      "id": "evt_2008",
+      "animal_id": "UK654322100008",
+      "event_type": "birth",
+      "event_date": "01-11-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322401005",
+        "surrogate_dam_id": null,
+        "sire_id": "UK234567900007",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "05-11-2021",
+          "batch_id": "batch_2021_2008",
+          "defra_reference": "REG-2021-2008"
+        }
+      }
+    },
+    {
+      "id": "evt_2010",
+      "animal_id": "UK654322100009",
+      "event_type": "birth",
+      "event_date": "30-11-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322501006",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "12-12-2021",
+          "batch_id": "batch_2021_2010",
+          "defra_reference": "REG-2021-2010"
+        }
+      }
+    },
+    {
+      "id": "evt_2180",
+      "animal_id": "UK113048101002",
+      "event_type": "birth",
+      "event_date": "05-12-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0054",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "15-12-2021",
+          "batch_id": "batch_2021_2180",
+          "defra_reference": "REG-2021-2180"
+        }
+      }
+    },
+    {
+      "id": "evt_2051",
+      "animal_id": "UK789012701001",
+      "event_type": "birth",
+      "event_date": "19-12-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/0088",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "06-01-2022",
+          "batch_id": "batch_2021_2051",
+          "defra_reference": "REG-2021-2051"
+        }
+      }
+    },
+    {
+      "id": "evt_2011",
+      "animal_id": "UK654322100010",
+      "event_type": "birth",
+      "event_date": "31-12-2021",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322601007",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "13-01-2022",
+          "batch_id": "batch_2021_2011",
+          "defra_reference": "REG-2021-2011"
+        }
+      }
+    },
+    {
+      "id": "evt_2107",
+      "animal_id": "UK654322401033",
+      "event_type": "birth",
+      "event_date": "01-01-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "09-01-2022",
+          "batch_id": "batch_2022_2107",
+          "defra_reference": "REG-2022-2107"
+        }
+      }
+    },
+    {
+      "id": "evt_2071",
+      "animal_id": "UK476245203267",
+      "event_type": "birth",
+      "event_date": "04-02-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0056",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "14-02-2022",
+          "batch_id": "batch_2022_2071",
+          "defra_reference": "REG-2022-2071"
+        }
+      }
+    },
+    {
+      "id": "evt_2012",
+      "animal_id": "UK654322100011",
+      "event_type": "birth",
+      "event_date": "26-02-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322701008",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "07-03-2022",
+          "batch_id": "batch_2022_2012",
+          "defra_reference": "REG-2022-2012"
+        }
+      }
+    },
+    {
+      "id": "evt_2203",
+      "animal_id": "UK864202201003",
+      "event_type": "birth",
+      "event_date": "01-03-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/711/0410",
+        "dam_id": "UK864202701001",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "10-03-2022",
+          "batch_id": "batch_2022_2203",
+          "defra_reference": "REG-2022-2203"
+        }
+      }
+    },
+    {
+      "id": "evt_2013",
+      "animal_id": "UK654322100012",
+      "event_type": "birth",
+      "event_date": "18-03-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322101009",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "30-03-2022",
+          "batch_id": "batch_2022_2013",
+          "defra_reference": "REG-2022-2013"
+        }
+      }
+    },
+    {
+      "id": "evt_0010",
+      "animal_id": "UK310588087895",
+      "event_type": "birth",
+      "event_date": "30-03-2022",
+      "event_time": "07:42",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/5636",
+        "dam_id": "UK701737377727",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "06-04-2022",
+          "batch_id": "batch_2022_0006",
+          "defra_reference": "REG-2022-0006"
+        }
+      }
+    },
+    {
+      "id": "evt_2110",
+      "animal_id": "UK654322601035",
+      "event_type": "birth",
+      "event_date": "06-04-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "24-04-2022",
+          "batch_id": "batch_2022_2110",
+          "defra_reference": "REG-2022-2110"
+        }
+      }
+    },
+    {
+      "id": "evt_2014",
+      "animal_id": "UK654322100013",
+      "event_type": "birth",
+      "event_date": "07-05-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322201010",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "21-05-2022",
+          "batch_id": "batch_2022_2014",
+          "defra_reference": "REG-2022-2014"
+        }
+      }
+    },
+    {
+      "id": "evt_2171",
+      "animal_id": "UK939086701001",
+      "event_type": "birth",
+      "event_date": "08-05-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "09/020/4041",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "23-05-2022",
+          "batch_id": "batch_2022_2171",
+          "defra_reference": "REG-2022-2171"
+        }
+      }
+    },
+    {
+      "id": "evt_2015",
+      "animal_id": "UK654322100014",
+      "event_type": "birth",
+      "event_date": "10-06-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322301011",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "17-06-2022",
+          "batch_id": "batch_2022_2015",
+          "defra_reference": "REG-2022-2015"
+        }
+      }
+    },
+    {
+      "id": "evt_0014",
+      "animal_id": "UK052474911920",
+      "event_type": "birth",
+      "event_date": "13-06-2022",
+      "event_time": "07:38",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "06/098/0141",
+        "dam_id": "UK890123701001",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "27-06-2022",
+          "batch_id": "batch_2022_0008",
+          "defra_reference": "REG-2022-0008"
+        }
+      }
+    },
+    {
+      "id": "evt_1001",
+      "animal_id": "UK052474911920",
+      "event_type": "passport",
+      "event_date": "28-06-2022",
+      "event_time": "10:30",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "refused",
+        "status": "Passport refused",
+        "reason": "Identity and traceability checks outstanding",
+        "passport_version": null
+      }
+    },
+    {
+      "id": "evt_1002",
+      "animal_id": "UK052474911920",
+      "event_type": "movement_restriction",
+      "event_date": "29-06-2022",
+      "event_time": "15:06",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "applied",
+        "reason": "Passport refused"
+      }
+    },
+    {
+      "id": "evt_2205_off",
+      "animal_id": "UK456780301004",
+      "event_type": "movement",
+      "event_date": "01-07-2022",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "52/063/0317",
+        "off_holding_type": "farm",
+        "reason": "slaughter",
+        "movement_pair_id": "evt_2205"
+      }
+    },
+    {
+      "id": "evt_2205_on",
+      "animal_id": "UK456780301004",
+      "event_type": "movement",
+      "event_date": "01-07-2022",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "2635",
+        "to_holding_type": "abattoir",
+        "reason": "slaughter",
+        "movement_pair_id": "evt_2205"
+      }
+    },
+    {
+      "id": "evt_2206",
+      "animal_id": "UK456780301004",
+      "event_type": "death",
+      "event_date": "02-07-2022",
+      "event_time": "16:10",
+      "reported_by": "abattoir",
+      "details": {
+        "cause": "slaughter",
+        "cause_label": "Slaughtered at abattoir",
+        "holding_cph": "2635",
+        "linked_movement_id": "evt_2205_on",
+        "disposal_method": null
+      }
+    },
+    {
+      "id": "evt_2016",
+      "animal_id": "UK654322100015",
+      "event_type": "birth",
+      "event_date": "22-07-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322401012",
+        "surrogate_dam_id": null,
+        "sire_id": "UK234567900014",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "23-07-2022",
+          "batch_id": "batch_2022_2016",
+          "defra_reference": "REG-2022-2016"
+        }
+      }
+    },
+    {
+      "id": "evt_0009",
+      "animal_id": "UK551643261039",
+      "event_type": "birth",
+      "event_date": "29-07-2022",
+      "event_time": "07:42",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "48/755/0029",
+        "dam_id": "UK567890701001",
+        "surrogate_dam_id": "UK208590753232",
+        "sire_id": "UK314575863782",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "03-08-2022",
+          "batch_id": "batch_2022_0005",
+          "defra_reference": "REG-2022-0005"
+        }
+      }
+    },
+    {
+      "id": "evt_2047",
+      "animal_id": "UK456780701001",
+      "event_type": "birth",
+      "event_date": "03-08-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "52/063/0317",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "06-08-2022",
+          "batch_id": "batch_2022_2047",
+          "defra_reference": "REG-2022-2047"
+        }
+      }
+    },
+    {
+      "id": "evt_1014",
+      "animal_id": "UK551643261039",
+      "event_type": "passport",
+      "event_date": "03-08-2022",
+      "event_time": "10:34",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "issued",
+        "status": "Passport issued",
+        "passport_version": 1
+      }
+    },
+    {
+      "id": "evt_2065",
+      "animal_id": "UK447178862431",
+      "event_type": "birth",
+      "event_date": "08-08-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/209/7669",
+        "dam_id": null,
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "23-08-2022",
+          "batch_id": "batch_2022_2065",
+          "defra_reference": "REG-2022-2065"
+        }
+      }
+    },
+    {
+      "id": "evt_2017",
+      "animal_id": "UK654322100016",
+      "event_type": "birth",
+      "event_date": "10-08-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322501013",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "15-08-2022",
+          "batch_id": "batch_2022_2017",
+          "defra_reference": "REG-2022-2017"
+        }
+      }
+    },
+    {
+      "id": "evt_0011_off",
+      "animal_id": "UK310588087895",
+      "event_type": "movement",
+      "event_date": "21-09-2022",
+      "event_time": "09:12",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "08/362/5636",
+        "off_holding_type": "farm",
+        "reason": "veterinary treatment",
+        "movement_pair_id": "evt_0011"
+      }
+    },
+    {
+      "id": "evt_0011_on",
+      "animal_id": "UK310588087895",
+      "event_type": "movement",
+      "event_date": "21-09-2022",
+      "event_time": "11:24",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "28/180/0067",
+        "to_holding_type": "farm",
+        "reason": "veterinary treatment",
+        "movement_pair_id": "evt_0011"
+      }
+    },
+    {
+      "id": "evt_2018",
+      "animal_id": "UK654322100017",
+      "event_type": "birth",
+      "event_date": "25-09-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322601014",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "27-09-2022",
+          "batch_id": "batch_2022_2018",
+          "defra_reference": "REG-2022-2018"
+        }
+      }
+    },
+    {
+      "id": "evt_2225_off",
+      "animal_id": "UK778899701001",
+      "event_type": "movement",
+      "event_date": "17-10-2022",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "08/067/0169",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2225"
+      }
+    },
+    {
+      "id": "evt_2226_off",
+      "animal_id": "UK778899101002",
+      "event_type": "movement",
+      "event_date": "17-10-2022",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "08/067/0169",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2226"
+      }
+    },
+    {
+      "id": "evt_2228_off",
+      "animal_id": "UK778899201003",
+      "event_type": "movement",
+      "event_date": "17-10-2022",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "08/067/0169",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2228"
+      }
+    },
+    {
+      "id": "evt_2225_on",
+      "animal_id": "UK778899701001",
+      "event_type": "movement",
+      "event_date": "17-10-2022",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "10/087/1170",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2225"
+      }
+    },
+    {
+      "id": "evt_2226_on",
+      "animal_id": "UK778899101002",
+      "event_type": "movement",
+      "event_date": "17-10-2022",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "17/087/0042",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2226"
+      }
+    },
+    {
+      "id": "evt_2228_on",
+      "animal_id": "UK778899201003",
+      "event_type": "movement",
+      "event_date": "17-10-2022",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "14/127/5156",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2228"
+      }
+    },
+    {
+      "id": "evt_2056_off",
+      "animal_id": "UK241434401087",
+      "event_type": "movement",
+      "event_date": "18-10-2022",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "17/087/0042",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2056"
+      }
+    },
+    {
+      "id": "evt_2056_on",
+      "animal_id": "UK241434401087",
+      "event_type": "movement",
+      "event_date": "18-10-2022",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "10/087/1170",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2056"
+      }
+    },
+    {
+      "id": "evt_2019",
+      "animal_id": "UK654322100018",
+      "event_type": "birth",
+      "event_date": "27-10-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322701015",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "09-11-2022",
+          "batch_id": "batch_2022_2019",
+          "defra_reference": "REG-2022-2019"
+        }
+      }
+    },
+    {
+      "id": "evt_2020",
+      "animal_id": "UK654322100019",
+      "event_type": "birth",
+      "event_date": "15-12-2022",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322101016",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "24-12-2022",
+          "batch_id": "batch_2022_2020",
+          "defra_reference": "REG-2022-2020"
+        }
+      }
+    },
+    {
+      "id": "evt_0017",
+      "animal_id": "UK457586378257",
+      "event_type": "birth",
+      "event_date": "17-12-2022",
+      "event_time": "07:41",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/087/1170",
+        "dam_id": "UK925127828938",
+        "surrogate_dam_id": "UK241434401087",
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "10-01-2023",
+          "batch_id": "batch_2023_0010",
+          "defra_reference": "REG-2023-0010"
+        }
+      }
+    },
+    {
+      "id": "evt_1003",
+      "animal_id": "UK457586378257",
+      "event_type": "passport",
+      "event_date": "10-01-2023",
+      "event_time": "10:32",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "issued",
+        "status": "Passport issued",
+        "passport_version": 1
+      }
+    },
+    {
+      "id": "evt_2021",
+      "animal_id": "UK654322100020",
+      "event_type": "birth",
+      "event_date": "25-01-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322201017",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "28-01-2023",
+          "batch_id": "batch_2023_2021",
+          "defra_reference": "REG-2023-2021"
+        }
+      }
+    },
+    {
+      "id": "evt_2022",
+      "animal_id": "UK654322100021",
+      "event_type": "birth",
+      "event_date": "18-02-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322301018",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "28-02-2023",
+          "batch_id": "batch_2023_2022",
+          "defra_reference": "REG-2023-2022"
+        }
+      }
+    },
+    {
+      "id": "evt_2023",
+      "animal_id": "UK654322100022",
+      "event_type": "birth",
+      "event_date": "29-03-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322401019",
+        "surrogate_dam_id": null,
+        "sire_id": "UK234567900021",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "02-04-2023",
+          "batch_id": "batch_2023_2023",
+          "defra_reference": "REG-2023-2023"
+        }
+      }
+    },
+    {
+      "id": "evt_2069_off",
+      "animal_id": "UK804878885688",
+      "event_type": "movement",
+      "event_date": "25-04-2023",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "55/209/0114",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2069"
+      }
+    },
+    {
+      "id": "evt_2069_on",
+      "animal_id": "UK804878885688",
+      "event_type": "movement",
+      "event_date": "25-04-2023",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "12/031/0054",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2069"
+      }
+    },
+    {
+      "id": "evt_2024",
+      "animal_id": "UK654322100023",
+      "event_type": "birth",
+      "event_date": "04-05-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322501020",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "15-05-2023",
+          "batch_id": "batch_2023_2024",
+          "defra_reference": "REG-2023-2024"
+        }
+      }
+    },
+    {
+      "id": "evt_1015",
+      "animal_id": "UK551643261039",
+      "event_type": "passport",
+      "event_date": "15-05-2023",
+      "event_time": "09:45",
+      "reported_by": "keeper",
+      "details": {
+        "action": "correction_requested",
+        "status": "Correction requested",
+        "reason": "Incorrect animal details reported on passport",
+        "passport_version": 1
+      }
+    },
+    {
+      "id": "evt_0001",
+      "animal_id": "UK864202917556",
+      "event_type": "birth",
+      "event_date": "17-05-2023",
+      "event_time": "07:42",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322701001",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "17-05-2023",
+          "batch_id": "batch_2023_0001",
+          "defra_reference": "REG-2023-0001"
+        }
+      }
+    },
+    {
+      "id": "evt_1016",
+      "animal_id": "UK551643261039",
+      "event_type": "passport",
+      "event_date": "22-05-2023",
+      "event_time": "10:36",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "reissued",
+        "status": "Passport issued",
+        "passport_version": 2,
+        "reason": "Corrected passport issued"
+      }
+    },
+    {
+      "id": "evt_2025",
+      "animal_id": "UK654322100024",
+      "event_type": "birth",
+      "event_date": "19-06-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322601021",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "02-07-2023",
+          "batch_id": "batch_2023_2025",
+          "defra_reference": "REG-2023-2025"
+        }
+      }
+    },
+    {
+      "id": "evt_0034",
+      "animal_id": "UK113048202347",
+      "event_type": "birth",
+      "event_date": "24-06-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0054",
+        "dam_id": "UK804878885688",
+        "surrogate_dam_id": null,
+        "sire_id": "UK558006689864",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "15-07-2023",
+          "batch_id": "batch_2023_0019",
+          "defra_reference": "REG-2023-0019"
+        }
+      }
+    },
+    {
+      "id": "evt_2222_off",
+      "animal_id": "UK901234701001",
+      "event_type": "movement",
+      "event_date": "30-06-2023",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "38/360/0254",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2222"
+      }
+    },
+    {
+      "id": "evt_2223_off",
+      "animal_id": "UK901234101002",
+      "event_type": "movement",
+      "event_date": "30-06-2023",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "38/360/0254",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2223"
+      }
+    },
+    {
+      "id": "evt_2222_on",
+      "animal_id": "UK901234701001",
+      "event_type": "movement",
+      "event_date": "30-06-2023",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "36/427/3528",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2222"
+      }
+    },
+    {
+      "id": "evt_2223_on",
+      "animal_id": "UK901234101002",
+      "event_type": "movement",
+      "event_date": "30-06-2023",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "14/127/5156",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2223"
+      }
+    },
+    {
+      "id": "evt_1004",
+      "animal_id": "UK457586378257",
+      "event_type": "passport",
+      "event_date": "09-07-2023",
+      "event_time": "10:33",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "reissued",
+        "status": "Passport issued",
+        "passport_version": 2,
+        "reason": "Replacement passport requested"
+      }
+    },
+    {
+      "id": "evt_0018_off",
+      "animal_id": "UK457586378257",
+      "event_type": "movement",
+      "event_date": "24-07-2023",
+      "event_time": "09:11",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "10/087/1170",
+        "off_holding_type": "farm",
+        "reason": "sale",
+        "movement_pair_id": "evt_0018"
+      }
+    },
+    {
+      "id": "evt_0018_on",
+      "animal_id": "UK457586378257",
+      "event_type": "movement",
+      "event_date": "24-07-2023",
+      "event_time": "11:23",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "28/180/0067",
+        "to_holding_type": "farm",
+        "reason": "sale",
+        "movement_pair_id": "evt_0018"
+      }
+    },
+    {
+      "id": "evt_2026",
+      "animal_id": "UK654322100025",
+      "event_type": "birth",
+      "event_date": "29-07-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322701022",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "10-08-2023",
+          "batch_id": "batch_2023_2026",
+          "defra_reference": "REG-2023-2026"
+        }
+      }
+    },
+    {
+      "id": "evt_2027",
+      "animal_id": "UK654322100026",
+      "event_type": "birth",
+      "event_date": "02-09-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322101023",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-09-2023",
+          "batch_id": "batch_2023_2027",
+          "defra_reference": "REG-2023-2027"
+        }
+      }
+    },
+    {
+      "id": "evt_2028",
+      "animal_id": "UK654322100027",
+      "event_type": "birth",
+      "event_date": "30-09-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322201024",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "05-10-2023",
+          "batch_id": "batch_2023_2028",
+          "defra_reference": "REG-2023-2028"
+        }
+      }
+    },
+    {
+      "id": "evt_2029",
+      "animal_id": "UK654322100028",
+      "event_type": "birth",
+      "event_date": "04-11-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322301025",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-11-2023",
+          "batch_id": "batch_2023_2029",
+          "defra_reference": "REG-2023-2029"
+        }
+      }
+    },
+    {
+      "id": "evt_0032",
+      "animal_id": "UK321512605679",
+      "event_type": "birth",
+      "event_date": "28-11-2023",
+      "event_time": "07:38",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/209/0114",
+        "dam_id": "UK721767122463",
+        "surrogate_dam_id": "UK728753518518",
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "12-12-2023",
+          "batch_id": "batch_2023_0018",
+          "defra_reference": "REG-2023-0018"
+        }
+      }
+    },
+    {
+      "id": "evt_2030",
+      "animal_id": "UK654322100029",
+      "event_type": "birth",
+      "event_date": "04-12-2023",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322401026",
+        "surrogate_dam_id": null,
+        "sire_id": "UK234567900028",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "13-12-2023",
+          "batch_id": "batch_2023_2030",
+          "defra_reference": "REG-2023-2030"
+        }
+      }
+    },
+    {
+      "id": "evt_1006",
+      "animal_id": "UK321512605679",
+      "event_type": "passport",
+      "event_date": "12-12-2023",
+      "event_time": "10:35",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "issued",
+        "status": "Passport issued",
+        "passport_version": 1
+      }
+    },
+    {
+      "id": "evt_0015",
+      "animal_id": "UK859075323231",
+      "event_type": "birth",
+      "event_date": "29-12-2023",
+      "event_time": "07:39",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "28/180/5978",
+        "dam_id": "UK193908645785",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-01-2024",
+          "batch_id": "batch_2024_0009",
+          "defra_reference": "REG-2024-0009"
+        }
+      }
+    },
+    {
+      "id": "evt_1017",
+      "animal_id": "UK551643261039",
+      "event_type": "passport",
+      "event_date": "20-01-2024",
+      "event_time": "09:47",
+      "reported_by": "keeper",
+      "details": {
+        "action": "replacement_requested",
+        "status": "Replacement requested",
+        "reason": "Passport damaged",
+        "passport_version": 2
+      }
+    },
+    {
+      "id": "evt_2031",
+      "animal_id": "UK654322100030",
+      "event_type": "birth",
+      "event_date": "24-01-2024",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322501027",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "30-11-2026",
+          "batch_id": "batch_2024_2031",
+          "defra_reference": "REG-2024-2031"
+        }
+      }
+    },
+    {
+      "id": "evt_1018",
+      "animal_id": "UK551643261039",
+      "event_type": "passport",
+      "event_date": "25-01-2024",
+      "event_time": "10:30",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "reissued",
+        "status": "Passport issued",
+        "passport_version": 3,
+        "reason": "Replacement passport issued"
+      }
+    },
+    {
+      "id": "evt_2216_off",
+      "animal_id": "UK864202201003",
+      "event_type": "movement",
+      "event_date": "30-01-2024",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "48/711/0410",
+        "off_holding_type": "farm",
+        "reason": "slaughter",
+        "movement_pair_id": "evt_2216"
+      }
+    },
+    {
+      "id": "evt_2216_on",
+      "animal_id": "UK864202201003",
+      "event_type": "movement",
+      "event_date": "30-01-2024",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "2635",
+        "to_holding_type": "abattoir",
+        "reason": "slaughter",
+        "movement_pair_id": "evt_2216"
+      }
+    },
+    {
+      "id": "evt_2217",
+      "animal_id": "UK864202201003",
+      "event_type": "death",
+      "event_date": "31-01-2024",
+      "event_time": "16:10",
+      "reported_by": "abattoir",
+      "details": {
+        "cause": "slaughter",
+        "cause_label": "Slaughtered at abattoir",
+        "holding_cph": "2635",
+        "linked_movement_id": "evt_2216_on",
+        "disposal_method": null
+      }
+    },
+    {
+      "id": "evt_2032",
+      "animal_id": "UK654322100031",
+      "event_type": "birth",
+      "event_date": "23-02-2024",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322601028",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "29-02-2024",
+          "batch_id": "batch_2024_2032",
+          "defra_reference": "REG-2024-2032"
+        }
+      }
+    },
+    {
+      "id": "evt_1020_on",
+      "animal_id": "UK457586378257",
+      "event_type": "movement",
+      "event_date": "12-03-2024",
+      "event_time": "11:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "24/004/0158",
+        "to_holding_type": "farm",
+        "reason": "sale",
+        "movement_pair_id": "evt_1020"
+      }
+    },
+    {
+      "id": "evt_2033",
+      "animal_id": "UK654322100032",
+      "event_type": "birth",
+      "event_date": "28-03-2024",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322701029",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "29-03-2024",
+          "batch_id": "batch_2024_2033",
+          "defra_reference": "REG-2024-2033"
+        }
+      }
+    },
+    {
+      "id": "evt_0021",
+      "animal_id": "UK439125972228",
+      "event_type": "birth",
+      "event_date": "01-04-2024",
+      "event_time": "07:36",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/042/0205",
+        "dam_id": "UK332151260567",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "02-04-2024",
+          "batch_id": "batch_2024_0012",
+          "defra_reference": "REG-2024-0012"
+        }
+      }
+    },
+    {
+      "id": "evt_2034",
+      "animal_id": "UK654322100033",
+      "event_type": "birth",
+      "event_date": "09-05-2024",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322101030",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "21-05-2024",
+          "batch_id": "batch_2024_2034",
+          "defra_reference": "REG-2024-2034"
+        }
+      }
+    },
+    {
+      "id": "evt_0029",
+      "animal_id": "UK414344010875",
+      "event_type": "birth",
+      "event_date": "14-05-2024",
+      "event_time": "07:36",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "21/148/0031",
+        "dam_id": "UK121040157101",
+        "surrogate_dam_id": null,
+        "sire_id": "UK528457090237",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "21-05-2024",
+          "batch_id": "batch_2024_0016",
+          "defra_reference": "REG-2024-0016"
+        }
+      }
+    },
+    {
+      "id": "evt_0004",
+      "animal_id": "UK522634146510",
+      "event_type": "birth",
+      "event_date": "14-05-2024",
+      "event_time": "07:37",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "17/087/0042",
+        "dam_id": "UK234567701001",
+        "surrogate_dam_id": "UK901132588101",
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "15-05-2024",
+          "batch_id": "batch_2024_0002",
+          "defra_reference": "REG-2024-0002"
+        }
+      }
+    },
+    {
+      "id": "evt_2035",
+      "animal_id": "UK654322100034",
+      "event_type": "birth",
+      "event_date": "06-06-2024",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322201031",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "12-06-2024",
+          "batch_id": "batch_2024_2035",
+          "defra_reference": "REG-2024-2035"
+        }
+      }
+    },
+    {
+      "id": "evt_2036",
+      "animal_id": "UK654322100035",
+      "event_type": "birth",
+      "event_date": "19-07-2024",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322301032",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "31-07-2024",
+          "batch_id": "batch_2024_2036",
+          "defra_reference": "REG-2024-2036"
+        }
+      }
+    },
+    {
+      "id": "evt_2037",
+      "animal_id": "UK654322100036",
+      "event_type": "birth",
+      "event_date": "02-09-2024",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322401033",
+        "surrogate_dam_id": null,
+        "sire_id": "UK234567900035",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-09-2024",
+          "batch_id": "batch_2024_2037",
+          "defra_reference": "REG-2024-2037"
+        }
+      }
+    },
+    {
+      "id": "evt_1021_off",
+      "animal_id": "UK457586378257",
+      "event_type": "movement",
+      "event_date": "18-09-2024",
+      "event_time": "09:05",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "24/004/0158",
+        "off_holding_type": "farm",
+        "reason": "summer grazing",
+        "movement_pair_id": "evt_1021"
+      }
+    },
+    {
+      "id": "evt_0005_off",
+      "animal_id": "UK522634146510",
+      "event_type": "movement",
+      "event_date": "22-09-2024",
+      "event_time": "09:15",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "17/087/0042",
+        "off_holding_type": "farm",
+        "reason": "summer grazing",
+        "movement_pair_id": "evt_0005"
+      }
+    },
+    {
+      "id": "evt_0005_on",
+      "animal_id": "UK522634146510",
+      "event_type": "movement",
+      "event_date": "22-09-2024",
+      "event_time": "11:27",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "48/755/0029",
+        "to_holding_type": "farm",
+        "reason": "summer grazing",
+        "movement_pair_id": "evt_0005"
+      }
+    },
+    {
+      "id": "evt_0033_off",
+      "animal_id": "UK321512605679",
+      "event_type": "movement",
+      "event_date": "30-09-2024",
+      "event_time": "09:16",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "55/209/0114",
+        "off_holding_type": "farm",
+        "reason": "veterinary treatment",
+        "movement_pair_id": "evt_0033"
+      }
+    },
+    {
+      "id": "evt_0033_on",
+      "animal_id": "UK321512605679",
+      "event_type": "movement",
+      "event_date": "30-09-2024",
+      "event_time": "11:20",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "22/260/4372",
+        "to_holding_type": "farm",
+        "reason": "veterinary treatment",
+        "movement_pair_id": "evt_0033"
+      }
+    },
+    {
+      "id": "evt_2038",
+      "animal_id": "UK654322100037",
+      "event_type": "birth",
+      "event_date": "07-10-2024",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322501034",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "12-10-2024",
+          "batch_id": "batch_2024_2038",
+          "defra_reference": "REG-2024-2038"
+        }
+      }
+    },
+    {
+      "id": "evt_0027",
+      "animal_id": "UK251278289382",
+      "event_type": "birth",
+      "event_date": "07-10-2024",
+      "event_time": "07:42",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "09/020/0276",
+        "dam_id": "UK401215635844",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "12-10-2024",
+          "batch_id": "batch_2024_0015",
+          "defra_reference": "REG-2024-0015"
+        }
+      }
+    },
+    {
+      "id": "evt_0022",
+      "animal_id": "UK755898557811",
+      "event_type": "birth",
+      "event_date": "19-10-2024",
+      "event_time": "07:37",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "10/138/0094",
+        "dam_id": "UK911304820234",
+        "surrogate_dam_id": "UK776513151651",
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "21-10-2024",
+          "batch_id": "batch_2024_0013",
+          "defra_reference": "REG-2024-0013"
+        }
+      }
+    },
+    {
+      "id": "evt_2039",
+      "animal_id": "UK654322100038",
+      "event_type": "birth",
+      "event_date": "05-11-2024",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322601035",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "17-11-2024",
+          "batch_id": "batch_2024_2039",
+          "defra_reference": "REG-2024-2039"
+        }
+      }
+    },
+    {
+      "id": "evt_0036",
+      "animal_id": "UK765131516511",
+      "event_type": "birth",
+      "event_date": "05-11-2024",
+      "event_time": "07:42",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "12/031/0056",
+        "dam_id": "UK476245203267",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "29-11-2024",
+          "batch_id": "batch_2024_0020",
+          "defra_reference": "REG-2024-0020"
+        }
+      }
+    },
+    {
+      "id": "evt_2220_off",
+      "animal_id": "UK345678701001",
+      "event_type": "movement",
+      "event_date": "16-11-2024",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "24/004/0158",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2220"
+      }
+    },
+    {
+      "id": "evt_2221_off",
+      "animal_id": "UK345678101002",
+      "event_type": "movement",
+      "event_date": "16-11-2024",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "24/004/0158",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2221"
+      }
+    },
+    {
+      "id": "evt_2227_off",
+      "animal_id": "UK345678201003",
+      "event_type": "movement",
+      "event_date": "16-11-2024",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "24/004/0158",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2227"
+      }
+    },
+    {
+      "id": "evt_2220_on",
+      "animal_id": "UK345678701001",
+      "event_type": "movement",
+      "event_date": "16-11-2024",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "48/790/3734",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2220"
+      }
+    },
+    {
+      "id": "evt_2221_on",
+      "animal_id": "UK345678101002",
+      "event_type": "movement",
+      "event_date": "16-11-2024",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "55/209/0114",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2221"
+      }
+    },
+    {
+      "id": "evt_2227_on",
+      "animal_id": "UK345678201003",
+      "event_type": "movement",
+      "event_date": "16-11-2024",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "17/093/4890",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2227"
+      }
+    },
+    {
+      "id": "evt_2040",
+      "animal_id": "UK654322100039",
+      "event_type": "birth",
+      "event_date": "11-12-2024",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322701036",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "19-12-2024",
+          "batch_id": "batch_2024_2040",
+          "defra_reference": "REG-2024-2040"
+        }
+      }
+    },
+    {
+      "id": "evt_1007",
+      "animal_id": "UK321512605679",
+      "event_type": "passport",
+      "event_date": "11-12-2024",
+      "event_time": "10:36",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "reissued",
+        "status": "Passport issued",
+        "passport_version": 2,
+        "reason": "Replacement passport requested"
+      }
+    },
+    {
+      "id": "evt_2045_off",
+      "animal_id": "UK208590753232",
+      "event_type": "movement",
+      "event_date": "25-12-2024",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "48/755/0029",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2045"
+      }
+    },
+    {
+      "id": "evt_2045_on",
+      "animal_id": "UK208590753232",
+      "event_type": "movement",
+      "event_date": "25-12-2024",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "24/434/8280",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2045"
+      }
+    },
+    {
+      "id": "evt_0024",
+      "animal_id": "UK939086457859",
+      "event_type": "birth",
+      "event_date": "08-01-2025",
+      "event_time": "07:39",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "14/185/0122",
+        "dam_id": "UK197618642125",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "11-01-2025",
+          "batch_id": "batch_2025_0014",
+          "defra_reference": "REG-2025-0014"
+        }
+      }
+    },
+    {
+      "id": "evt_1021b_off",
+      "animal_id": "UK457586378257",
+      "event_type": "movement",
+      "event_date": "15-01-2025",
+      "event_time": "09:14",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "52/063/0317",
+        "off_holding_type": "farm",
+        "reason": "sale",
+        "movement_pair_id": "evt_1021b"
+      }
+    },
+    {
+      "id": "evt_1021b_on",
+      "animal_id": "UK457586378257",
+      "event_type": "movement",
+      "event_date": "15-01-2025",
+      "event_time": "11:31",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "08/362/0088",
+        "to_holding_type": "farm",
+        "reason": "sale",
+        "movement_pair_id": "evt_1021b"
+      }
+    },
+    {
+      "id": "evt_0030",
+      "animal_id": "UK925327299633",
+      "event_type": "birth",
+      "event_date": "07-02-2025",
+      "event_time": "07:36",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "55/209/7669",
+        "dam_id": "UK447178862431",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "17-02-2025",
+          "batch_id": "batch_2025_0017",
+          "defra_reference": "REG-2025-0017"
+        }
+      }
+    },
+    {
+      "id": "evt_0019",
+      "animal_id": "UK017373777279",
+      "event_type": "birth",
+      "event_date": "14-02-2025",
+      "event_time": "07:35",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "28/180/0067",
+        "dam_id": "UK592532729963",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "14-02-2025",
+          "batch_id": "batch_2025_0011",
+          "defra_reference": "REG-2025-0011"
+        }
+      }
+    },
+    {
+      "id": "evt_2218_off",
+      "animal_id": "UK755898557811",
+      "event_type": "movement",
+      "event_date": "14-02-2025",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "10/138/0094",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2218"
+      }
+    },
+    {
+      "id": "evt_2219_off",
+      "animal_id": "UK776513151651",
+      "event_type": "movement",
+      "event_date": "14-02-2025",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "10/138/0094",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2219"
+      }
+    },
+    {
+      "id": "evt_2224_off",
+      "animal_id": "UK334455701001",
+      "event_type": "movement",
+      "event_date": "14-02-2025",
+      "event_time": "09:10",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "10/138/0094",
+        "off_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2224"
+      }
+    },
+    {
+      "id": "evt_2218_on",
+      "animal_id": "UK755898557811",
+      "event_type": "movement",
+      "event_date": "14-02-2025",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "22/260/4372",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2218"
+      }
+    },
+    {
+      "id": "evt_2219_on",
+      "animal_id": "UK776513151651",
+      "event_type": "movement",
+      "event_date": "14-02-2025",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "22/260/4372",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2219"
+      }
+    },
+    {
+      "id": "evt_2224_on",
+      "animal_id": "UK334455701001",
+      "event_type": "movement",
+      "event_date": "14-02-2025",
+      "event_time": "11:25",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "12/031/0054",
+        "to_holding_type": "farm",
+        "reason": "purchase",
+        "movement_pair_id": "evt_2224"
+      }
+    },
+    {
+      "id": "evt_0006",
+      "animal_id": "UK159517919901",
+      "event_type": "birth",
+      "event_date": "23-02-2025",
+      "event_time": "07:39",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "24/434/8280",
+        "dam_id": "UK864202917556",
+        "surrogate_dam_id": "UK208590753232",
+        "sire_id": "UK039310588087",
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "25-02-2025",
+          "batch_id": "batch_2025_0003",
+          "defra_reference": "REG-2025-0003"
+        }
+      }
+    },
+    {
+      "id": "evt_1027_off",
+      "animal_id": "UK457586378257",
+      "event_type": "movement",
+      "event_date": "20-05-2025",
+      "event_time": "09:18",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "06/098/0141",
+        "off_holding_type": "farm",
+        "reason": "sale",
+        "movement_pair_id": "evt_1027"
+      }
+    },
+    {
+      "id": "evt_1027_on",
+      "animal_id": "UK457586378257",
+      "event_type": "movement",
+      "event_date": "20-05-2025",
+      "event_time": "11:42",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "12/031/0056",
+        "to_holding_type": "farm",
+        "reason": "sale",
+        "movement_pair_id": "evt_1027"
+      }
+    },
+    {
+      "id": "evt_1028_off",
+      "animal_id": "UK457586378257",
+      "event_type": "movement",
+      "event_date": "21-05-2025",
+      "event_time": "09:08",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "12/031/0056",
+        "off_holding_type": "farm",
+        "reason": "sale",
+        "movement_pair_id": "evt_1028"
+      }
+    },
+    {
+      "id": "evt_1028_on",
+      "animal_id": "UK457586378257",
+      "event_type": "movement",
+      "event_date": "21-05-2025",
+      "event_time": "11:26",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "08/362/0088",
+        "to_holding_type": "farm",
+        "reason": "sale",
+        "movement_pair_id": "evt_1028"
+      }
+    },
+    {
+      "id": "evt_0012",
+      "animal_id": "UK946914377354",
+      "event_type": "birth",
+      "event_date": "20-06-2025",
+      "event_time": "07:36",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "08/362/0088",
+        "dam_id": "UK789012701001",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "30-06-2025",
+          "batch_id": "batch_2025_0007",
+          "defra_reference": "REG-2025-0007"
+        }
+      }
+    },
+    {
+      "id": "evt_0028_off",
+      "animal_id": "UK251278289382",
+      "event_type": "movement",
+      "event_date": "08-07-2025",
+      "event_time": "09:12",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "09/020/0276",
+        "off_holding_type": "farm",
+        "reason": "veterinary treatment",
+        "movement_pair_id": "evt_0028"
+      }
+    },
+    {
+      "id": "evt_0028_on",
+      "animal_id": "UK251278289382",
+      "event_type": "movement",
+      "event_date": "08-07-2025",
+      "event_time": "11:24",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "12/031/0056",
+        "to_holding_type": "farm",
+        "reason": "veterinary treatment",
+        "movement_pair_id": "evt_0028"
+      }
+    },
+    {
+      "id": "evt_0007_off",
+      "animal_id": "UK159517919901",
+      "event_type": "movement",
+      "event_date": "15-07-2025",
+      "event_time": "09:17",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "24/434/8280",
+        "off_holding_type": "farm",
+        "reason": "veterinary treatment",
+        "movement_pair_id": "evt_0007"
+      }
+    },
+    {
+      "id": "evt_0007_on",
+      "animal_id": "UK159517919901",
+      "event_type": "movement",
+      "event_date": "15-07-2025",
+      "event_time": "11:21",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "06/098/0141",
+        "to_holding_type": "farm",
+        "reason": "veterinary treatment",
+        "movement_pair_id": "evt_0007"
+      }
+    },
+    {
+      "id": "evt_0013",
+      "animal_id": "UK946914377354",
+      "event_type": "death",
+      "event_date": "02-09-2025",
+      "event_time": "16:12",
+      "reported_by": "keeper",
+      "details": {
+        "cause": "natural",
+        "cause_label": "Natural death",
+        "holding_cph": "08/362/0088",
+        "disposal_method": "fallen stock collection",
+        "disposal_reference": "DISP-2025-0007"
+      }
+    },
+    {
+      "id": "evt_0020_off",
+      "animal_id": "UK017373777279",
+      "event_type": "movement",
+      "event_date": "02-10-2025",
+      "event_time": "09:12",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "28/180/0067",
+        "off_holding_type": "farm",
+        "reason": "summer grazing",
+        "movement_pair_id": "evt_0020"
+      }
+    },
+    {
+      "id": "evt_0020_on",
+      "animal_id": "UK017373777279",
+      "event_type": "movement",
+      "event_date": "02-10-2025",
+      "event_time": "11:24",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "14/185/0122",
+        "to_holding_type": "farm",
+        "reason": "summer grazing",
+        "movement_pair_id": "evt_0020"
+      }
+    },
+    {
+      "id": "evt_0002_off",
+      "animal_id": "UK864202917556",
+      "event_type": "movement",
+      "event_date": "11-10-2025",
+      "event_time": "09:12",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "35/244/0001",
+        "reason": "slaughter",
+        "movement_pair_id": "evt_0002"
+      }
+    },
+    {
+      "id": "evt_0002_on",
+      "animal_id": "UK864202917556",
+      "event_type": "movement",
+      "event_date": "11-10-2025",
+      "event_time": "11:24",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "1847",
+        "to_holding_type": "abattoir",
+        "reason": "slaughter",
+        "movement_pair_id": "evt_0002"
+      }
+    },
+    {
+      "id": "evt_0003",
+      "animal_id": "UK864202917556",
+      "event_type": "death",
+      "event_date": "13-10-2025",
+      "event_time": "16:11",
+      "reported_by": "abattoir",
+      "details": {
+        "cause": "slaughter",
+        "cause_label": "Slaughtered at abattoir",
+        "holding_cph": "1847",
+        "linked_movement_id": "evt_0002_on",
+        "disposal_method": null
+      }
+    },
+    {
+      "id": "evt_0025_off",
+      "animal_id": "UK939086457859",
+      "event_type": "movement",
+      "event_date": "31-01-2026",
+      "event_time": "09:17",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "off",
+        "from_cph": "14/185/0122",
+        "off_holding_type": "farm",
+        "reason": "slaughter",
+        "movement_pair_id": "evt_0025"
+      }
+    },
+    {
+      "id": "evt_0025_on",
+      "animal_id": "UK939086457859",
+      "event_type": "movement",
+      "event_date": "31-01-2026",
+      "event_time": "11:21",
+      "reported_by": "keeper",
+      "details": {
+        "direction": "on",
+        "to_cph": "09/020/4041",
+        "to_holding_type": "abattoir",
+        "reason": "slaughter",
+        "movement_pair_id": "evt_0025"
+      }
+    },
+    {
+      "id": "evt_0008",
+      "animal_id": "UK132588101360",
+      "event_type": "birth",
+      "event_date": "04-04-2026",
+      "event_time": "07:41",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "52/063/0317",
+        "dam_id": "UK456780701001",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "07-04-2026",
+          "batch_id": "batch_2026_0004",
+          "defra_reference": "REG-2026-0004"
+        }
+      }
+    },
+    {
+      "id": "evt_1012",
+      "animal_id": "UK017373777279",
+      "event_type": "animal_status",
+      "event_date": "05-08-2026",
+      "event_time": "14:12",
+      "reported_by": "keeper",
+      "details": {
+        "action": "reported_lost",
+        "status": "Lost",
+        "reason": "Animal missing from grazing land"
+      }
+    },
+    {
+      "id": "evt_1013",
+      "animal_id": "UK017373777279",
+      "event_type": "animal_status",
+      "event_date": "09-08-2026",
+      "event_time": "14:43",
+      "reported_by": "keeper",
+      "details": {
+        "action": "reported_found",
+        "status": "Alive",
+        "reason": "Animal found and identity confirmed"
+      }
+    },
+    {
+      "id": "evt_1010",
+      "animal_id": "UK522634146510",
+      "event_type": "animal_status",
+      "event_date": "12-08-2026",
+      "event_time": "14:10",
+      "reported_by": "keeper",
+      "details": {
+        "action": "reported_lost",
+        "status": "Lost",
+        "reason": "Animal could not be located on the holding"
+      }
+    },
+    {
+      "id": "evt_1008",
+      "animal_id": "UK321512605679",
+      "event_type": "movement_issue",
+      "event_date": "14-08-2026",
+      "event_time": "13:37",
+      "reported_by": "BCMS",
+      "details": {
+        "issue_type": "missing_movement_off",
+        "status": "open",
+        "reason": "Expected movement off record not received",
+        "direction": "off",
+        "holding_cph": "22/260/4372",
+        "holding_type": "Agricultural holding",
+        "holding_type_code": "AH",
+        "movement_pair_id": "evt_0033"
+      }
+    },
+    {
+      "id": "evt_1009",
+      "animal_id": "UK321512605679",
+      "event_type": "movement_restriction",
+      "event_date": "15-08-2026",
+      "event_time": "15:05",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "applied",
+        "reason": "Missing movement"
+      }
+    },
+    {
+      "id": "evt_1023",
+      "animal_id": "UK457586378257",
+      "event_type": "movement_issue",
+      "event_date": "16-08-2026",
+      "event_time": "09:14",
+      "reported_by": "BCMS",
+      "details": {
+        "issue_type": "missing_movement_off",
+        "status": "open",
+        "direction": "off",
+        "holding_cph": "28/180/0067",
+        "holding_type": "Agricultural holding",
+        "holding_type_code": "AH",
+        "movement_pair_id": "evt_1020",
+        "reason": "Expected movement off record not received"
+      }
+    },
+    {
+      "id": "evt_1024",
+      "animal_id": "UK457586378257",
+      "event_type": "movement_issue",
+      "event_date": "17-08-2026",
+      "event_time": "10:02",
+      "reported_by": "BCMS",
+      "details": {
+        "issue_type": "missing_movement_on",
+        "status": "open",
+        "direction": "on",
+        "holding_cph": "52/063/0317",
+        "holding_type": "Agricultural holding",
+        "holding_type_code": "AH",
+        "movement_pair_id": "evt_1021",
+        "reason": "Expected movement on record not received"
+      }
+    },
+    {
+      "id": "evt_1025",
+      "animal_id": "UK457586378257",
+      "event_type": "movement_issue",
+      "event_date": "18-08-2026",
+      "event_time": "11:28",
+      "reported_by": "BCMS",
+      "details": {
+        "issue_type": "movement_history_gap",
+        "status": "open",
+        "movement_pair_id": "evt_1022",
+        "from_holding_cph": "08/362/0088",
+        "from_holding_type": "Agricultural holding",
+        "from_holding_type_code": "AH",
+        "to_holding_cph": "06/098/0141",
+        "to_holding_type": "Agricultural holding",
+        "to_holding_type_code": "AH",
+        "history_sort_date": "07-04-2025",
+        "label": "Movement history gap between 08/362/0088 (AH) and 06/098/0141 (AH)",
+        "reason": "There is no movement record explaining how the animal moved between these holdings."
+      }
+    },
+    {
+      "id": "evt_1011",
+      "animal_id": "UK159517919901",
+      "event_type": "animal_status",
+      "event_date": "18-08-2026",
+      "event_time": "14:26",
+      "reported_by": "keeper",
+      "details": {
+        "action": "reported_stolen",
+        "status": "Stolen",
+        "reason": "Keeper reported suspected theft"
+      }
+    },
+    {
+      "id": "evt_1026",
+      "animal_id": "UK457586378257",
+      "event_type": "passport",
+      "event_date": "19-08-2026",
+      "event_time": "14:18",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "refused",
+        "status": "Passport refused",
+        "passport_version": 2,
+        "reason": "Multiple movement history issues remain unresolved"
+      }
+    },
+    {
+      "id": "evt_1005",
+      "animal_id": "UK457586378257",
+      "event_type": "movement_restriction",
+      "event_date": "20-08-2026",
+      "event_time": "15:09",
+      "reported_by": "BCMS",
+      "details": {
+        "action": "applied",
+        "reason": "Multiple unresolved movement issues"
+      }
+    },
+    {
+      "id": "evt_2009",
+      "animal_id": "UK654322100040",
+      "event_type": "birth",
+      "event_date": "22-09-2026",
+      "event_time": "07:40",
+      "reported_by": "keeper",
+      "details": {
+        "holding_cph": "35/244/0001",
+        "dam_id": "UK654322100035",
+        "surrogate_dam_id": null,
+        "sire_id": null,
+        "registration": {
+          "status": "confirmed",
+          "registered_date": "24-09-2026",
+          "batch_id": "batch_2026_2009",
+          "defra_reference": "REG-2026-2009"
+        }
+      }
+    }
+  ],
+  "death_cause_reference": {
+    "natural": {
+      "label": "Natural death",
+      "reported_by": "keeper",
+      "requires_disposal": true
+    },
+    "euthanised_illness": {
+      "label": "Euthanised - illness/injury",
+      "reported_by": "keeper",
+      "requires_disposal": true
+    },
+    "culled_statutory": {
+      "label": "Statutory cull",
+      "reported_by": "keeper",
+      "requires_disposal": true,
+      "extra_fields": [
+        "apha_case_reference"
+      ]
+    },
+    "accident": {
+      "label": "Accidental death",
+      "reported_by": "keeper",
+      "requires_disposal": true
+    },
+    "stillborn": {
+      "label": "Stillborn",
+      "reported_by": "keeper",
+      "requires_disposal": true
+    },
+    "slaughter": {
+      "label": "Slaughtered at abattoir",
+      "reported_by": "abattoir",
+      "requires_disposal": false,
+      "extra_fields": [
+        "linked_movement_id"
+      ]
+    },
+    "unknown": {
+      "label": "Cause not yet confirmed",
+      "reported_by": "keeper",
+      "requires_disposal": true
+    }
+  }
+}

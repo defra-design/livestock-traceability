@@ -1,0 +1,154 @@
+{% extends "layouts/main-backoffice.html" %}
+{% from "govuk/components/tabs/macro.njk" import govukTabs %}
+
+{# Laid out as In progress in the front office. The data comes from
+   app/data/back-office-v4-in-progress.js. Births have no animal record to link
+   to until they have been checked. #}
+
+{% set pageName = "In progress" %}
+
+{% block header %}
+{% include "./components/_navigation.html" %}
+{% endblock %}
+
+{% block beforeContent %}
+{% include "./components/_back-link.html" %}
+{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <style>
+    /* Only show the pane's outline for keyboard users, who need it to scroll */
+    .moj-scrollable-pane:focus:not(:focus-visible) {
+      outline: none;
+      box-shadow: none;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-l">{{ holding.holdingName }} – {{ holding.cph }}</span>
+    <h1 class="govuk-heading-l">In progress</h1>
+
+    {% set birthsHtml %}
+      <h2 class="govuk-heading-m">Births</h2>
+      {% if inProgress.births | length %}
+      <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Births in progress">
+        <table class="govuk-table" data-module="moj-sortable-table">
+          <caption class="govuk-table__caption govuk-visually-hidden">Births in progress</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="ascending">Ear tag number</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Date of birth</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Sex</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Breed</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Date registered</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for item in inProgress.births %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell app-table__cell--no-wrap">{{ item.earTagNumber }}</td>
+              <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.dateOfBirth.slice(6,10) + item.dateOfBirth.slice(3,5) + item.dateOfBirth.slice(0,2) }}">{{ item.dateOfBirth | shortDateFormat }}</td>
+              <td class="govuk-table__cell app-table__cell--no-wrap">{{ item.sex }}</td>
+              <td class="govuk-table__cell app-table__cell--no-wrap"><abbr title="{{ item.breed.name }}">{{ item.breed.code }}</abbr><span class="govuk-visually-hidden">, {{ item.breed.name }}</span></td>
+              <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.dateRegistered.slice(6,10) + item.dateRegistered.slice(3,5) + item.dateRegistered.slice(0,2) }}">{{ item.dateRegistered | shortDateFormat }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="govuk-body">
+        {% if inProgress.births | length == 1 %}Showing 1 result{% else %}Showing 1 to {{ inProgress.births | length }} of {{ inProgress.births | length }} results{% endif %}
+      </p>
+      {% else %}
+      <p class="govuk-body">There are no births in progress.</p>
+      {% endif %}
+    {% endset %}
+
+    {% set movementsHtml %}
+      <h2 class="govuk-heading-m">Movements</h2>
+      {% if inProgress.movements | length %}
+      <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Movements in progress">
+        <table class="govuk-table" data-module="moj-sortable-table">
+          <caption class="govuk-table__caption govuk-visually-hidden">Movements in progress</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="ascending">Ear tag number</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Movement date</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Movement type</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Report date</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for item in inProgress.movements %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ item.animal.earTagNumber) }}">{{ item.animal.earTagNumber }}</a></td>
+              <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.date.slice(6,10) + item.date.slice(3,5) + item.date.slice(0,2) }}">{{ item.date | shortDateFormat }}</td>
+              <td class="govuk-table__cell app-table__cell--no-wrap">{{ item.type }}</td>
+              <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.dateReported.slice(6,10) + item.dateReported.slice(3,5) + item.dateReported.slice(0,2) }}">{{ item.dateReported | shortDateFormat }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="govuk-body">
+        {% if inProgress.movements | length == 1 %}Showing 1 result{% else %}Showing 1 to {{ inProgress.movements | length }} of {{ inProgress.movements | length }} results{% endif %}
+      </p>
+      {% else %}
+      <p class="govuk-body">There are no movements in progress.</p>
+      {% endif %}
+    {% endset %}
+
+    {% set deathsHtml %}
+      <h2 class="govuk-heading-m">Deaths</h2>
+      {% if inProgress.deaths | length %}
+      <div class="moj-scrollable-pane app-dashboard-table-wrapper" role="region" tabindex="0" aria-label="Deaths in progress">
+        <table class="govuk-table" data-module="moj-sortable-table">
+          <caption class="govuk-table__caption govuk-visually-hidden">Deaths in progress</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="ascending">Ear tag number</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Date of birth</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Date of death</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Sex</th>
+              <th scope="col" class="govuk-table__header app-table__cell--no-wrap" aria-sort="none">Breed</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for item in inProgress.deaths %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell app-table__cell--no-wrap"><a class="govuk-link app-table__primary-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ item.animal.earTagNumber) }}">{{ item.animal.earTagNumber }}</a></td>
+              <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.animal.dateOfBirth.slice(6,10) + item.animal.dateOfBirth.slice(3,5) + item.animal.dateOfBirth.slice(0,2) }}">{{ item.animal.dateOfBirth | shortDateFormat }}</td>
+              <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ item.dateOfDeath.slice(6,10) + item.dateOfDeath.slice(3,5) + item.dateOfDeath.slice(0,2) }}">{{ item.dateOfDeath | shortDateFormat }}</td>
+              <td class="govuk-table__cell app-table__cell--no-wrap">{{ item.animal.sex }}</td>
+              <td class="govuk-table__cell app-table__cell--no-wrap"><abbr title="{{ item.animal.breed.name }}">{{ item.animal.breed.code }}</abbr><span class="govuk-visually-hidden">, {{ item.animal.breed.name }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="govuk-body">
+        {% if inProgress.deaths | length == 1 %}Showing 1 result{% else %}Showing 1 to {{ inProgress.deaths | length }} of {{ inProgress.deaths | length }} results{% endif %}
+      </p>
+      {% else %}
+      <p class="govuk-body">There are no deaths in progress.</p>
+      {% endif %}
+    {% endset %}
+
+    {{ govukTabs({
+      items: [
+        { label: "Births (" ~ inProgress.births | length ~ ")", id: "births", panel: { html: birthsHtml } },
+        { label: "Movements (" ~ inProgress.movements | length ~ ")", id: "movements", panel: { html: movementsHtml } },
+        { label: "Deaths (" ~ inProgress.deaths | length ~ ")", id: "deaths", panel: { html: deathsHtml } }
+      ]
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}

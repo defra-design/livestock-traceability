@@ -84,7 +84,7 @@
             </div>
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="movement-receipt-type-2" name="movement-receipt-type" type="radio" value="custom" data-aria-controls="conditional-movement-receipt-type-2" {% if receiptType == 'custom' %}checked{% endif %}>
-              <label class="govuk-label govuk-radios__label" for="movement-receipt-type-2">Custom date</label>
+              <label class="govuk-label govuk-radios__label" for="movement-receipt-type-2">Different date</label>
             </div>
             <div class="govuk-radios__conditional {% if receiptType != 'custom' %}govuk-radios__conditional--hidden{% endif %}" id="conditional-movement-receipt-type-2">
               <div class="moj-datepicker" data-module="moj-date-picker" data-max-date="{{ maxDate }}">

@@ -72,7 +72,7 @@
         {% for row in paging.pageItems %}
         {% set dobParts = row.record.dateOfBirth.split("-") %}
         <tr class="govuk-table__row">
-          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ row.earTag }}"><a class="govuk-link" href="{{ base }}/animal/{{ row.index }}">{{ row.earTag }}</a></td>
+          <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ row.earTag }}"><a class="govuk-link app-table__primary-link" href="{{ base }}/animal/{{ row.index }}">{{ row.earTag }}</a></td>
           <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ row.movementDateSort }}">{{ row.movementDate or notSupplied }}</td>
           <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ dobParts[2] }}{{ dobParts[1] }}{{ dobParts[0] }}">{{ row.record.dateOfBirth | fullDateFormat }}</td>
           <td class="govuk-table__cell app-table__cell--no-wrap" data-sort-value="{{ row.record.sex }}">{{ row.record.sex }}</td>

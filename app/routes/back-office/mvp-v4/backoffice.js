@@ -1,60 +1,23 @@
 const govukPrototypeKit = require('govuk-prototype-kit');
 const router = govukPrototypeKit.requests.setupRouter();
-const fs = require('node:fs/promises');
-const path = require('node:path');
 
 const baseURL = 'livestock-back-office/mvp/v4';
 
-// These three fixtures are loaded only when a route needs them. Keep the
-// existing session keys so other parts of the prototype can reuse the data.
-const lazyFixtures = {
-  holdings_v4: 'table-data/versions/v4/holdings.json',
-  events_v4: 'table-data/versions/v4/events-livestock.json',
-  oakfieldLivestock: 'table-data/livestock-oakfield-cattle-register.json'
-};
-
-async function ensureSessionFixture(req, key) {
-  // Never overwrite a dataset already present (including user changes).
-  if (req.session.data[key] !== undefined) return;
-
-  const filePath = path.join(process.cwd(), 'app/data', lazyFixtures[key]);
-  const contents = await fs.readFile(filePath, 'utf8');
-  const parsed = JSON.parse(contents);
-
-  // Another request may have populated this session while the file was read.
-  if (req.session.data[key] === undefined) {
-    req.session.data[key] = parsed;
-  }
-}
-
-// Scoped to this back-office version; pages outside it are unaffected.
-router.use('/' + baseURL, async (req, res, next) => {
-  const routePath = req.path;
-  const isEvents = /^\/events(?:\/|$)/.test(routePath);
-  const isAnimalRecord = /^\/cattle\/[^/]+(?:\/cattle-(?:history|activity))?\/?$/.test(routePath)
-    || /^\/holdings\/cattle\/[^/]+\/?$/.test(routePath);
-  const isHoldingRegister = /^\/holdings\/[^/]+\/cattle-register\/?$/.test(routePath);
-
-  const needsHoldings = isEvents || isAnimalRecord
-    || /^\/(?:cattle|holdings|holding-search|search)(?:\/|$)/.test(routePath)
-    || /^\/users\/[^/]+(?:\/holdings)?\/?$/.test(routePath);
-
-  const keys = [];
-  if (needsHoldings) keys.push('holdings_v4');
-  if (isEvents || isAnimalRecord) keys.push('events_v4');
-  if (isEvents || isAnimalRecord || isHoldingRegister) keys.push('oakfieldLivestock');
-
-  try {
-    await Promise.all(keys.map((key) => ensureSessionFixture(req, key)));
-    next();
-  } catch (error) {
-    next(error);
-  }
-});
-
-
+// Linked fake data: every animal, holding and keeper points at a real record.
+// Made by scripts/generate-v4-linked-data.js. Shared by every session and never
+// saved into one, so don't change these objects in place.
+const linkedAnimals = require('../../../data/table-data/versions/v4/livestock.json');
+const linkedEvents = require('../../../data/table-data/versions/v4/events-linked.json');
+const linkedHoldings = require('../../../data/table-data/versions/v4/holdings.json');
+const linkedKeepers = require('../../../data/table-data/versions/v4/users.json');
+const { trailMiddleware } = require('../../../data/back-office-v4-trail.js');
+const { getActivity } = require('../../../data/back-office-v4-activity.js');
+const { getInProgress } = require('../../../data/back-office-v4-in-progress.js');
+const { suspenseAnimals } = require('./birth-registration-amend-suspense.js');
 
 module.exports = router;
+
+router.get(new RegExp('^/' + baseURL + '/(cattle|holdings|users)(/|$)'), trailMiddleware);
 
 
 /**
@@ -68,24 +31,20 @@ function normalise(value) {
     .replace(/\//g, '');
 }
 
-function getHoldingsData(req) {
-  return req.session.data.holdings_v4 || { holdings: [] };
+function getHoldingsData() {
+  return linkedHoldings;
 }
 
-function getUsersData(req) {
-  return req.session.data.users_v2 || { users: [] };
+function getUsersData() {
+  return linkedKeepers;
 }
 
-function getCattleData(req) {
-  return req.session.data.livestock || { animals: [] };
+function getCattleData() {
+  return linkedAnimals;
 }
 
-function getOakfieldLivestockData(req) {
-  return req.session.data.oakfieldLivestock || { animals: [] };
-}
-
-function getEventsData(req) {
-  return req.session.data.events_v4 || { events: [] };
+function getEventsData() {
+  return linkedEvents;
 }
 
 function getHoldingByCph(req, cph) {
@@ -98,17 +57,13 @@ function getHoldingByCph(req, cph) {
 
 function getAnimalByEarTag(req, earTagNumber) {
   const cattleData = getCattleData(req);
-  const oakfieldLivestockData = getOakfieldLivestockData(req);
 
   const matchesEarTag = (animal) => {
     return String(animal.earTagNumber || '').toLowerCase()
       === String(earTagNumber || '').toLowerCase();
   };
 
-  return (
-    cattleData.animals.find(matchesEarTag)
-    || oakfieldLivestockData.animals.find(matchesEarTag)
-  );
+  return cattleData.animals.find(matchesEarTag);
 }
 
 function getHoldingLocationDetails(req, cph) {
@@ -1578,16 +1533,18 @@ registerHoldingsRoute('holdings', 'holdings');
 registerHoldingsRoute('holding-search', 'holding-search');
 
 registerUsersRoute('users', 'users');
-registerGlobalSearchRoute('search','global-search');
+// The first version of search, kept for comparison and not linked to. The
+// current one, at /search, is in search.js.
+registerGlobalSearchRoute('search-v1','global-search');
 
-// Search asks what to search for first. Each answer goes to its own search page.
+// It asks what to search for first. Each answer goes to its own search page.
 const SEARCH_FOR_PAGES = {
   animal: 'cattle',
   holding: 'holdings',
   keeper: 'users'
 };
 
-router.post('/' + baseURL + '/search', (req, res) => {
+router.post('/' + baseURL + '/search-v1', (req, res) => {
   const page = SEARCH_FOR_PAGES[req.body['v4-search-for']];
 
   if (!page) {
@@ -1647,15 +1604,12 @@ function getHoldingRegisterCattle(req, holding) {
   const search = String(req.query.search || '').trim();
   const searchTerm = normalise(search);
 
-  const isOakfield = (
-    normalise(holding.cph) === normalise('35/244/0001')
-  );
+  // Animals on this holding now. Deceased animals have left the register.
+  const animalsOnHolding = getCattleData(req).animals.filter((animal) => {
+    return animal.cph === holding.cph && animal.status !== 'Deceased';
+  });
 
-  const sourceData = isOakfield
-    ? getOakfieldLivestockData(req)
-    : getCattleData(req);
-
-  const cattle = sourceData.animals.filter((animal) => {
+  const cattle = animalsOnHolding.filter((animal) => {
     if (!search) return true;
 
     const searchableValues = [
@@ -1672,8 +1626,7 @@ function getHoldingRegisterCattle(req, holding) {
 
   return {
     cattle,
-    search,
-    isOakfield
+    search
   };
 }
 
@@ -1783,6 +1736,10 @@ router.get('/' + baseURL + '/holdings/:id/overview', (req, res) => {
 
   return res.render(baseURL + '/holding-overview', {
     holding,
+    // The same animals as the cattle register it links to
+    cattleCount: getHoldingRegisterCattle(req, holding).cattle.length,
+    inProgressCount: getInProgress(holding).total,
+    errorRecordsCount: getErrorRecords(req, holding).length,
     baseURL
   });
 });
@@ -1832,6 +1789,77 @@ router.get('/' + baseURL + '/holdings/:id/cattle-register', (req, res) => {
   });
 });
 
+// Cattle with errors are the holding's animals in suspense, so submitting or
+// deleting one in that service takes it off the list
+function getErrorRecords(req, holding) {
+  return suspenseAnimals(
+    req.session.data,
+    getHoldingsData().holdings.find(({ id }) => id === holding.id)
+  );
+}
+
+/**
+ * In progress
+ */
+router.get('/' + baseURL + '/holdings/:id/in-progress', (req, res) => {
+  const holding = getHoldingsData().holdings.find(({ id }) => id === req.params.id);
+
+  if (!holding) {
+    return res.status(404).render(baseURL + '/404', {
+      pageTitle: 'Holding not found'
+    });
+  }
+
+  return res.render(baseURL + '/holding-in-progress', {
+    holding,
+    inProgress: getInProgress(holding),
+    baseURL
+  });
+});
+
+/**
+ * Activity history, and the details of one submission
+ */
+router.get('/' + baseURL + '/holdings/:id/activity-history', (req, res) => {
+  const holding = getHoldingsData().holdings.find(({ id }) => id === req.params.id);
+
+  if (!holding) {
+    return res.status(404).render(baseURL + '/404', {
+      pageTitle: 'Holding not found'
+    });
+  }
+
+  const activity = getActivity(holding);
+  const pageSize = 25;
+  const pageDetails = getHoldingRegisterPagination(req, activity.length, pageSize);
+
+  return res.render(baseURL + '/holding-activity-history', {
+    holding,
+    activity: activity.slice(pageDetails.startIndex, pageDetails.endIndex),
+    total: activity.length,
+    page: pageDetails.currentPage,
+    showingFrom: pageDetails.pageStart,
+    showingTo: pageDetails.pageEnd,
+    pagination: activity.length > pageSize ? pageDetails.pagination : null,
+    baseURL
+  });
+});
+
+router.get('/' + baseURL + '/holdings/:id/activity-history/:submissionId', (req, res) => {
+  const holding = getHoldingsData().holdings.find(({ id }) => id === req.params.id);
+  const submission = holding && getActivity(holding).find(({ id }) => id === req.params.submissionId);
+
+  if (!submission) {
+    return res.redirect('/' + baseURL + (holding ? '/holdings/' + holding.id + '/activity-history' : '/search'));
+  }
+
+  return res.render(baseURL + '/holding-activity-detail', {
+    holding,
+    submission,
+    baseURL
+  });
+});
+
 /**
  * Animal error record
  */
@@ -1850,6 +1878,7 @@ router.get('/' + baseURL + '/holdings/:id/animal-error-record', (req, res) => {
 
     return res.render(baseURL + '/holding-error-record', {
         holding,
+        errorRecords: getErrorRecords(req, holding),
         baseURL
     });
 });

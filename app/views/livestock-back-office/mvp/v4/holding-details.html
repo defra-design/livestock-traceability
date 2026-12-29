@@ -13,7 +13,7 @@
 
 {% block beforeContent %}
 {% set currentBaseUrl = '/' + baseURL + '/' %}
-{% block returnLink %}{% include "./components/_return-link-holding.html" %}{% endblock %}
+{% block returnLink %}{% include "./components/_back-link.html" %}{% endblock %}
 {% endblock %}
 
 {% block content %}
@@ -76,7 +76,7 @@
                     {% if associatedHolding %}
                     <a
                             class="govuk-link"
-                            href="/{{ baseURL }}/holdings/{{ associatedHolding.id }}"
+                            href="{{ recordHref('/' ~ baseURL ~ '/holdings/' ~ associatedHolding.id) }}"
                     >
                         {{ associatedHolding.cph }}{% if associatedHolding.holdingName %} - {{ associatedHolding.holdingName }}{% endif %}
                     </a>

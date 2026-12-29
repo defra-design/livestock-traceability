@@ -114,6 +114,11 @@
   white-space: nowrap;
 }
 
+// The main link in each row of a table, usually the first column
+.app-table__primary-link {
+  font-weight: 700;
+}
+
 .app-dashboard-issue-summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

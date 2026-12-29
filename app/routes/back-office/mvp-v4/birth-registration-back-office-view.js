@@ -335,20 +335,21 @@ router.use(`${ROOT}/default-keeper-view`, (req, res, next) => {
 
 // Back from the form. Never to the holding search once there are calves, as
 // choosing a holding there starts a new registration and clears them.
-function formBackHref(data) {
-  // Changing an answer on a calf that has already been to the check page
-  if (data['calf-valid']) return `${BASE}/check-calf-details`
+function formBackHref(data, query = {}) {
+  // Changing an answer on a calf that has already been to the check page,
+  // unless Back on the check page led here
+  if (data['calf-valid'] && query.from !== 'back') return `${BASE}/check-calf-details`
   if (getCalves(data).length) return `${BASE}/tag-list`
   return `${BASE}/holding-search?search=${encodeURIComponent(data['bo-search'] || '')}`
 }
 
 // Everything the single page form needs, including the sidebar's holding and person
-function formLocals(data) {
-  return { maxDob: todayForDatePicker(), todayLabel: todayForLabel(), backHref: formBackHref(data), ...sidebarLocals(data, 'back-office-view') }
+function formLocals(data, query) {
+  return { maxDob: todayForDatePicker(), todayLabel: todayForLabel(), backHref: formBackHref(data, query), ...sidebarLocals(data, 'back-office-view') }
 }
 
 router.get(BASE, (req, res) => {
-  res.render(`${VIEWS}/index`, formLocals(req.session.data))
+  res.render(`${VIEWS}/index`, formLocals(req.session.data, req.query))
 })
 
 router.post(BASE, (req, res) => {
@@ -424,7 +425,10 @@ router.get(`${BASE}/check-calf-details`, (req, res) => {
     return res.redirect(`${BASE}/tag-list`)
   }
   // Date of receipt is optional, so it may not be there
-  res.render(`${VIEWS}/check-calf-details`, { receiptParts: realDateParts(data['date-of-receipt']) })
+  res.render(`${VIEWS}/check-calf-details`, {
+    receiptParts: realDateParts(data['date-of-receipt']),
+    backHref: req.query.from === 'list' ? `${BASE}/tag-list` : `${BASE}?from=back`
+  })
 })
 
 router.post(`${BASE}/check-calf-details`, (req, res) => {
@@ -459,7 +463,8 @@ router.get(`${BASE}/calf/:index`, (req, res) => {
   Object.assign(data, calf)
   data['current-calf'] = index
   data['calf-valid'] = true
-  res.redirect(`${BASE}/check-calf-details`)
+  // From the tag list, Back returns to it. From Back on the tag list, Back carries on.
+  res.redirect(`${BASE}/check-calf-details${req.query.from === 'back' ? '' : '?from=list'}`)
 })
 
 // Tag list "Change": load a saved calf into the single page form
@@ -555,6 +560,8 @@ function tagListLocals(data, query) {
       : '0'
   }))
   return {
+    // The last calf's check page
+    backHref: items.length ? `${BASE}/calf/${items.length - 1}?from=back` : BASE,
     paging: paginate(items, query.page, pageNumber => `${BASE}/tag-list?page=${pageNumber}`),
     incompleteCount: items.filter(item => !item.ready).length
   }

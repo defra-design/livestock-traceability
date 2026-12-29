@@ -9,6 +9,18 @@
 {% include "./components/_navigation.html" %}
 {% endblock %}
 
+{% block head %}
+  {{ super() }}
+  <style>
+    /* The heading link covers its card, so the whole card can be clicked */
+    .card--clickable .card__link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+{% endblock %}
+
 {% block content %}
 
 <div class="govuk-grid-row">
@@ -24,5 +36,25 @@
 
   </div>
 </div>
+
+{# A card for each item in the primary navigation, except Home, Profile and Sign out #}
+{% set v4Href = "/livestock-back-office/mvp/v4" %}
+{% set homeCards = [
+  { text: "Services", href: v4Href ~ "/services", description: "Keeper support, record management and administrative services." },
+  { text: "Search", href: v4Href ~ "/search", description: "Find comprehensive information about animals, holdings and keepers." },
+  { text: "Documentation", href: v4Href ~ "/documentation", description: "Step-by-step guides to support keeper-related enquiries." }
+] %}
+<ul class="govuk-grid-row card-group">
+  {% for card in homeCards %}
+  <li class="govuk-grid-column-one-third card-group__item">
+    <div class="card card--clickable">
+      <h2 class="govuk-heading-m card__heading">
+        <a class="govuk-link card__link govuk-link--no-visited-state" href="{{ card.href }}">{{ card.text }}</a>
+      </h2>
+      <p class="govuk-body card__description">{{ card.description }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
 
 {% endblock %}

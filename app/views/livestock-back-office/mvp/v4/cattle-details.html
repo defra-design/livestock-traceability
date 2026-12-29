@@ -11,7 +11,7 @@
 
 {% block beforeContent %}
 {% set currentBaseUrl = '/' + baseUrl + '/' %}
-{% block returnLink %}{% include "./components/_return-link-animal.html" %}{% endblock %}
+{% block returnLink %}{% include "./components/_back-link.html" %}{% endblock %}
 {% endblock %}
 
 {% block content %}
@@ -19,15 +19,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
     <h1 class="govuk-heading-l govuk-!-margin-bottom-6">
-      <span class="app-ear-tag">
-  <span class="govuk-visually-hidden app-ear-tag__accessible">
-    {{ animal.earTagNumber | formatReference }}
-  </span>
-
-  <span aria-hidden="true" class="app-ear-tag__value">
-    {{ animal.earTagNumber | formatEarTag | safe }}
-  </span>
-</span>
+      {{ animal.earTagNumber }}
     </h1>
 
     <nav class="moj-sub-navigation" aria-label="Sub navigation">
@@ -36,7 +28,7 @@
           <a
                   class="moj-sub-navigation__link"
                   aria-current="page"
-                  href="/{{ baseURL }}/cattle/{{ animal.earTagNumber }}{{ contextQuery }}"
+                  href="{{ tabHref('/' ~ baseURL ~ '/cattle/' ~ animal.earTagNumber) }}"
           >
             Animal details
           </a>
@@ -73,15 +65,7 @@
     <dl class="govuk-summary-list govuk-!-margin-bottom-8">
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Ear tag number</dt>
-        <dd class="govuk-summary-list__value"> <span class="app-ear-tag">
-  <span class="govuk-visually-hidden app-ear-tag__accessible">
-    {{ animal.earTagNumber | formatReference }}
-  </span>
-
-  <span aria-hidden="true" class="app-ear-tag__value">
-    {{ animal.earTagNumber | formatEarTag | safe }}
-  </span>
-</span></dd>
+        <dd class="govuk-summary-list__value"> {{ animal.earTagNumber }}</dd>
       </div>
 
       <div class="govuk-summary-list__row">
@@ -142,12 +126,13 @@
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Genetic dam</dt>
         <dd class="govuk-summary-list__value">
-          <a
-                  class="govuk-link"
-                  href="{{ currentBaseUrl }}cattle/{{ animal.dam.geneticDam.earTagNumber }}?returnUrl={{ (currentBaseUrl+'cattle/'+animal.earTagNumber) | urlencode }}"
-          >
-            {{ animal.dam.geneticDam.earTagNumber | formatReference }}
+          {% if animal.dam.geneticDam %}
+          <a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.dam.geneticDam.earTagNumber) }}">
+            {{ animal.dam.geneticDam.earTagNumber }}
           </a>
+          {% else %}
+          Not recorded
+          {% endif %}
         </dd>
       </div>
 
@@ -155,8 +140,8 @@
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Surrogate dam</dt>
         <dd class="govuk-summary-list__value">
-          <a class="govuk-link" href="../cattle/{{ animal.dam.surrogateDam.earTagNumber }}">
-            {{ animal.dam.surrogateDam.earTagNumber | formatReference }}
+          <a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.dam.surrogateDam.earTagNumber) }}">
+            {{ animal.dam.surrogateDam.earTagNumber }}
           </a>
         </dd>
       </div>
@@ -166,8 +151,8 @@
         <dt class="govuk-summary-list__key">Sire</dt>
         <dd class="govuk-summary-list__value">
               {% if animal.sire %}
-          <a class="govuk-link" href="../cattle/{{ animal.sire.earTagNumber }}">
-            {{ animal.sire.earTagNumber | formatReference or animal.sire.name }}
+          <a class="govuk-link" href="{{ recordHref('/' ~ baseURL ~ '/cattle/' ~ animal.sire.earTagNumber) }}">
+            {{ animal.sire.earTagNumber or animal.sire.name }}
           </a>
               {% else %}
 Not supplied
@@ -228,7 +213,7 @@ Not supplied
       {% if animalLocations.current.id %}
         <a
                 class="govuk-link"
-                href="/{{ baseURL }}/holdings/{{ animalLocations.current.id }}"
+                href="{{ recordHref('/' ~ baseURL ~ '/holdings/' ~ animalLocations.current.id) }}"
         >
           {{ animalLocations.current.cph }}
         </a>
@@ -279,7 +264,7 @@ Not supplied
           {% if animalLocations.birth.id %}
           <a
                   class="govuk-link"
-                  href="{{ currentBaseUrl }}holdings/{{ animalLocations.birth.id }}"
+                  href="{{ recordHref('/' ~ baseURL ~ '/holdings/' ~ animalLocations.birth.id) }}"
           >
             {{ animalLocations.birth.cph }}
           </a>

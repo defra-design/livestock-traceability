@@ -30,10 +30,15 @@
 {% endblock %}
 
 {% block beforeContent %}
+  {# Opened from a holding's errors: Back retraces that route. Otherwise, the list in this service. #}
+  {% if trail | length %}
+  {% include "livestock-back-office/mvp/v4/components/_back-link.html" %}
+  {% else %}
   {{ govukBackLink({
     text: "Back",
     href: base ~ "/holding/" ~ holding.id
   }) }}
+  {% endif %}
 {% endblock %}
 
 {% block content %}
@@ -71,10 +76,10 @@
     <nav class="moj-sub-navigation" aria-label="Sub navigation">
       <ul class="moj-sub-navigation__list">
         <li class="moj-sub-navigation__item">
-          <a class="moj-sub-navigation__link" {% if not isValidation %}aria-current="page"{% endif %} href="{{ animalHref }}">Registration details</a>
+          <a class="moj-sub-navigation__link" {% if not isValidation %}aria-current="page"{% endif %} href="{{ tabHref(animalHref) }}">Registration details</a>
         </li>
         <li class="moj-sub-navigation__item">
-          <a class="moj-sub-navigation__link" {% if isValidation %}aria-current="page"{% endif %} href="{{ animalHref }}/validation-summary">Validation summary ({{ animal.checks | length }})</a>
+          <a class="moj-sub-navigation__link" {% if isValidation %}aria-current="page"{% endif %} href="{{ tabHref(animalHref ~ "/validation-summary") }}">Validation summary ({{ animal.checks | length }})</a>
         </li>
       </ul>
     </nav>
@@ -154,7 +159,7 @@
           {%- endif -%}
         </dd>
         <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="{{ animalHref }}/change/{{ row.field }}">Change<span class="govuk-visually-hidden"> {{ row.key | lower }}</span></a>
+          <a class="govuk-link" href="{{ tabHref(animalHref ~ "/change/" ~ row.field) }}">Change<span class="govuk-visually-hidden"> {{ row.key | lower }}</span></a>
         </dd>
       </div>
       {% endif %}

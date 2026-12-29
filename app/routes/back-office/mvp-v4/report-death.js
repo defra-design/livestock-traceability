@@ -166,10 +166,29 @@ function isInFuture(date) {
   return date > today
 }
 
-function renderDetails(res, page, errors) {
+// Back from the first question and the details. Never to the holding search
+// once there are deaths, as choosing a holding there clears them.
+function questionBackHref(data) {
+  if (data['change'] === 'true') return `${BASE}/check-animal-details`
+  if (getDeaths(data).length) return `${BASE}/add-more-deaths`
+  return `${BASE}/holding-search?search=${encodeURIComponent(data['bo-death-search'] || '')}`
+}
+
+function detailsBackHref(data) {
+  return data['change'] === 'true' ? `${BASE}/check-animal-details` : `${BASE}/is-registered`
+}
+
+// Back from the list of deaths: the last one's check page
+function listBackHref(data) {
+  const count = getDeaths(data).length
+  return count ? `${BASE}/death/${count - 1}?from=back` : `${BASE}/is-registered`
+}
+
+function renderDetails(res, page, data, errors) {
   const maxDate = todayForDatePicker()
   res.render(`livestock-back-office/mvp/v4/report-death/${page}/animal-details`, {
     errors,
+    backHref: detailsBackHref(data),
     maxDate,
     // For the Today option in date of receipt, for example "5 January 2026"
     todayLabel: formatDate(...maxDate.split('/'))
@@ -223,12 +242,17 @@ router.get(`${BASE}/select-holding/:holdingId`, (req, res) => {
   res.redirect(`${BASE}/is-registered`)
 })
 
+router.get(`${BASE}/is-registered`, (req, res) => {
+  res.render('livestock-back-office/mvp/v4/report-death/is-registered', { backHref: questionBackHref(req.session.data) })
+})
+
 router.post(`${BASE}/is-registered`, (req, res) => {
   const data = req.session.data
   const answer = data['death-is-registered']
 
   if (!answer) {
     return res.render('livestock-back-office/mvp/v4/report-death/is-registered', {
+      backHref: questionBackHref(data),
       errors: { 'death-is-registered': 'Select if the animal is already registered to the holding' }
     })
   }
@@ -256,7 +280,7 @@ router.post(`${BASE}/is-registered`, (req, res) => {
 })
 
 router.get(`${BASE}/yes/animal-details`, (req, res) => {
-  renderDetails(res, 'yes')
+  renderDetails(res, 'yes', req.session.data)
 })
 
 router.post(`${BASE}/yes/animal-details`, (req, res) => {
@@ -300,14 +324,14 @@ router.post(`${BASE}/yes/animal-details`, (req, res) => {
   }
 
   if (Object.keys(errors).length > 0) {
-    return renderDetails(res, 'yes', errors)
+    return renderDetails(res, 'yes', data, errors)
   }
 
   res.redirect(`${BASE}/check-animal-details`)
 })
 
 router.get(`${BASE}/no/animal-details`, (req, res) => {
-  renderDetails(res, 'no')
+  renderDetails(res, 'no', req.session.data)
 })
 
 router.post(`${BASE}/no/animal-details`, (req, res) => {
@@ -359,7 +383,7 @@ router.post(`${BASE}/no/animal-details`, (req, res) => {
   }
 
   if (Object.keys(errors).length > 0) {
-    return renderDetails(res, 'no', errors)
+    return renderDetails(res, 'no', data, errors)
   }
 
   res.redirect(`${BASE}/check-animal-details`)
@@ -370,7 +394,15 @@ router.get(`${BASE}/check-animal-details`, (req, res) => {
   if (!req.session.data['death-ear-tag-number']) {
     return res.redirect(`${BASE}/add-more-deaths`)
   }
-  res.render('livestock-back-office/mvp/v4/report-death/check-animal-details', { animal: animalInfo(req.session.data) })
+  const data = req.session.data
+  // Any change has been made, or left with Back
+  delete data['change']
+  res.render('livestock-back-office/mvp/v4/report-death/check-animal-details', {
+    animal: animalInfo(data),
+    backHref: req.query.from === 'list'
+      ? `${BASE}/add-more-deaths`
+      : `${BASE}/${data['death-is-registered'] === 'yes' ? 'yes' : 'no'}/animal-details`
+  })
 })
 
 router.post(`${BASE}/check-animal-details`, (req, res) => {
@@ -403,7 +435,8 @@ router.get(`${BASE}/death/:index`, (req, res) => {
   clearCurrentDeath(data)
   Object.assign(data, death)
   data['current-death'] = index
-  res.redirect(`${BASE}/check-animal-details`)
+  // From the list, Back returns to it. From Back on the list, Back carries on.
+  res.redirect(`${BASE}/check-animal-details${req.query.from === 'back' ? '' : '?from=list'}`)
 })
 
 // Summary table "Remove": load a saved death, then ask to confirm
@@ -445,7 +478,7 @@ router.get(`${BASE}/cancel-remove`, (req, res) => {
 })
 
 router.get(`${BASE}/add-more-deaths`, (req, res) => {
-  res.render('livestock-back-office/mvp/v4/report-death/add-more-deaths', { rows: getDeaths(req.session.data).map(animalInfo) })
+  res.render('livestock-back-office/mvp/v4/report-death/add-more-deaths', { backHref: listBackHref(req.session.data), rows: getDeaths(req.session.data).map(animalInfo) })
 })
 
 router.post(`${BASE}/add-more-deaths`, (req, res) => {
@@ -467,7 +500,7 @@ router.post(`${BASE}/add-more-deaths`, (req, res) => {
   }
 
   if (Object.keys(errors).length > 0) {
-    return res.render('livestock-back-office/mvp/v4/report-death/add-more-deaths', { errors, incompleteHref, rows: getDeaths(data).map(animalInfo) })
+    return res.render('livestock-back-office/mvp/v4/report-death/add-more-deaths', { backHref: listBackHref(data), errors, incompleteHref, rows: getDeaths(data).map(animalInfo) })
   }
 
   delete data['add-more-deaths']

@@ -12,6 +12,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 const BASE = '/livestock-back-office/mvp/v4/birth-registration/amend-suspense'
 const VIEWS = 'livestock-back-office/mvp/v4/birth-registration/amend-suspense'
 
+const { trailMiddleware } = require('../../../data/back-office-v4-trail.js')
 const { holdings } = require('../../../data/table-data/versions/v4/holdings.json')
 
 // CPH numbers compared without slashes, spaces or case
@@ -125,7 +126,9 @@ const pad = (value, length) => String(value).padStart(length, '0')
 // every time so links and counts stay stable
 function buildSuspenseAnimals(holding) {
   const index = holdings.indexOf(holding)
-  const count = SUSPENSE_COUNTS[index % SUSPENSE_COUNTS.length]
+  // Calves are not registered on closed holdings, abattoirs, markets or showgrounds
+  const canRegister = holding.status === 'Active' && ['AH', 'TH'].includes(holding.holdingTypeCode)
+  const count = canRegister ? SUSPENSE_COUNTS[index % SUSPENSE_COUNTS.length] : 0
   const herdMark = cattleHerdMark(holding)
   return Array.from({ length: count }, (_, i) => {
     const seed = index * 7 + i
@@ -445,7 +448,7 @@ router.get(`${BASE}/holding/:holdingId/confirmation`, (req, res) => {
 })
 
 // Check details: every answer for one animal, each with a Change link
-router.get(`${BASE}/holding/:holdingId/animal/:earTag`, (req, res) => {
+router.get(`${BASE}/holding/:holdingId/animal/:earTag`, trailMiddleware, (req, res) => {
   const holding = findHolding(req.params.holdingId)
   const animal = holding && findAnimal(req.session.data, holding, req.params.earTag)
   if (!animal) {
@@ -455,7 +458,7 @@ router.get(`${BASE}/holding/:holdingId/animal/:earTag`, (req, res) => {
 })
 
 // Validation summary: the second item in the animal page's sub navigation
-router.get(`${BASE}/holding/:holdingId/animal/:earTag/validation-summary`, (req, res) => {
+router.get(`${BASE}/holding/:holdingId/animal/:earTag/validation-summary`, trailMiddleware, (req, res) => {
   const holding = findHolding(req.params.holdingId)
   const animal = holding && findAnimal(req.session.data, holding, req.params.earTag)
   if (!animal) {
@@ -488,7 +491,7 @@ function changeLocals(holding, animal, fieldName, extra) {
   }
 }
 
-router.get(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, (req, res) => {
+router.get(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, trailMiddleware, (req, res) => {
   const holding = findHolding(req.params.holdingId)
   const animal = holding && findAnimal(req.session.data, holding, req.params.earTag)
   if (!animal || !FIELDS[req.params.field]) {
@@ -497,7 +500,7 @@ router.get(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, (req, res)
   res.render(`${VIEWS}/change`, changeLocals(holding, animal, req.params.field))
 })
 
-router.post(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, (req, res) => {
+router.post(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, trailMiddleware, (req, res) => {
   const data = req.session.data
   const fieldName = req.params.field
   const field = FIELDS[fieldName]
@@ -525,7 +528,8 @@ router.post(`${BASE}/holding/:holdingId/animal/:earTag/change/:field`, (req, res
   if (fieldName === 'dam-type' && value === 'genetic') changes['surrogate-dam-number'] = ''
   amendments[holding.id][animal.id] = changes
 
-  res.redirect(`${BASE}/holding/${holding.id}/animal/${encodeURIComponent(animal.id)}`)
+  // Keep the route to the animal, so its Back link does not change
+  res.redirect(res.locals.tabHref(`${BASE}/holding/${holding.id}/animal/${encodeURIComponent(animal.id)}`))
 })
 
 // Start: clear any changes from an earlier visit
@@ -536,3 +540,5 @@ router.get(`${BASE}/start`, (req, res) => {
 })
 
 module.exports = router
+// Also used for the errors on the holding overview, in backoffice.js
+module.exports.suspenseAnimals = suspenseAnimals

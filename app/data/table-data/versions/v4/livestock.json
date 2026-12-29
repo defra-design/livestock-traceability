@@ -1,0 +1,6146 @@
+{
+  "species": "cattle",
+  "recordCount": 220,
+  "animals": [
+    {
+      "cph": "1847",
+      "earTagNumber": "UK864202917556",
+      "dateOfBirth": "17-05-2023",
+      "dateOfDeath": "13-10-2025",
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Deceased",
+      "administrativeStatus": {
+        "passportStatus": "Returned",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "17-05-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "17-05-2023",
+      "cphType": "Slaughterhouse (SH)",
+      "cphTypeCode": "SH"
+    },
+    {
+      "cph": "48/755/0029",
+      "earTagNumber": "UK522634146510",
+      "dateOfBirth": "14-05-2024",
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Lost",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "15-05-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Surrogate",
+        "surrogateDam": {
+          "earTagNumber": "UK901132588101"
+        },
+        "geneticDam": {
+          "earTagNumber": "UK234567701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "15-05-2024",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "06/098/0141",
+      "earTagNumber": "UK159517919901",
+      "dateOfBirth": "23-02-2025",
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Stolen",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "25-02-2025",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Surrogate",
+        "surrogateDam": {
+          "earTagNumber": "UK208590753232"
+        },
+        "geneticDam": {
+          "earTagNumber": "UK864202917556"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK039310588087",
+        "name": "Highland Monarch"
+      },
+      "dateOfRegistration": "25-02-2025",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "52/063/0317",
+      "earTagNumber": "UK132588101360",
+      "dateOfBirth": "04-04-2026",
+      "sex": "Male",
+      "breed": {
+        "name": "Belgian Blue",
+        "code": "BB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "07-04-2026",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK456780701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "07-04-2026",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "48/755/0029",
+      "earTagNumber": "UK551643261039",
+      "dateOfBirth": "29-07-2022",
+      "sex": "Male",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "25-01-2024",
+        "passportVersion": 3
+      },
+      "dam": {
+        "type": "Surrogate",
+        "surrogateDam": {
+          "earTagNumber": "UK208590753232"
+        },
+        "geneticDam": {
+          "earTagNumber": "UK567890701001"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK314575863782",
+        "name": ""
+      },
+      "dateOfRegistration": "03-08-2022",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "28/180/0067",
+      "earTagNumber": "UK310588087895",
+      "dateOfBirth": "30-03-2022",
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "06-04-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK701737377727"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "06-04-2022",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/0088",
+      "earTagNumber": "UK946914377354",
+      "dateOfBirth": "20-06-2025",
+      "dateOfDeath": "02-09-2025",
+      "sex": "Female",
+      "breed": {
+        "name": "Highland",
+        "code": "HIG"
+      },
+      "status": "Deceased",
+      "administrativeStatus": {
+        "passportStatus": "Returned",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "30-06-2025",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK789012701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "30-06-2025",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "06/098/0141",
+      "earTagNumber": "UK052474911920",
+      "dateOfBirth": "13-06-2022",
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Refused",
+        "passportRefusalReason": "Incomplete",
+        "movementStatus": "Restricted",
+        "passportLastIssued": null,
+        "passportVersion": null
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK890123701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "27-06-2022",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "28/180/5978",
+      "earTagNumber": "UK859075323231",
+      "dateOfBirth": "29-12-2023",
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Incomplete",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": null,
+        "passportVersion": null
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK193908645785"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "19-01-2024",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/0088",
+      "earTagNumber": "UK457586378257",
+      "dateOfBirth": "17-12-2022",
+      "sex": "Female",
+      "breed": {
+        "name": "Lincoln Red",
+        "code": "LR"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Refused",
+        "passportRefusalReason": "late",
+        "movementStatus": "Restricted",
+        "passportLastIssued": "09-07-2023",
+        "passportVersion": 2
+      },
+      "dam": {
+        "type": "Surrogate",
+        "surrogateDam": {
+          "earTagNumber": "UK241434401087"
+        },
+        "geneticDam": {
+          "earTagNumber": "UK925127828938"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "10-01-2023",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/185/0122",
+      "earTagNumber": "UK017373777279",
+      "dateOfBirth": "14-02-2025",
+      "sex": "Male",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "14-02-2025",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK592532729963"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "14-02-2025",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/042/0205",
+      "earTagNumber": "UK439125972228",
+      "dateOfBirth": "01-04-2024",
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "02-04-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK332151260567"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "02-04-2024",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "22/260/4372",
+      "earTagNumber": "UK755898557811",
+      "dateOfBirth": "19-10-2024",
+      "sex": "Male",
+      "breed": {
+        "name": "Galloway",
+        "code": "GAL"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "18-02-2025",
+        "passportVersion": 2
+      },
+      "dam": {
+        "type": "Surrogate",
+        "surrogateDam": {
+          "earTagNumber": "UK776513151651"
+        },
+        "geneticDam": {
+          "earTagNumber": "UK911304820234"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "21-10-2024",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "09/020/4041",
+      "earTagNumber": "UK939086457859",
+      "dateOfBirth": "08-01-2025",
+      "sex": "Male",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "11-01-2025",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK197618642125"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "11-01-2025",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0056",
+      "earTagNumber": "UK251278289382",
+      "dateOfBirth": "07-10-2024",
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "12-10-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK401215635844"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "12-10-2024",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "21/148/0031",
+      "earTagNumber": "UK414344010875",
+      "dateOfBirth": "14-05-2024",
+      "sex": "Female",
+      "breed": {
+        "name": "Piedmontese",
+        "code": "PIE"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "21-05-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK121040157101"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK528457090237",
+        "name": "Blackthorn Major"
+      },
+      "dateOfRegistration": "21-05-2024",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/209/7669",
+      "earTagNumber": "UK925327299633",
+      "dateOfBirth": "07-02-2025",
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "17-02-2025",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK447178862431"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "17-02-2025",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "22/260/4372",
+      "earTagNumber": "UK321512605679",
+      "dateOfBirth": "28-11-2023",
+      "sex": "Male",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Restricted",
+        "passportLastIssued": "11-12-2024",
+        "passportVersion": 2
+      },
+      "dam": {
+        "type": "Surrogate",
+        "surrogateDam": {
+          "earTagNumber": "UK728753518518"
+        },
+        "geneticDam": {
+          "earTagNumber": "UK721767122463"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "12-12-2023",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0054",
+      "earTagNumber": "UK113048202347",
+      "dateOfBirth": "24-06-2023",
+      "sex": "Female",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "15-07-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK804878885688"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK558006689864",
+        "name": "Cwm Valley Duke"
+      },
+      "dateOfRegistration": "15-07-2023",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0056",
+      "earTagNumber": "UK765131516511",
+      "dateOfBirth": "05-11-2024",
+      "sex": "Female",
+      "breed": {
+        "name": "Piedmontese",
+        "code": "PIE"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "29-11-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK476245203267"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "29-11-2024",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100001",
+      "dateOfBirth": "02-02-2021",
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "14-02-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "14-02-2021",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100002",
+      "dateOfBirth": "18-03-2021",
+      "sex": "Male",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "31-03-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "31-03-2021",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100003",
+      "dateOfBirth": "01-05-2021",
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "14-05-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "14-05-2021",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100004",
+      "dateOfBirth": "24-05-2021",
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "27-05-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "27-05-2021",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100005",
+      "dateOfBirth": "17-07-2021",
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "27-07-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322101002"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "27-07-2021",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100006",
+      "dateOfBirth": "23-08-2021",
+      "sex": "Male",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "31-08-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322201003"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "31-08-2021",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100007",
+      "dateOfBirth": "29-09-2021",
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "13-10-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322301004"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "13-10-2021",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100008",
+      "dateOfBirth": "01-11-2021",
+      "sex": "Male",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "05-11-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322401005"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK234567900007",
+        "name": ""
+      },
+      "dateOfRegistration": "05-11-2021",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100040",
+      "dateOfBirth": "22-09-2026",
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "24-09-2026",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322100035"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "24-09-2026",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100009",
+      "dateOfBirth": "30-11-2021",
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "12-12-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322501006"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "12-12-2021",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100010",
+      "dateOfBirth": "31-12-2021",
+      "sex": "Male",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "13-01-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322601007"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "13-01-2022",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100011",
+      "dateOfBirth": "26-02-2022",
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "07-03-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322701008"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "07-03-2022",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100012",
+      "dateOfBirth": "18-03-2022",
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "30-03-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322101009"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "30-03-2022",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100013",
+      "dateOfBirth": "07-05-2022",
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "21-05-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322201010"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "21-05-2022",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100014",
+      "dateOfBirth": "10-06-2022",
+      "sex": "Male",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "17-06-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322301011"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "17-06-2022",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100015",
+      "dateOfBirth": "22-07-2022",
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "23-07-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322401012"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK234567900014",
+        "name": ""
+      },
+      "dateOfRegistration": "23-07-2022",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100016",
+      "dateOfBirth": "10-08-2022",
+      "sex": "Male",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "15-08-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322501013"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "15-08-2022",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100017",
+      "dateOfBirth": "25-09-2022",
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "27-09-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322601014"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "27-09-2022",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100018",
+      "dateOfBirth": "27-10-2022",
+      "sex": "Male",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "09-11-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322701015"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "09-11-2022",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100019",
+      "dateOfBirth": "15-12-2022",
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "24-12-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322101016"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "24-12-2022",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100020",
+      "dateOfBirth": "25-01-2023",
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "28-01-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322201017"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "28-01-2023",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100021",
+      "dateOfBirth": "18-02-2023",
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "28-02-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322301018"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "28-02-2023",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100022",
+      "dateOfBirth": "29-03-2023",
+      "sex": "Male",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "02-04-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322401019"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK234567900021",
+        "name": ""
+      },
+      "dateOfRegistration": "02-04-2023",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100023",
+      "dateOfBirth": "04-05-2023",
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "15-05-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322501020"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "15-05-2023",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100024",
+      "dateOfBirth": "19-06-2023",
+      "sex": "Male",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "02-07-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322601021"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "02-07-2023",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100025",
+      "dateOfBirth": "29-07-2023",
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "10-08-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322701022"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "10-08-2023",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100026",
+      "dateOfBirth": "02-09-2023",
+      "sex": "Male",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "11-09-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322101023"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "11-09-2023",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100027",
+      "dateOfBirth": "30-09-2023",
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "05-10-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322201024"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "05-10-2023",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100028",
+      "dateOfBirth": "04-11-2023",
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "11-11-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322301025"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "11-11-2023",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100029",
+      "dateOfBirth": "04-12-2023",
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "13-12-2023",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322401026"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK234567900028",
+        "name": ""
+      },
+      "dateOfRegistration": "13-12-2023",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100030",
+      "dateOfBirth": "24-01-2024",
+      "sex": "Male",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "30-01-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322501027"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "30-11-2026",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100031",
+      "dateOfBirth": "23-02-2024",
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "29-02-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322601028"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "29-02-2024",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100032",
+      "dateOfBirth": "28-03-2024",
+      "sex": "Male",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "29-03-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322701029"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "29-03-2024",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100033",
+      "dateOfBirth": "09-05-2024",
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "21-05-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322101030"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "21-05-2024",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100034",
+      "dateOfBirth": "06-06-2024",
+      "sex": "Male",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "12-06-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322201031"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "12-06-2024",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100035",
+      "dateOfBirth": "19-07-2024",
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "31-07-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322301032"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "31-07-2024",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100036",
+      "dateOfBirth": "02-09-2024",
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "11-09-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322401033"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK234567900035",
+        "name": ""
+      },
+      "dateOfRegistration": "11-09-2024",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100037",
+      "dateOfBirth": "07-10-2024",
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "12-10-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322501034"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "12-10-2024",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100038",
+      "dateOfBirth": "05-11-2024",
+      "sex": "Male",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "17-11-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322601035"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "17-11-2024",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322100039",
+      "dateOfBirth": "11-12-2024",
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "19-12-2024",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK654322701036"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "19-12-2024",
+      "dateOfDeath": null,
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322701001",
+      "dateOfBirth": "15-10-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "24-10-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "24-10-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "48/711/0410",
+      "earTagNumber": "UK234567701001",
+      "dateOfBirth": "13-07-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "17-07-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "17-07-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "17/087/0042",
+      "earTagNumber": "UK901132588101",
+      "dateOfBirth": "13-12-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Refused",
+        "passportRefusalReason": "Late",
+        "movementStatus": "Restricted",
+        "passportLastIssued": null,
+        "passportVersion": null
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "24-12-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "24/434/8280",
+      "earTagNumber": "UK208590753232",
+      "dateOfBirth": "27-11-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "10-12-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "10-12-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "10/138/0526",
+      "earTagNumber": "UK039310588087",
+      "dateOfBirth": "25-03-2021",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "26-03-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "26-03-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "52/063/0317",
+      "earTagNumber": "UK456780701001",
+      "dateOfBirth": "03-08-2022",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Belgian Blue",
+        "code": "BB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "06-08-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "06-08-2022",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "06/098/4804",
+      "earTagNumber": "UK567890701001",
+      "dateOfBirth": "29-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "31-05-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "31-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/0088",
+      "earTagNumber": "UK314575863782",
+      "dateOfBirth": "27-10-2017",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "06-11-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "06-11-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/5636",
+      "earTagNumber": "UK701737377727",
+      "dateOfBirth": "27-02-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "28-02-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "28-02-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/0088",
+      "earTagNumber": "UK789012701001",
+      "dateOfBirth": "19-12-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Highland",
+        "code": "HIG"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "06-01-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "06-01-2022",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "06/098/0141",
+      "earTagNumber": "UK890123701001",
+      "dateOfBirth": "11-01-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "28-01-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "28-01-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "28/180/5978",
+      "earTagNumber": "UK193908645785",
+      "dateOfBirth": "29-05-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "18-06-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "18-06-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK925127828938",
+      "dateOfBirth": "17-07-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Lincoln Red",
+        "code": "LR"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "31-07-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "31-07-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "10/087/1170",
+      "earTagNumber": "UK241434401087",
+      "dateOfBirth": "17-12-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Lincoln Red",
+        "code": "LR"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "31-12-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "31-12-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "28/180/0067",
+      "earTagNumber": "UK592532729963",
+      "dateOfBirth": "15-04-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "18-04-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "18-04-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/042/0205",
+      "earTagNumber": "UK332151260567",
+      "dateOfBirth": "01-08-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "20-08-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "20-08-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0056",
+      "earTagNumber": "UK911304820234",
+      "dateOfBirth": "19-03-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Galloway",
+        "code": "GAL"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "08-04-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "08-04-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "22/260/4372",
+      "earTagNumber": "UK776513151651",
+      "dateOfBirth": "18-02-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Galloway",
+        "code": "GAL"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Refused",
+        "passportRefusalReason": "Late",
+        "movementStatus": "Restricted",
+        "passportLastIssued": null,
+        "passportVersion": null
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "05-03-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/185/0122",
+      "earTagNumber": "UK197618642125",
+      "dateOfBirth": "08-08-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "20-08-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "20-08-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "09/020/0276",
+      "earTagNumber": "UK401215635844",
+      "dateOfBirth": "07-08-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "12-08-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "12-08-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "21/148/0031",
+      "earTagNumber": "UK121040157101",
+      "dateOfBirth": "12-01-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Piedmontese",
+        "code": "PIE"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "29-01-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "29-01-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/115/8936",
+      "earTagNumber": "UK528457090237",
+      "dateOfBirth": "14-05-2021",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Piedmontese",
+        "code": "PIE"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "18-05-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "18-05-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/209/7669",
+      "earTagNumber": "UK447178862431",
+      "dateOfBirth": "08-08-2022",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "23-08-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "23-08-2022",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0176",
+      "earTagNumber": "UK721767122463",
+      "dateOfBirth": "28-03-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "07-04-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "07-04-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/209/0114",
+      "earTagNumber": "UK728753518518",
+      "dateOfBirth": "28-12-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "14-01-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "14-01-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0054",
+      "earTagNumber": "UK804878885688",
+      "dateOfBirth": "21-02-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "09-03-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "09-03-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "06/098/0141",
+      "earTagNumber": "UK558006689864",
+      "dateOfBirth": "23-09-2019",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "26-09-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "26-09-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0056",
+      "earTagNumber": "UK476245203267",
+      "dateOfBirth": "04-02-2022",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Piedmontese",
+        "code": "PIE"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "14-02-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "14-02-2022",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322101002",
+      "dateOfBirth": "14-02-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "03-03-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "03-03-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322201003",
+      "dateOfBirth": "23-04-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "02-05-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "02-05-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322301004",
+      "dateOfBirth": "29-06-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "18-07-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "18-07-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322401005",
+      "dateOfBirth": "01-10-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "09-10-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "09-10-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/185/0122",
+      "earTagNumber": "UK234567900007",
+      "dateOfBirth": "31-10-2017",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "08-11-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "08-11-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322501006",
+      "dateOfBirth": "31-07-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "04-08-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "04-08-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322601007",
+      "dateOfBirth": "31-12-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "08-01-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "08-01-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322701008",
+      "dateOfBirth": "28-07-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "15-08-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "15-08-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322101009",
+      "dateOfBirth": "16-11-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "19-11-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "19-11-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322201010",
+      "dateOfBirth": "04-02-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "06-02-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "06-02-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322301011",
+      "dateOfBirth": "09-10-2016",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "10-10-2016",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "10-10-2016",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322401012",
+      "dateOfBirth": "21-10-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "10-11-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "10-11-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/185/0122",
+      "earTagNumber": "UK234567900014",
+      "dateOfBirth": "20-09-2016",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "05-10-2016",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "05-10-2016",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322501013",
+      "dateOfBirth": "10-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Refused",
+        "passportRefusalReason": "Late",
+        "movementStatus": "Restricted",
+        "passportLastIssued": null,
+        "passportVersion": null
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "11-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322601014",
+      "dateOfBirth": "24-01-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "28-01-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "28-01-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322701015",
+      "dateOfBirth": "26-08-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "08-09-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "08-09-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322101016",
+      "dateOfBirth": "13-02-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "17-02-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "17-02-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322201017",
+      "dateOfBirth": "25-06-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "01-07-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "01-07-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322301018",
+      "dateOfBirth": "19-06-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "28-06-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "28-06-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322401019",
+      "dateOfBirth": "27-04-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "04-05-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "04-05-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/127/5156",
+      "earTagNumber": "UK234567900021",
+      "dateOfBirth": "27-10-2019",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "15-11-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "15-11-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322501020",
+      "dateOfBirth": "02-09-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "06-09-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "06-09-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322601021",
+      "dateOfBirth": "17-01-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "27-01-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "27-01-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322701022",
+      "dateOfBirth": "28-06-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Refused",
+        "passportRefusalReason": "Late",
+        "movementStatus": "Restricted",
+        "passportLastIssued": null,
+        "passportVersion": null
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "18-07-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322101023",
+      "dateOfBirth": "31-12-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "01-01-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "01-01-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322201024",
+      "dateOfBirth": "29-01-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "17-02-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "17-02-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322301025",
+      "dateOfBirth": "03-11-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "14-11-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "14-11-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322401026",
+      "dateOfBirth": "04-05-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "12-05-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "12-05-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/0088",
+      "earTagNumber": "UK234567900028",
+      "dateOfBirth": "02-02-2019",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "05-02-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "05-02-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322501027",
+      "dateOfBirth": "24-09-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "06-10-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "06-10-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322601028",
+      "dateOfBirth": "24-06-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "04-07-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "04-07-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322701029",
+      "dateOfBirth": "26-02-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "10-03-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "10-03-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322101030",
+      "dateOfBirth": "08-06-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "23-06-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "23-06-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322201031",
+      "dateOfBirth": "04-02-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "11-02-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "11-02-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322301032",
+      "dateOfBirth": "17-01-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "21-01-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "21-01-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322401033",
+      "dateOfBirth": "01-01-2022",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "09-01-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "09-01-2022",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "24/434/8280",
+      "earTagNumber": "UK234567900035",
+      "dateOfBirth": "02-10-2020",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "19-10-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "19-10-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322501034",
+      "dateOfBirth": "06-02-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "07-02-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "07-02-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322601035",
+      "dateOfBirth": "06-04-2022",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "24-04-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "24-04-2022",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0001",
+      "earTagNumber": "UK654322701036",
+      "dateOfBirth": "12-07-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Refused",
+        "passportRefusalReason": "Late",
+        "movementStatus": "Restricted",
+        "passportLastIssued": null,
+        "passportVersion": null
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "18-07-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "17/087/0042",
+      "earTagNumber": "UK234567101002",
+      "dateOfBirth": "18-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "04-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "04-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "17/087/0042",
+      "earTagNumber": "UK234567201003",
+      "dateOfBirth": "06-01-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "19-01-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "19-01-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "17/087/0042",
+      "earTagNumber": "UK234567301004",
+      "dateOfBirth": "18-03-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "25-03-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "25-03-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "48/790/3734",
+      "earTagNumber": "UK345678701001",
+      "dateOfBirth": "13-04-2016",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Piedmontese",
+        "code": "PIE"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "02-05-2016",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "02-05-2016",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/209/0114",
+      "earTagNumber": "UK345678101002",
+      "dateOfBirth": "09-04-2016",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Piedmontese",
+        "code": "PIE"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "15-04-2016",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "15-04-2016",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "52/063/0317",
+      "earTagNumber": "UK456780101002",
+      "dateOfBirth": "01-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "21-05-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "21-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "52/063/0317",
+      "earTagNumber": "UK456780201003",
+      "dateOfBirth": "05-03-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "16-03-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "16-03-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "48/755/0029",
+      "earTagNumber": "UK567890101002",
+      "dateOfBirth": "06-12-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "17-12-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "17-12-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "48/755/0029",
+      "earTagNumber": "UK567890201003",
+      "dateOfBirth": "04-03-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "18-03-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "18-03-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/0088",
+      "earTagNumber": "UK789012101002",
+      "dateOfBirth": "12-03-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "24-03-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "24-03-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/0088",
+      "earTagNumber": "UK789012201003",
+      "dateOfBirth": "12-04-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "02-05-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "02-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "06/098/0141",
+      "earTagNumber": "UK890123101002",
+      "dateOfBirth": "14-06-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "29-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "29-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "06/098/0141",
+      "earTagNumber": "UK890123201003",
+      "dateOfBirth": "14-12-2017",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "19-12-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "19-12-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "36/427/3528",
+      "earTagNumber": "UK901234701001",
+      "dateOfBirth": "02-12-2014",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "20-12-2014",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "20-12-2014",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/127/5156",
+      "earTagNumber": "UK901234101002",
+      "dateOfBirth": "25-09-2014",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "04-10-2014",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "04-10-2014",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "28/180/0067",
+      "earTagNumber": "UK112233701001",
+      "dateOfBirth": "09-02-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "14-02-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "14-02-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "28/180/0067",
+      "earTagNumber": "UK112233101002",
+      "dateOfBirth": "16-06-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "27-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "27-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "28/180/0067",
+      "earTagNumber": "UK112233201003",
+      "dateOfBirth": "27-05-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "07-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "07-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/042/0205",
+      "earTagNumber": "UK223344701001",
+      "dateOfBirth": "02-04-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Belgian Blue",
+        "code": "BB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "22-04-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "22-04-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/042/0205",
+      "earTagNumber": "UK223344101002",
+      "dateOfBirth": "30-03-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Belgian Blue",
+        "code": "BB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "12-04-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "12-04-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0054",
+      "earTagNumber": "UK334455701001",
+      "dateOfBirth": "09-08-2016",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Lincoln Red",
+        "code": "LR"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "25-08-2016",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "25-08-2016",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/185/0122",
+      "earTagNumber": "UK445566701001",
+      "dateOfBirth": "08-06-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "11-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "11-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/185/0122",
+      "earTagNumber": "UK445566101002",
+      "dateOfBirth": "13-04-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "16-04-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "16-04-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "09/020/0276",
+      "earTagNumber": "UK556677701001",
+      "dateOfBirth": "27-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "31-05-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "31-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "09/020/0276",
+      "earTagNumber": "UK556677101002",
+      "dateOfBirth": "22-02-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "07-03-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "07-03-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "21/148/0031",
+      "earTagNumber": "UK667788701001",
+      "dateOfBirth": "17-06-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Galloway",
+        "code": "GAL"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "19-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "19-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "10/087/1170",
+      "earTagNumber": "UK778899701001",
+      "dateOfBirth": "28-04-2014",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "07-05-2014",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "07-05-2014",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "17/087/0042",
+      "earTagNumber": "UK778899101002",
+      "dateOfBirth": "18-04-2014",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "22-04-2014",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "22-04-2014",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/209/0114",
+      "earTagNumber": "UK889900701001",
+      "dateOfBirth": "09-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "14-05-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "14-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/209/0114",
+      "earTagNumber": "UK889900101002",
+      "dateOfBirth": "09-04-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "10-04-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "10-04-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0056",
+      "earTagNumber": "UK101112701001",
+      "dateOfBirth": "21-12-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "09-01-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "09-01-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0056",
+      "earTagNumber": "UK101112101002",
+      "dateOfBirth": "01-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "04-05-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "04-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0056",
+      "earTagNumber": "UK101112201003",
+      "dateOfBirth": "10-04-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "15-04-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "15-04-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "48/711/0410",
+      "earTagNumber": "UK864202701001",
+      "dateOfBirth": "31-12-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "05-01-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "05-01-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "48/711/0410",
+      "earTagNumber": "UK864202101002",
+      "dateOfBirth": "13-12-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "26-12-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "26-12-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/115/8936",
+      "earTagNumber": "UK522634701001",
+      "dateOfBirth": "08-11-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Lincoln Red",
+        "code": "LR"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "19-11-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "19-11-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "24/434/8280",
+      "earTagNumber": "UK159517701001",
+      "dateOfBirth": "03-05-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "23-05-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "23-05-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "24/434/8280",
+      "earTagNumber": "UK159517101002",
+      "dateOfBirth": "25-08-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "13-09-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "13-09-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "52/063/4558",
+      "earTagNumber": "UK132588701001",
+      "dateOfBirth": "22-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "26-05-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "26-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "52/063/4558",
+      "earTagNumber": "UK132588101002",
+      "dateOfBirth": "25-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "06-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "06-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "36/427/3528",
+      "earTagNumber": "UK551643701001",
+      "dateOfBirth": "28-12-2017",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Galloway",
+        "code": "GAL"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "11-01-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "11-01-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/5636",
+      "earTagNumber": "UK310588701001",
+      "dateOfBirth": "06-04-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "16-04-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "16-04-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/5636",
+      "earTagNumber": "UK310588101002",
+      "dateOfBirth": "19-06-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "08-07-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "08-07-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/5636",
+      "earTagNumber": "UK310588201003",
+      "dateOfBirth": "01-05-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "08-05-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "08-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "06/098/4804",
+      "earTagNumber": "UK946914701001",
+      "dateOfBirth": "24-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Galloway",
+        "code": "GAL"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "12-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "12-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "06/098/4804",
+      "earTagNumber": "UK946914101002",
+      "dateOfBirth": "02-03-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Galloway",
+        "code": "GAL"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "18-03-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "18-03-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "48/790/3734",
+      "earTagNumber": "UK052474701001",
+      "dateOfBirth": "26-08-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "31-08-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "31-08-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "48/790/3734",
+      "earTagNumber": "UK052474101002",
+      "dateOfBirth": "14-04-2021",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "01-05-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "01-05-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "28/180/5978",
+      "earTagNumber": "UK859075701001",
+      "dateOfBirth": "03-04-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "05-04-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "05-04-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "28/180/5978",
+      "earTagNumber": "UK859075101002",
+      "dateOfBirth": "16-12-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "01-01-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "01-01-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "10/087/1170",
+      "earTagNumber": "UK457586701001",
+      "dateOfBirth": "27-09-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "05-10-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "05-10-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "10/087/1170",
+      "earTagNumber": "UK457586101002",
+      "dateOfBirth": "07-10-2020",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "26-10-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "26-10-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/042/4423",
+      "earTagNumber": "UK017373701001",
+      "dateOfBirth": "07-04-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "11-04-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "11-04-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/042/4423",
+      "earTagNumber": "UK017373101002",
+      "dateOfBirth": "15-01-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "18-01-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "18-01-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "10/138/0526",
+      "earTagNumber": "UK439125701001",
+      "dateOfBirth": "10-09-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Belgian Blue",
+        "code": "BB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "11-09-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "11-09-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "10/138/0526",
+      "earTagNumber": "UK439125101002",
+      "dateOfBirth": "11-11-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Belgian Blue",
+        "code": "BB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "16-11-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "16-11-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "10/138/0526",
+      "earTagNumber": "UK439125201003",
+      "dateOfBirth": "15-06-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Belgian Blue",
+        "code": "BB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "26-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "26-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/127/5156",
+      "earTagNumber": "UK755898701001",
+      "dateOfBirth": "16-04-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "19-04-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "19-04-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/127/5156",
+      "earTagNumber": "UK755898101002",
+      "dateOfBirth": "23-04-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "04-05-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "04-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "09/020/4041",
+      "earTagNumber": "UK939086701001",
+      "dateOfBirth": "08-05-2022",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "23-05-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "23-05-2022",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "21/148/3594",
+      "earTagNumber": "UK251278701001",
+      "dateOfBirth": "05-04-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "07-04-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "07-04-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "21/148/3594",
+      "earTagNumber": "UK251278101002",
+      "dateOfBirth": "25-06-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "26-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "26-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/067/2622",
+      "earTagNumber": "UK414344701001",
+      "dateOfBirth": "23-06-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Refused",
+        "passportRefusalReason": "Late",
+        "movementStatus": "Restricted",
+        "passportLastIssued": null,
+        "passportVersion": null
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "10-07-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/067/2622",
+      "earTagNumber": "UK414344101002",
+      "dateOfBirth": "09-04-2019",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "24-04-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "24-04-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/209/7669",
+      "earTagNumber": "UK925327701001",
+      "dateOfBirth": "15-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "04-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "04-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/209/7669",
+      "earTagNumber": "UK925327101002",
+      "dateOfBirth": "07-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "18-05-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "18-05-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "22/260/4372",
+      "earTagNumber": "UK321512701001",
+      "dateOfBirth": "09-11-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Lincoln Red",
+        "code": "LR"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "13-11-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "13-11-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0054",
+      "earTagNumber": "UK113048701001",
+      "dateOfBirth": "28-07-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "30-07-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "30-07-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0054",
+      "earTagNumber": "UK113048101002",
+      "dateOfBirth": "05-12-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "15-12-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "15-12-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "12/031/0054",
+      "earTagNumber": "UK113048201003",
+      "dateOfBirth": "31-10-2021",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "19-11-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "19-11-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "17/093/4890",
+      "earTagNumber": "UK765131701001",
+      "dateOfBirth": "20-12-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "30-12-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "30-12-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "17/093/4890",
+      "earTagNumber": "UK765131101002",
+      "dateOfBirth": "28-09-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "01-10-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "01-10-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "17/093/4890",
+      "earTagNumber": "UK765131201003",
+      "dateOfBirth": "30-09-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "19-10-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "19-10-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0176",
+      "earTagNumber": "UK778901701001",
+      "dateOfBirth": "20-05-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Belgian Blue",
+        "code": "BB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "03-06-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "03-06-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "35/244/0176",
+      "earTagNumber": "UK778901101002",
+      "dateOfBirth": "05-03-2018",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Belgian Blue",
+        "code": "BB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "24-03-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": null
+      },
+      "sire": null,
+      "dateOfRegistration": "24-03-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/042/4423",
+      "earTagNumber": "UK234567401005",
+      "dateOfBirth": "16-01-2021",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "01-02-2021",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK234567101002"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK234567301004",
+        "name": ""
+      },
+      "dateOfRegistration": "01-02-2021",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "17/093/4890",
+      "earTagNumber": "UK345678201003",
+      "dateOfBirth": "14-07-2018",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Piedmontese",
+        "code": "PIE"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "01-08-2018",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK345678701001"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK345678101002",
+        "name": ""
+      },
+      "dateOfRegistration": "01-08-2018",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "2635",
+      "earTagNumber": "UK456780301004",
+      "dateOfBirth": "31-07-2020",
+      "dateOfDeath": "02-07-2022",
+      "sex": "Male",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Deceased",
+      "administrativeStatus": {
+        "passportStatus": "Returned",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "08-08-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK456780101002"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "08-08-2020",
+      "cphType": "Slaughterhouse (SH)",
+      "cphTypeCode": "SH"
+    },
+    {
+      "cph": "52/063/4558",
+      "earTagNumber": "UK567890301004",
+      "dateOfBirth": "06-04-2020",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Limousin",
+        "code": "LIM"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "25-04-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK567890101002"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "25-04-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "08/362/0088",
+      "earTagNumber": "UK789012301004",
+      "dateOfBirth": "11-05-2020",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "12-05-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK789012101002"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "12-05-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "06/098/0141",
+      "earTagNumber": "UK890123301004",
+      "dateOfBirth": "13-09-2020",
+      "dateOfDeath": "10-07-2021",
+      "sex": "Female",
+      "breed": {
+        "name": "Aberdeen Angus",
+        "code": "AA"
+      },
+      "status": "Deceased",
+      "administrativeStatus": {
+        "passportStatus": "Returned",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "30-09-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK890123101002"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK890123201003",
+        "name": ""
+      },
+      "dateOfRegistration": "30-09-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/209/7669",
+      "earTagNumber": "UK901234201003",
+      "dateOfBirth": "03-07-2017",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Blonde d'Aquitaine",
+        "code": "BDA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "13-07-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK901234701001"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK901234101002",
+        "name": ""
+      },
+      "dateOfRegistration": "13-07-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "28/180/0067",
+      "earTagNumber": "UK112233301004",
+      "dateOfBirth": "10-06-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Hereford",
+        "code": "HER"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "29-06-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK112233701001"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK112233201003",
+        "name": ""
+      },
+      "dateOfRegistration": "29-06-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/042/0205",
+      "earTagNumber": "UK223344201003",
+      "dateOfBirth": "01-12-2020",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Belgian Blue",
+        "code": "BB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "17-12-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK223344701001"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK223344101002",
+        "name": ""
+      },
+      "dateOfRegistration": "17-12-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/127/5156",
+      "earTagNumber": "UK334455101002",
+      "dateOfBirth": "11-03-2019",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Lincoln Red",
+        "code": "LR"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "13-03-2019",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK334455701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "13-03-2019",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/185/0122",
+      "earTagNumber": "UK445566201003",
+      "dateOfBirth": "07-09-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "20-09-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK445566701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "20-09-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "09/020/0276",
+      "earTagNumber": "UK556677201003",
+      "dateOfBirth": "26-07-2020",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Charolais",
+        "code": "CHA"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "29-07-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK556677701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "29-07-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "52/063/4558",
+      "earTagNumber": "UK667788101002",
+      "dateOfBirth": "16-08-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Galloway",
+        "code": "GAL"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Refused",
+        "passportRefusalReason": "Late",
+        "movementStatus": "Restricted",
+        "passportLastIssued": null,
+        "passportVersion": null
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK667788701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "01-09-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "14/127/5156",
+      "earTagNumber": "UK778899201003",
+      "dateOfBirth": "27-12-2016",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "Beef Shorthorn",
+        "code": "BSH"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "07-01-2017",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK778899701001"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK778899101002",
+        "name": ""
+      },
+      "dateOfRegistration": "07-01-2017",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "55/209/0114",
+      "earTagNumber": "UK889900201003",
+      "dateOfBirth": "08-12-2020",
+      "dateOfDeath": null,
+      "sex": "Male",
+      "breed": {
+        "name": "British Blue",
+        "code": "BRB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "25-12-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK889900701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "25-12-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "52/063/0317",
+      "earTagNumber": "UK101112301004",
+      "dateOfBirth": "22-07-2020",
+      "dateOfDeath": null,
+      "sex": "Female",
+      "breed": {
+        "name": "Welsh Black",
+        "code": "WB"
+      },
+      "status": "Alive",
+      "administrativeStatus": {
+        "passportStatus": "Valid",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "11-08-2020",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK101112701001"
+        }
+      },
+      "sire": {
+        "earTagNumber": "UK101112201003",
+        "name": ""
+      },
+      "dateOfRegistration": "11-08-2020",
+      "cphType": "Agricultural Holding (AH)",
+      "cphTypeCode": "AH"
+    },
+    {
+      "cph": "2635",
+      "earTagNumber": "UK864202201003",
+      "dateOfBirth": "01-03-2022",
+      "dateOfDeath": "31-01-2024",
+      "sex": "Male",
+      "breed": {
+        "name": "Shorthorn",
+        "code": "SHO"
+      },
+      "status": "Deceased",
+      "administrativeStatus": {
+        "passportStatus": "Returned",
+        "movementStatus": "Unrestricted",
+        "passportLastIssued": "10-03-2022",
+        "passportVersion": 1
+      },
+      "dam": {
+        "type": "Genetic",
+        "surrogateDam": null,
+        "geneticDam": {
+          "earTagNumber": "UK864202701001"
+        }
+      },
+      "sire": null,
+      "dateOfRegistration": "10-03-2022",
+      "cphType": "Slaughterhouse (SH)",
+      "cphTypeCode": "SH"
+    }
+  ]
+}
